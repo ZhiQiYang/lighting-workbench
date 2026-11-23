@@ -35,6 +35,8 @@ const measure = (cfg) => {
     linkCard: (() => { const e = q('[data-layout-link]'); return side && e && side.contains(e) && shown(e) ? Math.round(side.getBoundingClientRect().bottom - e.getBoundingClientRect().bottom) : null; })(),
   };
 };
+const drawerFits = m => m.side && m.header && m.view && m.side.w >= 320 && m.side.w <= 400 &&
+  m.side.y - m.header.b <= 28 && m.vh - m.side.b <= 28 && m.side.x >= m.view.r - 2;
 const inside = (a, b, t = 2) => a && b && a.x >= b.x - t && a.y >= b.y - t && a.r <= b.r + t && a.b <= b.b + t;
 const hit = (a, b) => a && b && a.x < b.r && b.x < a.r && a.y < b.b && b.y < a.b;
 const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] - b[k]) <= 1);
@@ -44,6 +46,7 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
   if (!process.argv[2]) { console.error('用法：node verify-layout.js <html 檔> [A|B|C]'); process.exit(2); }
   const version = /^lighting-layout-v(\d+)\.(\d+)/.exec(path.basename(src));
   const wiringRedesign = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 23);
+  const declutter = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 25);
   const R = []; const check = (id, name, pass, detail) => R.push({ id, name, pass: !!pass, detail: detail === undefined ? '' : (typeof detail === 'string' ? detail : JSON.stringify(detail)) });
   const browser = await chromium.launch(); const errors = [];
   const open = async (vp) => { const ctx = await browser.newContext({ viewport: vp }); await ctx.route('**/*', r => { const u = r.request().url(); if (/^(file|blob|data|about):/.test(u)) r.continue(); else r.abort(); });
@@ -75,7 +78,7 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
       if (K === 'B' && wiringRedesign) {
         check('B4', N + '預設收起右側抽屜，圖面使用整個視窗寬度',
           !m.side && m.view && Math.abs(m.view.w - m.vw) <= 1, { 右欄: m.side, 圖面: m.view });
-      } else check(K + '4', N + '右欄 [data-side-panel]：寬 320–400、從頁首下面一路到底、在圖面右邊', m.side && m.side.w >= 320 && m.side.w <= 400 && m.header && m.side.y - m.header.b <= 28 && m.vh - m.side.b <= 28 && m.view && m.side.x >= m.view.r - 2, m.side);
+      } else if (!declutter || K === 'B') check(K + '4', N + '右欄 [data-side-panel]：寬 320–400、從頁首下面一路到底、在圖面右邊', m.side && m.side.w >= 320 && m.side.w <= 400 && m.header && m.side.y - m.header.b <= 28 && m.vh - m.side.b <= 28 && m.view && m.side.x >= m.view.r - 2, m.side);
       if (K === 'B' && wiringRedesign) {
         check('B5', N + '開關列居中浮在圖面底部，高 ≤ 88px、不用捲就看得到',
           inside(m.bar, m.view) && m.bar.h <= 88 && m.view.b - m.bar.b <= 20 &&
@@ -93,7 +96,12 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
         const a = await L.evaluate(() => { const side = document.querySelector('[data-side-panel]'), ins = document.querySelector('[data-inspector]'); const ok = !!(ins && side && side.contains(ins) && ins.offsetParent !== null && ins.getBoundingClientRect().height > 40); return { ok, quick: ok && Array.from(ins.querySelectorAll('button')).some(b => /藍/.test(b.textContent)) }; });
         const m2 = await L.evaluate(measure, cfg);
         check('A10', '燈具布局 選一盞燈後，它的操作出現在右欄 [data-inspector]（含快接按鈕）', a.ok && a.quick, a);
-        check('A11a', '燈具布局 選一盞燈後，圖面和房間外框不變', same(m.view, m2.view) && same(m.room, m2.room), { 圖面: [m.view, m2.view], 房間: [m.room, m2.room] });
+        if (declutter) {
+          check('A4', N + '預設收合右欄，選燈後在圖面右側展開 320–400px 的工具欄',
+            !m.side && m.view && m.vw - m.view.r <= 28 && drawerFits(m2), { 預設: m.side, 選取: m2.side });
+          check('A11a', '燈具布局 選燈後右欄展開，圖面讓位且房間仍完整可見',
+            m2.side && m2.view && !hit(m2.side, m2.view) && m2.view.w < m.view.w && inside(m2.room, m2.view), { 房間: m2.room, 圖面: m2.view, 右欄: m2.side });
+        } else check('A11a', '燈具布局 選一盞燈後，圖面和房間外框不變', same(m.view, m2.view) && same(m.room, m2.room), { 圖面: [m.view, m2.view], 房間: [m.room, m2.room] });
         await page.keyboard.press('Escape'); await page.waitForTimeout(300);
         await L.locator('#plan-lamps').click(); await page.waitForTimeout(600);
         const p = await L.evaluate(() => { const e = document.querySelector('#paint-tools'); if (!e || e.offsetParent === null) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), r: Math.round(r.right), b: Math.round(r.bottom) }; });
@@ -116,8 +124,13 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
       if (K === 'C') {
         const c1 = await L.evaluate(() => { const conf = document.querySelector('[data-canvas-config]'); const names = ['3D', '平面', '牆面正視']; const found = names.map(t => Array.from(document.querySelectorAll('button')).find(b => b.offsetParent !== null && b.textContent.trim() === t)); return { found: found.map(Boolean), inConfig: found.every(b => b && conf && conf.contains(b)) }; });
         check('C10', '房間建模 「3D｜平面｜牆面正視」在圖面左上角的浮動設定裡', c1.inConfig, c1);
-        check('C11', '房間建模 右欄用一排按鈕選牆面 [data-wall-chip]（每面牆一顆）', m.wallChips >= 4, m.wallChips + ' 顆');
-        check('C12', '房間建模 「燈具布局連動」卡片 [data-layout-link] 釘在右欄最下面（距底 ≤ 24px）', m.linkCard !== null && m.linkCard <= 24, m.linkCard === null ? '找不到' : m.linkCard + 'px');
+        // D11：先開啟房間檢視，再用既有尺寸與內容門檻量測抽屜內的工具。
+        if (declutter) await L.locator('#space-room-inspect').click();
+        const inspected = declutter ? await L.evaluate(measure, cfg) : m;
+        if (declutter) check('C4', N + '預設收合右欄，選取房間後在圖面右側展開 320–400px 的工具欄',
+          !m.side && m.view && m.vw - m.view.r <= 28 && drawerFits(inspected), { 預設: m.side, 選取: inspected.side });
+        check('C11', '房間建模 右欄用一排按鈕選牆面 [data-wall-chip]（每面牆一顆）', inspected.wallChips >= 4, inspected.wallChips + ' 顆');
+        check('C12', '房間建模 「燈具布局連動」卡片 [data-layout-link] 釘在右欄最下面（距底 ≤ 24px）', inspected.linkCard !== null && inspected.linkCard <= 24, inspected.linkCard === null ? '找不到' : inspected.linkCard + 'px');
       }
       await page.context().close();
     });
