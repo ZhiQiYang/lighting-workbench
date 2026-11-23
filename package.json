@@ -1,0 +1,12 @@
+{
+  "name": "lighting-workbench",
+  "private": true,
+  "description": "天花布局工作台：單一 HTML app 與驗收腳本",
+  "scripts": {
+    "test": "node tests/run-all.js",
+    "setup": "npx playwright install --with-deps chromium"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

@@ -1,0 +1,36 @@
+// 一次跑完全部驗收腳本。用法：
+//   npm test                      # 測 app/ 裡版本號最新的 HTML
+//   node tests/run-all.js app/x.html
+// 新增的驗收腳本放在 tests/ 並命名為 verify-*.js，第一個參數是 HTML 路徑，全部通過時結束碼為 0。
+// verify-ui.js 會由 verify-layout.js 一併執行，這裡不重複跑。
+const { spawnSync } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+
+const root = path.resolve(__dirname, '..');
+function latestApp() {
+  const files = fs.readdirSync(path.join(root, 'app')).filter(name => /^lighting-layout-v\d+\.\d+.*\.html$/.test(name));
+  const version = name => name.match(/v(\d+)\.(\d+)/).slice(1).map(Number);
+  files.sort((a, b) => { const [a1, a2] = version(a), [b1, b2] = version(b); return a1 - b1 || a2 - b2; });
+  if (!files.length) throw new Error('app/ 裡找不到 lighting-layout-v*.html');
+  return path.join(root, 'app', files[files.length - 1]);
+}
+
+const html = path.resolve(process.argv[2] || latestApp());
+const scripts = fs.readdirSync(__dirname).filter(name => /^verify-.*\.js$/.test(name) && name !== 'verify-ui.js').sort();
+console.log('測試對象：' + path.relative(root, html) + '\n');
+let failed = 0;
+for (const script of scripts) {
+  const shots = path.join(root, 'reports', 'latest-shots', script.replace(/\.js$/, ''));
+  fs.mkdirSync(shots, { recursive: true });
+  // 只有 verify-wiring.js 的第二個參數是截圖資料夾；verify-layout.js 的第二個參數是頁別，不能傳。
+  const args = script === 'verify-wiring.js' ? [html, shots] : [html];
+  const result = spawnSync(process.execPath, [path.join(__dirname, script), ...args], { cwd: root, encoding: 'utf8' });
+  const output = (result.stdout || '') + (result.stderr || '');
+  const summary = output.split('\n').filter(line => /項通過|^FAIL/.test(line));
+  console.log('── ' + script + (result.status === 0 ? '：通過' : '：未通過'));
+  for (const line of summary) console.log('   ' + line.trim());
+  if (result.status !== 0) failed++;
+}
+console.log('\n' + (failed ? failed + ' 支腳本未通過' : '全部通過'));
+process.exit(failed ? 1 : 0);
