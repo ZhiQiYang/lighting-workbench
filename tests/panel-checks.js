@@ -1,0 +1,45 @@
+const assert = require('node:assert/strict');
+
+module.exports = async function panelLinks({ check }) {
+  await check('P4.7', '從配電盤選分路進線，只標出該路的燈，不混用兩頁的線路代號', async ({page,frame,go,highlighted}) => {
+    const wire = await page.evaluate(() => LightingProjectHost.get().panel.wires.find(w => [w.from,w.to].includes('d2:in')).id);
+    await go('panel');
+    const selector = '#panel-board [data-wire="' + wire + '"]';
+    await frame().locator(selector).first().focus();
+    await page.keyboard.press('Enter');
+    await highlighted(selector);
+    for (const [view,lamp] of [['layout','[data-item="lamp:g1"]'],['simulator','[data-edit-lamp="g1"]'],['space','[data-space-lamp="g1"]']]) {
+      await go(view);
+      await highlighted(lamp);
+      assert.equal(await frame().locator(lamp.replace('g1','g2') + '[data-linked-highlight]').count(),0);
+      assert.equal(await frame().locator('[data-wire-id][data-linked-highlight],#plan [data-wire][data-linked-highlight]').count(),0,
+        '盤內線不應成為房間的某一條導線');
+    }
+  });
+  await check('P4.8', '配電盤的燈具定位不更改分路指派，其他頁可以繼續操作這盞燈', async ({page,frame,go,highlighted}) => {
+    const assignments = () => page.evaluate(() => LightingProjectHost.get().panel.assignments);
+    const before = await assignments();
+    await go('panel');
+    await frame().locator('#panel-board [data-part="d2"]').focus();
+    await page.keyboard.press('Enter');
+    await frame().locator('[data-locate-lamp="g2"]').click();
+    assert.deepEqual(await assignments(), before, '定位改到了分路指派');
+    for (const [view,selector] of [['space','[data-space-lamp="g2"]'],['simulator','[data-edit-lamp="g2"]'],['layout','[data-item="lamp:g2"]']]) {
+      await go(view);
+      await highlighted(selector);
+    }
+  });
+  await check('P4.9','配電盤更名分路後，其他頁提示新分路名稱並標記供應的燈', async ({page,frame,go,highlighted}) => {
+    await go('panel');
+    await frame().locator('#panel-board [data-part="d2"]').focus();
+    await page.keyboard.press('Enter');
+    await frame().locator('#panel-rename-form input').fill('餐廳照明測試');
+    await frame().locator('#panel-rename-form button[type="submit"]').click();
+    await page.waitForFunction(() => LightingProjectHost.get().panel.devices.find(d => d.id === 'd2').name === '餐廳照明測試');
+    for (const [view,selector] of [['layout','[data-item="lamp:g1"]'],['simulator','[data-edit-lamp="g1"]'],['space','[data-space-lamp="g1"]']]) {
+      await go(view);
+      await highlighted(selector);
+      assert.match(await frame().locator('[data-linked-change]').innerText(), /配電盤.*餐廳照明測試/);
+    }
+  });
+};
