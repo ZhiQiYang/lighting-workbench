@@ -30,6 +30,13 @@ function Write-Log([string]$text) {
 $prompt = Get-Content (Join-Path $PSScriptRoot 'autopilot-prompt.md') -Raw -Encoding utf8
 $testFails = 0
 $codexFails = 0
+$lastTask = $null
+$sameTask = 0
+# 路線圖上第一個沒打勾的任務。
+function Current-Task {
+  $match = Select-String -Path (Join-Path $root 'docs\路線圖.md') -Pattern '^- \[ \] (\d+\.\d+)' -Encoding utf8 | Select-Object -First 1
+  if ($match) { $match.Matches[0].Groups[1].Value } else { $null }
+}
 Write-Log "自動駕駛開始（最多 $MaxRounds 輪）"
 
 for ($round = 1; $round -le $MaxRounds; $round++) {
@@ -37,7 +44,7 @@ for ($round = 1; $round -le $MaxRounds; $round++) {
   if (Test-Path (Join-Path $root 'AUTOPILOT-STOP.md')) { Write-Log 'Codex 要求停下，原因見 AUTOPILOT-STOP.md。'; break }
 
   $roundPrompt = $prompt
-  if ($testFails -gt 0) { $roundPrompt += "`n注意：上一輪結束時 npm test 沒有通過。這一輪先讓測試通過，再做別的。`n" }
+  if ($testFails -gt 0) { $roundPrompt += "`n注意：上一輪結束時 npm test 回報「弄壞了」（結束碼 1）。這一輪先修好，再做別的。`n" }
 
   $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
   $lastMessage = Join-Path $logDir "round-$stamp.md"
@@ -56,25 +63,32 @@ for ($round = 1; $round -le $MaxRounds; $round++) {
   $codexFails = 0
   if (Test-Path $lastMessage) { Write-Log ('Codex：' + ((Get-Content $lastMessage -Raw -Encoding utf8) -replace '\s+', ' ')) }
 
-  npm test *> (Join-Path $logDir "test-$stamp.log")
-  $passed = ($LASTEXITCODE -eq 0)
+  # npm test 結束碼：0＝全部通過、2＝只有目前任務還沒完成（進行中，照樣存檔）、1＝弄壞了（不存檔）。
+  # 直接呼叫 node，結束碼才不會被 npm 改寫。
+  node tests/run-all.js *> (Join-Path $logDir "test-$stamp.log")
+  $result = $LASTEXITCODE
+  $task = Current-Task
   git add -A
   $changed = (git status --porcelain).Length -gt 0
-  if ($passed) {
+  if ($result -eq 0 -or $result -eq 2) {
     $testFails = 0
+    $state = if ($result -eq 0) { '測試通過' } else { "進行中，目前任務 $task" }
     if ($changed) {
-      git commit -q -m "自動駕駛第 $round 輪（測試通過）"
+      git commit -q -m "自動駕駛第 $round 輪（$state）"
       git push -q
-      Write-Log '測試通過，已存檔並推上 GitHub。'
+      Write-Log "$state，已存檔並推上 GitHub。"
     } else {
-      Write-Log '測試通過，這一輪沒有改動。'
+      Write-Log "$state，這一輪沒有改動。"
     }
   } else {
     $testFails++
     git reset -q
-    Write-Log "測試沒過（連續第 $testFails 輪），改動先保留不存檔，下一輪修。"
-    if ($testFails -ge 3) { Write-Log '連續 3 輪測試沒過，停止。'; break }
+    Write-Log "弄壞了既有功能（連續第 $testFails 輪），改動先保留不存檔，下一輪修。"
+    if ($testFails -ge 3) { Write-Log '連續 3 輪都有東西壞掉，停止。'; break }
   }
+  # 同一個任務做太久就停下，不要空轉耗用量。
+  if ($task -and $task -eq $lastTask) { $sameTask++ } else { $sameTask = 1; $lastTask = $task }
+  if ($sameTask -ge 8) { Write-Log "任務 $task 已經連續 8 輪沒有完成，停止。請看進度日誌。"; break }
 }
 
 if (Test-Path (Join-Path $root 'AUTOPILOT-STOP.md')) {

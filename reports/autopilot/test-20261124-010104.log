@@ -1,0 +1,26 @@
+
+> test
+> node tests/run-all.js
+
+測試對象：app\lighting-layout-v4.23-wiring-design.html
+
+── verify-layout.js：通過
+   版面：53 項通過，0 項未通過
+   32 項通過，0 項未通過
+── verify-wiring-design.js：未通過
+   FAIL 1.2a 接線圖可見介面與圖面只使用規格色票  →  ["#eef3f6","#131a22","#4fd8dd","#0a0f15","#2b3845","#9fafbd","#74e0e3","#113b41","#1e2833","#27333f","#171f29","#c3ced8"]
+   FAIL 1.2b 字級只用 12、14、16、18、22px  →  [18,14,13,12,22,10,11,15,9,16]
+   FAIL 1.2c 字重只用 400、700  →  [700,400,750,650]
+   FAIL 1.3a 圖面高度至少為視窗高度減頁首  →  {"badColors":["#eef3f6","#131a22","#4fd8dd","#0a0f15","#2b3845","#9fafbd","#74e0e3","#113b41","#1e2833","#27333f","#171f29","#c3ced8","#ff9a9c","#70818f","#ba6205","#ffe6b4","#775198","#f4eef9","#176659","#e8f6f1","#3f9aa0","#f7c66f","#33291a","#8f6f3a"],"sizes":[18,14,13,12,22,10,11,15,9,16],"weights":[700,400,750,650],"canvas":null,"header":{"l":0,"t":0,"r":1440,"b":60,"w":1440,"h":60},"floats":[null,null,null],"overlap":null,"voltageBadges":0,"segmentTiles":0,"issueCount":0,"issueCards":0,"issueButtonVisible":false,"drawerVisible":false}
+   FAIL 1.3b 左、上、底三個浮動區存在且互不重疊  →  [null,null,null]
+   FAIL 1.6b 點燈後抽屜滑出、內容完整且燈仍在可見圖面  →  {"drawer":false,"lamp":true,"fullyVisible":true,"fields":false}
+   FAIL 1.4b 電線有 current／voltage／idle 三態，idle 透明度為 0.28  →  {"missingBFlows":0,"idleOpacity":true,"stateKinds":0}
+   FAIL 1.5c 問題清單的定位會選取對應燈具  →  測試資料沒有可操作的問題入口
+   FAIL 1.7  整線主幹由右到左白、藍、黃且沒有跨線拱橋  →  {"bridges":0,"taps":0,"trunks":5}
+   FAIL 1.9a 燈、牆壁開關與所有可見按鈕都能用 Tab 聚焦
+   FAIL 1.8b 手機一律啟用整線排法  →  false
+   8 項通過，11 項未通過
+── verify-wiring.js：通過
+   17 項通過，0 項未通過
+
+1 支腳本未通過
