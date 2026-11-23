@@ -42,7 +42,9 @@ for ($round = 1; $round -le $MaxRounds; $round++) {
   $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
   $lastMessage = Join-Path $logDir "round-$stamp.md"
   Write-Log "第 $round 輪開始"
-  $codexArgs = @('exec', '--ignore-user-config', '--sandbox', 'workspace-write', '-C', $root, '-o', $lastMessage)
+  # 完全存取、不逐步確認（D23，使用者決定）：Windows 沙盒不讓 Codex 啟動瀏覽器，測試無法在沙盒裡跑。
+  # 略過使用者設定檔（桌面版寫入的欄位，這版 CLI 讀不懂），需要的設定直接帶入。
+  $codexArgs = @('exec', '--ignore-user-config', '--sandbox', 'danger-full-access', '-c', 'approval_policy="never"', '-C', $root, '-o', $lastMessage)
   if ($Model) { $codexArgs += @('-m', $Model) }
   $roundPrompt | & codex @codexArgs - 2>&1 | Out-File -FilePath (Join-Path $logDir "round-$stamp.log") -Encoding utf8
   if ($LASTEXITCODE -ne 0) {
