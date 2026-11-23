@@ -75,8 +75,9 @@ for ($round = 1; $round -le $MaxRounds; $round++) {
     $state = if ($result -eq 0) { '測試通過' } else { "進行中，目前任務 $task" }
     if ($changed) {
       git commit -q -m "自動駕駛第 $round 輪（$state）"
-      git push -q
-      Write-Log "$state，已存檔並推上 GitHub。"
+      git push -q 2>&1 | Out-Null
+      if ($LASTEXITCODE -eq 0) { Write-Log "$state，已存檔並推上 GitHub。" }
+      else { Write-Log "$state，已存檔；推上 GitHub 失敗（多半是網路），下一輪會一起補推。" }
     } else {
       Write-Log "$state，這一輪沒有改動。"
     }

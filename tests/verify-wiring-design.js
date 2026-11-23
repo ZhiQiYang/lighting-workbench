@@ -74,6 +74,13 @@ const PALETTE = new Set([
     }));
     check('1.4a', '缺 B 端燈具的 A 端線沒有流動光點', wire.missingBFlows === 0, wire);
     check('1.4b', '電線有 current／voltage／idle 三態，idle 透明度為 0.28', wire.stateKinds === 3 && wire.idleOpacity, wire);
+    // 建立一個客觀的缺 B 端案例，避免驗收依賴預設專案剛好已有故障。
+    const returnTerminal = frame.locator('#board [data-group="g3"][data-terminal="b"]').first();
+    if (await returnTerminal.count()) {
+      await returnTerminal.click({ button: 'right', force: true });
+      const remove = frame.getByRole('button', { name: /拔除.*B 端|拔除此支線/ }).first();
+      if (await remove.count()) { await remove.click(); await frame.waitForTimeout(300); }
+    }
     const issue = frame.locator('[data-issue-list-button]');
     if (await issue.count() && await issue.isVisible()) { await issue.click(); const locate=frame.locator('[data-issue-locate]').first(); await locate.click(); await frame.waitForTimeout(250); check('1.5c','問題清單的定位會選取對應燈具', await frame.locator('#board [data-edit-lamp].is-selected, [data-wiring-fixture][aria-selected=true]').count() === 1); }
     else check('1.5c', '問題清單的定位會選取對應燈具', false, '測試資料沒有可操作的問題入口');
