@@ -42,6 +42,8 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
 (async () => {
   const src = path.resolve(process.argv[2] || ''); const only = (process.argv[3] || '').toUpperCase();
   if (!process.argv[2]) { console.error('用法：node verify-layout.js <html 檔> [A|B|C]'); process.exit(2); }
+  const version = /^lighting-layout-v(\d+)\.(\d+)/.exec(path.basename(src));
+  const wiringRedesign = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 23);
   const R = []; const check = (id, name, pass, detail) => R.push({ id, name, pass: !!pass, detail: detail === undefined ? '' : (typeof detail === 'string' ? detail : JSON.stringify(detail)) });
   const browser = await chromium.launch(); const errors = [];
   const open = async (vp) => { const ctx = await browser.newContext({ viewport: vp }); await ctx.route('**/*', r => { const u = r.request().url(); if (/^(file|blob|data|about):/.test(u)) r.continue(); else r.abort(); });
@@ -57,7 +59,11 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
       const page = await open({ width: 1440, height: 900 }); const L = await frameFor(page, cfg); const m = await L.evaluate(measure, cfg);
       check(K + '1', N + '頁首只有一列（≤ 64px），復原和重做在頁首', m.header && m.header.h <= 64 && m.historyInHeader.every(Boolean), { 頁首高: m.header && m.header.h, 復原重做在頁首: m.historyInHeader });
       if (cfg.rail) {
-        check(K + '2a', N + '左邊有直的工具列 [data-tool-rail]（寬 ≤ 76px、高 ≥ 畫面一半、貼左）', m.rail && m.rail.w <= 76 && m.rail.h >= m.vh * .5 && m.rail.x <= 24 && m.view && m.rail.r <= m.view.x + 2, m.rail);
+        if (K === 'B' && wiringRedesign) {
+          check('B2a', N + '工具列垂直置中浮在圖面左側', inside(m.rail, m.view) &&
+            m.rail.w <= 76 && m.rail.h > m.rail.w && m.rail.x - m.view.x <= 24 &&
+            Math.abs(m.rail.y + m.rail.h / 2 - (m.view.y + m.view.h / 2)) <= 2, m.rail);
+        } else check(K + '2a', N + '左邊有直的工具列 [data-tool-rail]（寬 ≤ 76px、高 ≥ 畫面一半、貼左）', m.rail && m.rail.w <= 76 && m.rail.h >= m.vh * .5 && m.rail.x <= 24 && m.view && m.rail.r <= m.view.x + 2, m.rail);
         check(K + '2b', N + '工具列裡有這一頁的工具', m.rail && m.railMissing.length === 0 && m.railCount >= 2, m.railMissing.length ? '不在工具列裡：' + m.railMissing.join('、') : m.railCount + ' 顆');
         check(K + '2c', N + '工具列的按鈕至少 44×44px', m.rail && m.railSmall.length === 0, m.railSmall.slice(0, 6));
       } else {
@@ -66,8 +72,15 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
       }
       check(K + '3a', N + '圖面緊接在頁首下面（中間不超過 28px）', m.view && m.header && m.view.y - m.header.b <= 28, m.view && m.header && (m.view.y - m.header.b) + 'px');
       check(K + '3b', N + '圖面高度 ≥ 畫面的 74%（1440×900 下 ≥ 666px）', m.view && m.view.h >= m.vh * .74, m.view && m.view.h + 'px');
-      check(K + '4', N + '右欄 [data-side-panel]：寬 320–400、從頁首下面一路到底、在圖面右邊', m.side && m.side.w >= 320 && m.side.w <= 400 && m.header && m.side.y - m.header.b <= 28 && m.vh - m.side.b <= 28 && m.view && m.side.x >= m.view.r - 2, m.side);
-      check(K + '5', N + '開關列在圖面正下方、和圖面同寬、高 ≤ 88px、不用捲就看得到', m.bar && m.view && m.bar.h <= 88 && m.bar.b <= m.vh && m.bar.y >= m.view.b - 2 && Math.abs(m.bar.x - m.view.x) <= 6 && Math.abs(m.bar.r - m.view.r) <= 6, m.bar);
+      if (K === 'B' && wiringRedesign) {
+        check('B4', N + '預設收起右側抽屜，圖面使用整個視窗寬度',
+          !m.side && m.view && Math.abs(m.view.w - m.vw) <= 1, { 右欄: m.side, 圖面: m.view });
+      } else check(K + '4', N + '右欄 [data-side-panel]：寬 320–400、從頁首下面一路到底、在圖面右邊', m.side && m.side.w >= 320 && m.side.w <= 400 && m.header && m.side.y - m.header.b <= 28 && m.vh - m.side.b <= 28 && m.view && m.side.x >= m.view.r - 2, m.side);
+      if (K === 'B' && wiringRedesign) {
+        check('B5', N + '開關列居中浮在圖面底部，高 ≤ 88px、不用捲就看得到',
+          inside(m.bar, m.view) && m.bar.h <= 88 && m.view.b - m.bar.b <= 20 &&
+          Math.abs(m.bar.x + m.bar.w / 2 - (m.view.x + m.view.w / 2)) <= 2, m.bar);
+      } else check(K + '5', N + '開關列在圖面正下方、和圖面同寬、高 ≤ 88px、不用捲就看得到', m.bar && m.view && m.bar.h <= 88 && m.bar.b <= m.vh && m.bar.y >= m.view.b - 2 && Math.abs(m.bar.x - m.view.x) <= 6 && Math.abs(m.bar.r - m.view.r) <= 6, m.bar);
       check(K + '6a', N + '整頁不捲動', m.scrollY <= 1, m.scrollY + 'px');
       check(K + '7', N + '設定浮在圖面左上角 [data-canvas-config]', m.config && m.view && inside(m.config, m.view) && m.config.x - m.view.x <= 40 && m.config.y - m.view.y <= 40, m.config);
       check(K + '8', N + '圖例收成一顆按鈕 [data-legend-toggle]，預設收起，在圖面裡', m.legend && m.view && inside(m.legend, m.view) && m.legendExpanded === 'false', { 位置: m.legend, 展開: m.legendExpanded });
@@ -91,7 +104,14 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
         const b1 = await L.evaluate(() => { const c = document.querySelector('#comparison'), side = document.querySelector('[data-side-panel]'); return !!(c && side && side.contains(c)); });
         await L.locator('#open-comparison').click(); await page.waitForTimeout(700);
         const b2 = await L.evaluate(() => { const c = document.querySelector('#comparison'); const r = c && c.getBoundingClientRect(); return { visible: !!(c && c.offsetParent !== null && r.height > 40 && r.top < innerHeight && r.bottom > 0), pageScroll: Math.round(scrollY) }; });
-        check('B10', '接線圖 「三段結果」在右欄裡，按開關列的按鈕就看得到，頁面不捲動', b1 && b2.visible && b2.pageScroll === 0, { 在右欄: b1, ...b2 });
+        if (wiringRedesign) {
+          const dialog = L.getByRole('dialog').filter({ has: L.locator('#comparison') });
+          const geometry = await dialog.boundingBox();
+          const centered = geometry && Math.abs(geometry.x + geometry.width / 2 - m.vw / 2) <= 2 &&
+            Math.abs(geometry.y + geometry.height / 2 - m.vh / 2) <= 2;
+          check('B10', '接線圖 按「三段結果」會開啟置中對話框，表格可見且頁面不捲動',
+            centered && b2.visible && b2.pageScroll === 0, { 對話框: geometry, ...b2 });
+        } else check('B10', '接線圖 「三段結果」在右欄裡，按開關列的按鈕就看得到，頁面不捲動', b1 && b2.visible && b2.pageScroll === 0, { 在右欄: b1, ...b2 });
       }
       if (K === 'C') {
         const c1 = await L.evaluate(() => { const conf = document.querySelector('[data-canvas-config]'); const names = ['3D', '平面', '牆面正視']; const found = names.map(t => Array.from(document.querySelectorAll('button')).find(b => b.offsetParent !== null && b.textContent.trim() === t)); return { found: found.map(Boolean), inConfig: found.every(b => b && conf && conf.contains(b)) }; });

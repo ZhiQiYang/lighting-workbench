@@ -35,6 +35,8 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
 
 (async () => {
   const src = path.resolve(process.argv[2] || ''); if (!process.argv[2]) { console.error('用法：node verify-ui.js <html 檔>'); process.exit(2); }
+  const version = /^lighting-layout-v(\d+)\.(\d+)/.exec(path.basename(src));
+  const wiringRedesign = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 23);
   const R = []; const check = (id, name, pass, detail) => R.push({ id, name, pass: !!pass, detail: detail === undefined ? '' : (typeof detail === 'string' ? detail : JSON.stringify(detail)) });
   const browser = await chromium.launch(); const errors = [];
   const open = async (vp, mobile) => { const ctx = await browser.newContext({ viewport: vp, hasTouch: mobile, isMobile: mobile }); await ctx.route('**/*', r => { const u = r.request().url(); if (/^(file|blob|data|about):/.test(u)) r.continue(); else r.abort(); });
@@ -73,14 +75,36 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
     const b = await L.evaluate(baseline, 0); check('0c', '接線圖 文字對比不足 = 0', b.fails.length === 0, b.fails.slice(0, 5)); check('15b', '接線圖 字級不超過 7 種', b.sizes.length <= 7, b.sizes);
     bars.wiring = await L.evaluate(powerBar); check('1b', '接線圖有 [data-power-bar] 與 [data-power-switch]', bars.wiring, bars.wiring);
     brands.push(await L.evaluate(() => document.querySelector('.studio-brand')?.textContent.trim()));
-    const rects = () => L.evaluate(() => Array.from(document.querySelectorAll('#board [data-edit-lamp]')).map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y)]; }));
-    const before = await rects(); await L.locator('#board [data-edit-lamp]').first().click(); await page.waitForTimeout(600); const after = await rects();
-    const moved = before.map((r, i) => i && (Math.abs(r[0] - after[i][0]) > 1 || Math.abs(r[1] - after[i][1]) > 1) ? i + 1 : 0).filter(Boolean);
-    check('7', '點一盞燈後，其他燈的位置不變', before.length > 1 && moved.length === 0, moved.length ? '被移動的燈：第 ' + moved.join('、') + ' 盞' : before.length + ' 盞');
+    const lampPositions = () => L.evaluate(useDiagramCoordinates => {
+      const board = document.querySelector('#board');
+      const toDiagram = useDiagramCoordinates ? board.getScreenCTM().inverse() : null;
+      return Array.from(board.querySelectorAll('[data-edit-lamp]'), lamp => {
+        const rect = lamp.getBoundingClientRect();
+        const screen = new DOMPoint(rect.left, rect.top);
+        const position = toDiagram ? screen.matrixTransform(toDiagram) : screen;
+        return { id: lamp.dataset.editLamp, x: position.x, y: position.y };
+      });
+    }, wiringRedesign);
+    const before = await lampPositions();
+    await L.locator('#board [data-edit-lamp]').first().click();
+    await page.waitForTimeout(600);
+    const after = await lampPositions();
+    const byId = new Map(after.map(lamp => [lamp.id, lamp]));
+    const sameLamps = before.length === after.length && byId.size === before.length &&
+      before.every(lamp => byId.has(lamp.id));
+    const moved = before.slice(1).filter(lamp => {
+      const other = byId.get(lamp.id);
+      return !other || Math.abs(lamp.x - other.x) > 1 || Math.abs(lamp.y - other.y) > 1;
+    });
+    check('7', wiringRedesign ? '點一盞燈後，其他燈在接線圖中的位置不變' : '點一盞燈後，其他燈的位置不變',
+      before.length > 1 && sameLamps && moved.length === 0,
+      { 選取前: before.length, 選取後: after.length, 位置改變或消失: moved.map(lamp => lamp.id) });
     await page.keyboard.press('Escape');
-    const warn = await L.evaluate(() => { const mk = v => { const d = document.createElement('i'); d.style.color = 'var(' + v + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; }; const w = [mk('--warn-text'), mk('--warn-line')];
-      const els = Array.from(document.body.querySelectorAll('*')).filter(e => !e.closest('svg') && e.children.length === 0 && e.textContent.trim() === '未接線' && e.offsetParent); return { n: els.length, bad: els.filter(e => { const s = getComputedStyle(e); return w.includes(s.color) || w.includes(s.borderTopColor); }).length }; });
+    if (wiringRedesign) await L.locator('#open-comparison').click();
+    const warn = await L.evaluate(wiringRedesign => { const mk = v => { const d = document.createElement('i'); d.style.color = 'var(' + v + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; }; const w = [mk('--warn-text'), mk('--warn-line')];
+      const els = Array.from(document.querySelectorAll(wiringRedesign ? '#comparison *' : 'body *')).filter(e => !e.closest('svg') && e.children.length === 0 && e.textContent.trim() === '未接線' && e.offsetParent); return { n: els.length, bad: els.filter(e => { const s = getComputedStyle(e); return w.includes(s.color) || w.includes(s.borderTopColor); }).length }; }, wiringRedesign);
     check('8', '結果表的「未接線」不用警告色', warn.n > 0 && warn.bad === 0, warn);
+    if (wiringRedesign) await page.keyboard.press('Escape');
   });
   await safe('P', '房間建模', async () => {
     L = await go(page, L, '房間建模', 'space-frame');
