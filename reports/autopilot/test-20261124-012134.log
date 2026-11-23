@@ -1,0 +1,27 @@
+測試對象：app\lighting-layout-v4.23-wiring-design.html
+目前任務：1.2
+
+── verify-layout.js
+   版面：53 項通過，0 項未通過
+   32 項通過，0 項未通過
+── verify-wiring-design.js
+   8 項通過，11 項未通過
+── verify-wiring.js
+   17 項通過，0 項未通過
+
+進行中：目前任務 1.2 還沒過的項目（3）
+   verify-wiring-design.js 1.2a 接線圖可見介面與圖面只使用規格色票  →  ["#eef3f6","#131a22","#4fd8dd","#0a0f15","#2b3845","#9fafb
+   verify-wiring-design.js 1.2b 字級只用 12、14、16、18、22px  →  [18,14,13,12,22,10,11,15,9,16]
+   verify-wiring-design.js 1.2c 字重只用 400、700  →  [700,400,750,650]
+
+待做：後面任務的項目，還沒輪到（8）
+   verify-wiring-design.js 1.3a 圖面高度至少為視窗高度減頁首  →  {"badColors":["#eef3f6","#131a22","#4fd8dd","#0a0f15","#2b384
+   verify-wiring-design.js 1.3b 左、上、底三個浮動區存在且互不重疊  →  [null,null,null]
+   verify-wiring-design.js 1.6b 點燈後抽屜滑出、內容完整且燈仍在可見圖面  →  {"drawer":false,"lamp":true,"fullyVisible":true,"fields
+   verify-wiring-design.js 1.4b 電線有 current／voltage／idle 三態，idle 透明度為 0.28  →  {"missingBFlows":0,"idleOpacity":
+   verify-wiring-design.js 1.5c 問題清單的定位會選取對應燈具  →  測試資料沒有可操作的問題入口
+   verify-wiring-design.js 1.7 整線主幹由右到左白、藍、黃且沒有跨線拱橋  →  {"bridges":0,"taps":0,"trunks":5}
+   verify-wiring-design.js 1.9a 燈、牆壁開關與所有可見按鈕都能用 Tab 聚焦
+   verify-wiring-design.js 1.8b 手機一律啟用整線排法  →  false
+
+進行中：目前任務還沒完成

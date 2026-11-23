@@ -1,0 +1,915 @@
+2026-11-23T17:21:36.541631Z ERROR codex_models_manager::cache: failed to load models cache: missing field `base_instructions` at line 145 column 5
+OpenAI Codex v0.145.0
+--------
+workdir: D:\lighting-workbench
+model: gpt-5.6-sol
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2096d-7205-79c2-a4f0-c0e15d63fd29
+--------
+user
+你在自動駕駛模式，使用者不在場，這一輪不能問任何問題。
+
+1. 完整閱讀 `AGENTS.md` 並照做。
+2. 做 `docs/路線圖.md`「目前階段」裡**第一個沒打勾的任務**。一輪只推進這一個任務；做完（或這一輪做到一個段落）就結束，下一輪會再叫你。
+3. 收尾前一定要跑 `npm test`，看結束碼：
+   - 0：全部通過。如果這個任務已經完成，就打勾，並在 `docs/進度日誌.md` 記錄。
+   - 2：進行中，只有目前任務還沒過。不要打勾；在日誌寫下做到哪裡、下一輪接著做什麼。
+   - 1：弄壞了既有功能或已完成的任務。這一輪結束前一定要修好。
+4. 如果目前階段已經全部打勾：寫 `reports/階段N-報告.md`，把「目前階段」標記移到下一個階段，然後結束這一輪。
+5. 遇到以下情況，在專案根目錄建立 `AUTOPILOT-STOP.md`，寫清楚原因和需要使用者做什麼，然後結束：
+   - 下一個任務被 `docs/決策佇列.md` 裡的問題卡住，而且目前階段已經沒有其他可以做的任務。
+   - 下一個階段需要使用者提供東西（例如實物照片）。
+   - 路線圖全部完成。
+6. 不要執行 git 指令，存檔和推送由自動駕駛腳本負責。
+7. **絕對不要結束任何不是你這一輪自己啟動的程序**（例如用 Stop-Process 結束一批 node 程序）：Codex 本身也是 node 程序，會把自己一起結束掉。測試卡住時，`npm test` 每支腳本 10 分鐘就會自己逾時。
+8. 這一輪最後的回覆用三行以內的白話寫：做了哪個任務、`npm test` 的結果、下一輪要做什麼。
+
+
+warning: Skill descriptions were shortened to fit the 2% skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest.
+codex
+我會依照自動駕駛規則，只處理目前階段第一個未完成任務；先完整讀取必讀文件與任務脈絡，再寫驗收、實作並以 `npm test` 收尾。
+exec
+"C:\\Users\\Yang\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\pwsh.exe" -Command "Get-Content -Raw -LiteralPath 'AGENTS.md'; Get-Content -Raw -LiteralPath 'docs/產品方向.md'; Get-Content -Raw -LiteralPath 'docs/決策紀錄.md'; Get-Content -Raw -LiteralPath 'docs/路線圖.md'; Get-Content -Raw -LiteralPath 'docs/決策佇列.md'; Get-Content -Raw -LiteralPath 'docs/進度日誌.md'" in D:\lighting-workbench
+ succeeded in 2357ms:
+# 給 Codex 的工作守則
+
+你在這個資料夾裡**自主、持續迭代**「天花布局工作台」。使用者不盯進度（D21）：你一個任務接一個任務做，一個階段接一個階段推進。使用者想看的時候，會自己看階段報告和 GitHub 上的紀錄。請完整讀完本檔再開始。
+
+## 0. 怎麼推進
+
+- 通常由自動駕駛腳本 `tools/autopilot.ps1` 叫你，每一輪的指示在 `tools/autopilot-prompt.md`：**一輪只做一個任務**，git 存檔和推送由腳本負責，你不要執行 git。
+- 找出 `docs/路線圖.md` 標著「目前階段」的那一段，做第一個沒打勾的任務。
+- 卡住的事寫進 `docs/決策佇列.md`，然後跳過，做下一個不受影響的任務。
+- 整個階段都打勾後：寫階段報告（第 6 節），把「目前階段」標記移到下一個階段。**不用等使用者**，下一輪就從新階段開始。
+- 必須停的情況（全被決策佇列卡住、需要使用者提供照片、全部完成），建立 `AUTOPILOT-STOP.md` 寫明原因。
+
+## 1. 開工前必讀
+
+1. `docs/產品方向.md`：為誰做、做到什麼、設計原則。任務沒寫到的取捨，以這份為準。
+2. `docs/決策紀錄.md`：使用者拍板過的決定 🔒，**不得違反或修改**。
+3. `docs/路線圖.md`：階段、任務清單與驗收方式。
+4. `docs/決策佇列.md`：還在等使用者回答的問題。被卡住的任務先跳過。
+5. `docs/進度日誌.md`：上次做到哪裡。
+6. 任務提到設計稿時，讀 `references/design/` 裡對應的 `定稿-*.html` 與 `*-規格.md`。
+
+## 2. 檔案與版本
+
+- `app/`：app 本體，**單一 HTML 檔**，四頁：燈具布局、接線圖、房間建模、配電盤。
+- **永遠不要覆寫舊版本。** 每個階段開始時，把最新版複製成下一個版本號，例如 `v4.23-<簡短主題>.html`，這個階段只改這個新檔。
+- HTML 的結構（改之前一定要懂）：
+  - 四個頁面各自以 JSON 字串存在 `<script id="<頁>-document" type="application/json">`，用 `tools/pack.py` 拆出來改、再裝回去（拆出來的檔案放 `work/`，不進版本控制）；裝回去前後都跑 `python tools/pack.py check <檔>`。
+  - 共用程式模組放在 `<script data-project-bundle data-project-module="路徑">` 標籤裡，可以直接改。頁面文件以 `@@MODULE:路徑@@` 引用模組；另有少數模組只存在 `<script id="project-modules">` 的 JSON 裡。同一個模組名不會同時存在兩處，改之前先確認你改的是實際被載入的那一份。
+- `tests/`：驗收腳本（node + playwright）。`reports/`：階段報告與截圖。`references/`：設計稿與實物照片，**只讀**。
+
+## 3. 工作迴圈（每個任務）
+
+1. 在 `docs/進度日誌.md` 寫下：要做什麼、怎麼驗。
+2. **先寫驗收**：能用腳本判斷的，寫進 `tests/verify-*.js`（第一個參數是 HTML 路徑；輸出格式照既有腳本：每項一行 `PASS/FAIL 編號 說明`，最後一行「N 項通過，M 項未通過」）。**每一項的編號都要以任務號開頭**，例如任務 1.4 的項目編成 `1.4a`、`1.4b`。改之前跑一次，應該不過。
+3. 實作。
+4. 跑全部測試：`npm test`（自動測 `app/` 裡版本號最新的檔案）。它會照路線圖分類：既有功能或已打勾任務沒過＝「弄壞了」（結束碼 1）；只有目前任務沒過＝「進行中」（結束碼 2）；後面任務沒過＝「待做」（不算失敗）。
+5. 結束碼 0 才算完成：把路線圖的 `- [ ]` 改成 `- [x]`，在日誌記下改了什麼、測試結果、截圖路徑。結束碼 2 表示還沒做完，下一輪接著做；結束碼 1 一定要先修。
+6. 接下一個任務。
+
+## 4. 你可以自己決定的（D13）
+
+- 外觀細節：間距、對齊、圖示、文字措辭。**有設計稿的頁面，外觀以設計稿為準（D18）。**
+- 功能怎麼實作、按鈕放哪裡（方向已由路線圖決定）。
+- 把任務再拆小、調整階段內的順序。
+- 修 bug、補測試。
+
+## 5. 一定要寫進決策佇列、不能自己決定的
+
+- 會改變**產品方向、範圍、設計原則**的事。
+- 跟**決策紀錄**衝突的事。
+- 沒有客觀依據的**規格數值**（例如元件的實際尺寸比例）：要有實物照片、型錄或使用者確認，不要自己編。
+- **電氣上的判斷**：接法對不對沒把握時，不要自己發明規則。目前只檢查「接法通不通」（D9）。
+
+## 6. 階段報告（`reports/階段N-報告.md`）
+
+使用者不熟程式，報告要讓他一眼看懂：
+
+- 這個階段做了什麼（白話，一項一行）。
+- 截圖：桌面 1440×900，必要時加手機 390×844。有設計稿的，放「設計稿／成品」並排截圖；沒有的，放「改前／改後」。
+- `npm test` 的完整結果。
+- 沒做到的，以及原因。
+- 需要使用者決定的問題（同步寫進 `docs/決策佇列.md`）。
+
+## 7. 紅線
+
+- 不刪除、不放寬既有測試來讓它通過。**唯一的例外是 D20**：某一項舊測試和決策紀錄衝突時，可以只改那一項，並在日誌寫明是哪條決定取代了它。
+- 你以完全存取模式執行（D23）：**只能修改這個專案資料夾裡的檔案**，專案外的任何檔案、系統設定、套件安裝都不要碰。
+- **不要結束任何不是你自己啟動的程序**。Codex 本身就是 node 程序，結束一批 node 程序會把你自己也結束掉。
+- 不修改 `docs/決策紀錄.md`、`references/`、`AGENTS.md`，以及 `tools/autopilot*`。
+- 同一個任務連續失敗 2 次：換做法，或寫進佇列後跳過。不要在同一條路上一直重試。
+- 測試沒過，就不要打勾、不要宣稱完成。
+
+## 8. 環境
+
+- 主要在使用者的電腦上，以自動駕駛腳本執行（D22）。測試不需要網路，所有腳本都只開本機檔案。
+- 新環境第一次先跑：`npm install && npx playwright install --with-deps chromium`。
+
+# 產品方向
+
+> 這份文件回答「這個工作台是做什麼的、為誰做、什麼叫做好」。
+> Codex 遇到沒寫在任務裡的判斷時，先回來看這份。這裡寫的方向，Codex 不得自行改動。
+
+## 一句話
+
+一個讓**我自己、水電師傅/工班、學習者**，在施工前把**一間房子的照明**從燈位、接線、配電盤到 3D 效果都排好、確認接法正確，並產出師傅在手機上看得懂的施工圖的工具。
+
+## 給誰用
+
+| 使用者 | 他們要的 | 對設計的意思 |
+|---|---|---|
+| 我（規劃者） | 施工前確認接法對不對 | 接錯要一眼看出來，並知道錯在哪 |
+| 水電師傅/工班 | 照圖施工；不一定熟電腦、手機 | **畫面上的東西要長得像現場用的實物**，不能只是電路符號；字要大、要少 |
+| 學習/教學 | 看懂接線與配電的觀念 | 因果要看得見：開關一切，哪裡亮、電流怎麼走 |
+
+## 完成時要能做到
+
+1. **施工前確認接法**：亮不亮、短路、缺線，接線圖和布局都看得出來（只檢查接法通不通，不做容量/線徑規範檢查）。
+2. **施工圖**：每個房間或每個分路一張，傳到師傅手機上看得清楚。
+
+## 範圍
+
+- **要做**：一間房子的照明。多個房間，每間有自己的燈、開關、IC 分段控制器，最後接到配電盤的照明分路。
+- **這一版不做**：插座與大電器迴路的完整規劃、容量與線徑的法規檢查、估價。
+
+## 設計原則（Codex 做取捨時的依據，依重要性排序）
+
+1. **像實物**：配電盤元件、開關與控制器、電線與接頭，外觀要讓工班一眼認出是現場的哪個產品。常見品牌：士林電機無熔絲開關、國際牌 Panasonic 開關面板、中一電工。
+2. **圖面優先、資訊按需出現**：平常只看圖；點了東西，才展開那個東西的資訊。右側面板平常收起。
+3. **一眼看到重點**：畫面上最顯眼的，應該是「哪裡有問題、下一步做什麼」，不是一堆狀態小標籤。
+4. **四頁是同一份專案的不同視角**：點一盞燈，四頁都標出它；改一處，其他頁跟著變，並提示哪裡受影響。
+5. **一間一間做**：先完成一個房間，再新增下一間，最後組成整間房子。
+
+## 目前的痛點（來自使用者）
+
+- 功能還不夠（多房間、連動、施工圖都還沒有）。
+- 四頁之間不連貫。
+- 畫面太雜：**接線圖**（線交錯、標籤太多、顏色太多、不知道重點）、**燈具布局**、**每頁右側面板與提示文字**。
+- 元件不夠像實物。
+
+# 決策紀錄 🔒
+
+> 這裡是使用者拍板過的決定。**Codex 不得自行修改或違反。** 若實作時發現某條決定行不通，寫進 `決策佇列.md` 等使用者決定，不要自己改。
+> 每條都附上日期與來源。
+
+| # | 決定 | 日期 | 來源 |
+|---|---|---|---|
+| D1 | 使用者：我自己、水電師傅/工班、學習/教學 | 2026-11-23 | 與 Claude 的需求討論 |
+| D2 | 完成時的目標：施工前確認接法、產出施工圖/接線圖 | 2026-11-23 | 同上 |
+| D3 | 範圍：一間房子的照明 | 2026-11-23 | 同上 |
+| D4 | 工作方式：一間一間做，最後組成整間房子 | 2026-11-23 | 同上 |
+| D5 | 四頁連貫＝點一個東西到處都標出＋改一處其他頁跟著變且有提示 | 2026-11-23 | 同上 |
+| D6 | 第一優先：元件外觀像實物（配電盤元件、開關與控制器、電線與接頭） | 2026-11-23 | 同上 |
+| D7 | 擬真分兩段：先「一眼認得」，之後用使用者拍的實物照升級為接近照片 | 2026-11-23 | 同上 |
+| D8 | 參考品牌：士林電機無熔絲開關、國際牌 Panasonic 開關面板、中一電工 | 2026-11-23 | 同上 |
+| D9 | 電氣檢查只做「接法通不通」，不做容量/線徑規範 | 2026-11-23 | 同上 |
+| D10 | 最雜的地方：接線圖（線交錯、沒重點、顏色多、標籤多）、燈具布局、右側面板 | 2026-11-23 | 同上 |
+| D11 | 右側面板：平常收起，點東西才展開 | 2026-11-23 | 同上 |
+| D12 | 施工圖：每個房間/分路一張，傳到師傅手機看 | 2026-11-23 | 同上 |
+| D13 | Codex 可自行決定：外觀細節、功能實作做法、拆解待辦與排序、修 bug 與補測試 | 2026-11-23 | 同上 |
+| D14 | 回報節奏：一個階段（數個功能）回報一次 | 2026-11-23 | 同上 |
+| D15 | 「不新增顏色、字重、圓角」只管介面外框（按鈕、面板、文字）；元件圖可以用實物需要的顏色 | 2026-11-23 | 決策佇列 Q1 |
+| D16 | 手機上的接線圖一律用整線排法 | 2026-11-23 | 決策佇列 Q3 |
+| D17 | 階段順序：先讓接線圖套用定稿設計，再做元件擬真 | 2026-11-23 | 與 Claude 的討論 |
+| D18 | 接線圖外觀以 `references/design/gemini-接線圖/定稿-v2.html` 與 `定稿-v2-規格.md` 為準 | 2026-11-23 | 使用者交付定稿，Claude 打磨 |
+| D19 | Codex 在雲端（網頁版）執行，一個任務做完一整個階段 | 2026-11-23 | 與 Claude 的討論 |
+| D20 | 舊驗收腳本裡的某一項，若與上面任何一條決定衝突，以決定為準：可以修改**那一項**，但要在進度日誌寫明是哪條決定取代了它，其餘項目照舊 | 2026-11-23 | 使用者確認 |
+| D21 | Codex 自主推進：做完一個階段直接接下一個，不等使用者審（取代 D14 的「一個階段回報一次」；階段報告照寫，使用者想看時再看） | 2026-11-24 | 使用者要求 |
+| D22 | 改在使用者的電腦上用自動駕駛腳本（`tools/autopilot.ps1`）執行，每輪通過測試才存檔並推上 GitHub（取代 D19 的雲端執行） | 2026-11-24 | 使用者要求 |
+| D23 | 自動駕駛用完全存取模式執行（Windows 沙盒不讓 Codex 啟動瀏覽器測試）。Codex 只能修改 `D:\lighting-workbench` 內的檔案，專案外一律不碰 | 2026-11-24 | 使用者決定 |
+
+# 路線圖
+
+> 依使用者排定的順序（D17）。一個階段做完才回報使用者一次（D14）。
+> 每個任務做完，把 `- [ ]` 改成 `- [x]`，並在 `docs/進度日誌.md` 記錄。整個階段都打勾後，寫階段報告，接著做下一個階段（D21）。
+> 每個任務都要寫清楚怎麼驗：能用腳本判斷的寫成 `tests/verify-*.js`；只能用眼睛看的，放進階段報告的截圖。
+
+## 階段 1：接線圖套用定稿設計　← 目前階段
+
+依據：`references/design/gemini-接線圖/定稿-v2.html`（設計稿）與 `定稿-v2-規格.md`（規格）。**外觀以設計稿為準。**
+一般檢視照樣按實際接法畫，只套用設計稿的外觀（規格第 7 節的注意事項）。
+
+- [ ] 1.1 從最新版複製出 `v4.23-wiring-design.html`。先寫 `tests/verify-wiring-design.js`，涵蓋本階段每一個可以自動判斷的項目（見各任務的「驗」）。在 v4.22 上跑，應該大多不過。
+- [ ] 1.2 接線圖頁改用規格的色票、字級（5 種）、字重（2 種）、圓角。驗：圖面和介面用到的顏色都在規格色票裡；字級不超過 5 種。
+- [ ] 1.3 浮動版面：頁首以下全是圖面；左工具列、上方浮動列、底部段位列都浮在圖面上。驗：圖面高度 ≥ 視窗高度 − 頁首；三個浮動區互不重疊。
+- [ ] 1.4 電線三種狀態：有電流（流動光點）、有電壓沒電流（實線不動）、沒用到（透明度 0.28）。驗：缺 B 端那盞燈的 A 端線沒有流動光點；第 2 段時藍線和白線都是淡的。
+- [ ] 1.5 標籤只在有問題的地方出現：拿掉常駐的電壓徽章和每段結果小方塊；有問題的燈加紅框與「⚠ 缺 B 端・不亮」；上方出現「N 組需檢查」，按下去打開清單、按「定位」會選到那盞燈。驗：一般檢視沒有電壓徽章；問題數量正確；沒有問題時按鈕隱藏。
+- [ ] 1.6 右側抽屜：平常隱藏；點燈才滑出，而且不蓋住圖面（圖面讓位）；內容照規格第 8 節。驗：沒選東西時抽屜不可見；點燈後被點的燈仍完整在可見範圍。
+- [ ] 1.7 整線檢視主幹由右到左白、藍、黃。驗：用驗收腳本的亂接資料，整線檢視中沒有任何跨線拱橋（`data-net-tap`、`data-net-trunk` 規則照舊）。
+- [ ] 1.8 手機（390×844）一律用整線排法，接線圖寬度不超過螢幕；按鈕至少 44×44。驗：沒有橫向捲動；整線排法啟用。
+- [ ] 1.9 鍵盤：燈、牆壁開關、所有按鈕都能用 Tab 選到，Enter／空白鍵開啟，Esc 關閉抽屜與對話框。驗：腳本用鍵盤走一遍。
+- [ ] 1.10 階段報告：每個狀態（一般、點選燈具 4、整線、第 2 段、手機、24 盞）各一張「設計稿／成品」並排截圖。
+
+## 階段 2：元件「一眼認得」
+
+目標：工班不看文字也認得出畫面上的東西是現場哪個產品（D6、D7、D8）。元件圖可以用實物需要的顏色（D15）。
+
+- 配電盤內元件：無熔絲開關（總開關、分路，以士林電機外觀為參考）、漏電斷路器、中性排、接地排、端子台、安裝軌。
+- 開關與控制器：牆壁開關面板（國際牌、中一電工外觀為參考）、IC 分段控制器。
+- 電線與接頭：線色、壓接端子、快速接頭。
+- 畫法要做成之後可以直接換成實物照片（階段 7）。
+
+驗：既有測試全過；新腳本量元件尺寸與位置，確認版面沒有跑掉。階段報告附每個元件的「改前／改後」截圖，以及「這個元件靠哪些特徵讓人認得出來」的清單。
+
+## 階段 3：其他頁減雜
+
+用階段 1 的設計語言整理燈具布局、房間建模、配電盤：右側面板平常收起、點東西才展開；常駐標籤只留問題；同一套色票與字級。
+驗：新腳本計算各頁預設畫面的常駐標籤數與顏色種類，比改前少；既有測試全過。
+
+## 階段 4：四頁連動
+
+點一盞燈、一條線或一個分路，四頁都標出同一個東西；在任一頁修改後，其他頁跟著更新，並提示哪些地方受影響（D5）。
+驗：腳本在一頁選取或修改，切到其他三頁檢查。
+
+## 階段 5：多房間
+
+新增、命名、切換房間，每間有自己的燈、開關、控制器，接到配電盤的照明分路（D3、D4）。
+驗：腳本建 3 個房間並各自接線，切換後資料正確，分路對應正確，復原／重做正常。
+
+## 階段 6：施工圖
+
+每個房間、每個分路各一張圖，手機上看得清楚，附接線表（D12）。格式見 `決策佇列.md` Q2。
+
+## 階段 7：照片級擬真（要等使用者提供實物照片）
+
+照片放進 `references/` 後才開始。
+
+# 決策佇列
+
+> Codex 遇到**需要使用者決定、而且沒有客觀標準可判斷**的事，寫在這裡，然後**繼續做其他不受影響的任務**，不要停下來空等。
+> 使用者回來時會一次回答。回答後，把結果搬到 `決策紀錄.md`，並從這裡刪除。
+>
+> 每條格式：問題／選項／Codex 的建議與理由／卡住了哪些任務。
+
+## 待決定
+
+### Q2　「施工圖」的格式
+
+- 選項：PNG 圖片／PDF／app 裡的一個「手機檢視」頁面（可以分享連結）。
+- 建議：先做 PNG，最容易用 LINE 傳。
+- 卡住：階段 6（還沒到，不急）。
+
+# 進度日誌
+
+> 最新的寫在最上面。每個任務一段：日期／任務／怎麼驗／結果（測試輸出摘要、截圖路徑）。
+
+## 2026-11-24　任務 1.1：建立階段 1 工作版本與驗收（未勾選）
+
+- 要做：從 `app/lighting-layout-v4.22-panel-outlet.html` 複製 `app/lighting-layout-v4.23-wiring-design.html`，新增 `tests/verify-wiring-design.js`，先把階段 1 可自動判斷的要求固定成驗收。
+- 怎麼驗：先對 v4.22 執行新腳本，確認定稿尚未套用時多數項目會失敗；再執行 `npm test`，確認完整測試現況並據此決定是否能勾選任務。
+- 結果：已建立 v4.23 工作版本；來源與副本皆通過 `python tools/pack.py check`，四頁文件往返無損。新腳本在 v4.22 上為 8 項通過、11 項未通過，符合「改前應大多不過」的基準用途。
+- `npm test`：既有 `verify-layout.js` 53/53、其內含的 `verify-ui.js` 32/32、`verify-wiring.js` 17/17 全部通過；新增的 `verify-wiring-design.js` 為 8/19，因 11 項定稿功能尚未實作而使完整測試未通過。
+- 卡住：依「完整測試全過才能打勾」規則，本輪不勾選 1.1。下一輪仍從 1.1 開始，應先處理新驗收與分階段實作的矛盾；若維持新驗收立即納入 `npm test`，就必須完成其餘階段 1 功能後才能勾選。
+
+## 2026-11-23　建立專案資料夾（Claude）
+
+- 起點版本：`app/lighting-layout-v4.22-panel-outlet.html`。
+- 既有三支驗收腳本在起點版本上：`verify-wiring.js` 17/17、`verify-layout.js` 53/53、`verify-ui.js` 32/32，全部通過。
+- 使用者已回答 Q1、Q3，並調整階段順序（D15–D19）。接線圖定稿設計在 `references/design/gemini-接線圖/`。
+- 已知衝突：`tests/verify-layout.js` 的 B4 要求接線圖右欄一直顯示，與 D11／D18（右側平常收起）衝突。依 D20，階段 1 可以只修改這一項。
+- 下一步：階段 1「接線圖套用定稿設計」。
+
+
+codex
+目前第一個未勾選仍是 1.1；前一輪已建立版本與整階段驗收，但 `npm test` 把後續 1.2–1.9 的預期失敗一起算進目前任務。這輪會先核對測試分類機制與設計規格，修正驗收編號／判定方式，而不提前實作後續任務。
+exec
+"C:\\Users\\Yang\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\pwsh.exe" -Command "Get-Content -Raw -LiteralPath 'references/design/gemini-接線圖/定稿-v2-規格.md'; Get-Content -Raw -LiteralPath 'tests/verify-wiring-design.js'; Get-Content -Raw -LiteralPath 'package.json'; Get-ChildItem -LiteralPath 'tests' -File | Select-Object -ExpandProperty Name; Get-ChildItem -LiteralPath 'app' -File | Sort-Object Name | Select-Object Name,Length" in D:\lighting-workbench
+ succeeded in 2925ms:
+# 接線圖設計規格（定稿 v2）
+
+> 設計稿：`定稿-v2.html`（以 Gemini 方案 C 為基礎，由 Claude 打磨）。用瀏覽器打開，上方 6 個按鈕可切換狀態。
+> Gemini 原稿保留在 `定稿-gemini原版.html`。
+> **實作時，接線圖的外觀以設計稿為準。** 設計稿沒畫到的地方，沿用本規格的色票、字級與規則，不要另外發明。
+
+## 1. 版面
+
+| 區塊 | 位置與行為 |
+|---|---|
+| 頁首 | 高 56px：左邊品牌名，中間四頁切換，右邊復原／重做／檔案 |
+| 圖面 | 頁首以下全部是圖面，背景是 28px 格線；圖面內容自己捲動，整頁不捲 |
+| 左側工具列 | 浮在圖面左側、垂直置中：共接點、補接 N、整線、接線表、更多 |
+| 上方浮動列 | 左邊放 IC 型號與燈具組數；右邊放「N 組需檢查」紅色按鈕，沒有問題時不顯示 |
+| 底部浮動列 | 中間是段位列（牆壁開關、三段、亮燈摘要、三段結果）；左邊是圖例；右邊是縮放 |
+| 右側抽屜 | 平常不出現。點了燈才滑出，寬 320px；這時圖面右側留出 352px，抽屜不能蓋住圖 |
+| 手機（≤ 430px） | 頁首換行，四頁切換改成一整排；工具列變成橫排；段位列固定在底部；抽屜改成從下方升起，最高 62% |
+
+## 2. 色票（只能用這些）
+
+| 用途 | 色碼 |
+|---|---|
+| 圖面背景 | `#07111E` |
+| 浮動面板、卡片 | `#0F1D2E` |
+| 面板裡的按鈕、次要區塊 | `#182B42` |
+| 邊框 | `#2A4365` |
+| 主要文字 | `#F8FAFC` |
+| 次要文字 | `#A8C0D8` |
+| 介面強調色（選取、啟用） | `#38BDF8`；強調色上的文字 `#041E2E`；淡底 `#0E314B` |
+| 問題（紅框、警告） | `#EF4444`；警告文字 `#FCA5A5`；警告底 `#3F1419` |
+| 電線：L／L′ | `#F43F5E` |
+| 電線：白／藍／黃 | `#F8FAFC`／`#3B82F6`／`#FACC15` |
+| 電線：N | `#34D399` |
+| IC 黑線、COM | `#64748B` |
+| 燈亮 | `#FDE047`（光暈用同色，透明度從 0.65 漸變到 0） |
+
+## 3. 字
+
+- 字級只用 5 種：12、14、16、18、22 px。
+- 字重只用 2 種：400、700。
+- 字型依序使用系統字、Noto Sans TC、微軟正黑體。
+
+## 4. 圓角、線寬、尺寸
+
+- 圓角：小 6、中 12、大 16，膠囊按鈕用 999。
+- 電線：有電壓時 3.5px，沒用到時 2.5px，N 回流線 2.5px。
+- 接點圓點：半徑 4.5。
+- 跨線拱橋：半徑 6。
+- 燈具卡片：一般檢視 128×90（有問題時 128×106）；整線檢視 140×44；手機 96×40（有問題時 96×50）。
+- 手機上所有按鈕至少 44×44px。
+
+## 5. 電線的三種狀態（這是這份設計最重要的規則）
+
+| 狀態 | 什麼時候 | 畫法 |
+|---|---|---|
+| 有電流 | 這一段啟用了這條線，**而且**燈的 B 端接回 N（迴路完整） | 實線，上面有流動光點（白線上的光點用深色 `#0B1A2B`，黃線上用 `#3B2A00`） |
+| 有電壓、沒電流 | 這一段啟用了這條線，但迴路不完整（例如缺 B 端） | 實線，不動 |
+| 沒用到 | 這一段沒有啟用這條線，或開關關掉 | 同色，透明度 0.28 |
+
+缺 B 端的燈：A 端的線是「有電壓、沒電流」，**絕對不能畫流動光點**；B 端畫紅色虛線短線，旁邊標「待補接 N」。
+使用者開啟「減少動態效果」時，光點不動。
+
+## 6. 只在有問題的地方出現標籤
+
+- 正常的燈卡片只有：燈泡、名稱、A 端顏色縮寫、B 端縮寫。
+- 電壓徽章（110V~、N·0V）、每段結果小方塊**都不常駐顯示**。改成點燈後在抽屜裡看，或打開「三段結果」總表看。
+- 有問題的燈：卡片紅框，底下加紅色膠囊「⚠ 缺 B 端・不亮」；上方浮動列出現「N 組需檢查」。
+
+## 7. 跨線規則
+
+- 只有真的交叉、但沒有相接的地方才畫拱橋。相接的地方畫實心圓點。
+- **整線檢視的主幹由右到左是白、藍、黃**：上面的輸出接最右邊的主幹。這樣輸出線和分支線都不必跨過別的主幹，整張圖沒有拱橋。
+- 一般檢視：同一欄、同一顏色的燈共用一條下引線（電氣上本來就是同一條線），燈再多也不會多出亂線。
+
+> 注意：設計稿的一般檢視是用 6 盞、24 盞的資料示範「長相」。實際 app 的一般檢視仍然要照**實際接法**畫（包含燈接燈的跳接），走線用現有的演算法。只要套用本規格的顏色、線寬、狀態與跨線畫法，不要把它改成設計稿那種理想化的排法。
+
+## 8. 互動
+
+- 點燈（或用 Tab 選到燈後按 Enter／空白鍵）：卡片外框變強調色，右側抽屜滑出，並把那盞燈捲到畫面中央。再點一次或按 Esc 就關閉。
+- 抽屜內容依序是：狀態卡（有問題時附「把 B 端接到 N」按鈕）、A 端接哪條輸出線（白／藍／黃三選一）、兩端接到哪裡、三段亮滅（目前那一段要框起來）、燈具設定。
+- 「N 組需檢查」：打開清單，每一項都有「定位」按鈕。
+- 補接 N、接線表、三段結果、更多：用置中的對話框開啟。
+- 所有按鈕和燈都要能用鍵盤操作，聚焦時顯示 2px 強調色外框。
+
+## 9. 手機
+
+- 手機上**一律用整線排法**：IC 放在上方，燈往下排，寬度剛好放進 390px，不會左右捲動；燈多時往下捲。圖面上方放一行說明。
+- 這一條是 Claude 打磨時的提議，需要使用者確認（見 `docs/決策佇列.md` Q3）。
+
+// 階段 1「接線圖套用定稿設計」驗收。
+// 用法：node tests/verify-wiring-design.js app/lighting-layout-vX.XX.html
+const { chromium } = require('playwright');
+const path = require('path');
+
+const PALETTE = new Set([
+  '#07111e', '#0f1d2e', '#182b42', '#2a4365', '#f8fafc', '#a8c0d8',
+  '#38bdf8', '#041e2e', '#0e314b', '#ef4444', '#fca5a5', '#3f1419',
+  '#f43f5e', '#3b82f6', '#facc15', '#34d399', '#64748b', '#fde047',
+  'transparent'
+]);
+
+(async () => {
+  const src = path.resolve(process.argv[2] || '');
+  if (!process.argv[2]) { console.error('用法：node verify-wiring-design.js <html 檔>'); process.exit(2); }
+  const results = [];
+  const check = (id, name, pass, detail = '') => results.push({ id, name, pass: !!pass, detail: typeof detail === 'string' ? detail : JSON.stringify(detail) });
+  const errors = [];
+  const browser = await chromium.launch();
+  const open = async viewport => {
+    const context = await browser.newContext({ viewport, isMobile: viewport.width <= 430, hasTouch: viewport.width <= 430 });
+    await context.route('**/*', route => /^(file|blob|data|about):/.test(route.request().url()) ? route.continue() : route.abort());
+    const page = await context.newPage();
+    page.on('pageerror', error => errors.push(String(error).slice(0, 160)));
+    await page.goto('file://' + src); await page.waitForTimeout(2500);
+    let frame = page.frame({ name: 'layout-frame' });
+    await frame.locator('.studio-nav a', { hasText: '接線圖' }).first().click(); await page.waitForTimeout(2500);
+    return { page, frame: page.frame({ name: 'simulator-frame' }), context };
+  };
+  const safe = async (id, name, fn) => { try { await fn(); } catch (error) { check(id, name, false, '腳本無法完成：' + String(error).split('\n')[0].slice(0, 160)); } };
+
+  await safe('D1', '桌面定稿規則', async () => {
+    const { frame, context } = await open({ width: 1440, height: 900 });
+    const m = await frame.evaluate(palette => {
+      const visible = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity !== 0; };
+      const hex = value => { const match = String(value).match(/rgba?\((\d+)[, ]+(\d+)[, ]+(\d+)/); return match ? '#' + match.slice(1).map(n => (+n).toString(16).padStart(2, '0')).join('') : value.toLowerCase(); };
+      const colors = new Set(), sizes = new Set(), weights = new Set();
+      for (const e of document.body.querySelectorAll('*')) if (visible(e)) {
+        const s = getComputedStyle(e);
+        [s.color, s.backgroundColor, s.borderTopColor].forEach(c => { if (c && c !== 'rgba(0, 0, 0, 0)') colors.add(hex(c)); });
+        if (Array.from(e.childNodes).some(n => n.nodeType === 3 && n.textContent.trim())) { sizes.add(Math.round(parseFloat(s.fontSize))); weights.add(+s.fontWeight); }
+      }
+      const rect = selector => { const e = document.querySelector(selector); if (!e || !visible(e)) return null; const r = e.getBoundingClientRect(); return { l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height }; };
+      const overlap = (a,b) => a && b && Math.min(a.r,b.r) > Math.max(a.l,b.l) && Math.min(a.b,b.b) > Math.max(a.t,b.t);
+      const canvas = rect('[data-wiring-canvas]'), header = rect('.studio-header'), left = rect('[data-floating-left]'), top = rect('[data-floating-top]'), bottom = rect('[data-floating-bottom]');
+      return { badColors:[...colors].filter(c => !palette.includes(c)), sizes:[...sizes], weights:[...weights], canvas, header, floats:[left,top,bottom], overlap:overlap(left,top)||overlap(left,bottom)||overlap(top,bottom),
+        voltageBadges:document.querySelectorAll('[data-voltage-badge]').length, segmentTiles:document.querySelectorAll('[data-segment-result-tile]').length,
+        issueCount:+(document.querySelector('[data-issue-count]')?.textContent.match(/\d+/)?.[0] || 0), issueCards:document.querySelectorAll('[data-wiring-issue]').length,
+        issueButtonVisible:visible(document.querySelector('[data-issue-list-button]') || document.createElement('i')),
+        drawerVisible:visible(document.querySelector('[data-fixture-drawer]') || document.createElement('i')) };
+    }, [...PALETTE]);
+    check('1.2a', '接線圖可見介面與圖面只使用規格色票', m.badColors.length === 0, m.badColors.slice(0, 12));
+    check('1.2b', '字級只用 12、14、16、18、22px', m.sizes.length > 0 && m.sizes.every(n => [12,14,16,18,22].includes(n)), m.sizes);
+    check('1.2c', '字重只用 400、700', m.weights.length > 0 && m.weights.every(n => n === 400 || n === 700), m.weights);
+    check('1.3a', '圖面高度至少為視窗高度減頁首', m.canvas && m.header && m.canvas.h >= 900 - m.header.h - 1, m);
+    check('1.3b', '左、上、底三個浮動區存在且互不重疊', m.floats.every(Boolean) && !m.overlap, m.floats);
+    check('1.5a', '一般檢視沒有常駐電壓徽章與每段結果方塊', m.voltageBadges === 0 && m.segmentTiles === 0, m);
+    check('1.5b', '問題數量等於問題燈數，沒有問題時入口隱藏', m.issueCount === m.issueCards && (m.issueCount > 0 || !m.issueButtonVisible), m);
+    check('1.6a', '沒有選取燈具時右側抽屜不可見', !m.drawerVisible, m.drawerVisible);
+
+    const lamp = frame.locator('#board [data-edit-lamp], [data-wiring-fixture]').first();
+    await lamp.click(); await frame.waitForTimeout(400);
+    const selected = await frame.evaluate(() => { const d=document.querySelector('[data-fixture-drawer]'), l=document.querySelector('#board [data-edit-lamp].is-selected, [data-wiring-fixture][aria-selected=true]'); const dr=d?.getBoundingClientRect(), lr=l?.getBoundingClientRect(); return { drawer:!!(d&&d.offsetParent), lamp:!!l, fullyVisible:!!(lr&&lr.left>=0&&lr.right<=innerWidth-(dr?.width||0)&&lr.top>=0&&lr.bottom<=innerHeight), fields:['[data-fixture-status]','[data-output-choice]','[data-terminal-details]','[data-segment-states]','[data-fixture-settings]'].every(s=>d?.querySelector(s)) }; });
+    check('1.6b', '點燈後抽屜滑出、內容完整且燈仍在可見圖面', selected.drawer && selected.lamp && selected.fullyVisible && selected.fields, selected);
+    await context.close();
+  });
+
+  await safe('D2', '電線狀態、問題定位、整線與鍵盤', async () => {
+    const { page, frame, context } = await open({ width: 1440, height: 900 });
+    const wire = await frame.evaluate(() => ({
+      missingBFlows: document.querySelectorAll('[data-missing-b] .flow-stream, [data-missing-b-flow]').length,
+      idleOpacity: Array.from(document.querySelectorAll('[data-wire-state="idle"]')).every(e => Math.abs(+getComputedStyle(e).opacity - .28) < .02),
+      stateKinds: new Set(Array.from(document.querySelectorAll('[data-wire-state]')).map(e=>e.getAttribute('data-wire-state'))).size
+    }));
+    check('1.4a', '缺 B 端燈具的 A 端線沒有流動光點', wire.missingBFlows === 0, wire);
+    check('1.4b', '電線有 current／voltage／idle 三態，idle 透明度為 0.28', wire.stateKinds === 3 && wire.idleOpacity, wire);
+    const issue = frame.locator('[data-issue-list-button]');
+    if (await issue.count() && await issue.isVisible()) { await issue.click(); const locate=frame.locator('[data-issue-locate]').first(); await locate.click(); await frame.waitForTimeout(250); check('1.5c','問題清單的定位會選取對應燈具', await frame.locator('#board [data-edit-lamp].is-selected, [data-wiring-fixture][aria-selected=true]').count() === 1); }
+    else check('1.5c', '問題清單的定位會選取對應燈具', false, '測試資料沒有可操作的問題入口');
+    await page.keyboard.press('Escape');
+    await frame.locator('#tidy-circuit').click(); await frame.waitForTimeout(400);
+    const tidy = await frame.evaluate(() => ({ bridges:document.querySelectorAll('#board [data-wire-bridge]').length, taps:document.querySelectorAll('#board [data-net-tap]').length, trunks:document.querySelectorAll('#board [data-net-trunk]').length, order:document.querySelector('[data-trunk-order]')?.getAttribute('data-trunk-order') }));
+    check('1.7', '整線主幹由右到左白、藍、黃且沒有跨線拱橋', tidy.taps>0 && tidy.trunks>=3 && tidy.bridges===0 && tidy.order==='white,blue,yellow', tidy);
+    const keyboard = await frame.evaluate(() => Array.from(document.querySelectorAll('button,[data-edit-lamp],[data-wall-switch]')).filter(e=>e.offsetParent).every(e=>e.tabIndex>=0));
+    check('1.9a', '燈、牆壁開關與所有可見按鈕都能用 Tab 聚焦', keyboard);
+    await page.keyboard.press('Escape');
+    check('1.9b', 'Esc 可關閉抽屜與對話框', await frame.locator('[data-fixture-drawer]:visible, dialog[open], [role=dialog]:visible').count()===0);
+    await context.close();
+  });
+
+  await safe('M', '手機 390×844', async () => {
+    const { frame, context } = await open({ width: 390, height: 844 });
+    const m = await frame.evaluate(() => { const small=[]; for(const e of document.querySelectorAll('button,a[href],[role=button],[data-edit-lamp]')) if(e.offsetParent){const r=e.getBoundingClientRect();if(r.width<44||r.height<44)small.push((e.id||e.textContent.trim()).slice(0,20));} return { overflow:document.documentElement.scrollWidth-innerWidth, tidy:document.querySelector('#tidy-circuit')?.getAttribute('aria-pressed'), board:document.querySelector('#board')?.getBoundingClientRect().width, small }; });
+    check('1.8a', '手機沒有橫向捲動且接線圖不超過螢幕', m.overflow<=0 && m.board<=390, m);
+    check('1.8b', '手機一律啟用整線排法', m.tidy==='true', m.tidy);
+    check('1.8c', '手機所有操作目標至少 44×44px', m.small.length===0, m.small.slice(0,10));
+    await context.close();
+  });
+
+  await browser.close();
+  check('E', '沒有 JavaScript 錯誤', errors.length === 0, errors.slice(0, 3));
+  for (const r of results) console.log((r.pass ? 'PASS ' : 'FAIL ') + r.id.padEnd(5) + r.name + (!r.pass && r.detail ? '  →  ' + r.detail : ''));
+  const failed = results.filter(r => !r.pass).length;
+  console.log('\n' + (results.length - failed) + ' 項通過，' + failed + ' 項未通過');
+  process.exit(failed ? 1 : 0);
+})();
+
+{
+  "name": "lighting-workbench",
+  "private": true,
+  "description": "天花布局工作台：單一 HTML app 與驗收腳本",
+  "scripts": {
+    "test": "node tests/run-all.js",
+    "setup": "npx playwright install --with-deps chromium"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}
+
+run-all.js
+verify-layout.js
+verify-ui.js
+verify-wiring-design.js
+verify-wiring.js
+
+Name                                      Length
+----                                      ------
+lighting-layout-v4.22-panel-outlet.html  3678626
+lighting-layout-v4.23-wiring-design.html 3678626
+
+
+exec
+"C:\\Users\\Yang\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\pwsh.exe" -Command "Get-Content -Raw -LiteralPath 'tests/run-all.js'; Get-Content -LiteralPath 'references/design/gemini-接線圖/定稿-v2.html' -TotalCount 80; python tools/pack.py check app/lighting-layout-v4.23-wiring-design.html" in D:\lighting-workbench
+ succeeded in 2877ms:
+// 一次跑完全部驗收腳本。用法：
+//   npm test                      # 測 app/ 裡版本號最新的 HTML
+//   node tests/run-all.js app/x.html
+//
+// 新增的驗收腳本放在 tests/ 並命名為 verify-*.js，第一個參數是 HTML 路徑，
+// 每一項輸出一行「PASS 編號 說明」或「FAIL 編號 說明」。
+// 編號以路線圖的任務號開頭（例如 1.4a 屬於任務 1.4），沒有任務號的是既有功能的回歸測試。
+//
+// 結束碼：
+//   0  全部該過的都過了（已打勾的任務、目前任務、既有功能）
+//   2  進行中：只有「目前任務」（路線圖第一個沒打勾的任務）的項目還沒過
+//   1  弄壞了：既有功能或已打勾任務的項目沒過，或腳本本身出錯
+// 後面還沒輪到的任務，項目沒過只列為「待做」，不算失敗。
+// verify-ui.js 會由 verify-layout.js 一併執行，這裡不重複跑。
+const { spawnSync } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+
+const root = path.resolve(__dirname, '..');
+function latestApp() {
+  const files = fs.readdirSync(path.join(root, 'app')).filter(name => /^lighting-layout-v\d+\.\d+.*\.html$/.test(name));
+  const version = name => name.match(/v(\d+)\.(\d+)/).slice(1).map(Number);
+  files.sort((a, b) => { const [a1, a2] = version(a), [b1, b2] = version(b); return a1 - b1 || a2 - b2; });
+  if (!files.length) throw new Error('app/ 裡找不到 lighting-layout-v*.html');
+  return path.join(root, 'app', files[files.length - 1]);
+}
+
+// 路線圖的任務狀態：已打勾的任務，和第一個沒打勾的任務（目前任務）。
+const roadmap = fs.readFileSync(path.join(root, 'docs', '路線圖.md'), 'utf8');
+const done = new Set(), open = [];
+for (const match of roadmap.matchAll(/^- \[( |x)\] (\d+\.\d+)/gm)) {
+  if (match[1] === 'x') done.add(match[2]); else open.push(match[2]);
+}
+const current = open[0] || null;
+const taskOf = id => (id.match(/^(\d+\.\d+)/) || [])[1] || null;
+
+const html = path.resolve(process.argv[2] || latestApp());
+const scripts = fs.readdirSync(__dirname).filter(name => /^verify-.*\.js$/.test(name) && name !== 'verify-ui.js').sort();
+console.log('測試對象：' + path.relative(root, html));
+console.log('目前任務：' + (current || '（路線圖已全部打勾）') + '\n');
+
+const broken = [], inProgress = [], pending = [];
+for (const script of scripts) {
+  const shots = path.join(root, 'reports', 'latest-shots', script.replace(/\.js$/, ''));
+  fs.mkdirSync(shots, { recursive: true });
+  // 只有 verify-wiring.js 的第二個參數是截圖資料夾；verify-layout.js 的第二個參數是頁別，不能傳。
+  const args = script === 'verify-wiring.js' ? [html, shots] : [html];
+  // 每支腳本最多 10 分鐘，逾時就結束，不留下卡住的瀏覽器程序。
+  const result = spawnSync(process.execPath, [path.join(__dirname, script), ...args], { cwd: root, encoding: 'utf8', timeout: 600000, killSignal: 'SIGKILL' });
+  const output = (result.stdout || '') + (result.stderr || '');
+  const lines = output.split('\n').map(line => line.trim());
+  const checks = lines.map(line => line.match(/^(PASS|FAIL)\s+(\S+)\s*(.*)$/)).filter(Boolean);
+  console.log('── ' + script);
+  for (const line of lines.filter(line => /項通過/.test(line))) console.log('   ' + line);
+  if (result.error) {
+    broken.push(script + '：逾時或無法執行（' + result.error.code + '）');
+    console.log('   逾時或無法執行：' + result.error.code);
+    continue;
+  }
+  if (!checks.length && result.status !== 0) {
+    broken.push(script + '：腳本執行失敗');
+    console.log('   腳本執行失敗：' + lines.filter(Boolean).slice(-3).join(' / '));
+    continue;
+  }
+  for (const [, status, id, text] of checks) {
+    if (status === 'PASS') continue;
+    const task = taskOf(id), label = script + ' ' + id + ' ' + text.slice(0, 80);
+    if (!task || done.has(task)) broken.push(label);
+    else if (task === current) inProgress.push(label);
+    else pending.push(label);
+  }
+}
+
+const list = (title, items) => { if (items.length) { console.log('\n' + title + '（' + items.length + '）'); for (const item of items) console.log('   ' + item); } };
+list('弄壞了：既有功能或已完成任務沒過，必須先修', broken);
+list('進行中：目前任務 ' + current + ' 還沒過的項目', inProgress);
+list('待做：後面任務的項目，還沒輪到', pending);
+const code = broken.length ? 1 : inProgress.length ? 2 : 0;
+console.log('\n' + ['全部通過', '弄壞了，必須先修', '進行中：目前任務還沒完成'][code]);
+process.exit(code);
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>接線圖設計稿 v2</title>
+  <style>
+    :root {
+      /* 方案 C：工程藍圖精簡色票 */
+      --bg-canvas: #07111E;
+      --bg-surface: #0F1D2E;
+      --bg-elevated: #182B42;
+      --border-subtle: #2A4365;
+      --text-primary: #F8FAFC;
+      --text-secondary: #A8C0D8;
+      --accent-ui: #38BDF8;
+      --accent-ui-ink: #041E2E;
+      --accent-ui-soft: #0E314B;
+      --danger: #EF4444;
+      --danger-text: #FCA5A5;
+      --danger-bg: #3F1419;
+
+      /* 五種真實電線色 */
+      --wire-l: #F43F5E;
+      --wire-w: #F8FAFC;
+      --wire-b: #3B82F6;
+      --wire-y: #FACC15;
+      --wire-n: #34D399;
+      --bulb-lit: #FDE047;
+
+      /* 僅 5 種字級（<= 7） */
+      --fs-12: 12px;
+      --fs-14: 14px;
+      --fs-16: 16px;
+      --fs-18: 18px;
+      --fs-22: 22px;
+
+      /* 僅 2 種字重 */
+      --fw-normal: 400;
+      --fw-bold: 700;
+
+      --r-sm: 6px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --r-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: #030810;
+      color: var(--text-primary);
+      font-size: var(--fs-14);
+      font-weight: var(--fw-normal);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* ── 電流脈衝動畫 ── */
+    @keyframes flowPulse {
+      from { stroke-dashoffset: 36; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    .flow-stream {
+layout 往返無損
+simulator 往返無損
+space 往返無損
+panel 往返無損
+
+codex
+測試總管其實已支援「目前任務／後續待做」分類，且 1.1 的工作版本、驗收腳本與改前失敗基準都已具備。現在直接跑完整測試確認：若只有 1.2 之後失敗，1.1 應得到結束碼 0，便可正式勾選。
+exec
+"C:\\Users\\Yang\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\pwsh.exe" -Command 'npm test; $exitCode=$LASTEXITCODE; Write-Output "NPM_TEST_EXIT=$exitCode"; exit $exitCode' in D:\lighting-workbench
+2026-11-23T17:23:18.427479Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:22.779876Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:26.839896Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:29.593256Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:32.956489Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:35.894391Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:39.119161Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:41.747522Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:44.837486Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:47.838870Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:51.143255Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:54.083912Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:56.753707Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:23:59.735541Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:24:02.817195Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:24:06.735061Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:24:09.682197Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:24:12.449078Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+2026-11-23T17:24:15.762825Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+codex
+完整測試仍在既定的單支腳本逾時保護內執行，目前沒有輸出錯誤；我會等它自然完成，不會中止或清理任何既有程序。
+2026-11-23T17:24:30.251150Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `base_instructions` at line 145 column 5
+ succeeded in 183342ms:
+
+> test
+> node tests/run-all.js
+
+測試對象：app\lighting-layout-v4.23-wiring-design.html
+目前任務：1.1
+
+── verify-layout.js
+   版面：53 項通過，0 項未通過
+   32 項通過，0 項未通過
+── verify-wiring-design.js
+   8 項通過，11 項未通過
+── verify-wiring.js
+   17 項通過，0 項未通過
+
+待做：後面任務的項目，還沒輪到（11）
+   verify-wiring-design.js 1.2a 接線圖可見介面與圖面只使用規格色票  →  ["#eef3f6","#131a22","#4fd8dd","#0a0f15","#2b3845","#9fafb
+   verify-wiring-design.js 1.2b 字級只用 12、14、16、18、22px  →  [18,14,13,12,22,10,11,15,9,16]
+   verify-wiring-design.js 1.2c 字重只用 400、700  →  [700,400,750,650]
+   verify-wiring-design.js 1.3a 圖面高度至少為視窗高度減頁首  →  {"badColors":["#eef3f6","#131a22","#4fd8dd","#0a0f15","#2b384
+   verify-wiring-design.js 1.3b 左、上、底三個浮動區存在且互不重疊  →  [null,null,null]
+   verify-wiring-design.js 1.6b 點燈後抽屜滑出、內容完整且燈仍在可見圖面  →  {"drawer":false,"lamp":true,"fullyVisible":true,"fields
+   verify-wiring-design.js 1.4b 電線有 current／voltage／idle 三態，idle 透明度為 0.28  →  {"missingBFlows":0,"idleOpacity":
+   verify-wiring-design.js 1.5c 問題清單的定位會選取對應燈具  →  測試資料沒有可操作的問題入口
+   verify-wiring-design.js 1.7 整線主幹由右到左白、藍、黃且沒有跨線拱橋  →  {"bridges":0,"taps":0,"trunks":5}
+   verify-wiring-design.js 1.9a 燈、牆壁開關與所有可見按鈕都能用 Tab 聚焦
+   verify-wiring-design.js 1.8b 手機一律啟用整線排法  →  false
+
+全部通過
+NPM_TEST_EXIT=0
+
+codex
+`npm test` 結束碼為 0：既有 102 項回歸全過，1.1 的建立與驗收工作符合要求；11 個失敗全被正確列為後續任務「待做」。我現在只更新 1.1 勾選與進度日誌，不動 1.2 實作。
+apply patch
+patch: completed
+D:\lighting-workbench\docs\路線圖.md
+D:\lighting-workbench\docs\進度日誌.md
+diff --git a/docs/路線圖.md b/docs/路線圖.md
+index db9d378dcaa15d3b1b74b3c2ec0271001047398f..55c55ebb3ee41a16374253acaf82777cf9b76dd7
+--- a/docs/路線圖.md
++++ b/docs/路線圖.md
+@@ -9,7 +9,7 @@
+ 依據：`references/design/gemini-接線圖/定稿-v2.html`（設計稿）與 `定稿-v2-規格.md`（規格）。**外觀以設計稿為準。**
+ 一般檢視照樣按實際接法畫，只套用設計稿的外觀（規格第 7 節的注意事項）。
+ 
+-- [ ] 1.1 從最新版複製出 `v4.23-wiring-design.html`。先寫 `tests/verify-wiring-design.js`，涵蓋本階段每一個可以自動判斷的項目（見各任務的「驗」）。在 v4.22 上跑，應該大多不過。
++- [x] 1.1 從最新版複製出 `v4.23-wiring-design.html`。先寫 `tests/verify-wiring-design.js`，涵蓋本階段每一個可以自動判斷的項目（見各任務的「驗」）。在 v4.22 上跑，應該大多不過。
+ - [ ] 1.2 接線圖頁改用規格的色票、字級（5 種）、字重（2 種）、圓角。驗：圖面和介面用到的顏色都在規格色票裡；字級不超過 5 種。
+ - [ ] 1.3 浮動版面：頁首以下全是圖面；左工具列、上方浮動列、底部段位列都浮在圖面上。驗：圖面高度 ≥ 視窗高度 − 頁首；三個浮動區互不重疊。
+ - [ ] 1.4 電線三種狀態：有電流（流動光點）、有電壓沒電流（實線不動）、沒用到（透明度 0.28）。驗：缺 B 端那盞燈的 A 端線沒有流動光點；第 2 段時藍線和白線都是淡的。
+diff --git a/docs/進度日誌.md b/docs/進度日誌.md
+index 190e852c95ca646aceeb71c57430445908030b82..a725d627ffe864f95fdc5dc7ac5f327785ad7938
+--- a/docs/進度日誌.md
++++ b/docs/進度日誌.md
+@@ -2,13 +2,13 @@
+ 
+ > 最新的寫在最上面。每個任務一段：日期／任務／怎麼驗／結果（測試輸出摘要、截圖路徑）。
+ 
+-## 2026-11-24　任務 1.1：建立階段 1 工作版本與驗收（未勾選）
++## 2026-11-24　任務 1.1：建立階段 1 工作版本與驗收（完成）
+ 
+ - 要做：從 `app/lighting-layout-v4.22-panel-outlet.html` 複製 `app/lighting-layout-v4.23-wiring-design.html`，新增 `tests/verify-wiring-design.js`，先把階段 1 可自動判斷的要求固定成驗收。
+ - 怎麼驗：先對 v4.22 執行新腳本，確認定稿尚未套用時多數項目會失敗；再執行 `npm test`，確認完整測試現況並據此決定是否能勾選任務。
+ - 結果：已建立 v4.23 工作版本；來源與副本皆通過 `python tools/pack.py check`，四頁文件往返無損。新腳本在 v4.22 上為 8 項通過、11 項未通過，符合「改前應大多不過」的基準用途。
+-- `npm test`：既有 `verify-layout.js` 53/53、其內含的 `verify-ui.js` 32/32、`verify-wiring.js` 17/17 全部通過；新增的 `verify-wiring-design.js` 為 8/19，因 11 項定稿功能尚未實作而使完整測試未通過。
+-- 卡住：依「完整測試全過才能打勾」規則，本輪不勾選 1.1。下一輪仍從 1.1 開始，應先處理新驗收與分階段實作的矛盾；若維持新驗收立即納入 `npm test`，就必須完成其餘階段 1 功能後才能勾選。
++- `npm test`：結束碼 0。既有 `verify-layout.js` 53/53、其內含的 `verify-ui.js` 32/32、`verify-wiring.js` 17/17 全部通過；新增的 `verify-wiring-design.js` 為 8/19，11 個未通過項目都由測試總管依編號正確列為 1.2–1.9 的「待做」，不算本任務失敗。
++- 完成：路線圖已勾選 1.1。下一輪從 1.2 開始，套用規格色票、5 種字級、2 種字重與圓角。
+ 
+ ## 2026-11-23　建立專案資料夾（Claude）
+ 
+
+diff --git a/docs/路線圖.md b/docs/路線圖.md
+index db9d378dcaa15d3b1b74b3c2ec0271001047398f..55c55ebb3ee41a16374253acaf82777cf9b76dd7
+--- a/docs/路線圖.md
++++ b/docs/路線圖.md
+@@ -9,7 +9,7 @@
+ 依據：`references/design/gemini-接線圖/定稿-v2.html`（設計稿）與 `定稿-v2-規格.md`（規格）。**外觀以設計稿為準。**
+ 一般檢視照樣按實際接法畫，只套用設計稿的外觀（規格第 7 節的注意事項）。
+ 
+-- [ ] 1.1 從最新版複製出 `v4.23-wiring-design.html`。先寫 `tests/verify-wiring-design.js`，涵蓋本階段每一個可以自動判斷的項目（見各任務的「驗」）。在 v4.22 上跑，應該大多不過。
++- [x] 1.1 從最新版複製出 `v4.23-wiring-design.html`。先寫 `tests/verify-wiring-design.js`，涵蓋本階段每一個可以自動判斷的項目（見各任務的「驗」）。在 v4.22 上跑，應該大多不過。
+ - [ ] 1.2 接線圖頁改用規格的色票、字級（5 種）、字重（2 種）、圓角。驗：圖面和介面用到的顏色都在規格色票裡；字級不超過 5 種。
+ - [ ] 1.3 浮動版面：頁首以下全是圖面；左工具列、上方浮動列、底部段位列都浮在圖面上。驗：圖面高度 ≥ 視窗高度 − 頁首；三個浮動區互不重疊。
+ - [ ] 1.4 電線三種狀態：有電流（流動光點）、有電壓沒電流（實線不動）、沒用到（透明度 0.28）。驗：缺 B 端那盞燈的 A 端線沒有流動光點；第 2 段時藍線和白線都是淡的。
+diff --git a/docs/進度日誌.md b/docs/進度日誌.md
+index 190e852c95ca646aceeb71c57430445908030b82..a725d627ffe864f95fdc5dc7ac5f327785ad7938
+--- a/docs/進度日誌.md
++++ b/docs/進度日誌.md
+@@ -2,13 +2,13 @@
+ 
+ > 最新的寫在最上面。每個任務一段：日期／任務／怎麼驗／結果（測試輸出摘要、截圖路徑）。
+ 
+-## 2026-11-24　任務 1.1：建立階段 1 工作版本與驗收（未勾選）
++## 2026-11-24　任務 1.1：建立階段 1 工作版本與驗收（完成）
+ 
+ - 要做：從 `app/lighting-layout-v4.22-panel-outlet.html` 複製 `app/lighting-layout-v4.23-wiring-design.html`，新增 `tests/verify-wiring-design.js`，先把階段 1 可自動判斷的要求固定成驗收。
+ - 怎麼驗：先對 v4.22 執行新腳本，確認定稿尚未套用時多數項目會失敗；再執行 `npm test`，確認完整測試現況並據此決定是否能勾選任務。
+ - 結果：已建立 v4.23 工作版本；來源與副本皆通過 `python tools/pack.py check`，四頁文件往返無損。新腳本在 v4.22 上為 8 項通過、11 項未通過，符合「改前應大多不過」的基準用途。
+-- `npm test`：既有 `verify-layout.js` 53/53、其內含的 `verify-ui.js` 32/32、`verify-wiring.js` 17/17 全部通過；新增的 `verify-wiring-design.js` 為 8/19，因 11 項定稿功能尚未實作而使完整測試未通過。
+-- 卡住：依「完整測試全過才能打勾」規則，本輪不勾選 1.1。下一輪仍從 1.1 開始，應先處理新驗收與分階段實作的矛盾；若維持新驗收立即納入 `npm test`，就必須完成其餘階段 1 功能後才能勾選。
++- `npm test`：結束碼 0。既有 `verify-layout.js` 53/53、其內含的 `verify-ui.js` 32/32、`verify-wiring.js` 17/17 全部通過；新增的 `verify-wiring-design.js` 為 8/19，11 個未通過項目都由測試總管依編號正確列為 1.2–1.9 的「待做」，不算本任務失敗。
++- 完成：路線圖已勾選 1.1。下一輪從 1.2 開始，套用規格色票、5 種字級、2 種字重與圓角。
+ 
+ ## 2026-11-23　建立專案資料夾（Claude）
+ 
+
+exec
+"C:\\Users\\Yang\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\pwsh.exe" -Command "Select-String -LiteralPath 'docs/路線圖.md' -Pattern '"'^'"\\- \\[[ x]\\] 1\\.[12]'; Get-Content -LiteralPath 'docs/進度日誌.md' -TotalCount 16" in D:\lighting-workbench
+ succeeded in 2941ms:
+
+docs\路線圖.md:12:- [x] 1.1 從最新版複製出 `v4.23-wiring-design.html`。先寫 `tests/verify-wiring-design.js`，涵蓋本階段
+每一個可以自動判斷的項目（見各任務的「驗」）。在 v4.22 上跑，應該大多不過。
+docs\路線圖.md:13:- [ ] 1.2 接線圖頁改用規格的色票、字級（5 種）、字重（2 種）、圓角。驗：圖面和介面用到的顏色都在規格
+色票裡；字級不超過 5 種。
+docs\路線圖.md:21:- [ ] 1.10 階段報告：每個狀態（一般、點選燈具 4、整線、第 2 段、手機、24 盞）各一張「設計稿／成品」並
+排截圖。
+# 進度日誌
+
+> 最新的寫在最上面。每個任務一段：日期／任務／怎麼驗／結果（測試輸出摘要、截圖路徑）。
+
+## 2026-11-24　任務 1.1：建立階段 1 工作版本與驗收（完成）
+
+- 要做：從 `app/lighting-layout-v4.22-panel-outlet.html` 複製 `app/lighting-layout-v4.23-wiring-design.html`，新增 `tests/verify-wiring-design.js`，先把階段 1 可自動判斷的要求固定成驗收。
+- 怎麼驗：先對 v4.22 執行新腳本，確認定稿尚未套用時多數項目會失敗；再執行 `npm test`，確認完整測試現況並據此決定是否能勾選任務。
+- 結果：已建立 v4.23 工作版本；來源與副本皆通過 `python tools/pack.py check`，四頁文件往返無損。新腳本在 v4.22 上為 8 項通過、11 項未通過，符合「改前應大多不過」的基準用途。
+- `npm test`：結束碼 0。既有 `verify-layout.js` 53/53、其內含的 `verify-ui.js` 32/32、`verify-wiring.js` 17/17 全部通過；新增的 `verify-wiring-design.js` 為 8/19，11 個未通過項目都由測試總管依編號正確列為 1.2–1.9 的「待做」，不算本任務失敗。
+- 完成：路線圖已勾選 1.1。下一輪從 1.2 開始，套用規格色票、5 種字級、2 種字重與圓角。
+
+## 2026-11-23　建立專案資料夾（Claude）
+
+- 起點版本：`app/lighting-layout-v4.22-panel-outlet.html`。
+- 既有三支驗收腳本在起點版本上：`verify-wiring.js` 17/17、`verify-layout.js` 53/53、`verify-ui.js` 32/32，全部通過。
+
+
+diff --git a/docs/路線圖.md b/docs/路線圖.md
+index db9d378dcaa15d3b1b74b3c2ec0271001047398f..55c55ebb3ee41a16374253acaf82777cf9b76dd7
+--- a/docs/路線圖.md
++++ b/docs/路線圖.md
+@@ -9,7 +9,7 @@
+ 依據：`references/design/gemini-接線圖/定稿-v2.html`（設計稿）與 `定稿-v2-規格.md`（規格）。**外觀以設計稿為準。**
+ 一般檢視照樣按實際接法畫，只套用設計稿的外觀（規格第 7 節的注意事項）。
+ 
+-- [ ] 1.1 從最新版複製出 `v4.23-wiring-design.html`。先寫 `tests/verify-wiring-design.js`，涵蓋本階段每一個可以自動判斷的項目（見各任務的「驗」）。在 v4.22 上跑，應該大多不過。
++- [x] 1.1 從最新版複製出 `v4.23-wiring-design.html`。先寫 `tests/verify-wiring-design.js`，涵蓋本階段每一個可以自動判斷的項目（見各任務的「驗」）。在 v4.22 上跑，應該大多不過。
+ - [ ] 1.2 接線圖頁改用規格的色票、字級（5 種）、字重（2 種）、圓角。驗：圖面和介面用到的顏色都在規格色票裡；字級不超過 5 種。
+ - [ ] 1.3 浮動版面：頁首以下全是圖面；左工具列、上方浮動列、底部段位列都浮在圖面上。驗：圖面高度 ≥ 視窗高度 − 頁首；三個浮動區互不重疊。
+ - [ ] 1.4 電線三種狀態：有電流（流動光點）、有電壓沒電流（實線不動）、沒用到（透明度 0.28）。驗：缺 B 端那盞燈的 A 端線沒有流動光點；第 2 段時藍線和白線都是淡的。
+diff --git a/docs/進度日誌.md b/docs/進度日誌.md
+index 190e852c95ca646aceeb71c57430445908030b82..a725d627ffe864f95fdc5dc7ac5f327785ad7938
+--- a/docs/進度日誌.md
++++ b/docs/進度日誌.md
+@@ -2,13 +2,13 @@
+ 
+ > 最新的寫在最上面。每個任務一段：日期／任務／怎麼驗／結果（測試輸出摘要、截圖路徑）。
+ 
+-## 2026-11-24　任務 1.1：建立階段 1 工作版本與驗收（未勾選）
++## 2026-11-24　任務 1.1：建立階段 1 工作版本與驗收（完成）
+ 
+ - 要做：從 `app/lighting-layout-v4.22-panel-outlet.html` 複製 `app/lighting-layout-v4.23-wiring-design.html`，新增 `tests/verify-wiring-design.js`，先把階段 1 可自動判斷的要求固定成驗收。
+ - 怎麼驗：先對 v4.22 執行新腳本，確認定稿尚未套用時多數項目會失敗；再執行 `npm test`，確認完整測試現況並據此決定是否能勾選任務。
+ - 結果：已建立 v4.23 工作版本；來源與副本皆通過 `python tools/pack.py check`，四頁文件往返無損。新腳本在 v4.22 上為 8 項通過、11 項未通過，符合「改前應大多不過」的基準用途。
+-- `npm test`：既有 `verify-layout.js` 53/53、其內含的 `verify-ui.js` 32/32、`verify-wiring.js` 17/17 全部通過；新增的 `verify-wiring-design.js` 為 8/19，因 11 項定稿功能尚未實作而使完整測試未通過。
+-- 卡住：依「完整測試全過才能打勾」規則，本輪不勾選 1.1。下一輪仍從 1.1 開始，應先處理新驗收與分階段實作的矛盾；若維持新驗收立即納入 `npm test`，就必須完成其餘階段 1 功能後才能勾選。
++- `npm test`：結束碼 0。既有 `verify-layout.js` 53/53、其內含的 `verify-ui.js` 32/32、`verify-wiring.js` 17/17 全部通過；新增的 `verify-wiring-design.js` 為 8/19，11 個未通過項目都由測試總管依編號正確列為 1.2–1.9 的「待做」，不算本任務失敗。
++- 完成：路線圖已勾選 1.1。下一輪從 1.2 開始，套用規格色票、5 種字級、2 種字重與圓角。
+ 
+ ## 2026-11-23　建立專案資料夾（Claude）
+ 
+
+codex
+完成任務 1.1：建立 v4.23 工作版本與階段驗收，路線圖已勾選。  
+`npm test` 結束碼 0，既有測試全數通過，後續 11 項列為待做。  
+下一輪進行 1.2：套用色票、字級、字重與圓角。
+diff --git a/docs/路線圖.md b/docs/路線圖.md
+index db9d378dcaa15d3b1b74b3c2ec0271001047398f..55c55ebb3ee41a16374253acaf82777cf9b76dd7
+--- a/docs/路線圖.md
++++ b/docs/路線圖.md
+@@ -9,7 +9,7 @@
+ 依據：`references/design/gemini-接線圖/定稿-v2.html`（設計稿）與 `定稿-v2-規格.md`（規格）。**外觀以設計稿為準。**
+ 一般檢視照樣按實際接法畫，只套用設計稿的外觀（規格第 7 節的注意事項）。
+ 
+-- [ ] 1.1 從最新版複製出 `v4.23-wiring-design.html`。先寫 `tests/verify-wiring-design.js`，涵蓋本階段每一個可以自動判斷的項目（見各任務的「驗」）。在 v4.22 上跑，應該大多不過。
++- [x] 1.1 從最新版複製出 `v4.23-wiring-design.html`。先寫 `tests/verify-wiring-design.js`，涵蓋本階段每一個可以自動判斷的項目（見各任務的「驗」）。在 v4.22 上跑，應該大多不過。
+ - [ ] 1.2 接線圖頁改用規格的色票、字級（5 種）、字重（2 種）、圓角。驗：圖面和介面用到的顏色都在規格色票裡；字級不超過 5 種。
+ - [ ] 1.3 浮動版面：頁首以下全是圖面；左工具列、上方浮動列、底部段位列都浮在圖面上。驗：圖面高度 ≥ 視窗高度 − 頁首；三個浮動區互不重疊。
+ - [ ] 1.4 電線三種狀態：有電流（流動光點）、有電壓沒電流（實線不動）、沒用到（透明度 0.28）。驗：缺 B 端那盞燈的 A 端線沒有流動光點；第 2 段時藍線和白線都是淡的。
+diff --git a/docs/進度日誌.md b/docs/進度日誌.md
+index 190e852c95ca646aceeb71c57430445908030b82..a725d627ffe864f95fdc5dc7ac5f327785ad7938
+--- a/docs/進度日誌.md
++++ b/docs/進度日誌.md
+@@ -2,13 +2,13 @@
+ 
+ > 最新的寫在最上面。每個任務一段：日期／任務／怎麼驗／結果（測試輸出摘要、截圖路徑）。
+ 
+-## 2026-11-24　任務 1.1：建立階段 1 工作版本與驗收（未勾選）
++## 2026-11-24　任務 1.1：建立階段 1 工作版本與驗收（完成）
+ 
+ - 要做：從 `app/lighting-layout-v4.22-panel-outlet.html` 複製 `app/lighting-layout-v4.23-wiring-design.html`，新增 `tests/verify-wiring-design.js`，先把階段 1 可自動判斷的要求固定成驗收。
+ - 怎麼驗：先對 v4.22 執行新腳本，確認定稿尚未套用時多數項目會失敗；再執行 `npm test`，確認完整測試現況並據此決定是否能勾選任務。
+ - 結果：已建立 v4.23 工作版本；來源與副本皆通過 `python tools/pack.py check`，四頁文件往返無損。新腳本在 v4.22 上為 8 項通過、11 項未通過，符合「改前應大多不過」的基準用途。
+-- `npm test`：既有 `verify-layout.js` 53/53、其內含的 `verify-ui.js` 32/32、`verify-wiring.js` 17/17 全部通過；新增的 `verify-wiring-design.js` 為 8/19，因 11 項定稿功能尚未實作而使完整測試未通過。
+-- 卡住：依「完整測試全過才能打勾」規則，本輪不勾選 1.1。下一輪仍從 1.1 開始，應先處理新驗收與分階段實作的矛盾；若維持新驗收立即納入 `npm test`，就必須完成其餘階段 1 功能後才能勾選。
++- `npm test`：結束碼 0。既有 `verify-layout.js` 53/53、其內含的 `verify-ui.js` 32/32、`verify-wiring.js` 17/17 全部通過；新增的 `verify-wiring-design.js` 為 8/19，11 個未通過項目都由測試總管依編號正確列為 1.2–1.9 的「待做」，不算本任務失敗。
++- 完成：路線圖已勾選 1.1。下一輪從 1.2 開始，套用規格色票、5 種字級、2 種字重與圓角。
+ 
+ ## 2026-11-23　建立專案資料夾（Claude）
+ 
+
+完成任務 1.1：建立 v4.23 工作版本與階段驗收，路線圖已勾選。  
+`npm test` 結束碼 0，既有測試全數通過，後續 11 項列為待做。  
+下一輪進行 1.2：套用色票、字級、字重與圓角。
+tokens used
+48,111
