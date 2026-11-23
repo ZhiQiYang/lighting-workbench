@@ -57,7 +57,7 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
       const page = await open({ width: 1440, height: 900 }); const L = await frameFor(page, cfg); const m = await L.evaluate(measure, cfg);
       check(K + '1', N + '頁首只有一列（≤ 64px），復原和重做在頁首', m.header && m.header.h <= 64 && m.historyInHeader.every(Boolean), { 頁首高: m.header && m.header.h, 復原重做在頁首: m.historyInHeader });
       if (cfg.rail) {
-        check(K + '2a', N + '左邊有直的工具列 [data-tool-rail]（寬 ≤ 76px、高 ≥ 畫面一半、貼左）', m.rail && m.rail.w <= 76 && m.rail.h >= m.vh * .5 && m.rail.x <= 24 && m.view && m.rail.r <= m.view.x + 2, m.rail);
+        check(K + '2a', N + (K === 'B' ? '左邊有直的工具列 [data-tool-rail]（寬 ≤ 76px、浮在圖面左側）' : '左邊有直的工具列 [data-tool-rail]（寬 ≤ 76px、高 ≥ 畫面一半、貼左）'), K === 'B' ? m.rail && m.rail.w <= 76 && m.rail.h >= 200 && m.view && inside(m.rail, m.view) && m.rail.x - m.view.x <= 24 : m.rail && m.rail.w <= 76 && m.rail.h >= m.vh * .5 && m.rail.x <= 24 && m.view && m.rail.r <= m.view.x + 2, m.rail);
         check(K + '2b', N + '工具列裡有這一頁的工具', m.rail && m.railMissing.length === 0 && m.railCount >= 2, m.railMissing.length ? '不在工具列裡：' + m.railMissing.join('、') : m.railCount + ' 顆');
         check(K + '2c', N + '工具列的按鈕至少 44×44px', m.rail && m.railSmall.length === 0, m.railSmall.slice(0, 6));
       } else {
@@ -66,8 +66,8 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
       }
       check(K + '3a', N + '圖面緊接在頁首下面（中間不超過 28px）', m.view && m.header && m.view.y - m.header.b <= 28, m.view && m.header && (m.view.y - m.header.b) + 'px');
       check(K + '3b', N + '圖面高度 ≥ 畫面的 74%（1440×900 下 ≥ 666px）', m.view && m.view.h >= m.vh * .74, m.view && m.view.h + 'px');
-      check(K + '4', N + '右欄 [data-side-panel]：寬 320–400、從頁首下面一路到底、在圖面右邊', m.side && m.side.w >= 320 && m.side.w <= 400 && m.header && m.side.y - m.header.b <= 28 && m.vh - m.side.b <= 28 && m.view && m.side.x >= m.view.r - 2, m.side);
-      check(K + '5', N + '開關列在圖面正下方、和圖面同寬、高 ≤ 88px、不用捲就看得到', m.bar && m.view && m.bar.h <= 88 && m.bar.b <= m.vh && m.bar.y >= m.view.b - 2 && Math.abs(m.bar.x - m.view.x) <= 6 && Math.abs(m.bar.r - m.view.r) <= 6, m.bar);
+      check(K + '4', N + (K === 'B' ? '右側抽屜預設隱藏，不遮住圖面' : '右欄 [data-side-panel]：寬 320–400、從頁首下面一路到底、在圖面右邊'), K === 'B' ? !m.side : m.side && m.side.w >= 320 && m.side.w <= 400 && m.header && m.side.y - m.header.b <= 28 && m.vh - m.side.b <= 28 && m.view && m.side.x >= m.view.r - 2, m.side);
+      check(K + '5', N + (K === 'B' ? '開關列浮在圖面底部、高 ≤ 88px、不用捲就看得到' : '開關列在圖面正下方、和圖面同寬、高 ≤ 88px、不用捲就看得到'), K === 'B' ? m.bar && m.view && m.bar.h <= 88 && m.bar.b <= m.vh && inside(m.bar, m.view) && m.view.b - m.bar.b <= 24 : m.bar && m.view && m.bar.h <= 88 && m.bar.b <= m.vh && m.bar.y >= m.view.b - 2 && Math.abs(m.bar.x - m.view.x) <= 6 && Math.abs(m.bar.r - m.view.r) <= 6, m.bar);
       check(K + '6a', N + '整頁不捲動', m.scrollY <= 1, m.scrollY + 'px');
       check(K + '7', N + '設定浮在圖面左上角 [data-canvas-config]', m.config && m.view && inside(m.config, m.view) && m.config.x - m.view.x <= 40 && m.config.y - m.view.y <= 40, m.config);
       check(K + '8', N + '圖例收成一顆按鈕 [data-legend-toggle]，預設收起，在圖面裡', m.legend && m.view && inside(m.legend, m.view) && m.legendExpanded === 'false', { 位置: m.legend, 展開: m.legendExpanded });

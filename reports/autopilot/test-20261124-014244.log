@@ -1,0 +1,21 @@
+測試對象：app\lighting-layout-v4.23-wiring-design.html
+目前任務：1.4
+
+── verify-layout.js
+   版面：53 項通過，0 項未通過
+   32 項通過，0 項未通過
+── verify-wiring-design.js
+   14 項通過，5 項未通過
+── verify-wiring.js
+   17 項通過，0 項未通過
+
+進行中：目前任務 1.4 還沒過的項目（1）
+   verify-wiring-design.js 1.4b 電線有 current／voltage／idle 三態，idle 透明度為 0.28  →  {"missingBFlows":0,"idleOpacity":
+
+待做：後面任務的項目，還沒輪到（4）
+   verify-wiring-design.js 1.6b 點燈後抽屜滑出、內容完整且燈仍在可見圖面  →  {"drawer":false,"lamp":true,"fullyVisible":true,"fields
+   verify-wiring-design.js 1.5c 問題清單的定位會選取對應燈具  →  測試資料沒有可操作的問題入口
+   verify-wiring-design.js 1.7 整線主幹由右到左白、藍、黃且沒有跨線拱橋  →  {"bridges":0,"taps":0,"trunks":5}
+   verify-wiring-design.js 1.8b 手機一律啟用整線排法  →  false
+
+進行中：目前任務還沒完成

@@ -78,6 +78,7 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
     const moved = before.map((r, i) => i && (Math.abs(r[0] - after[i][0]) > 1 || Math.abs(r[1] - after[i][1]) > 1) ? i + 1 : 0).filter(Boolean);
     check('7', '點一盞燈後，其他燈的位置不變', before.length > 1 && moved.length === 0, moved.length ? '被移動的燈：第 ' + moved.join('、') + ' 盞' : before.length + ' 盞');
     await page.keyboard.press('Escape');
+    await L.locator('#open-comparison').click(); await page.waitForTimeout(400);
     const warn = await L.evaluate(() => { const mk = v => { const d = document.createElement('i'); d.style.color = 'var(' + v + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; }; const w = [mk('--warn-text'), mk('--warn-line')];
       const els = Array.from(document.body.querySelectorAll('*')).filter(e => !e.closest('svg') && e.children.length === 0 && e.textContent.trim() === '未接線' && e.offsetParent); return { n: els.length, bad: els.filter(e => { const s = getComputedStyle(e); return w.includes(s.color) || w.includes(s.borderTopColor); }).length }; });
     check('8', '結果表的「未接線」不用警告色', warn.n > 0 && warn.bad === 0, warn);
