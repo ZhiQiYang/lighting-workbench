@@ -1,0 +1,152 @@
+name: Publish mobile example
+on:
+  push:
+    branches: [codex/mobile-pages]
+permissions: {}
+concurrency:
+  group: mobile-example-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+      pages: write
+    outputs:
+      sha: ${{ steps.artifact.outputs.sha }}
+      url: ${{ steps.inspect.outputs.url }}
+      reason: ${{ steps.inspect.outputs.reason }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check ownership of existing Pages site
+        id: inspect
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner,repo} = context.repo;
+            const base = {owner,repo};
+            const fail = reason => { core.setOutput('reason',reason); core.setFailed(reason); };
+            let site;
+            try {
+              site = (await github.rest.repos.getPages(base)).data;
+            } catch (error) {
+              if (error.status !== 404) return fail('Cannot inspect Pages configuration (HTTP '+(error.status || 'unavailable')+').');
+              core.setOutput('enable','true');
+              return;
+            }
+            try {
+              core.setOutput('url',site.html_url);
+              if (site.build_type !== 'workflow') return fail('Existing Pages site is published from a different source.');
+              const records = (await github.rest.repos.listDeployments({...base,environment:'github-pages',per_page:1})).data;
+              const ref = records[0]?.ref?.replace(/^refs\/heads\//,'');
+              if (ref !== 'codex/mobile-pages') return fail('Existing Pages site has no deployment owned by codex/mobile-pages.');
+              core.setOutput('enable','false');
+            } catch (error) {
+              return fail('Cannot verify current Pages deployment owner (HTTP '+(error.status || 'unavailable')+').');
+            }
+      - name: Enable Pages if absent
+        if: steps.inspect.outputs.enable == 'true'
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Stage only the example application
+        id: artifact
+        run: |
+          set -eu
+          test -f index.html && test ! -L index.html
+          mkdir "$RUNNER_TEMP/mobile-example"
+          cp -- index.html "$RUNNER_TEMP/mobile-example/index.html"
+          echo "sha=$(sha256sum index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/mobile-example
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy
+
+  smoke:
+    needs: [prepare, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      http: ${{ steps.http.outputs.http }}
+      digest: ${{ steps.http.outputs.digest }}
+      browser: ${{ steps.browser.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify anonymous production response and exact file
+        id: http
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.url }}
+          EXPECTED: ${{ needs.prepare.outputs.sha }}
+        run: |
+          set -eu
+          for attempt in {1..10}; do
+            http=$(curl --proto '=https' --proto-redir '=https' --silent --show-error --location --max-time 20 --output "$RUNNER_TEMP/mobile-response" --write-out '%{http_code}' "${PAGE_URL%/}/?verify=$GITHUB_SHA" || true)
+            digest=''
+            if test -f "$RUNNER_TEMP/mobile-response"; then digest=$(sha256sum "$RUNNER_TEMP/mobile-response" | cut -d' ' -f1); fi
+            echo "http=$http" >> "$GITHUB_OUTPUT"
+            echo "digest=$digest" >> "$GITHUB_OUTPUT"
+            if test "$http" = 200 && test "$digest" = "$EXPECTED"; then exit 0; fi
+            if test "$attempt" -lt 10; then sleep 5; fi
+          done
+          exit 1
+      - name: Open the deployed application at mobile size
+        id: browser
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.url }}
+        run: node .github/scripts/mobile-smoke.cjs
+
+  report:
+    if: always()
+    needs: [prepare, deploy, smoke]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record deployment status on its own branch
+        env:
+          REPORT: ${{ toJSON(needs) }}
+        run: |
+          set -eu
+          status_branch=codex/mobile-demo-status
+          if git ls-remote --exit-code origin "refs/heads/$status_branch" > /dev/null; then
+            git fetch --depth=1 origin "refs/heads/$status_branch"
+            git switch -C "$status_branch" FETCH_HEAD
+          else
+            code=$?
+            test "$code" = 2
+            git switch --orphan "$status_branch"
+          fi
+          node <<'NODE'
+          const fs=require('node:fs'), env=process.env, jobs=JSON.parse(env.REPORT);
+          const [owner,repo]=env.GITHUB_REPOSITORY.split('/');
+          const url=jobs.deploy.outputs.url || jobs.prepare.outputs.url || ('https://'+owner.toLowerCase()+'.github.io/'+(repo.toLowerCase()===owner.toLowerCase()+'.github.io'?'':repo+'/'));
+          let reason=jobs.prepare.outputs.reason;
+          if (!reason && jobs.prepare.result!=='success') reason='Pages configuration or artifact preparation did not complete. Check the prepare job for repository Pages permissions.';
+          if (!reason && jobs.deploy.result!=='success') reason='GitHub Pages deployment did not complete. Check deployment logs and environment protection.';
+          if (!reason && jobs.smoke.result!=='success') reason='Anonymous production HTTP, checksum or mobile browser verification did not pass.';
+          const status={verified:jobs.smoke.result==='success',page_url:url,source_commit:env.GITHUB_SHA,updated_at:new Date().toISOString(),http:jobs.smoke.outputs.http || null,expected_sha256:jobs.prepare.outputs.sha || null,returned_sha256:jobs.smoke.outputs.digest || null,mobile_browser:jobs.smoke.outputs.browser || 'skipped',reason:reason || null,run_url:env.GITHUB_SERVER_URL+'/'+env.GITHUB_REPOSITORY+'/actions/runs/'+env.GITHUB_RUN_ID};
+          fs.writeFileSync('deployment.json',JSON.stringify(status,null,2)+'\n');
+          NODE
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- deployment.json
+          git commit -m "Record mobile demo deployment result"
+          git push origin "HEAD:refs/heads/$status_branch"
