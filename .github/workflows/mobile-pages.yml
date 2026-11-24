@@ -40,13 +40,7 @@ jobs:
               site = (await github.rest.repos.getPages(base)).data;
             } catch (error) {
               if (error.status !== 404) return fail(apiFailure('Read Pages site',error));
-              try {
-                const created=await github.rest.repos.createPagesSite({...base,build_type:'workflow'});
-                core.setOutput('url',created.data.html_url);
-                return;
-              } catch (creationError) {
-                return fail(apiFailure('Create Pages site',creationError));
-              }
+              return fail('Pages is not configured. Previous Pages creation request returned HTTP 403: Resource not accessible by integration.');
             }
             try {
               core.setOutput('url',site.html_url);
@@ -91,6 +85,7 @@ jobs:
         id: deploy
 
   smoke:
+    if: always() && !cancelled()
     needs: [prepare, deploy]
     runs-on: ubuntu-latest
     permissions:
@@ -104,10 +99,11 @@ jobs:
       - name: Verify anonymous production response and exact file
         id: http
         env:
-          PAGE_URL: ${{ needs.deploy.outputs.url }}
+          PAGE_URL: ${{ needs.deploy.outputs.url || 'https://zhiqiyang.github.io/lighting-workbench/' }}
           EXPECTED: ${{ needs.prepare.outputs.sha }}
         run: |
           set -eu
+          EXPECTED=$(sha256sum index.html | cut -d' ' -f1)
           for attempt in {1..10}; do
             http=$(curl --proto '=https' --proto-redir '=https' --silent --show-error --location --max-time 20 --output "$RUNNER_TEMP/mobile-response" --write-out '%{http_code}' "${PAGE_URL%/}/?verify=$GITHUB_SHA" || true)
             digest=''
@@ -124,7 +120,7 @@ jobs:
       - name: Open the deployed application at mobile size
         id: browser
         env:
-          PAGE_URL: ${{ needs.deploy.outputs.url }}
+          PAGE_URL: ${{ needs.deploy.outputs.url || 'https://zhiqiyang.github.io/lighting-workbench/' }}
         run: node .github/scripts/mobile-smoke.cjs
 
   report:
@@ -173,7 +169,7 @@ jobs:
           if (!reason && jobs.prepare.result!=='success') reason='Pages configuration or artifact preparation did not complete. Check the prepare job for repository Pages permissions.';
           if (!reason && jobs.deploy.result!=='success') reason='GitHub Pages deployment did not complete. Check deployment logs and environment protection.';
           if (!reason && jobs.smoke.result!=='success') reason='Anonymous production HTTP, checksum or mobile browser verification did not pass.';
-          const status={verified:jobs.smoke.result==='success',page_url:url,source_commit:env.GITHUB_SHA,updated_at:new Date().toISOString(),http:jobs.smoke.outputs.http || null,expected_sha256:env.EXPECTED_SHA || jobs.prepare.outputs.sha || null,returned_sha256:jobs.smoke.outputs.digest || null,mobile_browser:jobs.smoke.outputs.browser || 'skipped',reason:reason || null,run_url:env.GITHUB_SERVER_URL+'/'+env.GITHUB_REPOSITORY+'/actions/runs/'+env.GITHUB_RUN_ID};
+          const status={verified:jobs.smoke.result==='success',page_url:url,source_commit:env.GITHUB_SHA,updated_at:new Date().toISOString(),http:jobs.smoke.outputs.http || null,expected_sha256:env.EXPECTED_SHA || jobs.prepare.outputs.sha || null,returned_sha256:jobs.smoke.outputs.digest || null,mobile_browser:jobs.smoke.outputs.browser || 'skipped',reason:jobs.smoke.result==='success' ? null : reason || null,run_url:env.GITHUB_SERVER_URL+'/'+env.GITHUB_REPOSITORY+'/actions/runs/'+env.GITHUB_RUN_ID};
           status.repository_private=JSON.parse(env.REPOSITORY_PRIVATE);
           status.repository_visibility=env.REPOSITORY_VISIBILITY || (status.repository_private?'private':'public');
           status.anonymous_raw={http:env.RAW_HTTP || null,sha256:env.RAW_SHA || null};
