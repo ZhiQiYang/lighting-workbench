@@ -1,0 +1,12 @@
+{
+  "verified": false,
+  "page_url": "https://zhiqiyang.github.io/lighting-workbench/",
+  "source_commit": "e7bccf1fe9b660851c4e8e584d33621916982b11",
+  "updated_at": "2026-11-24T03:50:37.045Z",
+  "http": null,
+  "expected_sha256": null,
+  "returned_sha256": null,
+  "mobile_browser": "skipped",
+  "reason": "Pages configuration or artifact preparation did not complete. Check the prepare job for repository Pages permissions.",
+  "run_url": "https://github.com/ZhiQiYang/lighting-workbench/actions/runs/45322240613"
+}
