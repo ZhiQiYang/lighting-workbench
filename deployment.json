@@ -1,12 +1,18 @@
 {
   "verified": false,
   "page_url": "https://zhiqiyang.github.io/lighting-workbench/",
-  "source_commit": "e7bccf1fe9b660851c4e8e584d33621916982b11",
-  "updated_at": "2026-11-24T03:50:37.045Z",
+  "source_commit": "2b5adead22369123eae59e575a302bb9012f070a",
+  "updated_at": "2026-11-24T03:53:48.671Z",
   "http": null,
-  "expected_sha256": null,
+  "expected_sha256": "8fa6bbd462d0b5e655d5b86bd38923b5c43a1d4ef9456d3059413619da301e8e",
   "returned_sha256": null,
   "mobile_browser": "skipped",
-  "reason": "Pages configuration or artifact preparation did not complete. Check the prepare job for repository Pages permissions.",
-  "run_url": "https://github.com/ZhiQiYang/lighting-workbench/actions/runs/45322240613"
+  "reason": "Create Pages site (HTTP 403): Resource not accessible by integration",
+  "run_url": "https://github.com/ZhiQiYang/lighting-workbench/actions/runs/45322590023",
+  "repository_private": true,
+  "repository_visibility": "private",
+  "anonymous_raw": {
+    "http": "404",
+    "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed"
+  }
 }
