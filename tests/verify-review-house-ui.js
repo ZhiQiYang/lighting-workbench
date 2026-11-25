@@ -219,7 +219,7 @@ async function houseFlow({page,mobile,grouped=true,check,save=async()=>{}}) {
       assert.equal(await bedroom.isChecked(),selected);
       assert.equal(await bedroom.evaluate(node=>node.ownerDocument.activeElement===node),true);
       await countRows(detailRoot,selected?12:6,selected?[rooms.first,rooms.second]:[rooms.first]);
-      assert.match(await panel.locator('#panel-live:visible').innerText(),selected?/接到分路/:/解除指派/);
+      assert.match(await panel.locator('[data-history-notice]:visible').innerText(),selected?/接到分路/:/解除指派/);
     }
   });
   await save('detail-two',detailRoot,()=>countRows(detailRoot,12,[rooms.first,rooms.second]));
@@ -230,7 +230,7 @@ async function houseFlow({page,mobile,grouped=true,check,save=async()=>{}}) {
     // the foot of the view; hit testing alone cannot see pointer-events:none overlays.
     await toggle.evaluate(node=>node.scrollIntoView({block:'end',behavior:'instant'}));
     const geometry=await toggle.evaluate(node=>{
-      const feedback=document.querySelector('#panel-live');
+      const feedback=document.querySelector('[data-history-notice]');
       const bounds=feedback.getBoundingClientRect();
       const text=document.createRange();
       text.selectNodeContents(node);

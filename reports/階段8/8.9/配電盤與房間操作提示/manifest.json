@@ -1,0 +1,93 @@
+{
+  "appSha256": "4155A018E3910DC47E6B4B1C7FE94B2919CD8F818A38555AA2CC7A891608179D",
+  "images": [
+    {
+      "file": "mobile-panel.png",
+      "device": "mobile",
+      "target": "mobile-04-remove-result.png",
+      "targetSha256": "9C7A8F8BBB3DAA84029ECE9F8FF65F102BB0168D99745472DB96A4D5755E56CF",
+      "productSha256": "D33B6CA900E6FFA36AD220357218C17584078CB11376C78EF89B8AAF99683EEB",
+      "comparisonSha256": "E2FCA9F2EB6D79CBE2D4682B79313CD684D79604CB7822F2C02BD3FD9FFA2F1F",
+      "scenario": "移除房間照明分路並從提示復原",
+      "left": "目標稿 02・移除分路後的復原提示",
+      "right": "成品・已移除分路，六盞燈等待重新指派"
+    },
+    {
+      "file": "mobile-room.png",
+      "device": "mobile",
+      "target": "06-deleted-手機.png",
+      "targetSha256": "E1660CA1B0521C119FB5D31720E83D5A320EA6C6A078D126A943C2F1E7596D51",
+      "productSha256": "528C303A40539BAC5293B9A0460C18345D6E4AAE71B14E07747B427F086BD52B",
+      "comparisonSha256": "C698CC36E95F217E7E2017ABFB2B04FB08B919A95044487BC23F1419A1993686",
+      "scenario": "房間改名後從提示復原",
+      "left": "目標稿 04・房間變更後的復原提示（刪房）",
+      "right": "成品・實際改名後，可以還原原名"
+    },
+    {
+      "file": "desktop-panel.png",
+      "device": "desktop",
+      "target": "desktop-04-remove-result.png",
+      "targetSha256": "3E7A46E7080B80096B8EC0CE1F14D3290507F8DE8280BDCF9C44FBFF772C2228",
+      "productSha256": "BE2AFB2A23D4BEB6FCD60E833F81B957184F77962FD7EFD161EB18714870F8C7",
+      "comparisonSha256": "920B665D5242971913543FA07768219EDE4ADDF377E6847F4D75EB79C97DC4DD",
+      "scenario": "移除房間照明分路並從提示復原",
+      "left": "目標稿 02・移除分路後的復原提示",
+      "right": "成品・已移除分路，六盞燈等待重新指派"
+    },
+    {
+      "file": "desktop-room.png",
+      "device": "desktop",
+      "target": "06-deleted-桌面.png",
+      "targetSha256": "FCE514321DE0F56FEFB93F208BB85E13521603840ED9EE0B6269C772CFB1E7CD",
+      "productSha256": "4A8E55966B3FE07D61EDE0C1B001386E0477975A5A88176D6DD73B51879BF9CB",
+      "comparisonSha256": "EC47BCB20B28939E76C8BEF88E8EEC8B9AA91DEE898196F653D3A97631531FD9",
+      "scenario": "房間改名後從提示復原",
+      "left": "目標稿 04・房間變更後的復原提示（刪房）",
+      "right": "成品・實際改名後，可以還原原名"
+    }
+  ],
+  "descriptions": [
+    {
+      "device": "mobile",
+      "action": "panel",
+      "notice": "配電盤\n移除「房間照明」\n復原\n×"
+    },
+    {
+      "device": "mobile",
+      "action": "room",
+      "notice": "已重做\n房間管理・將「房間 1」改名為「工作間」\n工作間\n復原\n×",
+      "whileManagingRoom": {
+        "inside": true,
+        "foreground": true,
+        "hit": "BUTTON"
+      }
+    },
+    {
+      "device": "desktop",
+      "action": "panel",
+      "notice": "配電盤移除「房間照明」\n復原\n×"
+    },
+    {
+      "device": "desktop",
+      "action": "room",
+      "notice": "已重做房間管理・將「房間 1」改名為「工作間」\n工作間\n復原\n×",
+      "whileManagingRoom": {
+        "inside": true,
+        "foreground": true,
+        "hit": "BUTTON"
+      }
+    }
+  ],
+  "openRoomScreenshots": [
+    {
+      "device": "mobile",
+      "screenshot": "mobile-room-modal.png",
+      "sha256": "743A6395880DDA6604E99555590E0ABA66338A7BBBE69A302E9F8B54FEBA6576"
+    },
+    {
+      "device": "desktop",
+      "screenshot": "desktop-room-modal.png",
+      "sha256": "85CC99C45B4DA68DDC65645A10A921C56B15033EBD08E6A72D12FD705F18D572"
+    }
+  ]
+}

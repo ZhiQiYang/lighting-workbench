@@ -172,52 +172,51 @@ async function run(filename) {
       verify(await page.evaluate(raw=>LightingProject.sanitize(raw),exported));
     });
 
-    await scenario('R3','房間改名及新增能復原與重做，保留同一房間識別與接線', async ({state,manager,create,rename,paint}) => {
+    async function headerReplay(page, direction) {
+      const manager = page.locator('[data-room-manager][open]');
+      if (await manager.count()) {
+        await page.keyboard.press('Escape');
+        await manager.waitFor({state:'hidden'});
+      }
+      const header = page.locator('iframe:visible').contentFrame();
+      const button = header.locator('[data-history-'+direction+']');
+      await button.waitFor();
+      assert.ok(await button.isEnabled(), '共用頁首應可'+(direction==='undo'?'復原':'重做'));
+      await button.click();
+    }
+    await scenario('R3','房間改名及新增能復原與重做，保留同一房間識別與接線', async ({page,state,create,rename,paint}) => {
       const first=(await state()).activeRoomId;
       await rename('餐廳');
       await paint('blue');
       const second=await create('客房');
-      const m=await manager();
-      await m.locator('#room-undo').click();
+      await headerReplay(page,'undo');
       let p=await state();assert.equal(p.activeRoomId,first);assert.equal(p.rooms.length,1);
       assert.deepEqual(inspectRoom(p,first).feed,['blue']);
-      await (await manager()).locator('#room-redo').click();
+      await headerReplay(page,'redo');
       p=await state();assert.equal(p.activeRoomId,second);assert.equal(p.rooms.length,2);
       await rename('臨時書房');
-      await (await manager()).locator('#room-undo').click();
+      await headerReplay(page,'undo');
       assert.equal(inspectRoom(await state(),second).name,'客房');
-      await (await manager()).locator('#room-redo').click();
+      await headerReplay(page,'redo');
       assert.equal(inspectRoom(await state(),second).name,'臨時書房');
     });
-    await scenario('R4','回到各房可復原與重做自己燈具的接線，其他房相同 ID 的燈不變', async ({page,state,manager,create,switchRoom,paint}) => {
+    await scenario('R4','跨房依時間復原與重做接線，其他房相同 ID 的燈不變', async ({page,state,create,switchRoom,paint}) => {
       const a=(await state()).activeRoomId;
-      await paint('blue');
       const b=await create('乙房');
-      async function board() {
-        const m=await manager();
-        const p=await state(), label=p.rooms.find(r=>r.id===p.activeRoomId).name;
-        await page.keyboard.press('Escape');
-        await m.waitFor({state:'hidden'});
-        const f=page.frameLocator('#layout-frame');
-        await f.locator('[data-open-rooms]').filter({hasText:label}).waitFor();
-        return f;
-      }
-      assert.ok(await (await board()).locator('#undo').isDisabled(),'新房不能復原上一房的接線');
-      await paint('yellow');
       const c=await create('丙房');
-      assert.ok(await (await board()).locator('#undo').isDisabled());
-      async function replay(id, action, feeds) {
-        await switchRoom(id);
-        const target=(await board()).locator('#'+action);
-        assert.ok(await target.isEnabled(),action+'：回到原房後應保留原本編輯歷程');
-        await target.click();
+      await switchRoom(a); await paint('blue');
+      await switchRoom(b); await paint('yellow');
+      await switchRoom(c);
+      async function replay(action,id,feeds) {
+        await headerReplay(page,action);
         const p=await state();
-        assert.deepEqual([a,b,c].map(id=>inspectRoom(p,id).feed),feeds);
+        assert.equal(p.activeRoomId,id, '應回到該筆接線修改的房間');
+        assert.deepEqual([a,b,c].map(room=>inspectRoom(p,room).feed),feeds);
       }
-      await replay(a,'undo',[[],['yellow'],[]]);
-      await replay(b,'undo',[[],[],[]]);
-      await replay(a,'redo',[['blue'],[],[]]);
-      await replay(b,'redo',[['blue'],['yellow'],[]]);
+      await replay('undo',b,[['blue'],[],[]]);
+      await replay('undo',a,[[],[],[]]);
+      await replay('redo',a,[['blue'],[],[]]);
+      await replay('redo',b,[['blue'],['yellow'],[]]);
     });
   } finally { await browser.close(); }
   process.exitCode = reportChecks(results);
