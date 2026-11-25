@@ -5,6 +5,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { suiteFailure } = require('./suite-result');
 
 const PAGES = [
   { key: 'A', name: '燈具布局', frame: 'layout-frame', nav: null, view: '#plan-viewport', history: ['#undo', '#redo'], rail: ['#geometry-open', '#plan-lamps', '#move-lamps', '#start-wire', '#plan-goals', '#open-materials'] },
@@ -99,8 +100,10 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
         if (declutter) {
           check('A4', N + '預設收合右欄，選燈後在圖面右側展開 320–400px 的工具欄',
             !m.side && m.view && m.vw - m.view.r <= 28 && drawerFits(m2), { 預設: m.side, 選取: m2.side });
-          check('A11a', '燈具布局 選燈後右欄展開，圖面讓位且房間仍完整可見',
-            m2.side && m2.view && !hit(m2.side, m2.view) && m2.view.w < m.view.w && inside(m2.room, m2.view), { 房間: m2.room, 圖面: m2.view, 右欄: m2.side });
+          const roomSizeUnchanged = m.room && m2.room && m.room.w === m2.room.w && m.room.h === m2.room.h;
+          check('A11a', '燈具布局 選燈後圖面讓位，房間外框只可位移、大小不變且完整可見',
+            roomSizeUnchanged && m2.side && m2.view && !hit(m2.side, m2.view) && m2.view.w < m.view.w && inside(m2.room, m2.view),
+            { 選取前房間: m.room, 選取後房間: m2.room, 圖面: m2.view, 右欄: m2.side });
         } else check('A11a', '燈具布局 選一盞燈後，圖面和房間外框不變', same(m.view, m2.view) && same(m.room, m2.room), { 圖面: [m.view, m2.view], 房間: [m.room, m2.room] });
         await page.keyboard.press('Escape'); await page.waitForTimeout(300);
         await L.locator('#plan-lamps').click(); await page.waitForTimeout(600);
@@ -160,5 +163,7 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
   const old = spawnSync(process.execPath, [path.join(__dirname, 'verify-ui.js'), src], { encoding: 'utf8' });
   const lines = (old.stdout || '').trim().split('\n'); const bad = lines.filter(l => l.startsWith('FAIL'));
   console.log(bad.length ? bad.join('\n') : '（沒有 FAIL）'); console.log(lines[lines.length - 1] || '（verify-ui.js 沒有輸出）' + (old.stderr || '').slice(0, 200));
-  process.exit(failed || old.status ? 1 : 0);
+  const legacyFailure = suiteFailure(old);
+  if (legacyFailure) console.error('verify-ui.js：' + legacyFailure);
+  process.exit(failed || legacyFailure ? 1 : 0);
 })();

@@ -69,8 +69,9 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
     if (declutter) {
       const undistorted = idle && sel && sel[2] > 0 && sel[3] > 0 &&
         Math.abs(sel[2] - idle[2] / idle[3] * sel[3]) <= 2;
-      check('3a', '選燈後房間與燈位實際座標維持相同，圖面維持房間比例',
-        beforeGeometry === afterGeometry && undistorted, { 選取前外框: idle, 選取後外框: sel });
+      const roomSizeUnchanged = idle && sel && idle[2] === sel[2] && idle[3] === sel[3];
+      check('3a', '選燈後房間與燈位實際座標維持相同，畫面外框大小不變、只可位移',
+        beforeGeometry === afterGeometry && undistorted && roomSizeUnchanged, { 選取前外框: idle, 選取後外框: sel });
     } else check('3a', '選一盞燈後，房間外框的位置與大小不變', near(idle, sel), { 原本: idle, 選取後: sel });
     check('3b', '進入「整燈快接」後，房間外框不變', near(idle, quick), { 原本: idle, 快接: quick });
     check('3c', '打開「現場設定」後，房間外框不變', near(idle, conf), { 原本: idle, 設定打開: conf });

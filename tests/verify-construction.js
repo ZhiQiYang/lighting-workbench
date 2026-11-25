@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
+const {reportChecks} = require('./suite-result');
 
 async function fixture(page, initialProject) {
   return page.evaluate(initial=>{
@@ -143,9 +144,7 @@ async function run(filename) {
       assert.deepEqual(await room.locator('[data-wire-row]').evaluateAll(nodes=>nodes.map(n=>n.dataset.wireRow)),['w1','w2']);
     });
   } finally { await browser.close(); }
-  const good=runs.filter(Boolean).length;
-  console.log(good+' 項通過，'+(runs.length-good)+' 項未通過');
-  process.exitCode=good===runs.length?0:1;
+  process.exitCode = reportChecks(runs);
 }
 module.exports = {fixture};
 if (require.main === module) run(process.argv[2]).catch(e=>{console.error('FAIL RUN',e.message);process.exitCode=1;});

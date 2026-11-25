@@ -6,6 +6,7 @@
 const { spawnSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const { suiteFailure } = require('./suite-result');
 
 const root = path.resolve(__dirname, '..');
 function latestApp() {
@@ -18,6 +19,7 @@ function latestApp() {
 
 const html = path.resolve(process.argv[2] || latestApp());
 const scripts = fs.readdirSync(__dirname).filter(name => /^verify-.*\.js$/.test(name) && name !== 'verify-ui.js').sort();
+if (!scripts.length) throw new Error('找不到任何驗收腳本');
 console.log('測試對象：' + path.relative(root, html) + '\n');
 let failed = 0;
 for (const script of scripts) {
@@ -28,9 +30,14 @@ for (const script of scripts) {
   const result = spawnSync(process.execPath, [path.join(__dirname, script), ...args], { cwd: root, encoding: 'utf8' });
   const output = (result.stdout || '') + (result.stderr || '');
   const summary = output.split('\n').filter(line => /項通過|^FAIL/.test(line));
-  console.log('── ' + script + (result.status === 0 ? '：通過' : '：未通過'));
+  const failure = suiteFailure(result);
+  console.log('── ' + script + (failure ? '：未通過' : '：通過'));
   for (const line of summary) console.log('   ' + line.trim());
-  if (result.status !== 0) failed++;
+  if (failure) {
+    failed++;
+    console.error('   ' + failure);
+    if (result.stderr) console.error(result.stderr.trim().slice(-1600));
+  }
 }
 console.log('\n' + (failed ? failed + ' 支腳本未通過' : '全部通過'));
 process.exit(failed ? 1 : 0);

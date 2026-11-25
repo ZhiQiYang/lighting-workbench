@@ -4,6 +4,7 @@ const {readFile} = require('node:fs/promises');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
+const {reportChecks} = require('./suite-result');
 
 const names = ['客廳', '臥室', '書房'];
 const colors = ['blue', 'yellow', 'white'];
@@ -213,8 +214,6 @@ async function run(filename) {
       await replay(b,'redo',[['blue'],['yellow'],[]]);
     });
   } finally { await browser.close(); }
-  const good=results.filter(Boolean).length;
-  console.log(good+' 項通過，'+(results.length-good)+' 項未通過');
-  process.exitCode=good===results.length ? 0 : 1;
+  process.exitCode = reportChecks(results);
 }
 run(process.argv[2]).catch(e=>{ console.error('FAIL RUN',e.message); process.exitCode=1; });
