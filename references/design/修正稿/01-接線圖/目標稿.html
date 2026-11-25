@@ -429,7 +429,7 @@ const WIRE = {
 };
 const ORDER = ['white', 'blue', 'yellow'];
 const C = { l: '#F43F5E', danger: '#EF4444', dangerText: '#FCA5A5', ui: '#38BDF8', text: '#F8FAFC', text2: '#A8C0D8', surface: '#0F1D2E', elevated: '#182B42', border: '#2A4365', canvas: '#07111E', com: '#64748B', comEdge: '#94A3B8' };
-const CIRCUIT = id => id % 2 ? '客廳照明' : '房間照明';   // v4.29 預設專案：1/3/5 與 2/4/6 兩個分路
+const CIRCUIT = () => '客廳照明';   // D31：分路以 IC 為單位，同一顆 IC 的燈必然同一分路
 const DEFAULT_LAMPS = () => [1, 2, 3, 4, 5, 6].map(id => ({ id, name: '燈具 ' + id, a: ['white', 'blue', 'yellow'][(id - 1) % 3], b: 'N' }));
 
 const P = new URLSearchParams(location.search);
@@ -793,7 +793,7 @@ function renderDrawer() {
   if (!f) return;
   const s = nStyle(), draft = state.edit ? state.draft : f;
   document.getElementById('inspTitle').textContent = f.name;
-  document.getElementById('inspSub').textContent = '配電盤分路：' + CIRCUIT(f.id);
+  document.getElementById('inspSub').textContent = '配電盤分路：' + CIRCUIT() + `（這顆 IC 的 ${state.lamps.length} 盞燈）`;
   let status;
   if (f.b === 'L') {
     const mates = state.lamps.filter(x => x !== f && x.a === f.a && x.b === 'N');
