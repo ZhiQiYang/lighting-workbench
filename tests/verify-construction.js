@@ -20,8 +20,7 @@ async function fixture(page, initialProject) {
       return project;
     }
     p=seed(p,pairs,'玄關主燈');
-    p=P.assignRoomBranch(p,first,'d2');
-    p.panel.assignments.g2='d3';
+    p=P.assignRoomBranch(p,first,'d3');
     p=P.addRoom(p,'西側房');
     const second=p.activeRoomId;
     // All default lamps share local IDs with the first room, but use different wiring.
@@ -40,8 +39,8 @@ async function run(filename) {
     catch(e) { console.log('FAIL',id,name,'→',e.message.replace(/\s+/g,' ').slice(0,240)); runs.push(false); }
   }
   try {
-    const page=await browser.newPage({viewport:{width:390,height:844}});
-    page.setDefaultTimeout(3000);
+    const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    page.setDefaultTimeout(10000);
     await page.goto(pathToFileURL(resolve(filename)).href);
     const layout=page.frameLocator('#layout-frame');
     await layout.locator('.studio-nav').waitFor();
@@ -50,8 +49,8 @@ async function run(filename) {
       if (await layout.locator('#construction-sheet[open]').count()) await page.keyboard.press('Escape');
       const btn=layout.locator('#open-construction-sheet');
       assert.equal(await btn.count(),1,'缺少施工圖入口');
-      if (!await btn.isVisible()) await layout.locator('#file-menu > summary').click();
-      await btn.click();
+      if (!await btn.isVisible()) await layout.locator('#file-menu > summary').tap();
+      await btn.tap();
       await layout.locator('#construction-sheet[open]').waitFor();
     };
     await check('C1','房間圖按實際燈位和兩端顯示每條線，包含跨燈跳線與缺線提示',async()=>{
@@ -85,11 +84,15 @@ async function run(filename) {
       const rooms=layout.locator('[data-sheet-room]');
       assert.equal(await rooms.count(),2);
       const east=rooms.filter({hasText:'東側房'}),west=rooms.filter({hasText:'西側房'});
-      assert.equal(await east.locator('[data-load-row]').count(),1);
+      assert.equal(await east.locator('[data-load-row]').count(),6);
+      assert.equal(await west.locator('[data-load-row]').count(),6);
       assert.equal(await east.locator('[data-load-row=g2]').count(),1);
       assert.equal(await west.locator('[data-load-row=g1]').count(),1);
       assert.match(await east.locator('[data-wire-row="w4"]').innerText(),/藍線.*玄關主燈 A 端.*燈具 2 A 端/s);
       assert.match(await west.locator('[data-wire-row="w1"]').innerText(),/黃線.*黃線輸出.*玄關主燈 A 端/s);
+      assert.equal(await rooms.locator('[data-wire-row="w1"]').count(),2,'兩間房的 w1 必須分列');
+      await layout.locator('#sheet-choice').selectOption('branch:d2');
+      assert.equal(await layout.locator('[data-sheet-room], [data-wire-row]').count(),0,'空分路重複列出另一分路的房間或線材');
       assert.equal(await page.evaluate(()=>window.LightingProjectHost.get().activeRoomId),p.activeRoomId,'預覽不應更動目前工作房間');
       await page.keyboard.press('Escape');
     });
@@ -112,7 +115,7 @@ async function run(filename) {
       assert.equal(await dialog.locator('[data-wire-row]').count(),42);
       for (const control of [dialog.locator('.sheet-head button'),dialog.locator('select'),dialog.locator('.sheet-zoom')])
         assert.ok((await control.boundingBox()).height >= 44,'手機控制項觸控高度不足');
-      await dialog.locator('.sheet-zoom').click();
+      await dialog.locator('.sheet-zoom').tap();
       assert.equal(await dialog.locator('.sheet-zoom').getAttribute('aria-pressed'),'true');
       await dialog.locator('[data-wire-row]').last().scrollIntoViewIfNeeded();
       assert.ok(await dialog.locator('[data-wire-row]').last().isVisible());
@@ -122,11 +125,12 @@ async function run(filename) {
       await page.keyboard.press('Escape');
       assert.ok(dimensions.scroll<=dimensions.width+1 && dimensions.width<=dimensions.window && dimensions.font>=14 && dimensions.input>=100,JSON.stringify(dimensions));
     });
-    await check('C4','跨接點的其他分路支線排除，浮接線色待查，故障保留模型判定',async()=>{
+    await check('C4','同 IC 的分岔和跨燈接線完整，同名線號按分路區隔，浮接與短路診斷保留',async()=>{
       await fixture(page,initialProject);
       const roomId=await page.evaluate(()=>{
         const P=window.LightingProject,M=window.LayoutModel;
         let p=window.LightingProjectHost.get();
+        p=P.assignRoomBranch(p,p.activeRoomId,'d2');
         p=P.switchRoom(p,p.rooms[0].id);
         for (let i=0;i<2;i++) p.layout=M.addJunction(p.layout,{x:1+i,y:2},'接點 '+(i+1));
         const pairs=[['ic:blue','junction:j1'],['junction:j1','lamp:g2:a'],['junction:j1','junction:j2'],['junction:j2','lamp:g1:a'],
@@ -141,7 +145,41 @@ async function run(filename) {
       assert.match(await room.locator('[data-wire-row=w5]').innerText(),/線色待查/);
       assert.match(await room.innerText(),/短路/);
       await layout.locator('#sheet-choice').selectOption('branch:d3');
-      assert.deepEqual(await room.locator('[data-wire-row]').evaluateAll(nodes=>nodes.map(n=>n.dataset.wireRow)),['w1','w2']);
+      assert.deepEqual(await room.locator('[data-wire-row]').evaluateAll(nodes=>nodes.map(n=>n.dataset.wireRow)),['w1','w2','w3','w4','w5']);
+      await layout.locator('#sheet-choice').selectOption('branch:d2');
+      assert.equal(await room.count(),0,'東側 IC 的接線不屬於西側分路');
+      const west=layout.locator('[data-sheet-room]').filter({hasText:'西側房'});
+      assert.deepEqual(await west.locator('[data-wire-row]').evaluateAll(nodes=>nodes.map(n=>n.dataset.wireRow)),['w1','w2']);
+      await page.keyboard.press('Escape');
+    });
+    await check('C5','舊檔同房 IC 有兩個舊分路時，保留房間圖，待選定才把全部接線列入一份分路圖',async()=>{
+      const {first,second}=await fixture(page,initialProject);
+      const outcomes=await layout.locator('body').evaluate((_,first)=>{
+        const P=LightingProject, S=LightingConstructionSheets;
+        const legacy=parent.LightingProjectHost.get();
+        legacy.schemaVersion=6; // v4.29 multi-room save, with per-lamp assignments.
+        const east=legacy.rooms.find(r=>r.id===first);
+        delete east.branchId;
+        east.saved.assignments=Object.fromEntries(east.saved.layout.lamps.map(l=>[l.id,l.id==='g2'?'d3':'d2']));
+        const pending=P.sanitize(legacy);
+        function from(project,choice) {
+          return S.build(project,choice).rooms.map(r=>({
+            id:r.id,loads:r.loads.map(l=>l.id),wires:r.routes.map(w=>w.id)
+          }));
+        }
+        const assigned=P.assignRoomBranch(pending,first,'d2');
+        return {
+          room:from(pending,'room:'+first),
+          before:[from(pending,'branch:d2'),from(pending,'branch:d3')],
+          after:[from(assigned,'branch:d2'),from(assigned,'branch:d3')]
+        };
+      },first);
+      const ids=['g1','g2','g3','g4','g5','g6'];
+      const east={id:first,loads:ids,wires:['w1','w2','w3','w4','w5']};
+      const west={id:second,loads:ids,wires:['w1','w2']};
+      assert.deepEqual(outcomes.room,[east],'舊接線始終存在於房間圖');
+      assert.deepEqual(outcomes.before,[[],[west]],'待確認 IC 不得同時列入兩份施工圖');
+      assert.deepEqual(outcomes.after,[[east],[west]],'使用者選定後所有燈與線只列入選定分路');
     });
   } finally { await browser.close(); }
   process.exitCode = reportChecks(runs);

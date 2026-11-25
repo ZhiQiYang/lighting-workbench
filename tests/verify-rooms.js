@@ -163,7 +163,13 @@ async function run(filename) {
       await f.locator('#export-json').click();
       const download=await downloadPromise;
       const exported=JSON.parse(await readFile(await download.path(),'utf8'));
-      verify(exported);
+      for (const [i, id] of ids.entries()) {
+        const room=exported.rooms.find(r=>r.id===id);
+        assert.equal(room.branchId,branches[i]);
+        if (room.saved) assert.ok(!Object.hasOwn(room.saved,'assignments'));
+      }
+      assert.ok(!Object.hasOwn(exported.panel,'assignments'));
+      verify(await page.evaluate(raw=>LightingProject.sanitize(raw),exported));
     });
 
     await scenario('R3','房間改名及新增能復原與重做，保留同一房間識別與接線', async ({state,manager,create,rename,paint}) => {

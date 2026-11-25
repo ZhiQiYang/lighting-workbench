@@ -71,7 +71,7 @@ function oneLamp(watts, quantity) {
   Object.assign(layout.lamps[0], {watts, quantity});
   return layout;
 }
-check('8.2f', '舊逐燈指派專案新增接好線的燈，不會借用另一盞的分路', () => {
+check('8.2f', '新增燈接上房間的同一顆 IC 後，兩組實際盞數與耗電都隨該 IC 的分路', () => {
   const first = P.fromLayout(oneLamp(12, 3));
   const p = P.assignRoomBranch(first, first.activeRoomId, 'd2');
   let layout = L.setLampCount(p.layout, 2);
@@ -80,16 +80,43 @@ check('8.2f', '舊逐燈指派專案新增接好線的燈，不會借用另一�
   layout = L.connect(layout, 'ic:blue', 'lamp:' + id + ':a');
   layout = L.connect(layout, 'box:neutral', 'lamp:' + id + ':b');
   const expanded = P.replaceLayout(p, layout);
-  assert.equal(Object.hasOwn(expanded.panel.assignments, id), false);
+  assert.equal(P.panelRoomLoads(expanded,'d2')[0].quantity, 7);
   const physical = P.evaluateLayout(expanded), graph = P.graphResults(expanded).current;
   for (const lamps of [physical.lamps, graph.groups]) {
     assert.equal(lamps.find(lamp => lamp.id === 'g1').isOn, true);
-    assert.equal(lamps.find(lamp => lamp.id === id).isOn, false);
-    assert.match(lamps.find(lamp => lamp.id === id).reason, /未指派・不亮/);
+    assert.equal(lamps.find(lamp => lamp.id === id).isOn, true);
   }
-  assert.equal(graph.litLampCount, 3);
-  assert.equal(graph.liveWatts, 36);
-  assert.equal(P.panelLampDemand(expanded).d2.knownWatts, 36);
+  assert.equal(graph.litLampCount, 7);
+  assert.equal(graph.liveWatts, 116);
+  assert.equal(P.panelLampDemand(expanded).d2.knownWatts, 116);
+  const off = {...expanded, panel:Panel.toggle(expanded.panel,'d2')};
+  assert.deepEqual(Array.from(P.evaluateLayout(off).lamps, lamp => lamp.isOn), [false,false]);
+  assert.equal(P.panelLampDemand(off).d2.knownWatts, 0);
+});
+check('8.4p1', '低階盤面不能把同一顆 IC 的一盞燈拆到另一分路', () => {
+  const panel = Panel.createDefault(['g1','g2','g3']);
+  const original = JSON.stringify(panel);
+  assert.throws(() => Panel.assign(panel,'g2','d3'), /IC|控制器/);
+  assert.throws(() => Panel.assign(panel,'g2',null), /IC|控制器/);
+  assert.equal(JSON.stringify(panel), original);
+});
+check('8.4p2', '住宅範例內同房的燈跟著同一條分路開關', () => {
+  const ids = ['g1','g2','g3','g4','g5','g6'];
+  const panel = Panel.createDefault(ids);
+  const expected = lit => ids.map(() => lit);
+  const power = p => ids.map(id => Panel.lampPowered(p,id));
+  assert.deepEqual(power(panel), expected(true));
+  assert.deepEqual(power(Panel.toggle(panel,'d3')), expected(true));
+  assert.deepEqual(power(Panel.toggle(panel,'d2')), expected(false));
+  assert.equal(Panel.lampPowered(panel,'missing'),false);
+});
+check('8.4p3', '舊指派衝突未解決前，單獨查詢面盤也不能讓同房部分燈具通電', () => {
+  const panel = Panel.createDefault(['g1','g2']);
+  for (const assignments of [{g1:'d2',g2:'d3'}, {g1:'d2',g2:null}, undefined]) {
+    const pending = {...panel, assignments};
+    assert.equal(Panel.lampPowered(pending,'g1'),false);
+    assert.equal(Panel.lampPowered(pending,'g2'),false);
+  }
 });
 check('8.2g', '配電盤建立前新增房間，來回切換或重新載入仍未指派', () => {
   const first = P.fromLayout(oneLamp(12, 2));

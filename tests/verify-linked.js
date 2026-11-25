@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
+const {manager} = require('./verify-review-unassigned');
 
 (async () => {
   const file = resolve(process.argv[2]);
@@ -16,17 +17,31 @@ const {chromium} = require('playwright');
     try {
       await page.goto(pathToFileURL(file).href);
       await page.locator('#layout-frame').contentFrame().locator('#plan [data-item="lamp:g1"]').waitFor();
-      await page.evaluate(() => LightingProjectHost.update(p => {
-        p.layout = LayoutModel.defaultState();
-        for (const [from,to] of [['box:neutral','ic:neutral'],['box:control','ic:red'],['ic:blue','lamp:g1:a'],['box:neutral','lamp:g1:b']]) p.layout=LayoutModel.connect(p.layout,from,to);
-        p.panel = PanelModel.createDefault(p.layout.lamps);
-      }));
+      const rooms = await page.evaluate(() => {
+        let layout = LayoutModel.defaultState();
+        for (const [from,to] of [['box:neutral','ic:neutral'],['box:control','ic:red'],['ic:blue','lamp:g1:a'],['box:neutral','lamp:g1:b']]) {
+          layout = LayoutModel.connect(layout,from,to);
+        }
+        const P = LightingProject;
+        let p = P.fromLayout(layout);
+        const first = p.activeRoomId;
+        p = P.assignRoomBranch(p, first, 'd2');
+        p = P.addRoom(p, '次臥');
+        const second = p.activeRoomId;
+        p = P.replaceLayout(p, layout);
+        p = P.assignRoomBranch(p, second, 'd3');
+        LightingProjectHost.replace(P.switchRoom(p, first));
+        return {first, second};
+      });
       let view='layout';
       const frame = () => page.frame({name:view+'-frame'});
       async function go(target) {
-        const link = frame().locator('.studio-nav a:visible').filter({hasText:titles[target]}).first();
-        if (touch) await link.tap();
-        else await link.click();
+        const active = page.locator('iframe:visible').first();
+        if (await active.getAttribute('id') !== target+'-frame') {
+          const link = active.contentFrame().locator('.studio-nav a:visible').filter({hasText:titles[target]}).first();
+          if (touch) await link.tap();
+          else await link.click();
+        }
         view=target;
         await page.locator('#'+view+'-frame').waitFor({state:'visible'});
         await frame().locator('.studio-nav a:visible').first().waitFor();
@@ -56,7 +71,32 @@ const {chromium} = require('playwright');
           return s.filter!=='none' || s.outlineStyle!=='none' || (s.stroke==='rgb(56, 189, 248)' && +s.strokeOpacity>0);
         }),'缺少畫面上的選取樣式');
       }
-      await run({page,frame,go,highlighted});
+      async function excludeOtherRoom(kind, id) {
+        const dialog = await manager(page, loc => loc.click());
+        await dialog.locator('#room-choice').selectOption(rooms.second);
+        await dialog.getByRole('button',{name:'關閉',exact:true}).click();
+        await go('panel');
+        const part = kind === 'branch' ? 'data-part' : 'data-wire';
+        const selected = frame().locator('#panel-board [' + part + '="' + id + '"]');
+        await selected.focus();
+        await selected.press('Enter');
+        await page.waitForFunction(({kind,id}) => {
+          const selection = LightingSelection.snapshot().selection;
+          return selection?.kind === kind && selection.id === id;
+        }, {kind,id});
+        const result = await page.evaluate(() => ({room:LightingProjectHost.get().activeRoomId, selected:LightingSelection.snapshot().selection}));
+        assert.equal(result.room, rooms.second);
+        assert.deepEqual(result.selected.branchIds, ['d2']);
+        assert.deepEqual(result.selected.lampIds, [], '其他房間同一燈號的燈也被選取');
+        for (const target of ['layout','simulator','space']) {
+          await go(target);
+          await frame().locator(icon[target]).first().waitFor({state:'visible'});
+          const lamps = {layout:'#plan [data-item^="lamp:"]', simulator:'#board [data-edit-lamp]', space:'#space-scene [data-space-lamp]'};
+          await frame().locator(lamps[target]+'[data-linked-highlight]').first().waitFor({state:'hidden'});
+          assert.equal(await frame().locator(lamps[target]+'[data-linked-highlight]').count(),0);
+        }
+      }
+      await run({page,frame,go,highlighted,rooms,excludeOtherRoom});
       results.push([id,title,true]);
     } catch(e) {results.push([id,title,false,e.message.replace(/\s+/g,' ').slice(0,450)]);}
     finally {await page.close();}
@@ -74,13 +114,14 @@ const {chromium} = require('playwright');
       await go('space');await highlighted(icon.space);
       await go('panel');await highlighted(icon.panel);
     });
-    await check('P4.3','從配電盤選分路，另外三頁只標出所屬燈',async ({frame,go,highlighted,page})=>{
+    await check('P4.3','從配電盤選分路，另外三頁只標出所屬房間 IC 的燈',async ({frame,go,highlighted,page,excludeOtherRoom})=>{
       await go('panel');
       await frame().locator(icon.panel).first().focus(); await page.keyboard.press('Enter');
       for(const view of ['space','simulator','layout']) {
         await go(view); await highlighted(icon[view]);
-        assert.equal(await frame().locator(icon[view].replace('g1','g2')+'[data-linked-highlight]').count(),0,'其他分路也被選取');
+        await highlighted(icon[view].replace('g1','g2'));
       }
+      await excludeOtherRoom('branch','d2');
     });
     await check('P4.4','在接線圖改名，其餘頁更新同一盞燈與來源提示',async ({frame,go,highlighted,page})=>{
       await go('simulator');
