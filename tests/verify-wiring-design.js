@@ -2,6 +2,7 @@
 // 用法：node tests/verify-wiring-design.js app/lighting-layout-vX.XX.html
 const { chromium } = require('playwright');
 const path = require('path');
+const {checkMobileWiring, importWiringFixture} = require('./mobile-wiring-labels');
 
 const PALETTE = new Set([
   '#07111e', '#0f1d2e', '#182b42', '#2a4365', '#f8fafc', '#a8c0d8',
@@ -74,16 +75,13 @@ const PALETTE = new Set([
     }));
     check('1.4a', '缺 B 端燈具的 A 端線沒有流動光點', wire.missingBFlows === 0, wire);
     check('1.4b', '電線有 current／voltage／idle 三態，idle 透明度為 0.28', wire.stateKinds === 3 && wire.idleOpacity, wire);
-    // 建立一個客觀的缺 B 端案例，避免驗收依賴預設專案剛好已有故障。
-    const returnTerminal = frame.locator('#board [data-group="g3"][data-terminal="b"]').first();
-    if (await returnTerminal.count()) {
-      await returnTerminal.click({ button: 'right', force: true });
-      const remove = frame.getByRole('button', { name: /拔除.*B 端|拔除此支線/ }).first();
-      if (await remove.count()) { await remove.click(); await frame.waitForTimeout(300); }
-    }
+    await importWiringFixture(page, frame, [['ic:white', 'lamp:g3:a']]);
     const issue = frame.locator('[data-issue-list-button]');
-    if (await issue.count() && await issue.isVisible()) { await issue.click(); const locate=frame.locator('[data-issue-locate]').first(); await locate.click(); await frame.waitForTimeout(250); check('1.5c','問題清單的定位會選取對應燈具', await frame.locator('#board [data-edit-lamp].is-selected, [data-wiring-fixture][aria-selected=true]').count() === 1); }
-    else check('1.5c', '問題清單的定位會選取對應燈具', false, '測試資料沒有可操作的問題入口');
+    await issue.click();
+    await frame.locator('[data-issue-locate="g3"]').click();
+    const located = frame.locator('#board [data-edit-lamp="g3"]');
+    check('1.5c', '問題清單的定位會選取對應燈具',
+      await located.evaluate(el => el.getAttribute('aria-pressed') === 'true' && el === document.activeElement));
     await page.keyboard.press('Escape');
     await frame.locator('#tidy-circuit').click(); await frame.waitForTimeout(400);
     const tidy = await frame.evaluate(() => ({ bridges:document.querySelectorAll('#board [data-wire-bridge]').length, taps:document.querySelectorAll('#board [data-net-tap]').length, trunks:document.querySelectorAll('#board [data-net-trunk]').length, order:document.querySelector('[data-trunk-order]')?.getAttribute('data-trunk-order') }));
@@ -104,9 +102,16 @@ const PALETTE = new Set([
     await context.close();
   });
 
+  for (const width of [320, 390, 430]) {
+    await safe('1.5m' + width, '手機端子與診斷檢視', async () => {
+      const {page, frame, context} = await open({width, height:844});
+      try { await checkMobileWiring({page, frame, check, width}); }
+      finally { await context.close(); }
+    });
+  }
   await browser.close();
   check('E', '沒有 JavaScript 錯誤', errors.length === 0, errors.slice(0, 3));
-  for (const r of results) console.log((r.pass ? 'PASS ' : 'FAIL ') + r.id.padEnd(5) + r.name + (!r.pass && r.detail ? '  →  ' + r.detail : ''));
+  for (const r of results) console.log((r.pass ? 'PASS ' : 'FAIL ') + r.id.padEnd(5) + ' ' + r.name + (!r.pass && r.detail ? '  →  ' + r.detail : ''));
   const failed = results.filter(r => !r.pass).length;
   console.log('\n' + (results.length - failed) + ' 項通過，' + failed + ' 項未通過');
   process.exit(failed ? 1 : 0);
