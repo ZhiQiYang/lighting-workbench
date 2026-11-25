@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>頁首與房間目標稿</title>
+<style>
+:root{
+  --bg-page:#030810;
+  --bg-canvas:#07111E;
+  --bg-surface:#0F1D2E;
+  --bg-elevated:#182B42;
+  --border-subtle:#2A4365;
+  --text-primary:#F8FAFC;
+  --text-secondary:#A8C0D8;
+  --accent-ui:#38BDF8;
+  --accent-ui-ink:#041E2E;
+  --accent-ui-soft:#0E314B;
+  --danger:#EF4444;
+  --danger-text:#FCA5A5;
+  --danger-bg:#3F1419;
+  --wire-l:#F43F5E;
+  --wire-w:#F8FAFC;
+  --wire-b:#3B82F6;
+  --wire-y:#FACC15;
+  --wire-com:#64748B;
+  --bulb-lit:#FDE047;
+  --fs-12:12px;--fs-14:14px;--fs-16:16px;--fs-18:18px;--fs-22:22px;
+  --fw-n:400;--fw-b:700;
+  --r-sm:6px;--r-md:12px;--r-lg:16px;--r-pill:999px;
+  --proto-h:0px;
+  --hdr-h:56px;
+  --dock-h:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg-page);color:var(--text-primary);font-size:var(--fs-14);font-weight:var(--fw-n);line-height:1.45;overflow:hidden}
+button,select,input{font-family:inherit;color:inherit;font-size:inherit}
+button{background:none;border:none;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent-ui);outline-offset:2px}
+svg{display:block}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* ── 設計稿用狀態列（不需實作） ── */
+.proto{position:relative;z-index:200;background:#0A1525;border-bottom:1px solid #1E3A5F;padding:8px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.proto b{font-size:var(--fs-12);color:var(--accent-ui);margin-right:4px}
+.proto button{font-size:var(--fs-12);font-weight:var(--fw-b);padding:4px 10px;border-radius:var(--r-pill);background:#13253B;border:1px solid var(--border-subtle);color:var(--text-secondary)}
+.proto button.on{background:var(--accent-ui);color:var(--accent-ui-ink);border-color:var(--accent-ui)}
+body.bare .proto{display:none}
+
+/* ── App 外框 ── */
+.app{position:relative;height:calc(100vh - var(--proto-h));display:flex;flex-direction:column;background:var(--bg-canvas);overflow:hidden}
+
+/* ── 1. 統一頁首 ── */
+.hdr{flex-shrink:0;display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"brand room tabs act";align-items:center;gap:12px;height:var(--hdr-h);padding:0 16px;background:var(--bg-surface);border-bottom:1px solid var(--border-subtle);position:relative;z-index:40}
+.brand{grid-area:brand;display:flex;align-items:center;gap:10px;font-size:var(--fs-18);font-weight:var(--fw-b);white-space:nowrap}
+.logo{width:32px;height:32px;border-radius:var(--r-sm);background:var(--accent-ui-soft);border:1px solid var(--accent-ui);display:grid;place-items:center;color:var(--accent-ui)}
+.room-btn{grid-area:room;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px 0 10px;border-radius:var(--r-md);background:var(--bg-elevated);border:1px solid var(--border-subtle);min-width:0;max-width:260px;text-align:left}
+.room-btn:hover,.room-btn[aria-expanded=true]{border-color:var(--accent-ui)}
+.room-btn .rb-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.room-btn .rb-cap{font-size:var(--fs-12);color:var(--text-secondary);white-space:nowrap}
+.room-btn .rb-name{font-size:var(--fs-14);font-weight:var(--fw-b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-btn .caret{margin-left:auto;color:var(--text-secondary)}
+.tabs{grid-area:tabs;justify-self:center;display:flex;gap:4px;padding:4px;background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:var(--r-md)}
+.tab{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r-sm);color:var(--text-secondary);white-space:nowrap}
+.tab:hover{color:var(--text-primary)}
+.tab.on{background:var(--accent-ui);color:var(--accent-ui-ink);font-weight:var(--fw-b)}
+.act{grid-area:act;display:flex;align-items:center;gap:8px}
+.hbtn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:var(--r-sm);background:var(--bg-elevated);border:1px solid var(--border-subtle);white-space:nowrap}
+.hbtn:hover:not(:disabled){border-color:var(--accent-ui)}
+.hbtn:disabled{opacity:.4;cursor:default}
+.hbtn.icon-only{width:40px;padding:0;justify-content:center}
+.act .sep{width:1px;height:24px;background:var(--border-subtle);margin:0 2px}
+.hbtn .lbl-s{display:none}
+.hbtn.sheet-btn{background:var(--accent-ui);border-color:var(--accent-ui);color:var(--accent-ui-ink);font-weight:var(--fw-b)}
+.hbtn.sheet-btn:hover{border-color:var(--text-primary)}
+
+/* ── 頁面主體 ── */
+.page{flex:1;min-height:0;display:none;flex-direction:column;position:relative}
+.page.on{display:flex}
+.stage{flex:1;min-height:0;position:relative;background-color:var(--bg-canvas);background-image:linear-gradient(to right,rgba(42,67,101,.16) 1px,transparent 1px),linear-gradient(to bottom,rgba(42,67,101,.16) 1px,transparent 1px);background-size:28px 28px;overflow:hidden}
+.float{position:absolute;z-index:15}
+.panel{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--r-lg);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+
+/* 燈具布局：桌面左側工具列 */
+.rail{position:absolute;left:16px;top:50%;transform:translateY(-50%);padding:8px 6px;display:flex;flex-direction:column;gap:4px;z-index:15}
+.tool{width:76px;min-height:52px;padding:6px 4px;border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text-secondary);font-size:var(--fs-12);border:1px solid transparent;text-align:center}
+.tool:hover{background:var(--bg-elevated);color:var(--text-primary)}
+.tool.on{background:var(--accent-ui);color:var(--accent-ui-ink);font-weight:var(--fw-b)}
+.rail .dsep{height:1px;background:var(--border-subtle);margin:2px 6px}
+.plan-card{left:116px;top:16px;padding:10px 14px;display:flex;align-items:center;gap:14px}
+.plan-card h2{font-size:var(--fs-16);font-weight:var(--fw-b)}
+.plan-card .meta{font-size:var(--fs-12);color:var(--text-secondary)}
+.chip-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:var(--r-sm);background:var(--bg-elevated);border:1px solid var(--border-subtle);font-size:var(--fs-14);white-space:nowrap}
+.chip-btn:hover{border-color:var(--accent-ui)}
+.plan-wrap{position:absolute;inset:80px 40px 76px 116px;display:flex;align-items:center;justify-content:center}
+.plan-wrap svg{width:100%;height:100%}
+.legend-btn{left:116px;bottom:16px}
+.zoom{right:16px;bottom:16px;display:flex;align-items:center;padding:4px;gap:2px}
+.zoom button{height:36px;min-width:36px;padding:0 10px;border-radius:var(--r-sm);display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.zoom button:hover{background:var(--bg-elevated)}
+.zoom .zv{min-width:52px;text-align:center;font-size:var(--fs-14)}
+.zoom button.fit-on{background:var(--accent-ui-soft);color:var(--accent-ui);font-weight:var(--fw-b)}
+
+/* 底部段位列（燈具布局、房間建模共用） */
+.dock{flex-shrink:0;height:var(--dock-h);display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--bg-surface);border-top:1px solid var(--border-subtle);position:relative;z-index:20}
+.sw{width:44px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:var(--fs-12)}
+.sw i{width:20px;height:30px;border-radius:4px;background:linear-gradient(#e8edf2,#b9c3cf);border:1px solid #8a97a6;display:block}
+.segs{display:flex;gap:6px}
+.seg{width:150px;height:44px;border-radius:var(--r-sm);border:1px solid var(--border-subtle);background:var(--bg-canvas);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;font-size:var(--fs-12);color:var(--text-secondary)}
+.seg b{font-size:var(--fs-14);color:var(--text-primary)}
+.seg.on{border-color:var(--accent-ui);background:var(--accent-ui-soft);color:var(--accent-ui)}
+.seg.on b{color:var(--accent-ui)}
+.dock .sum{display:flex;flex-direction:column;line-height:1.3}
+.dock .sum b{font-size:var(--fs-16)}
+.dock .sum span{font-size:var(--fs-12);color:var(--text-secondary)}
+
+/* 燈具布局：手機專用元件（桌面隱藏） */
+.m-only{display:none!important}
+.subbar,.mtools{display:none}
+
+/* 平面圖 SVG 文字 */
+.pl-room{fill:#0B1828;stroke:#C8D6E5;stroke-width:3}
+.pl-grid{stroke:rgba(168,192,216,.12);stroke-width:1}
+.pl-dim{fill:var(--accent-ui-soft);stroke:var(--accent-ui);stroke-width:1.5}
+.pl-dimt{fill:var(--accent-ui);font-size:24px;font-weight:700}
+.pl-box{fill:#1B2E45;stroke:#A8C0D8;stroke-width:2}
+.pl-t{fill:#F8FAFC;font-size:24px;font-weight:700}
+.pl-ts{fill:#A8C0D8;font-size:14px}
+.lampname{fill:#F8FAFC;font-size:26px;font-weight:700}
+.lamp-hl{fill:none;stroke:var(--accent-ui);stroke-width:4}
+@keyframes pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+.lamp-hl{animation:pulse 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.lamp-hl{animation:none}}
+
+/* 跨頁提示、一般提示（統一放在圖面上緣） */
+.toast-zone{position:absolute;left:50%;transform:translateX(-50%);top:88px;z-index:30;display:flex;flex-direction:column;gap:8px;width:min(560px,calc(100% - 32px));pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;background:var(--bg-surface);border:1px solid var(--accent-ui);border-radius:var(--r-md);box-shadow:0 14px 36px rgba(0,0,0,.6)}
+.toast .tx{flex:1;min-width:0;line-height:1.35}
+.toast .tacts{display:flex;gap:6px;align-items:center}
+.toast .src{display:inline-block;font-size:var(--fs-12);font-weight:var(--fw-b);color:var(--accent-ui-ink);background:var(--accent-ui);border-radius:var(--r-pill);padding:0 8px;margin-right:6px;line-height:20px}
+.toast .t1{font-size:var(--fs-14);font-weight:var(--fw-b)}
+.toast .t2{font-size:var(--fs-12);color:var(--text-secondary);margin-top:2px}
+.tbtn{height:40px;min-width:44px;padding:0 12px;border-radius:var(--r-sm);background:var(--bg-elevated);border:1px solid var(--border-subtle);font-weight:var(--fw-b);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.tbtn.pri{background:var(--accent-ui);border-color:var(--accent-ui);color:var(--accent-ui-ink)}
+.tbtn.x{min-width:40px;padding:0;width:40px;background:none;border-color:transparent;color:var(--text-secondary)}
+
+/* ── 浮層：房間選單（桌面＝下拉面板；手機＝底部抽屜） ── */
+.scrim{position:absolute;inset:0;background:rgba(2,6,12,.6);z-index:60;display:none}
+.scrim.on{display:block}
+.pop{position:absolute;z-index:70;display:none;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--r-lg);box-shadow:0 24px 56px rgba(0,0,0,.7)}
+.pop.on{display:flex;flex-direction:column}
+.pop-h{display:flex;align-items:center;gap:8px;padding:14px 12px 10px 16px;border-bottom:1px solid var(--border-subtle)}
+.pop-h h3{font-size:var(--fs-16);font-weight:var(--fw-b);flex:1}
+.pop-h .cnt{font-size:var(--fs-12);color:var(--text-secondary);font-weight:var(--fw-n);margin-left:6px}
+.close{width:44px;height:44px;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--text-secondary)}
+.close:hover{background:var(--bg-elevated);color:var(--text-primary)}
+#roomPop{left:200px;top:52px;width:420px;max-height:calc(100% - 64px)}
+.rooms{list-style:none;padding:8px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.rrow{display:flex;align-items:center;gap:4px;border-radius:var(--r-md);border:1px solid var(--border-subtle);background:var(--bg-canvas);padding:4px 4px 4px 0;position:relative}
+.rrow.cur{border-color:var(--accent-ui);background:var(--accent-ui-soft)}
+.rrow .pick{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 8px 4px 12px;text-align:left;border-radius:var(--r-sm)}
+.rrow .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--border-subtle);flex-shrink:0;display:grid;place-items:center}
+.rrow.cur .dot{border-color:var(--accent-ui)}
+.rrow.cur .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent-ui)}
+.rrow .nm{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.rrow .nm b{font-size:var(--fs-16);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow .nm span{font-size:var(--fs-12);color:var(--text-secondary)}
+.rrow .nm b .curtag{font-size:var(--fs-12);font-weight:var(--fw-b);color:var(--accent-ui-ink);background:var(--accent-ui);border-radius:var(--r-pill);padding:0 8px;line-height:20px;margin-left:6px;vertical-align:1px}
+.ibtn{width:44px;height:44px;border-radius:var(--r-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--text-secondary);font-size:var(--fs-12);flex-shrink:0}
+.ibtn .ico{width:16px;height:16px}
+.ibtn:hover{background:var(--bg-elevated);color:var(--text-primary)}
+.ibtn.del:hover{color:var(--danger-text)}
+.ibtn:disabled{opacity:.35;cursor:default}
+.rrow.editing{border-color:var(--accent-ui);padding:8px;flex-wrap:wrap;gap:8px}
+.edit-in{flex:1;min-width:0;height:44px;border-radius:var(--r-sm);border:2px solid var(--accent-ui);background:#060E19;padding:0 12px;font-size:var(--fs-16);font-weight:var(--fw-b)}
+.edit-note{flex-basis:100%;font-size:var(--fs-12);color:var(--text-secondary)}
+.edit-note.err{color:var(--danger-text)}
+.pop-sec{padding:12px 16px;border-top:1px solid var(--border-subtle)}
+.pop-sec label{display:block;font-size:var(--fs-12);color:var(--text-secondary);margin-bottom:6px}
+.sel{width:100%;height:44px;border-radius:var(--r-sm);border:1px solid var(--border-subtle);background:#060E19;padding:0 12px;font-size:var(--fs-14)}
+.pop-sec .hint{font-size:var(--fs-12);color:var(--text-secondary);margin-top:6px}
+.pop-f{padding:12px 16px 16px;border-top:1px solid var(--border-subtle)}
+.big-btn{width:100%;height:48px;border-radius:var(--r-md);border:1px dashed var(--accent-ui);color:var(--accent-ui);font-weight:var(--fw-b);font-size:var(--fs-16);display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent-ui-soft)}
+
+/* 操作紀錄（跨頁共用、會存檔） */
+#histPop{right:96px;top:52px;width:400px}
+.hlist{list-style:none;padding:8px;display:flex;flex-direction:column;gap:2px;max-height:420px;overflow:auto}
+.hitem{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:var(--r-sm)}
+.hitem .pg{justify-self:start;font-size:var(--fs-12);font-weight:var(--fw-b);color:var(--text-secondary);border:1px solid var(--border-subtle);border-radius:var(--r-pill);padding:0 8px;line-height:20px;white-space:nowrap}
+.hitem .ht{font-size:var(--fs-14);line-height:1.3}
+.hitem .ht small{display:block;font-size:var(--fs-12);color:var(--text-secondary)}
+.hitem .tm{font-size:var(--fs-12);color:var(--text-secondary);white-space:nowrap}
+.hitem.next{background:var(--accent-ui-soft);border:1px solid var(--accent-ui)}
+.hitem.next .pg{color:var(--accent-ui);border-color:var(--accent-ui)}
+.hitem.undone{opacity:.5}
+.hitem.undone .ht{text-decoration:line-through}
+.hnote{padding:10px 16px 14px;font-size:var(--fs-12);color:var(--text-secondary);border-top:1px solid var(--border-subtle)}
+
+/* 檔案選單 */
+#filePop{right:16px;top:52px;width:300px;padding:8px}
+.fitem{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 12px;border-radius:var(--r-sm);text-align:left;width:100%}
+.fitem:hover{background:var(--bg-elevated)}
+.fitem small{font-size:var(--fs-12);color:var(--text-secondary)}
+.fsep{height:1px;background:var(--border-subtle);margin:6px 4px}
+
+/* 置中對話框（刪除確認、第一次打開） */
+.modal{left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));z-index:80}
+#delDlg{box-shadow:0 0 0 100vmax rgba(2,6,12,.55),0 24px 56px rgba(0,0,0,.7)}
+.modal .mb{padding:16px}
+.modal .mb p{font-size:var(--fs-14);color:var(--text-secondary);margin-top:6px}
+.modal .mb ul{margin:10px 0 0 18px;font-size:var(--fs-14);color:var(--text-primary)}
+.modal .mf{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}
+.btn{height:44px;padding:0 16px;border-radius:var(--r-sm);background:var(--bg-elevated);border:1px solid var(--border-subtle);font-weight:var(--fw-b);white-space:nowrap}
+.btn:hover{border-color:var(--accent-ui)}
+.btn.pri{background:var(--accent-ui);color:var(--accent-ui-ink);border-color:var(--accent-ui)}
+.btn.dng{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn:disabled{opacity:.4;cursor:default}
+#welcome{width:min(640px,calc(100% - 32px))}
+.wl-h{padding:24px 24px 4px;text-align:center}
+.wl-h .logo{margin:0 auto 10px;width:44px;height:44px}
+.wl-h h3{font-size:var(--fs-22);font-weight:var(--fw-b)}
+.wl-h p{font-size:var(--fs-14);color:var(--text-secondary);margin-top:4px}
+.wl-c{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 24px}
+.choice{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:var(--r-lg);border:1px solid var(--border-subtle);background:var(--bg-canvas);min-height:180px}
+.choice:hover{border-color:var(--accent-ui)}
+.choice.rec{border-color:var(--accent-ui)}
+.choice .ct{font-size:var(--fs-18);font-weight:var(--fw-b);display:flex;align-items:center;gap:8px}
+.choice .cd{font-size:var(--fs-14);color:var(--text-secondary)}
+.choice ul{list-style:none;margin-top:4px;display:flex;flex-direction:column;gap:4px}
+.choice li{font-size:var(--fs-12);color:var(--text-primary);display:flex;gap:6px;align-items:center}
+.choice li i{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.choice .go{margin-top:auto;font-size:var(--fs-14);font-weight:var(--fw-b);color:var(--accent-ui)}
+.wl-f{padding:0 24px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:var(--fs-12);color:var(--text-secondary)}
+.linkbtn{height:44px;padding:0 8px;color:var(--accent-ui);font-weight:var(--fw-b);font-size:var(--fs-14)}
+
+/* 手機「更多」抽屜 */
+#morePop .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px}
+.mitem{min-height:52px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:var(--r-md);background:var(--bg-elevated);border:1px solid var(--border-subtle);font-weight:var(--fw-b);text-align:left}
+.mitem .ico{color:var(--accent-ui)}
+.msec-t{font-size:var(--fs-12);font-weight:var(--fw-b);color:var(--text-secondary);padding:8px 16px 0}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:4px 16px;border-bottom:1px solid rgba(42,67,101,.5)}
+.frow:last-child{border-bottom:none}
+.frow .fl{font-size:var(--fs-14)}
+.frow .fl small{display:block;font-size:var(--fs-12);color:var(--text-secondary)}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:var(--r-sm);background:var(--bg-elevated);border:1px solid var(--border-subtle);font-size:var(--fs-18);font-weight:var(--fw-b)}
+.step span{min-width:44px;text-align:center;font-weight:var(--fw-b);font-size:var(--fs-16)}
+.frow .sel{width:auto;min-width:150px}
+
+/* ── 排燈對話框 ── */
+#arrDlg{left:50%;top:50%;transform:translate(-50%,-50%);width:min(1180px,calc(100% - 48px));height:min(800px,calc(100% - 48px))}
+.ad-h{display:flex;align-items:center;gap:12px;padding:14px 16px 10px 20px}
+.ad-h h3{font-size:var(--fs-18);font-weight:var(--fw-b)}
+.ad-h .close{margin-left:auto}
+.ad-h .sub{font-size:var(--fs-12);color:var(--text-secondary);flex:1}
+.ad-tabs{display:flex;gap:8px;padding:0 20px}
+.ad-tab{height:44px;padding:0 18px;border-radius:var(--r-md);border:1px solid var(--border-subtle);display:flex;align-items:center;gap:8px;font-weight:var(--fw-b);color:var(--text-secondary);position:relative}
+.ad-tab.on{border-color:var(--accent-ui);background:var(--accent-ui-soft);color:var(--accent-ui)}
+.ad-tab .pend{width:8px;height:8px;border-radius:50%;background:var(--accent-ui);position:absolute;top:6px;right:6px}
+.ad-body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 360px;gap:16px;padding:12px 20px}
+.ad-prev{display:flex;flex-direction:column;border:1px solid var(--border-subtle);border-radius:var(--r-lg);overflow:hidden;min-height:0}
+.ad-prev .pv-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border-subtle);font-weight:var(--fw-b)}
+.ad-prev .pv-h span{color:var(--accent-ui);font-size:var(--fs-14)}
+.ad-prev .pv{flex:1;min-height:0;background:#060E19;display:flex;align-items:center;justify-content:center;padding:12px}
+.ad-prev .pv svg{width:100%;height:100%}
+.ad-prev .pv-f{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:8px 14px;font-size:var(--fs-12);color:var(--text-secondary);border-top:1px solid var(--border-subtle)}
+.ad-prev .pv-f i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:-1px}
+.ad-side{overflow:auto;border:1px solid var(--border-subtle);border-radius:var(--r-lg);padding:14px}
+.ad-side h4{font-size:var(--fs-16);font-weight:var(--fw-b);margin-bottom:10px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--border-subtle);margin-bottom:8px}
+.opt.on{border-color:var(--accent-ui);background:var(--accent-ui-soft)}
+.opt b{display:block;font-size:var(--fs-16)}
+.opt span{font-size:var(--fs-12);color:var(--text-secondary)}
+.fld{margin-top:12px}
+.fld label{display:block;font-size:var(--fs-12);color:var(--text-secondary);margin-bottom:6px}
+.fld .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inp{width:100%;height:44px;border-radius:var(--r-sm);border:1px solid var(--border-subtle);background:#060E19;padding:0 12px;font-size:var(--fs-16)}
+.banner{display:flex;gap:10px;align-items:flex-start;margin:0 20px;padding:10px 12px;border-radius:var(--r-md);background:var(--accent-ui-soft);border:1px solid var(--accent-ui);font-size:var(--fs-14)}
+.banner .ico{color:var(--accent-ui);margin-top:1px}
+.banner b{color:var(--accent-ui)}
+.ad-f{display:flex;align-items:center;gap:12px;padding:12px 20px 16px;border-top:1px solid var(--border-subtle)}
+.ad-f .will{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ad-f .will > span{font-size:var(--fs-12);color:var(--text-secondary);font-weight:var(--fw-b)}
+.wchip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 4px 0 12px;border-radius:var(--r-pill);background:var(--bg-elevated);border:1px solid var(--border-subtle);font-size:var(--fs-14);white-space:nowrap}
+.wchip.room{border-color:var(--accent-ui)}
+.wchip .rv{height:32px;padding:0 10px;border-radius:var(--r-pill);font-size:var(--fs-12);font-weight:var(--fw-b);color:var(--accent-ui)}
+.wchip .rv:hover{background:var(--accent-ui-soft)}
+.wchip.nox{padding-right:12px}
+.ad-f .btns{display:flex;gap:8px}
+
+/* ── 房間建模（C10） ── */
+.vtabs{left:16px;top:16px;display:flex;padding:4px;gap:2px}
+.vtab{height:40px;padding:0 14px;border-radius:var(--r-sm);color:var(--text-secondary)}
+.vtab.on{background:var(--accent-ui);color:var(--accent-ui-ink);font-weight:var(--fw-b)}
+.sp-tr{right:16px;top:16px;display:flex;gap:8px}
+.sp-tools{position:absolute;z-index:15;left:16px;bottom:calc(var(--dock-h) + 16px);display:flex;align-items:center;gap:4px;padding:4px}
+.stool{height:44px;padding:0 12px;border-radius:var(--r-sm);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.stool:hover{background:var(--bg-elevated)}
+.stool.on{background:var(--accent-ui-soft);color:var(--accent-ui);font-weight:var(--fw-b)}
+.sp-tools .vs{width:1px;height:28px;background:var(--border-subtle);margin:0 4px}
+#dispPop{left:16px;bottom:76px;width:320px;padding:4px 0}
+.segc{display:flex;padding:3px;gap:2px;border:1px solid var(--border-subtle);border-radius:var(--r-sm);background:#060E19}
+.segc button{flex:1;height:38px;border-radius:4px;color:var(--text-secondary);font-size:var(--fs-14)}
+.segc button.on{background:var(--accent-ui);color:var(--accent-ui-ink);font-weight:var(--fw-b)}
+.tgl{width:52px;height:30px;border-radius:var(--r-pill);background:var(--bg-elevated);border:1px solid var(--border-subtle);position:relative;flex-shrink:0}
+.tgl::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--text-secondary);transition:left .15s}
+.tglrow[aria-checked=true] .tgl{background:var(--accent-ui);border-color:var(--accent-ui)}
+.tglrow[aria-checked=true] .tgl::after{left:25px;background:var(--accent-ui-ink)}
+.tglrow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 16px;width:100%;text-align:left}
+.help-pop{right:16px;top:68px;width:300px;padding:12px 14px;font-size:var(--fs-14);display:none}
+.help-pop.on{display:block}
+.help-pop li{margin-left:16px;margin-top:4px}
+.sp-scene{position:absolute;inset:64px 40px 80px 40px;display:flex;align-items:center;justify-content:center}
+.sp-scene svg{width:100%;height:100%}
+
+/* 接線圖／配電盤佔位 */
+.placeholder{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));padding:20px;text-align:center}
+.placeholder b{font-size:var(--fs-16)}
+.placeholder p{font-size:var(--fs-14);color:var(--text-secondary);margin-top:6px}
+
+/* ═════════════ 手機（≤ 600px） ═════════════ */
+@media (max-width:600px){
+  :root{--hdr-h:auto;--dock-h:auto}
+  .hdr{grid-template-columns:1fr auto;grid-template-areas:"room act" "tabs tabs";gap:8px 6px;padding:6px 12px 0;height:auto}
+  .brand{display:none}
+  .room-btn > .ico:first-child{display:none}
+  .room-btn{padding:0 8px 0 12px}
+  .logo{width:36px;height:36px}
+  .room-btn{max-width:none;width:100%;height:48px}
+  .room-btn .rb-name{font-size:var(--fs-16)}
+  .act{gap:4px}
+  .act .sep,.act .d-only{display:none}
+  .hbtn{flex-direction:column;justify-content:center;gap:0;width:48px;height:48px;padding:0;font-size:var(--fs-12);line-height:1.1;position:relative}
+  .hbtn.sheet-btn{width:56px}
+  .hbtn .lbl-d{display:none}
+  .hbtn .lbl-s{display:block}
+  .tabs{justify-self:stretch;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0;border:none;background:none;border-radius:0;margin:0 -12px;border-top:1px solid var(--border-subtle)}
+  .tab{height:48px;justify-content:center;gap:4px;padding:0 2px;border-radius:0;font-size:var(--fs-14);border-bottom:3px solid transparent}
+  .tab .ico{width:16px;height:16px}
+  .tab.on{background:var(--accent-ui-soft);color:var(--accent-ui);border-bottom-color:var(--accent-ui)}
+  .m-only{display:flex!important}
+  .d-only{display:none!important}
+
+  /* 燈具布局手機版 */
+  .rail,.plan-card{display:none}
+  .subbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--bg-surface);border-bottom:1px solid var(--border-subtle);flex-shrink:0}
+  .subbar h2{font-size:var(--fs-16);font-weight:var(--fw-b);white-space:nowrap}
+  .subbar .meta{font-size:var(--fs-12);color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+  .subbar .help{width:44px;height:44px;border-radius:var(--r-sm);display:grid;place-items:center;color:var(--text-secondary);border:1px solid var(--border-subtle);background:var(--bg-elevated)}
+  .mtools{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 8px;background:var(--bg-surface);border-bottom:1px solid var(--border-subtle);flex-shrink:0}
+  .mtool{min-height:52px;border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:var(--fs-12);color:var(--text-secondary);padding:2px}
+  .mtool.on{background:var(--accent-ui);color:var(--accent-ui-ink);font-weight:var(--fw-b)}
+  .mtool .ico{width:20px;height:20px}
+  .plan-wrap{inset:8px 8px 64px 8px}
+  .legend-btn{left:12px;bottom:12px}
+  .zoom{right:12px;bottom:12px}
+  .zoom button{height:44px;min-width:44px}
+  .zoom .zv{min-width:48px}
+  .mode-hint{position:absolute;left:12px;right:12px;top:8px;z-index:16}
+  .dock{flex-wrap:wrap;gap:6px 6px;padding:8px 12px 10px}
+  .dock .segs{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .seg{width:auto;height:52px}
+  .sw{height:52px}
+  .dock .sum{flex-basis:100%;flex-direction:row;align-items:baseline;gap:8px}
+  .dock .sum b{font-size:var(--fs-14)}
+  .toast-zone{top:8px;width:calc(100% - 24px)}
+  .toast{padding:6px 4px 6px 12px;gap:6px}
+  .toast .src{display:table;margin:0 0 2px}
+  .toast .tacts{display:flex;gap:4px;flex-shrink:0}
+  .tbtn{height:44px}
+  .tbtn.x{height:44px;width:44px}
+  .segc button{height:44px}
+  .wchip{height:44px}
+  .wchip .rv{height:44px;margin-right:-4px}
+  .wchip{padding-right:4px}
+  .tglrow{min-height:52px}
+
+  /* 浮層改為底部抽屜 */
+  .pop.sheet{left:0!important;right:0!important;top:auto!important;bottom:0;width:auto!important;max-height:86%;border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:none}
+  .pop.sheet::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--border-subtle);margin:8px auto 0;flex-shrink:0}
+  .wl-c{grid-template-columns:1fr;padding:12px 16px}
+  .wl-h{padding:20px 16px 0}
+  .choice{min-height:0}
+  .wl-f{padding:0 16px 16px;flex-direction:column;align-items:stretch}
+  .modal .mf{flex-direction:column-reverse}
+  .modal .mf .btn{width:100%}
+
+  /* 排燈：全螢幕 */
+  #arrDlg{left:0;top:0;transform:none;width:100%;height:100%;border-radius:0;border:none}
+  .ad-h{padding:8px 4px 4px 12px}
+  .ad-h .sub{display:none}
+  .ad-tabs{padding:0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .ad-tab{padding:0 6px;justify-content:center;font-size:var(--fs-14)}
+  .ad-tab .ico{display:none}
+  .ad-body{display:flex;flex-direction:column;overflow:auto;padding:8px 12px;gap:10px}
+  .ad-prev{flex-shrink:0;height:300px}
+  .ad-side{overflow:visible;flex-shrink:0}
+  .banner{margin:8px 12px 0;font-size:var(--fs-12)}
+  .ad-f{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px 12px}
+  .ad-f .btns{display:grid;grid-template-columns:1fr 1.4fr}
+  .ad-f .btns .btn{padding:0 8px}
+
+  /* 房間建模手機版 */
+  .vtabs{left:8px;right:8px;top:8px;display:grid;grid-template-columns:repeat(3,1fr)}
+  .vtab{height:44px}
+  .sp-tr{top:64px;right:8px}
+  .sp-zoom{right:8px!important;bottom:8px!important;flex-direction:column}
+  .sp-scene{inset:112px 8px 8px 8px}
+  .sp-tools{position:static;display:grid;grid-template-columns:repeat(5,1fr);border-radius:0;border:none;border-top:1px solid var(--border-subtle);box-shadow:none;padding:6px 8px;gap:4px;flex-shrink:0}
+  .sp-tools .vs,.sp-tools .d-only{display:none}
+  .stool{flex-direction:column;justify-content:center;gap:3px;height:52px;padding:2px;font-size:var(--fs-12);border-radius:var(--r-md)}
+  .stool .ico{width:20px;height:20px}
+  #dispPop{left:0;right:0;bottom:0;width:auto}
+  .help-pop{left:8px;right:8px;width:auto;top:112px}
+}
+</style>
+</head>
+<body>
+
+<div class="proto" id="proto">
+  <b>設計稿狀態（不需實作）</b>
+  <button data-s="home">1 頁首・燈具布局</button>
+  <button data-s="history">2 操作紀錄</button>
+  <button data-s="rooms">3 房間選單</button>
+  <button data-s="newroom">4 新增房間＋命名</button>
+  <button data-s="delete">5 刪除確認</button>
+  <button data-s="deleted">6 刪除後可復原</button>
+  <button data-s="welcome">7 第一次打開</button>
+  <button data-s="more">8 手機「更多」</button>
+  <button data-s="arrange">9 排燈（也改了尺寸）</button>
+  <button data-s="applied">10 套用後全圖</button>
+  <button data-s="notice">11 跨頁變更提示</button>
+  <button data-s="located">12 定位後</button>
+  <button data-s="space">13 房間建模工具列</button>
+  <button data-s="spacedisp">14 顯示選項展開</button>
+  <button data-s="wiring">15 頁首・接線圖</button>
+  <button data-s="panel">16 頁首・配電盤</button>
+  <button data-s="file">17 檔案選單</button>
+</div>
+
+<div class="app" id="app">
+  <!-- ═══ 1. 統一頁首：四頁共用同一個元件 ═══ -->
+  <header class="hdr" id="hdr">
+    <div class="brand" aria-label="天花布局工作台">
+      <div class="logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div>
+      <span class="brand-name">天花布局工作台</span>
+    </div>
+
+    <button class="room-btn" id="roomBtn" aria-haspopup="dialog" aria-expanded="false" title="切換、新增、改名、刪除房間">
+      <svg class="ico" viewBox="0 0 24 24" style="color:var(--accent-ui)"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>
+      <span class="rb-txt"><span class="rb-cap" id="rbCap">房間 1／2</span><span class="rb-name" id="rbName">房間 1</span></span>
+      <svg class="ico caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+
+    <nav class="tabs" aria-label="主要頁面">
+      <button class="tab on" data-page="layout"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>燈具布局</button>
+      <button class="tab" data-page="wiring"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5l-6 5M12 12l6 5"/></svg>接線圖</button>
+      <button class="tab" data-page="space"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>房間建模</button>
+      <button class="tab" data-page="panel"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8v3M15 8v3M8 15h8"/></svg>配電盤</button>
+    </nav>
+
+    <div class="act">
+      <button class="hbtn" id="undoBtn" title="復原：接線圖・移除白線 → 燈具 1 A 端（Ctrl／⌘ Z）" aria-label="復原：接線圖・移除白線到燈具 1 A 端">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>
+        <span class="lbl-d">復原</span><span class="lbl-s">復原</span>
+      </button>
+      <button class="hbtn" id="redoBtn" disabled title="重做（Ctrl／⌘ Shift Z）" aria-label="重做">
+        <svg class="ico" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg>
+        <span class="lbl-d">重做</span><span class="lbl-s">重做</span>
+      </button>
+      <button class="hbtn icon-only d-only" id="histBtn" title="操作紀錄" aria-label="操作紀錄" aria-haspopup="dialog">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </button>
+      <span class="sep"></span>
+      <button class="hbtn sheet-btn" id="sheetBtn" title="施工圖（手機檢視）">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        <span class="lbl-d">施工圖</span><span class="lbl-s">施工圖</span>
+      </button>
+      <button class="hbtn" id="fileBtn" aria-haspopup="menu">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        <span class="lbl-d">檔案</span><span class="lbl-s">檔案</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══ 燈具布局 ═══ -->
+  <section class="page on" id="pg-layout">
+    <div class="subbar">
+      <h2>天花平面圖</h2>
+      <span class="meta" id="mMeta">6 × 4 m・6 組・雙排・14 條線</span>
+      <button class="help" id="helpBtnL" aria-label="操作說明" title="操作說明"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg></button>
+    </div>
+    <div class="mtools" role="toolbar" aria-label="燈具布局工具">
+      <button class="mtool" data-open="arrange"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="2"/></svg>房間／排燈</button>
+      <button class="mtool"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 17 17 7"/><circle cx="12" cy="12" r="1.5"/></svg>快接</button>
+      <button class="mtool"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg>移動</button>
+      <button class="mtool"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18c6 0 4-12 10-12"/></svg>拉線</button>
+      <button class="mtool" id="moreBtn"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>更多</button>
+    </div>
+    <div class="stage" id="layoutStage">
+      <div class="rail panel" role="toolbar" aria-label="燈具布局工具">
+        <button class="tool" data-open="arrange"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="2"/></svg>房間／排燈</button>
+        <button class="tool"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 17 17 7"/></svg>快接</button>
+        <button class="tool"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg>移動</button>
+        <button class="tool"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18c6 0 4-12 10-12"/></svg>拉線</button>
+        <button class="tool"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5l-6 5M12 12l6 5"/></svg>示範接線</button>
+        <div class="dsep"></div>
+        <button class="tool"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>規劃亮燈</button>
+        <button class="tool"><svg class="ico" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>備料</button>
+      </div>
+      <div class="float plan-card panel">
+        <div><h2>天花平面圖</h2><div class="meta" id="dMeta">6 × 4 m・6 組・雙排・14 條線・43.54 m</div></div>
+        <button class="chip-btn"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>現場設定</button>
+      </div>
+      <div class="plan-wrap" id="planWrap"></div>
+      <div class="toast-zone" id="toastZone"></div>
+      <button class="float chip-btn panel legend-btn" style="height:44px"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>圖例</button>
+      <div class="float zoom panel">
+        <button aria-label="縮小">−</button><span class="zv" id="zoomVal">100%</span><button aria-label="放大">＋</button>
+        <button id="fitBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg>全圖</button>
+      </div>
+    </div>
+    <div class="dock">
+      <button class="sw" aria-label="牆壁開關 開"><i></i>開</button>
+      <div class="segs">
+        <button class="seg on"><span>第 1 段</span><b>藍＋黃</b></button>
+        <button class="seg"><span>第 2 段</span><b>黃</b></button>
+        <button class="seg"><span>第 3 段</span><b>白</b></button>
+      </div>
+      <div class="sum"><b id="litSum">5 / 6 組亮</b><span>第 1 段：藍、黃輸出有電</span></div>
+    </div>
+  </section>
+
+  <!-- ═══ 接線圖（本包只管頁首；主體見定稿-v2） ═══ -->
+  <section class="page" id="pg-wiring">
+    <div class="stage"><div class="placeholder panel"><b>接線圖主體</b><p>沿用 gemini-接線圖／定稿-v2。本修正包只規定頁首、跨頁提示與復原；頁首必須和燈具布局頁完全相同（同一個元件）。</p></div></div>
+  </section>
+
+  <!-- ═══ 房間建模（C10） ═══ -->
+  <section class="page" id="pg-space">
+    <div class="stage" id="spaceStage">
+      <div class="float vtabs panel" role="tablist" aria-label="視圖">
+        <button class="vtab on">3D</button><button class="vtab">平面</button><button class="vtab">牆面正視</button>
+      </div>
+      <div class="float sp-tr">
+        <button class="chip-btn panel" style="height:44px" id="spHelpBtn" aria-label="操作說明"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg><span class="d-only">說明</span></button>
+        <button class="chip-btn panel" style="height:44px">房間設定</button>
+      </div>
+      <div class="float panel help-pop" id="spHelp">
+        <b class="d-only" style="display:block">滑鼠操作</b>
+        <ul class="d-only" style="display:block"><li>拖曳：旋轉</li><li>Shift＋拖曳：平移</li><li>滾輪：縮放</li><li>點牆面或門窗：選取</li></ul>
+        <b class="m-only" style="display:block">手指操作</b>
+        <ul class="m-only" style="display:block"><li>單指拖曳：旋轉</li><li>雙指捏合：縮放</li><li>按「平移」後單指拖曳：平移</li><li>點牆面或門窗：選取</li></ul>
+      </div>
+      <div class="sp-scene" id="spScene"></div>
+      <div class="float zoom panel sp-zoom" style="bottom:16px;right:16px">
+        <button aria-label="縮小">−</button><span class="zv d-only">100%</span><button aria-label="放大">＋</button>
+      </div>
+      <div class="pop sheet" id="dispPop" role="dialog" aria-label="顯示選項">
+        <div class="pop-h"><h3>顯示選項</h3><button class="close" data-close aria-label="關閉"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="pop-sec" style="border-top:none"><label>天花板</label><div class="segc"><button class="on">剖視</button><button>半透明</button><button>完整</button></div></div>
+        <button class="tglrow" role="switch" aria-checked="false"><span>尺寸標註</span><span class="tgl" aria-hidden="true"></span></button>
+        <button class="tglrow" role="switch" aria-checked="true"><span>崁燈</span><span class="tgl" aria-hidden="true"></span></button>
+        <div class="pop-sec"><button class="btn" style="width:100%">查看崁燈（拉近到天花）</button></div>
+        <div class="pop-sec m-only" style="gap:14px;flex-wrap:wrap;font-size:var(--fs-12);color:var(--text-secondary)"><span>圖例：</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#38BDF8;margin-right:4px"></i>選取牆面</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#FDBA74;margin-right:4px"></i>門</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#BAE6FD;margin-right:4px"></i>窗</span></div>
+      </div>
+    </div>
+    <div class="sp-tools panel" id="spTools" role="toolbar" aria-label="3D 檢視工具">
+      <button class="chip-btn d-only" style="height:44px;border:none;background:none"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>圖例</button>
+      <span class="vs"></span>
+      <button class="stool"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>左轉</button>
+      <button class="stool"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>右轉</button>
+      <button class="stool"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg>平移</button>
+      <button class="stool"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5"/></svg>重設視角</button>
+      <span class="vs"></span>
+      <button class="stool" id="dispBtn" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>顯示<span class="d-only" style="display:inline;color:var(--text-secondary)">（剖視・崁燈）</span></button>
+    </div>
+    <div class="dock">
+      <button class="sw" aria-label="牆壁開關 開"><i></i>開</button>
+      <div class="segs">
+        <button class="seg on"><span>第 1 段</span><b>藍＋黃</b></button>
+        <button class="seg"><span>第 2 段</span><b>黃</b></button>
+        <button class="seg"><span>第 3 段</span><b>白</b></button>
+      </div>
+      <div class="sum"><b>5 / 6 組亮</b><span>第 1 段：藍、黃輸出有電</span></div>
+    </div>
+  </section>
+
+  <!-- ═══ 配電盤（本包只管頁首） ═══ -->
+  <section class="page" id="pg-panel">
+    <div class="stage"><div class="placeholder panel"><b>配電盤主體</b><p>沿用 v4.29 擬真盤面（手機版另見配電盤修正包）。本修正包只規定頁首；頁首必須和其他三頁完全相同。</p></div></div>
+  </section>
+
+  <!-- ═══ 浮層 ═══ -->
+  <div class="scrim" id="scrim"></div>
+
+  <!-- 房間選單 -->
+  <div class="pop sheet" id="roomPop" role="dialog" aria-labelledby="roomPopT">
+    <div class="pop-h"><h3 id="roomPopT">房間<span class="cnt" id="roomCnt">共 2 間</span></h3><button class="close" data-close aria-label="關閉"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ul class="rooms" id="roomList"></ul>
+    <div class="pop-sec" id="branchSec">
+      <label for="branchSel" id="branchLbl">「房間 1」的燈接到哪個照明分路</label>
+      <select class="sel" id="branchSel"><option>客廳照明（6 盞全部）</option><option>房間照明（6 盞全部）</option><option>尚未指派</option><option>各燈分別指派（到燈具抽屜改）</option></select>
+      <div class="hint">改了立刻生效並同步到配電盤，可按頁首「復原」撤回。</div>
+    </div>
+    <div class="pop-f"><button class="big-btn" id="addRoomBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>新增房間</button></div>
+  </div>
+
+  <!-- 刪除確認 -->
+  <div class="pop modal" id="delDlg" role="alertdialog" aria-labelledby="delT">
+    <div class="mb"><h3 id="delT" style="font-size:var(--fs-18)">刪除「臥室」？</h3>
+      <p>這間房裡的東西會一起刪除：</p>
+      <ul><li>4 盞燈與它們的接線</li><li>房間輪廓、門窗（房間建模）</li><li>配電盤「房間照明」分路上的這 4 盞指派</li></ul>
+      <p>刪除後可以按頁首「復原」救回，重新整理後也可以。</p>
+    </div>
+    <div class="mf"><button class="btn" data-close>取消</button><button class="btn dng" id="delOk">刪除房間</button></div>
+  </div>
+
+  <!-- 操作紀錄 -->
+  <div class="pop sheet" id="histPop" role="dialog" aria-labelledby="histT">
+    <div class="pop-h"><h3 id="histT">操作紀錄</h3><button class="close" data-close aria-label="關閉"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <ul class="hlist">
+      <li class="hitem next"><span class="pg">接線圖</span><span class="ht">移除白線 → 燈具 1 A 端<small>房間 1・按「復原」會先撤回這一步・剛剛</small></span></li>
+      <li class="hitem"><span class="pg">燈具布局</span><span class="ht">移動燈具 3<small>房間 1・1 分鐘前</small></span></li>
+      <li class="hitem"><span class="pg">房間管理</span><span class="ht">3 盞燈改到房間照明<small>房間 1・燈具 1、3、5・3 分鐘前</small></span></li>
+      <li class="hitem"><span class="pg">房間管理</span><span class="ht">新增房間「臥室」<small>全專案・5 分鐘前</small></span></li>
+      <li class="hitem"><span class="pg">配電盤</span><span class="ht">新增分路「房間照明」<small>士林 BH 1P 20A・8 分鐘前</small></span></li>
+      <li class="hitem"><span class="pg">房間建模</span><span class="ht">天花板高度 2.6 → 2.8 m<small>房間 1・昨天 21:40</small></span></li>
+    </ul>
+    <div class="hnote">四頁共用一份紀錄，跟專案一起存檔：重新整理、關掉再開都還能復原最近 50 步。換到別的房間後復原，會先切回那一步所在的房間與頁面再撤回。</div>
+  </div>
+
+  <!-- 檔案 -->
+  <div class="pop sheet" id="filePop" role="menu" aria-label="檔案">
+    <button class="fitem" role="menuitem">施工圖（手機檢視）<small></small></button>
+    <button class="fitem" role="menuitem">下載給師傅的施工圖檔<small>HTML</small></button>
+    <button class="fitem" role="menuitem">下載整個工作台<small>HTML</small></button>
+    <div class="fsep"></div>
+    <button class="fitem" role="menuitem">匯出專案資料<small>JSON</small></button>
+    <button class="fitem" role="menuitem">匯入專案資料…<small>JSON</small></button>
+    <div class="fsep"></div>
+    <button class="fitem m-only" role="menuitem" id="fileHist">操作紀錄<small>最近 50 步</small></button>
+    <button class="fitem" role="menuitem" data-go="welcome">開新專案／看示範…<small></small></button>
+  </div>
+
+  <!-- 第一次打開 -->
+  <div class="pop modal" id="welcome" role="dialog" aria-labelledby="wlT">
+    <div class="wl-h"><div class="logo"><svg class="ico" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div><h3 id="wlT">天花布局工作台</h3><p>要從哪裡開始？之後隨時可從「檔案」換。</p></div>
+    <div class="wl-c">
+      <button class="choice" data-go="home">
+        <span class="ct"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>開新專案</span>
+        <span class="cd">一間空白的「房間 1」（6 × 4 m），還沒有燈、沒有接線。自己畫房間、排燈。</span>
+        <span class="go">開新專案 →</span>
+      </button>
+      <button class="choice rec" data-go="home">
+        <span class="ct"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>看示範專案</span>
+        <span class="cd">已排好燈、接好線，可以直接按段位看燈怎麼亮。每間房只用一個分路：</span>
+        <ul>
+          <li><i style="background:var(--wire-y)"></i>房間 1：6 盞燈 → 客廳照明</li>
+          <li><i style="background:var(--wire-b)"></i>臥室：4 盞燈 → 房間照明</li>
+        </ul>
+        <span class="go">開啟示範 →</span>
+      </button>
+    </div>
+    <div class="wl-f"><span>已有專案檔？</span><button class="linkbtn">匯入專案資料（JSON）</button></div>
+  </div>
+
+  <!-- 手機「更多」 -->
+  <div class="pop sheet" id="morePop" role="dialog" aria-labelledby="moreT">
+    <div class="pop-h"><h3 id="moreT">更多工具</h3><button class="close" data-close aria-label="關閉"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div style="overflow:auto">
+      <div class="grid">
+        <button class="mitem"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>規劃亮燈</button>
+        <button class="mitem"><svg class="ico" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/></svg>備料清單</button>
+        <button class="mitem"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5l-6 5M12 12l6 5"/></svg>預覽示範接線</button>
+        <button class="mitem"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg>展開圖面</button>
+      </div>
+      <div class="msec-t">現場設定</div>
+      <div class="frow"><span class="fl">燈具組數</span><span class="step"><button aria-label="減少一組">−</button><span>6</span><button aria-label="增加一組">＋</button></span></div>
+      <div class="frow"><span class="fl">燈位</span><select class="sel"><option>雙排</option><option>單排</option><option>環形</option><option>自訂</option></select></div>
+      <div class="frow"><span class="fl">IC 型號</span><select class="sel"><option>WS-5003 C 型</option><option>WS-5003 A 型</option><option>WS-5004</option></select></div>
+      <div class="frow"><span class="fl">接線盒位置<small>上牆中央</small></span><button class="btn">調整</button></div>
+      <div class="frow"><span class="fl">共接點</span><button class="btn">＋ 新增</button></div>
+      <div class="frow"><span class="fl">房間與線路資訊</span><button class="btn">查看</button></div>
+    </div>
+  </div>
+
+  <!-- 排燈對話框 -->
+  <div class="pop" id="arrDlg" role="dialog" aria-labelledby="adT">
+    <div class="ad-h"><h3 id="adT">房間與燈具布局</h3><span class="sub">先預覽，按下方按鈕才會改專案。</span><button class="close" data-close aria-label="關閉（保留草稿）" title="關閉（草稿保留）"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="ad-tabs">
+      <button class="ad-tab" id="adTabRoom"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h10v6h6v10H4z"/></svg>房間輪廓<span class="pend" id="adPend" title="有未套用的修改"></span></button>
+      <button class="ad-tab on"><svg class="ico" viewBox="0 0 24 24"><circle cx="6" cy="8" r="1.5"/><circle cx="12" cy="8" r="1.5"/><circle cx="18" cy="8" r="1.5"/><circle cx="6" cy="16" r="1.5"/><circle cx="12" cy="16" r="1.5"/><circle cx="18" cy="16" r="1.5"/></svg>排燈</button>
+      <button class="ad-tab"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 14 14 4M10 20 20 10"/></svg>避開區域</button>
+    </div>
+    <div class="banner" id="adBanner"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span>「房間輪廓」有還沒套用的修改：<b>寬 6 → 5 m</b>。下面的預覽用的是修改後的房間；不要改尺寸的話，按下方「這次會套用」裡的「不改尺寸」。</span></div>
+    <div class="ad-body">
+      <div class="ad-prev">
+        <div class="pv-h">排燈預覽<span id="pvCnt">6 組可放置・房間 5 × 4 m</span></div>
+        <div class="pv" id="pv"></div>
+        <div class="pv-f"><span><i style="background:var(--accent-ui)"></i>套用後位置</span><span><i style="border:2px solid #A8C0D8"></i>目前位置</span><span>IC、接線盒會一起留在牆內</span></div>
+      </div>
+      <div class="ad-side">
+        <h4>排列方式</h4>
+        <button class="opt on"><span><b>退距等分</b><span>3 盞 × 2 排・首末退距 1.0 m</span></span></button>
+        <button class="opt"><span><b>固定燈距</b><span>3 盞 × 2 排・燈距 1.2 m</span></span></button>
+        <button class="opt"><span><b>改為雙排置中</b><span>2 排・排距 1.5 m</span></span></button>
+        <div class="fld"><label>排列基準</label><select class="sel"><option>房間外框</option></select></div>
+        <div class="fld"><label>每排盞數／排數</label><div class="two"><input class="inp" value="3" aria-label="每排盞數"><input class="inp" value="2" aria-label="排數"></div></div>
+        <div class="fld"><label>所有牆面最小距離（m）</label><input class="inp" value="0.6"></div>
+      </div>
+    </div>
+    <div class="ad-f">
+      <div class="will"><span>這次會套用</span>
+        <span class="wchip room" id="chipRoom">房間尺寸 6 × 4 → 5 × 4 m<button class="rv" id="chipRoomX">不改尺寸</button></span>
+        <span class="wchip nox">6 盞燈重新排位</span>
+      </div>
+      <div class="btns"><button class="btn" id="adDiscard">放棄草稿</button><button class="btn pri" id="adApply">套用尺寸＋排燈</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ───────── 假資料（與 v4.29 一致） ───────── */
+const D = {
+  rooms:[
+    {name:'房間 1', lamps:6, size:'6 × 4 m', branch:'客廳照明'},
+    {name:'臥室',   lamps:4, size:'4 × 3.5 m', branch:'房間照明'}
+  ],
+  cur:0
+};
+const S = {state:'home', page:'layout', roomW:6, arrRoomPending:true, applied:false, newRoom:false, deleted:false, hl:[], notice:false};
+const UC = document.createElement('span'); /* 設計稿內部計數，不顯示 */
+const $ = id => id==='undoCnt' ? UC : document.getElementById(id);
+const isMobile = () => matchMedia('(max-width:600px)').matches;
+
+/* ───────── 平面圖 ───────── */
+// 燈：A 端（左腳）接 IC 輸出；B 端（右腳）接 N。N 預設白色，用「虛線＋N 標記」與 IC 白色輸出（實線）、COM（灰）區分。
+const OUT = {1:'y',2:'b',3:'y',4:'w',5:'b',6:'y'};
+const COL = {y:'#FACC15',b:'#3B82F6',w:'#F8FAFC'};
+const NAME = {y:'黃',b:'藍',w:'白'};
+function planSVG(W, opt={}){
+  const H=4, u=100, pad=70;
+  const w=W*u, h=H*u;
+  if(opt.empty){
+    return `<svg viewBox="${-pad} ${-pad} ${w+pad*2} ${h+pad*2}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="空白房間">
+      <rect class="pl-room" x="0" y="0" width="${w}" height="${h}"/>
+      <text x="${w/2}" y="${h/2-6}" text-anchor="middle" fill="#F8FAFC" font-size="28" font-weight="700">這間房還沒有燈</text>
+      <text x="${w/2}" y="${h/2+34}" text-anchor="middle" fill="#A8C0D8" font-size="24">按「房間／排燈」開始</text>
+      <rect class="pl-dim" x="${w/2-40}" y="-56" width="80" height="38" rx="6"/><text class="pl-dimt" x="${w/2}" y="-29" text-anchor="middle">${W} m</text></svg>`;
+  }
+  const xs = W===6 ? [100,300,500] : [100,250,400];
+  const ys = [150,300];
+  const jb = {x: W===6?290:200, y:40};
+  const ic = {x: W===6?460:375, y:56};
+  const lit = o => o==='y'||o==='b';
+  let g='';
+  for(let x=u/2;x<w;x+=u/2) g+=`<line class="pl-grid" x1="${x}" y1="0" x2="${x}" y2="${h}"/>`;
+  for(let y=u/2;y<h;y+=u/2) g+=`<line class="pl-grid" x1="0" y1="${y}" x2="${w}" y2="${y}"/>`;
+  const lamps=[]; let k=1; ys.forEach(y=>xs.forEach(x=>lamps.push({n:k++,x,y})));
+  let wires='';
+  const P=(d,c,sw,extra='')=>`<path d="${d}" stroke="${c}" stroke-width="${sw}" fill="none" stroke-linejoin="round" ${extra}/>`;
+  // N：雙線（外白、內底色）＋「N」圓標；顏色跟專案設定（預設白）。虛線只留給「待補接」。
+  const NC='#F8FAFC';
+  const PN=(d,sw)=>P(d,NC,sw+3.5)+P(d,'#07111E',1.6);
+  // N（預設白色）：虛線＋圓圈 N 標記，和 IC 白色輸出（實線）區分
+  const nY=250, nX=W===6?200:180;
+  wires += PN(`M${jb.x-30} 68 V90 H${nX} V${nY}`,3);
+  const drops = lamps.map(l=>l.x+62);
+  wires += PN(`M${Math.min(...drops,nX)} ${nY} H${Math.max(...drops)}`,3);
+  lamps.forEach(l=>{ wires += PN(`M${l.x+34} ${l.y} H${l.x+62} V${nY}`,2.5); });
+  // L′：接線盒 → IC 紅
+  wires += P(`M${jb.x+30} 68 V76 H${ic.x-100} V${ic.y-20} H${ic.x-75}`,'#F43F5E',3);
+  // COM（IC 黑線，灰）→ 併到 N
+  wires += P(`M${ic.x-75} ${ic.y+22} H${jb.x-30}`,'#64748B',3);
+  // IC 輸出（實線）→ 燈 A 端
+  const port={w:0,b:30,y:58}, off={w:0,b:6,y:12};
+  lamps.forEach(l=>{
+    const o=OUT[l.n], c=COL[o], op=lit(o)?1:.4, sw=lit(o)?3:2.5;
+    const sx=ic.x+port[o], sy=ic.y+38;
+    if(l.y===ys[0]){
+      const ly=106+off[o]*1.2;
+      wires += P(`M${sx} ${sy} V${ly} H${l.x-34} V${l.y}`,c,sw,`stroke-opacity="${op}"`);
+    }else{
+      const rx=w-12-off[o], ly=262+off[o]*1.2;
+      wires += P(`M${sx} ${sy} V${sy+4+off[o]/2} H${rx} V${ly} H${l.x-34} V${l.y}`,c,sw,`stroke-opacity="${op}"`);
+    }
+  });
+  const nMark=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="17" fill="#07111E" stroke="#F8FAFC" stroke-width="2.5"/><text x="${x}" y="${y+8}" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="700">N</text></g>`;
+  wires += (W===6?nMark(nX,180):'') + nMark((xs[1]+xs[2])/2+62, nY);
+  // 元件
+  let comp='';
+  comp += `<g><rect class="pl-box" x="${jb.x-60}" y="${jb.y-30}" width="120" height="58" rx="8"/><text class="pl-t" x="${jb.x}" y="${jb.y-2}" text-anchor="middle">接線盒</text>
+    <text x="${jb.x-30}" y="${jb.y+24}" fill="#F8FAFC" font-size="20" font-weight="700" text-anchor="middle">N</text><text x="${jb.x+30}" y="${jb.y+24}" fill="#F43F5E" font-size="20" font-weight="700" text-anchor="middle">L′</text></g>`;
+  comp += `<g><rect class="pl-box" x="${ic.x-75}" y="${ic.y-38}" width="150" height="76" rx="8"/><text class="pl-t" x="${ic.x+10}" y="${ic.y+2}" text-anchor="middle">IC</text>
+    <text x="${ic.x-68}" y="${ic.y-12}" fill="#F43F5E" font-size="20" font-weight="700">紅</text><text x="${ic.x-68}" y="${ic.y+30}" fill="#A8C0D8" font-size="18" font-weight="700">COM</text>
+    <text x="${ic.x}" y="${ic.y+30}" fill="#F8FAFC" font-size="20" font-weight="700" text-anchor="middle">白</text><text x="${ic.x+30}" y="${ic.y+30}" fill="#3B82F6" font-size="20" font-weight="700" text-anchor="middle">藍</text><text x="${ic.x+58}" y="${ic.y+30}" fill="#FACC15" font-size="20" font-weight="700" text-anchor="middle">黃</text></g>`;
+  lamps.forEach(l=>{
+    const o=OUT[l.n], on=lit(o);
+    const hl=(opt.hl||[]).includes(l.n);
+    comp += `<g>${on?`<circle cx="${l.x}" cy="${l.y}" r="48" fill="url(#glow)"/>`:''}
+      ${hl?`<circle cx="${l.x}" cy="${l.y}" r="40" fill="none" stroke="#38BDF8" stroke-width="7"/><circle class="lamp-hl" cx="${l.x}" cy="${l.y}" r="50"/>`:''}
+      <circle cx="${l.x}" cy="${l.y}" r="21" fill="${on?'#FDE047':'#1B2E45'}" stroke="#C8D6E5" stroke-width="3"/>
+      <circle cx="${l.x-34}" cy="${l.y}" r="6" fill="#07111E" stroke="${COL[o]}" stroke-width="3"/>
+      <circle cx="${l.x+34}" cy="${l.y}" r="6" fill="#07111E" stroke="#F8FAFC" stroke-width="3"/>
+      <text class="lampname" x="${l.x}" y="${l.y+50}" text-anchor="middle">燈具 ${l.n}</text>
+      <rect x="${l.x-48}" y="${l.y+58}" width="96" height="30" rx="5" fill="#0F1D2E" stroke="${COL[o]}" stroke-width="2"/>
+      <text x="${l.x}" y="${l.y+81}" text-anchor="middle" font-size="22" font-weight="700" fill="#F8FAFC">A${NAME[o]}・BN</text></g>`;
+  });
+  const dim = `<g><rect class="pl-dim" x="${w/2-40}" y="-56" width="80" height="38" rx="6"/><text class="pl-dimt" x="${w/2}" y="-29" text-anchor="middle">${W} m</text>
+    <rect class="pl-dim" x="-62" y="${h/2-19}" width="50" height="38" rx="6"/><text class="pl-dimt" x="-37" y="${h/2+8}" text-anchor="middle">4 m</text></g>`;
+  return `<svg viewBox="${-pad} ${-pad} ${w+pad*2} ${h+pad*2}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="天花平面圖 ${W}×4 m，6 盞燈">
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#FDE047" stop-opacity=".45"/><stop offset="1" stop-color="#FDE047" stop-opacity="0"/></radialGradient></defs>
+    <rect class="pl-room" x="0" y="0" width="${w}" height="${h}"/>${g}${wires}${comp}${dim}</svg>`;
+}
+function previewSVG(W){
+  const u=100,w=W*u,h=400;
+  const xs = W===6?[100,300,500]:[100,250,400], xsOld=[100,300,500], ys=[150,300];
+  let s=`<svg viewBox="-80 -80 ${Math.max(w,600)+130} 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="排燈預覽"><rect x="0" y="0" width="${w}" height="${h}" fill="#13243A" stroke="#C8D6E5" stroke-width="3"/>`;
+  for(let x=50;x<w;x+=50) s+=`<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="rgba(168,192,216,.12)"/>`;
+  for(let y=50;y<h;y+=50) s+=`<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="rgba(168,192,216,.12)"/>`;
+  if(W!==6) s+=`<rect x="0" y="0" width="600" height="400" fill="none" stroke="#A8C0D8" stroke-width="2" stroke-dasharray="10 8" opacity=".7"/><text x="550" y="-14" text-anchor="middle" fill="#A8C0D8" font-size="26">原 6 m</text>`;
+  ys.forEach(y=>xsOld.forEach(x=>{ s+=`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#A8C0D8" stroke-width="2.5" stroke-dasharray="6 5"/>`; }));
+  let n=1; ys.forEach(y=>xs.forEach(x=>{ s+=`<circle cx="${x}" cy="${y}" r="24" fill="#0E314B" stroke="#38BDF8" stroke-width="3.5"/><text x="${x}" y="${y+9}" text-anchor="middle" fill="#F8FAFC" font-size="26" font-weight="700">${n++}</text>`; }));
+  s+=`<rect x="${w/2-44}" y="-64" width="88" height="40" rx="6" fill="#0E314B" stroke="#38BDF8"/><text x="${w/2}" y="-35" text-anchor="middle" fill="#38BDF8" font-size="26" font-weight="700">${W} m</text>`;
+  s+=`<rect x="-74" y="180" width="62" height="40" rx="6" fill="#0E314B" stroke="#38BDF8"/><text x="-43" y="209" text-anchor="middle" fill="#38BDF8" font-size="26" font-weight="700">4 m</text></svg>`;
+  return s;
+}
+function spaceSVG(){
+  return `<svg viewBox="0 0 700 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="房間 3D 剖視">
+  <polygon points="350,420 650,270 350,150 50,300" fill="#2B3644" stroke="#8FA3B8" stroke-width="2"/>
+  <polygon points="50,300 350,150 350,20 50,170" fill="#4A5563" stroke="#8FA3B8" stroke-width="2"/>
+  <polygon points="350,150 650,270 650,140 350,20" fill="#5A6573" stroke="#8FA3B8" stroke-width="2"/>
+  <line x1="50" y1="300" x2="350" y2="150" stroke="#38BDF8" stroke-width="4"/><line x1="50" y1="170" x2="350" y2="20" stroke="#38BDF8" stroke-width="4"/><line x1="50" y1="170" x2="50" y2="300" stroke="#38BDF8" stroke-width="4"/>
+  ${[[230,95],[330,70],[430,95],[270,140],[370,115],[470,140]].map(([x,y])=>`<ellipse cx="${x}" cy="${y+40}" rx="9" ry="5" fill="#FDE047" opacity=".9"/>`).join('')}
+  </svg>`;
+}
+
+/* ───────── 房間清單 ───────── */
+function renderRooms(){
+  if(D.rooms[D.cur]) drawPlan();
+  const ul=$('roomList'); ul.innerHTML='';
+  const rooms = D.rooms.slice();
+  rooms.forEach((r,i)=>{
+    const li=document.createElement('li');
+    const cur = i===D.cur;
+    if(r.editing){
+      li.className='rrow editing';
+      li.innerHTML=`<input class="edit-in" id="editIn" value="${r.name}" aria-label="房間名稱">
+        <button class="btn pri" id="editOk">完成</button>
+        <div class="edit-note" id="editNote">${r.isNew?'已新增並切換到「'+r.name+'」。直接輸入新名稱，例如：主臥、書房、走道。':'輸入新名稱，按「完成」或 Enter。'}</div>`;
+    }else{
+      li.className='rrow'+(cur?' cur':'');
+      li.innerHTML=`<button class="pick" data-i="${i}" aria-current="${cur}"><span class="dot"></span><span class="nm"><b>${r.name}${cur?'<span class="curtag">目前</span>':''}</b><span>${r.lamps} 盞燈・${r.size}・${r.branch}</span></span></button>
+        <button class="ibtn" data-ren="${i}" aria-label="改名「${r.name}」"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>改名</button>
+        <button class="ibtn del" data-del="${i}" aria-label="刪除「${r.name}」" ${D.rooms.length<2?'disabled title="至少要保留一間房"':''}><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>刪除</button>`;
+    }
+    ul.appendChild(li);
+  });
+  $('roomCnt').textContent=`共 ${D.rooms.length} 間`;
+  const c=D.rooms[D.cur];
+  $('rbName').textContent=c.name; $('rbCap').textContent=`房間 ${D.cur+1}／${D.rooms.length}`;
+  $('branchLbl').textContent=`「${c.name}」的燈接到哪個照明分路`;
+  $('branchSel').innerHTML = c.lamps? `<option>${c.branch}（${c.lamps} 盞全部）</option><option>${c.branch==='客廳照明'?'房間照明':'客廳照明'}（${c.lamps} 盞全部）</option><option>尚未指派</option>`:`<option>還沒有燈</option>`;
+  const ei=$('editIn'); if(ei){ setTimeout(()=>{ei.focus();ei.select();},0);
+    ei.addEventListener('input',()=>{const v=ei.value.trim();const dup=D.rooms.some((r,j)=>!r.editing&&r.name===v);const n=$('editNote');
+      if(!v){n.textContent='名稱不能空白';n.className='edit-note err';$('editOk').disabled=true;}
+      else if(dup){n.textContent=`已經有「${v}」了，請換一個名稱`;n.className='edit-note err';$('editOk').disabled=true;}
+      else{n.textContent='按「完成」或 Enter';n.className='edit-note';$('editOk').disabled=false;}});
+    ei.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('editOk').disabled)$('editOk').click();});
+    $('editOk').onclick=()=>{const r=D.rooms.find(r=>r.editing);r.name=ei.value.trim()||r.name;r.editing=false;r.isNew=false;renderRooms();};
+  }
+}
+function nextRoomName(){ let n=1; const names=D.rooms.map(r=>r.name); while(names.includes('房間 '+n)) n++; return '房間 '+n; }
+document.addEventListener('click',e=>{
+  const p=e.target.closest('.pick'); if(p){D.cur=+p.dataset.i;renderRooms();hideAll();toast({src:'房間',t1:'已切換到「'+D.rooms[D.cur].name+'」',acts:[]});return;}
+  const rn=e.target.closest('[data-ren]'); if(rn){D.rooms.forEach(r=>r.editing=false);D.rooms[+rn.dataset.ren].editing=true;renderRooms();return;}
+  const dl=e.target.closest('[data-del]'); if(dl){ S.delIdx=+dl.dataset.del; $('delT').textContent=`刪除「${D.rooms[+dl.dataset.del].name}」？`; showPop('delDlg',true); return;}
+});
+$('addRoomBtn').onclick=()=>{ D.rooms.forEach(r=>r.editing=false); D.rooms.push({name:nextRoomName(),lamps:0,size:'6 × 4 m',branch:'尚未指派',editing:true,isNew:true}); D.cur=D.rooms.length-1; renderRooms(); };
+$('delOk').onclick=()=>{
+  if(S.delIdx==null){ setState('deleted'); return; }
+  const i=S.delIdx, r=D.rooms[i]; D.rooms.splice(i,1); if(D.cur>=i) D.cur=Math.max(0,D.cur-(D.cur===i?1:1)); if(D.cur>=D.rooms.length) D.cur=D.rooms.length-1;
+  S.delIdx=null; hideAll(); renderRooms();
+  toast({src:'房間管理',t1:`已刪除「${r.name}」（${r.lamps} 盞燈）`,t2:'按「復原」救回整間房與它的接線、分路指派。',acts:[['復原',true,'undoDel']]});
+  const u=document.getElementById('undoDel'); u.onclick=()=>{D.rooms.splice(i,0,r);renderRooms();document.getElementById('toastZone').innerHTML='';toast({src:'已復原',t1:`房間管理・刪除房間「${r.name}」`,acts:[]});};
+};
+
+/* ───────── 浮層控制 ───────── */
+const POPS=['roomPop','delDlg','histPop','filePop','welcome','morePop','arrDlg','dispPop'];
+function hideAll(){ POPS.forEach(id=>$(id).classList.remove('on')); $('scrim').classList.remove('on'); $('roomBtn').setAttribute('aria-expanded','false'); $('dispBtn').setAttribute('aria-expanded','false'); $('spHelp').classList.remove('on'); }
+function showPop(id,keepOthers){ if(!keepOthers) hideAll(); $(id).classList.add('on'); $('scrim').classList.add('on'); }
+$('scrim').onclick=()=>{ if($('welcome').classList.contains('on')) return; hideAll(); };
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{ const pop=b.closest('.pop'); pop.classList.remove('on'); if(!document.querySelector('.pop.on')) $('scrim').classList.remove('on'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('welcome').classList.contains('on')) hideAll(); });
+$('roomBtn').onclick=()=>{ showPop('roomPop'); $('roomBtn').setAttribute('aria-expanded','true'); };
+$('histBtn').onclick=()=>showPop('histPop');
+$('fileBtn').onclick=()=>showPop('filePop');
+$('sheetBtn').onclick=()=>toast({src:'施工圖',t1:'切到施工圖（見修正包 03-施工圖）',acts:[]});
+$('fileHist').onclick=()=>showPop('histPop');
+$('moreBtn').onclick=()=>showPop('morePop');
+$('dispBtn').onclick=()=>{ showPop('dispPop'); $('scrim').classList.remove('on'); $('dispBtn').setAttribute('aria-expanded','true'); };
+$('spHelpBtn').onclick=()=>$('spHelp').classList.toggle('on');
+$('helpBtnL').onclick=()=>toast({src:'說明',t1:'點兩個接腳接線；點燈看接法',t2:'長按燈或線有更多操作。圖例在左下角。',acts:[]});
+document.querySelectorAll('[data-open=arrange]').forEach(b=>b.onclick=()=>setState('arrange'));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setState(b.dataset.go));
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setPage(t.dataset.page));
+$('chipRoomX').onclick=()=>{ S.arrRoomPending=false; renderArr(); };
+$('adDiscard').onclick=()=>hideAll();
+$('adApply').onclick=()=>setState('applied');
+$('undoBtn').onclick=()=>toast({src:'已復原',t1:'接線圖・移除白線 → 燈具 1 A 端',t2:'這一步在接線圖做的，已在那一頁還原。',acts:[['重做']]});
+document.querySelectorAll('.tglrow').forEach(t=>t.onclick=()=>t.setAttribute('aria-checked',t.getAttribute('aria-checked')!=='true'));
+
+function renderArr(){
+  const W = S.arrRoomPending?5:6;
+  $('pv').innerHTML=previewSVG(W);
+  $('pvCnt').textContent=`6 組可放置・房間 ${W} × 4 m`;
+  $('adBanner').style.display=S.arrRoomPending?'':'none';
+  $('chipRoom').style.display=S.arrRoomPending?'':'none';
+  $('adPend').style.display=S.arrRoomPending?'':'none';
+  $('adApply').textContent=S.arrRoomPending?'套用尺寸＋排燈':'套用排燈';
+}
+
+/* ───────── 提示 ───────── */
+function toast({src,t1,t2,acts,cls}){
+  const z=$('toastZone'); z.innerHTML='';
+  const el=document.createElement('div'); el.className='toast'+(cls?' '+cls:''); el.setAttribute('role','status');
+  el.innerHTML=`<div class="tx"><div class="t1">${src?`<span class="src">${src}</span>`:''}${t1}</div>${t2?`<div class="t2">${t2}</div>`:''}</div>
+   <div class="tacts">${(acts||[]).map(([l,p,id])=>`<button class="tbtn${p?' pri':''}" ${id?`id="${id}"`:''}>${l}</button>`).join('')}<button class="tbtn x" aria-label="關閉提示"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
+  z.appendChild(el);
+  el.querySelector('.x').onclick=()=>el.remove();
+  const loc=el.querySelector('#locBtn'); if(loc) loc.onclick=()=>setState('located');
+  const und=el.querySelector('#undoDel'); if(und) und.onclick=()=>{D.rooms.splice(1,0,{name:'臥室',lamps:4,size:'4 × 3.5 m',branch:'房間照明'});renderRooms();el.remove();toast({src:'已復原',t1:'房間管理・刪除房間「臥室」',acts:[]});};
+}
+
+/* ───────── 頁面 / 狀態 ───────── */
+function setPage(p){
+  S.page=p;
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('on',t.dataset.page===p); t.setAttribute('aria-current',t.dataset.page===p?'page':'false');});
+  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+p));
+  // 提示列跟著頁面走：同一個元件，放在目前頁面的圖面上緣
+  const st=document.querySelector('.page.on .stage'); if(st) st.appendChild($('toastZone'));
+}
+function drawPlan(){
+  const W=S.roomW;
+  $('planWrap').innerHTML=planSVG(W,{hl:S.hl,empty:D.rooms[D.cur].lamps===0});
+  $('dMeta').textContent=`${W} × 4 m・6 組・雙排・14 條線・${W===6?'43.54':'39.80'} m`;
+  $('mMeta').textContent=`${W} × 4 m・6 組・雙排・14 條線`;
+  if(D.rooms[D.cur].lamps===0){ $('mMeta').textContent=$('dMeta').textContent='6 × 4 m・還沒有燈'; }
+}
+function setState(s){
+  S.state=s; hideAll(); $('toastZone').innerHTML='';
+  D.rooms=[{name:'房間 1',lamps:6,size:'6 × 4 m',branch:'客廳照明'},{name:'臥室',lamps:4,size:'4 × 3.5 m',branch:'房間照明'}]; D.cur=0;
+  S.roomW=6; S.hl=[]; S.arrRoomPending=true; S.delIdx=null;
+  $('zoomVal').textContent='100%'; $('fitBtn').classList.remove('fit-on');
+  $('undoBtn').disabled=false; $('undoCnt').textContent='12';
+  setPage(['space','spacedisp'].includes(s)?'space':s==='wiring'?'wiring':s==='panel'?'panel':'layout');
+  if(s==='history') showPop('histPop');
+  if(s==='file') showPop('filePop');
+  if(s==='rooms'){ renderRooms(); showPop('roomPop'); $('roomBtn').setAttribute('aria-expanded','true'); }
+  if(s==='newroom'){ D.rooms.push({name:'房間 2',lamps:0,size:'6 × 4 m',branch:'尚未指派',editing:true,isNew:true}); D.cur=2; $('undoCnt').textContent='13'; showPop('roomPop'); }
+  if(s==='delete'){ S.delIdx=1; showPop('roomPop'); $('delT').textContent='刪除「臥室」？'; showPop('delDlg',true); }
+  if(s==='deleted'){ D.rooms=[D.rooms[0]]; $('undoCnt').textContent='13'; showPop('roomPop'); $('scrim').classList.remove('on'); hideAll();
+      toast({src:'房間管理',t1:'已刪除「臥室」（4 盞燈）',t2:'按「復原」救回整間房與它的接線、分路指派。',acts:[['復原',true,'undoDel']]}); }
+  if(s==='welcome'){ $('undoBtn').disabled=true; $('undoCnt').textContent=''; showPop('welcome'); }
+  if(s==='more') showPop('morePop');
+  if(s==='arrange'){ renderArr(); showPop('arrDlg'); }
+  if(s==='applied'){ S.roomW=5; $('zoomVal').textContent='86%'; $('fitBtn').classList.add('fit-on'); $('undoCnt').textContent='13';
+      toast({src:'燈具布局',t1:'已套用：房間 5 × 4 m＋6 盞燈重新排位',t2:'畫面已自動調整成全圖。',acts:[['復原',false]]}); }
+  if(s==='notice'){ toast({src:'房間管理',t1:'3 盞燈改到「房間照明」',t2:'燈具 1、3、5（原本：客廳照明）',acts:[['定位',true,'locBtn']]}); }
+  if(s==='located'){ S.hl=[1,3,5]; toast({src:'已標出 3 盞',t1:'燈具 1、3、5 → 房間照明',t2:'點空白處或按 Esc 取消標示',acts:[]}); }
+  if(s==='spacedisp'){ $('dispPop').classList.add('on'); $('dispBtn').setAttribute('aria-expanded','true'); }
+  renderRooms(); drawPlan(); $('spScene').innerHTML=spaceSVG();
+  document.querySelectorAll('.proto button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+}
+document.querySelectorAll('.proto button').forEach(b=>b.onclick=()=>setState(b.dataset.s));
+
+/* 初始：?s=狀態  ?bare=1 隱藏設計稿狀態列（截圖用） */
+const q=new URLSearchParams(location.search);
+if(q.get('bare')) document.body.classList.add('bare');
+function syncProto(){ document.documentElement.style.setProperty('--proto-h', document.body.classList.contains('bare')?'0px':$('proto').offsetHeight+'px'); }
+addEventListener('resize',syncProto);
+setState(q.get('s')||'home'); syncProto();
+</script>
+</body>
+</html>
