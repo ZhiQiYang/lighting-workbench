@@ -21,7 +21,8 @@ const {manager} = require('./verify-review-unassigned');
       await page.locator('#layout-frame').contentFrame().locator('#plan [data-item="lamp:g1"]').waitFor();
       const rooms = await page.evaluate(() => {
         let layout = LayoutModel.defaultState();
-        for (const [from,to] of [['box:neutral','ic:neutral'],['box:control','ic:red'],['ic:blue','lamp:g1:a'],['box:neutral','lamp:g1:b']]) {
+        for (const [from,to] of [['box:neutral','ic:neutral'],['box:control','ic:red'],['ic:blue','lamp:g1:a'],['box:neutral','lamp:g1:b'],
+          ['lamp:g1:a','lamp:g3:a'],['lamp:g1:b','lamp:g3:b']]) {
           layout = LayoutModel.connect(layout,from,to);
         }
         const P = LightingProject;
@@ -120,7 +121,9 @@ const {manager} = require('./verify-review-unassigned');
       await frame().locator(icon.panel).first().focus(); await page.keyboard.press('Enter');
       for(const view of ['space','simulator','layout']) {
         await go(view); await highlighted(icon[view]);
-        await highlighted(icon[view].replace('g1','g2'));
+        await highlighted(icon[view].replace('g1','g3'));
+        assert.equal(await frame().locator(icon[view].replace('g1','g2')+'[data-linked-highlight]').count(),0,
+          '同房間的未接線燈可以定位，但不屬於分路的燈');
       }
       await excludeOtherRoom('branch','d2');
     });

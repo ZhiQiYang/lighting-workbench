@@ -98,7 +98,9 @@ check('8.5m5','動態元件代號、兩顆串聯及另一支平行分路仍依�
   assert.equal(both.rcdStatus[first].linePowered,true);
   assert.equal(both.rcdStatus[second].linePowered,false);
   p=throughNeutral(p,first);
-  const settled=M.settleRcdTrips(p,['d2','d3']), state=M.evaluate(settled);
+  // Only the bedroom draws here: its live and neutral both cross the first
+  // RCCB. The separate two-loaded-room case is covered by fixback-rcd (R2).
+  const settled=M.settleRcdTrips(p,['d3']), state=M.evaluate(settled);
   assert.ok(!breaker(settled,first).tripped); assert.equal(breaker(settled,second).tripped,true);
   assert.equal(state.branchRcdTrip.d3.deviceId,second);
   assert.equal(state.branchPower.d2,true);

@@ -1,0 +1,127 @@
+const assert = require('node:assert/strict');
+const {loadProjectModels} = require('./review-model');
+const {legacyFixture,openMore,closeMore} = require('./verify-review-neutral-ui');
+const {navigate} = require('./verify-review-unassigned');
+
+function sheetProject(file, color) {
+  const {LayoutModel:M, LightingProject:P} = loadProjectModels(file);
+  let layout = M.setLampCount(M.defaultState(), 1);
+  layout = M.sanitize({...layout, room:{width:6,depth:4}, box:{x:1,y:.55}, ic:{x:4.7,y:.7},
+    lamps:layout.lamps.map(lamp=>({...lamp,x:3.2,y:2.9}))});
+  const supply = ['box:neutral','ic:neutral'], common = ['ic:common','lamp:g1:b'];
+  if (color === 'black') { supply.reverse(); common.reverse(); }
+  const bend = color==='white' ? [{x:1.6,y:1.7},{x:4.1,y:1.7}] : [{x:4.1,y:1.7},{x:1.6,y:1.7}];
+  layout = M.connect(layout, ...supply, bend);
+  layout = M.connect(layout, ...common);
+  layout = M.connect(layout, 'box:control','ic:red');
+  layout = M.connect(layout, 'ic:white','lamp:g1:a');
+  const project = P.assignRoomBranch(P.fromLayout(layout),'r1','d2');
+  return {project:structuredClone(P.toStoredProject({...project,nColor:color})),
+    inputId:layout.wires.find(w=>w.from===supply[0]&&w.to===supply[1]).id,
+    commonId:layout.wires.find(w=>w.from===common[0]&&w.to===common[1]).id};
+}
+
+function readSheet(section,{inputId,commonId}) {
+  function read(id) {
+    const path = section.querySelector('path[data-plan-wire="'+id+'"]');
+    const row = section.querySelector('[data-wire-row="'+id+'"]');
+    const group = path?.closest('[data-neutral-wire]');
+    const outline = group?.querySelector('[data-neutral-outline]'), core = group?.querySelector('[data-neutral-core]');
+    return {
+      endpoints:row ? [...row.children].slice(1).map(c=>c.innerText.trim()) : [],
+      rowLabel:row && [...row.cells[0].childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim(),
+      rowBadge:row?.querySelector('[data-n-badge] text')?.textContent,
+      width: Number(outline?.getAttribute('stroke-width')), coreWidth:Number(core?.getAttribute('stroke-width')),
+      dual:!!core && outline===path && !!core.getAttribute('d') && core.getAttribute('d')===path.getAttribute('d'),
+      length:path?.getTotalLength(), stroke:path && getComputedStyle(path).stroke, core:core && getComputedStyle(core).stroke,
+      dash:path && getComputedStyle(path).strokeDasharray, kind:group?.dataset.neutralWire,
+      marker:section.querySelector('.sheet-plan [data-sheet-marker-for="'+id+'"] text')?.textContent,
+      swatch:row?.querySelector('.sheet-swatch') && getComputedStyle(row.querySelector('.sheet-swatch')).backgroundColor
+    };
+  }
+  const lamp=section.querySelector('[data-plan-lamp="g1"]');
+  const commonLabel=lamp.querySelector('[data-port-label="b"]'), commonText=commonLabel.getBoundingClientRect();
+  const number=lamp.querySelector('[data-lamp-number]').getBoundingClientRect();
+  const terminal=lamp.querySelector('[data-sheet-pin="b"]').getBoundingClientRect();
+  return {input:read(inputId), common:read(commonId),
+    commonLabel:commonLabel.textContent, commonFits:commonText.left>number.right && commonText.right<terminal.x+terminal.width/2};
+}
+
+async function inputAndCommon({file,open,act,shot}) {
+  const readings=[];
+  for (const color of ['white','black']) {
+    const {project,inputId,commonId}=sheetProject(file,color);
+    const page=await open(project,'layout');
+    const layout=page.frameLocator('#layout-frame');
+    await act(layout.locator('[data-workbench-header] [data-open-construction]'));
+    const sheet=layout.locator('#construction-sheet[open]'), section=sheet.locator('[data-sheet-room]').first();
+    await section.waitFor();
+    await shot(page,color+'-plan');
+    await section.locator('[data-wire-row="'+inputId+'"]').evaluate(row=>row.scrollIntoView({block:'center',behavior:'instant'}));
+    await shot(page,color+'-table');
+    readings.push({color,...await section.evaluate(readSheet,{inputId,commonId})});
+  }
+  for (const {input,common,commonLabel,commonFits,color} of readings) {
+    const white=color==='white';
+    assert.deepEqual(input.endpoints.sort(),['接線盒 · N','控制器 IC · 黑入'].sort(),'接線盒 N 的另一端應標示黑入');
+    assert.match(common.endpoints.join(' → '),/控制器 IC · COM/,'獨立的 COM 端子必須保留');
+    assert.ok(common.endpoints.some(text=>/B 端/.test(text)),'應保留真正的 COM 接線對象');
+    assert.equal(input.rowLabel,white?'N 線（白）':'N 線（黑）');
+    assert.equal(input.rowBadge,'N','接線表應能以圓 N 標記辨識這條線');
+    assert.equal(input.marker,'N','平面圖實際 N 進線應有圓形 N 標記');
+    assert.ok(input.dual && input.length>0 && input.kind===color && input.dash==='none','N 進線須在同一路徑畫兩道實線');
+    assert.deepEqual([input.width,input.coreWidth],[6.5,2.5]);
+    assert.deepEqual([input.stroke,input.core],white?['rgb(248, 250, 252)','rgb(7, 17, 30)']:['rgb(168, 181, 196)','rgb(5, 8, 13)']);
+    assert.equal(common.rowLabel,'IC 黑線 COM');
+    assert.ok(common.length>0 && !common.kind && !common.rowBadge && common.dash==='none','COM 需是獨立的單實線');
+    assert.equal(common.stroke,'rgb(100, 116, 139)');
+    assert.equal(common.swatch,common.stroke,'接線表與平面圖的 COM 應同色');
+    assert.equal(commonLabel,'B COM','真 COM 與燈端名稱要能分開辨識');
+    assert.ok(commonFits,'COM 文字須位於燈號和接點之間，保持可讀');
+  }
+}
+
+async function visibleVersion({open,act,shot}) {
+  const project=legacyFixture(false);
+  assert.equal(project.schemaVersion,6,'使用歷史 v4.29 的真實資料格式');
+  const page=await open();
+  const chooser=page.waitForEvent('filechooser');
+  await act(page.locator('dialog[open] [data-welcome-import]'));
+  await (await chooser).setFiles({name:'v4.29.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(project))});
+  await act(page.locator('dialog.project-import-dialog[open] [data-import-action="confirm"]'));
+  await page.waitForFunction(id=>LightingProjectHost.get().id===id,project.id);
+  const imported=await page.evaluate(()=>LightingProjectHost.get());
+  assert.equal(imported.schemaVersion,7);
+  assert.deepEqual(imported.layout.wires.map(w=>[w.from,w.to]), project.layout.wires.map(w=>[w.from,w.to]));
+  const more=await openMore(page,act);
+  await act(more.locator('#circuit-extra-tools'));
+  const productFooter=more.locator('.app-footer').getByText(/v4\.\d+/);
+  await productFooter.scrollIntoViewIfNeeded();
+  const footerText=await productFooter.innerText();
+  await shot(page,'footer');
+  await closeMore(page,more,act);
+  for(const id of ['layout','simulator','space','panel']) {
+    const frame=await navigate(page,id,act);
+    const files=frame.locator('[data-workbench-file]');
+    await act(files.locator('summary'));
+    if(id==='layout'){
+      await shot(page,'version');
+      assert.match(footerText,/\bv4\.30\b/,'頁尾應顯示目前使用的 v4.30 工作台');
+      assert.match(await page.locator('#host-fallback h1').textContent(),/\bv4\.30\b/,'工作台啟動前的靜態預覽也應顯示 v4.30');
+    }
+    assert.match(await files.innerText(),/\bv4\.30\b/,id+' 的檔案選單可讀到工作台版本');
+    const version=files.getByText(/\bv4\.30\b/).last(), box=await version.boundingBox();
+    assert.ok(box && box.height>=12 && box.y>=0 && box.y+box.height<=page.viewportSize().height,id+' 的版號應在螢幕內');
+    assert.ok(await version.evaluate(el=>!el.closest('button,summary,a,[role="button"]')),'版號是純文字');
+    await page.keyboard.press('Escape');
+    if(id!=='panel'){
+      const footer=frame.locator('.page-footer,.app-footer,.space-footer').first();
+      assert.match(await footer.textContent(),/\bv4\.30\b/,id+' 的工作台頁尾版號也應更新');
+    }
+  }
+}
+
+module.exports = {cases:[
+  {id:'R8',title:'施工圖將黑入的 N 進線與獨立 COM 分開標示',run:inputAndCommon},
+  {id:'R13',title:'檔案選單與頁尾可辨識 v4.30，仍能讀取 v4.29 專案',run:visibleVersion}
+]};

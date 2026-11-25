@@ -246,7 +246,9 @@ async function workflow(f,check,save=async()=>{}){
     for(let i=0;i<display.length;i++){
       const e=display[i],text=await items.nth(i).innerText();
       assert.ok(text.includes(e.label)&&text.includes(e.roomName)&&text.includes(viewTitles[e.view]),'紀錄缺少真實來源、說明或房間：'+text);
-      assert.match(text,/\d{1,2}[:：]\d{2}/,'紀錄未顯示實際時間');
+      const time=items.nth(i).locator('time');
+      assert.equal(await time.getAttribute('datetime'),new Date(e.time).toISOString(),'紀錄時間應對應原始操作');
+      assert.match(await time.innerText(),/剛剛|分鐘前|小時前|\d{1,2}[:：]\d{2}/,'紀錄未顯示可讀的時間');
     }
     await save('history');
     await f.page.keyboard.press('Escape');await popup.waitFor({state:'hidden'});

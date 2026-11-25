@@ -12,7 +12,7 @@ function setRoom(color) {
     lamps:state.lamps.map((lamp,i)=>({...lamp,x:[1,3,5][i],y:2.6,name:'主燈'}))});
   for(const [from,to] of [['box:control','ic:red'],['box:neutral','ic:neutral'],
     ['ic:white','lamp:g1:a'],['lamp:g1:a','lamp:g2:a'],['box:neutral','lamp:g1:b'],
-    ['lamp:g1:b','lamp:g2:b'],['ic:blue','lamp:g3:a']]) state = M.connect(state,from,to);
+    ['lamp:g1:b','lamp:g2:b'],['ic:blue','lamp:g3:a'],['ic:common','box:neutral']]) state = M.connect(state,from,to);
   let p = P.fromLayout(state);
   p = P.assignRoomBranch(p,p.activeRoomId,'d2');
   LightingProjectHost.replace({...p,nColor:color});
@@ -31,7 +31,7 @@ async function exercise({page,mobile,check,onView=async()=>{}}) {
     for (const byBranch of [false,true]) {
       if (byBranch) await dialog.locator('#sheet-choice').selectOption('branch:d2');
       await check(label+'色・'+(byBranch?'分路':'房間')+'：N 實線雙軌、圓標、兩端與接線表；白輸出、COM、未接各自分明',async()=>{
-        for (const [id,role] of [['w2','com'],['w3','white-output'],['w4','white-output'],['w5','neutral'],['w6','neutral']]) {
+        for (const [id,role] of [['w2','neutral'],['w3','white-output'],['w4','white-output'],['w5','neutral'],['w6','neutral'],['w8','com']]) {
           const path=section.locator('path[data-plan-wire="'+id+'"]');
           const row=section.locator('[data-wire-row="'+id+'"]');
           // A perfectly horizontal SVG path has a zero-height DOMRect even

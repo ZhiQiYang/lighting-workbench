@@ -12,7 +12,10 @@ async function fixture(page, initialProject) {
     let p=initial || window.LightingProjectHost.get();
     const first=p.activeRoomId;
     p=P.renameRoom(p,first,'東側房');
-    const pairs=[['box:control','ic:red'],['box:neutral','ic:neutral'],['ic:blue','lamp:g1:a'],['lamp:g1:a','lamp:g2:a'],['box:neutral','lamp:g1:b']];
+    const eastFeeds=[['ic:blue','lamp:g1:a'],['lamp:g1:a','lamp:g2:a']];
+    const westFeeds=[['ic:yellow','lamp:g1:a']];
+    const pairs=[['box:control','ic:red'],['box:neutral','ic:neutral'],...eastFeeds,['box:neutral','lamp:g1:b']];
+    const all=p.layout.lamps.map(lamp=>lamp.id);
     function seed(project,edges,name) {
       const l=project.layout;
       l.lamps[0].name=name;
@@ -25,10 +28,11 @@ async function fixture(page, initialProject) {
     p=P.addRoom(p,'西側房');
     const second=p.activeRoomId;
     // All default lamps share local IDs with the first room, but use different wiring.
-    seed(p,[['ic:yellow','lamp:g1:a'],['box:neutral','lamp:g1:b']],'玄關主燈');
+    seed(p,[...westFeeds,['box:neutral','lamp:g1:b']],'玄關主燈');
     p=P.assignRoomBranch(p,second,'d3');
     window.LightingProjectHost.replace(p);
-    return {first,second};
+    const fed=edges=>edges.map(([,terminal])=>terminal.split(':')[1]);
+    return {first,second,all,eastLoads:fed(eastFeeds),westLoads:fed(westFeeds)};
   },initialProject);
 }
 
@@ -80,14 +84,17 @@ async function run(filename) {
       await page.keyboard.press('Escape');
     });
     await check('C2','分路施工圖跨房間列出該分路燈具，保留經由其他燈端的真實線段',async()=>{
-      await fixture(page,initialProject);
+      const expected=await fixture(page,initialProject);
       const p=await page.evaluate(()=>window.LightingProjectHost.get());
       await open(); await layout.locator('#sheet-choice').selectOption('branch:d3');
       const rooms=layout.locator('[data-sheet-room]');
       assert.equal(await rooms.count(),2);
       const east=rooms.filter({hasText:'東側房'}),west=rooms.filter({hasText:'西側房'});
-      assert.equal(await east.locator('[data-load-row]').count(),6);
-      assert.equal(await west.locator('[data-load-row]').count(),6);
+      for(const [section,loads] of [[east,expected.eastLoads],[west,expected.westLoads]]){
+        assert.deepEqual(await section.locator('[data-load-row]').evaluateAll(ns=>ns.map(n=>n.dataset.loadRow)),loads);
+        assert.deepEqual(await section.locator('[data-context-lamp]').evaluateAll(ns=>ns.map(n=>n.dataset.contextLamp)),
+          expected.all.filter(id=>!loads.includes(id)),'房間內其他燈保留淡輪廓');
+      }
       assert.equal(await east.locator('[data-load-row=g2]').count(),1);
       assert.equal(await west.locator('[data-load-row=g1]').count(),1);
       assert.match(await east.locator('[data-wire-row="w4"]').innerText(),/藍線.*玄關主燈 A 端.*燈具 2 A 端/s);
@@ -155,7 +162,7 @@ async function run(filename) {
       await page.keyboard.press('Escape');
     });
     await check('C5','舊檔同房 IC 有兩個舊分路時，保留房間圖，待選定才把全部接線列入一份分路圖',async()=>{
-      const {first,second}=await fixture(page,initialProject);
+      const {first,second,all,eastLoads,westLoads}=await fixture(page,initialProject);
       const outcomes=await layout.locator('body').evaluate((_,first)=>{
         const P=LightingProject, S=LightingConstructionSheets;
         const legacy=parent.LightingProjectHost.get();
@@ -176,12 +183,11 @@ async function run(filename) {
           after:[from(assigned,'branch:d2'),from(assigned,'branch:d3')]
         };
       },first);
-      const ids=['g1','g2','g3','g4','g5','g6'];
-      const east={id:first,loads:ids,wires:['w1','w2','w3','w4','w5']};
-      const west={id:second,loads:ids,wires:['w1','w2']};
-      assert.deepEqual(outcomes.room,[east],'舊接線始終存在於房間圖');
+      const east={id:first,loads:eastLoads,wires:['w1','w2','w3','w4','w5']};
+      const west={id:second,loads:westLoads,wires:['w1','w2']};
+      assert.deepEqual(outcomes.room,[{...east,loads:all}],'舊接線與房間中的所有燈始終存在於房間圖');
       assert.deepEqual(outcomes.before,[[],[west]],'待確認 IC 不得同時列入兩份施工圖');
-      assert.deepEqual(outcomes.after,[[east],[west]],'使用者選定後所有燈與線只列入選定分路');
+      assert.deepEqual(outcomes.after,[[east],[west]],'使用者選定後 IC 實際接的燈與線只列入選定分路');
     });
   } finally { await browser.close(); }
   process.exitCode = reportChecks(runs);

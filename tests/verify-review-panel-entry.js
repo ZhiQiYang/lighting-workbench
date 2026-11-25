@@ -29,7 +29,7 @@ async function run(file) {
     const layout = page.frameLocator('#layout-frame');
     await layout.locator('#plan [data-item="lamp:g1"]').waitFor();
     await page.evaluate(() => {
-      const p = LightingProject.fromLayout(LayoutModel.defaultState());
+      const p = LightingProject.fromLayout(LayoutModel.demoState());
       LightingProjectHost.replace(LightingProject.assignRoomBranch(p,p.activeRoomId,'d2'));
     });
     const tap = el => el.tap();

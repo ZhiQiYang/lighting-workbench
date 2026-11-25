@@ -17,7 +17,9 @@ module.exports = async function panelLinks({ check }) {
     for (const [view,lamp] of [['layout','[data-item="lamp:g1"]'],['simulator','[data-edit-lamp="g1"]'],['space','[data-space-lamp="g1"]']]) {
       await go(view);
       await highlighted(lamp);
-      await highlighted(lamp.replace('g1','g2'));
+      await highlighted(lamp.replace('g1','g3'));
+      assert.equal(await frame().locator(lamp.replace('g1','g2')+'[data-linked-highlight]').count(),0,
+        '分路進線只反白實際連到這顆 IC 的燈');
       assert.equal(await frame().locator('[data-wire-id][data-linked-highlight],#plan [data-wire][data-linked-highlight]').count(),0,
         '盤內線不應成為房間的某一條導線');
     }
@@ -33,6 +35,8 @@ module.exports = async function panelLinks({ check }) {
     await page.keyboard.press('Enter');
     await openBranchControls(frame(), 'locate');
     await frame().locator('[data-locate-lamp="g2"]').click();
+    assert.equal(await frame().locator('#panel-inspector [data-b2-device]').getAttribute('data-b2-device'),'d3',
+      '手動定位未接的燈應保留現有面盤選取');
     assert.deepEqual(await assignments(), before, '定位改到了分路指派');
     for (const [view,selector] of [['space','[data-space-lamp="g2"]'],['simulator','[data-edit-lamp="g2"]'],['layout','[data-item="lamp:g2"]']]) {
       await go(view);

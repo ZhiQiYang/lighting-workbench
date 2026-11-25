@@ -9,11 +9,11 @@ const {reportChecks} = require('./suite-result');
 
 function installHouse() {
   const P = LightingProject;
-  let project = P.fromLayout(LayoutModel.defaultState());
+  let project = P.fromLayout(LayoutModel.demoState());
   const room = project.activeRoomId;
   project = P.addRoom(project, '臥室');
   const bedroom = project.activeRoomId;
-  project = P.replaceLayout(project, LayoutModel.defaultState(), project.layout);
+  project = P.replaceLayout(project, LayoutModel.demoState(), project.layout);
   project = P.assignRoomBranch(project, room, 'd3');
   project.panel = PanelModel.add(project.panel, 'rcd');
   LightingProjectHost.replace(project);

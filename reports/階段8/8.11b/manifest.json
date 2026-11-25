@@ -1,0 +1,2158 @@
+{
+  "appSha256": "fcfed551eb6c93e0669b15cc3e038863fe9069fdbf74d6e1a5dc57872819b21c",
+  "reviewedAppSha256": "814447219b78b68981f747ed300014c8c05986c7a6be4e20113ead76c25d3fee",
+  "mobileViewport": [
+    390,
+    844
+  ],
+  "desktopViewport": [
+    1440,
+    900
+  ],
+  "cases": [
+    {
+      "issue": "R1",
+      "device": "mobile",
+      "title": "定位配電盤後仍可使用頁首",
+      "states": [
+        {
+          "state": "located",
+          "comparisons": [
+            {
+              "comparison": "R01/mobile-R1-located-修前修後.png",
+              "leftSha256": "f776baa113e7a2218afb6c86da262942d008c24a4fbe719a3747bddc5b20abad",
+              "rightSha256": "6e2458c273dd52b8b57fefdfc36d8c901e4921922f74f95b0559371966898db3",
+              "comparisonSha256": "0fbac57491630d4666c866f7dd899c44f1c2f3f48f698eef012ebf70a3bcd18a"
+            },
+            {
+              "comparison": "R01/mobile-R1-located-目標成品.png",
+              "leftSha256": "731d60a93a6cf6a56299905a32c12f52cf88adaf178475b4eb61b87f260a94d6",
+              "rightSha256": "6e2458c273dd52b8b57fefdfc36d8c901e4921922f74f95b0559371966898db3",
+              "comparisonSha256": "af5dc8294a3bdeb00b2465ea1c433109cffd85e0e4540460f4f96eef88fcc6d6"
+            }
+          ],
+          "prototypeScope": "04-16 對照配電盤共用頁首及四個分頁。目標未示範同時定位原分路與新分路。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/16-panel-手機.png"
+        },
+        {
+          "state": "manual-zoom",
+          "comparisons": [
+            {
+              "comparison": "R01/mobile-R1-manual-zoom-修前修後.png",
+              "leftSha256": "f776baa113e7a2218afb6c86da262942d008c24a4fbe719a3747bddc5b20abad",
+              "rightSha256": "905113d9c10f7f54177e512809c93c878237d3610f8fd53ec12fab1bd168a847",
+              "comparisonSha256": "961b3fadc7f1cfed2d03386aa3284427fc404db0a68669afc83e73f809db249a"
+            },
+            {
+              "comparison": "R01/mobile-R1-manual-zoom-目標成品.png",
+              "leftSha256": "33e3565817b977c480bbe48e9a818043f9259ccd67807b9e3a9ff566ad4bccc6",
+              "rightSha256": "905113d9c10f7f54177e512809c93c878237d3610f8fd53ec12fab1bd168a847",
+              "comparisonSha256": "219286efd778b2b168b9ed274660790ccc21988eefe5df96b162cebadb8ff94e"
+            }
+          ],
+          "prototypeScope": "02-05 示範手動放大。配電盤的共用頁首另依 04 §4.1 與 R1，放大後仍要可操作。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target02/mobile-05-zoom-selected.png"
+        }
+      ]
+    },
+    {
+      "issue": "R1",
+      "device": "desktop",
+      "title": "定位配電盤後仍可使用頁首",
+      "states": [
+        {
+          "state": "located",
+          "comparisons": [
+            {
+              "comparison": "R01/desktop-R1-located-修前修後.png",
+              "leftSha256": "e9542caa8dc4ff90aea8e74dd5c99c97773ade16bdad6d4842f367d09a41458d",
+              "rightSha256": "e220ae7643444a59e9449213776e4697f59248201b28e94d36dede8414a57090",
+              "comparisonSha256": "d410aa8b270c497620b96962120a54783c2f7ff7e6f26ac007e7056c643d194f"
+            },
+            {
+              "comparison": "R01/desktop-R1-located-目標成品.png",
+              "leftSha256": "45a1b0ba09ac65768cc98d0f274f79d2e96e2082d09451673893ba19f636a952",
+              "rightSha256": "e220ae7643444a59e9449213776e4697f59248201b28e94d36dede8414a57090",
+              "comparisonSha256": "c9551a7978aadf1183edfd2a424cea84ad30aec94f647b8c06e678ae75fa87f9"
+            }
+          ],
+          "prototypeScope": "04-16 對照配電盤共用頁首及四個分頁。目標未示範同時定位原分路與新分路。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/16-panel-桌面.png"
+        }
+      ]
+    },
+    {
+      "issue": "R2",
+      "device": "mobile",
+      "title": "漏電斷路器兩極負載不平衡",
+      "states": [
+        {
+          "state": "客廳",
+          "comparisons": [
+            {
+              "comparison": "R02/mobile-R2-客廳-修前修後.png",
+              "leftSha256": "822addeab04cdcbe0ff835bdfd29921c8fd3269f238a52570d2efc6a81c49c6d",
+              "rightSha256": "77b6e5d6ca6154aec5b2fc14e5c36d3a93542ba25c31db01c9cc59f433f7c312",
+              "comparisonSha256": "4a9124b3ccb9c04bece9955f5b6e83a69fc42bc62565c080af60a5e327b78743"
+            }
+          ],
+          "prototypeScope": "02 示範漏電斷路器元件說明，沒有建模客廳回流經 N 極、L 繞過的拓撲。以原審查與成品同接法實測。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "漏電斷路器",
+          "comparisons": [
+            {
+              "comparison": "R02/mobile-R2-漏電斷路器-修前修後.png",
+              "leftSha256": "a44da0b93abf10c2665d15654275105f7a9054ffd48966a8ae35c709f6f3e750",
+              "rightSha256": "a43d4432e33795bb5bd1410866c498edaf40a93e0863e399dd3b6d2b1f8fc354",
+              "comparisonSha256": "0c798df4585882261c6ea0f5a3118709d035d750e26e4d83cb1c77deffbca64f"
+            }
+          ],
+          "prototypeScope": "02 示範漏電斷路器元件說明，沒有建模客廳回流經 N 極、L 繞過的拓撲。以原審查與成品同接法實測。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "臥室",
+          "comparisons": [
+            {
+              "comparison": "R02/mobile-R2-臥室-修前修後.png",
+              "leftSha256": "9d5cf706f0d4d925c24e5a6ab186250763a8fa8e471408090ea134de451b0bc5",
+              "rightSha256": "629245f99cdfad687817afe1bdeeb9ac82522d9a4306f86cf7ab4a2a846cc4bf",
+              "comparisonSha256": "b30b9d66edc2d28d55af8e74533e7ac68bef649aef83d618ae08009870df57ca"
+            }
+          ],
+          "prototypeScope": "02 示範漏電斷路器元件說明，沒有建模客廳回流經 N 極、L 繞過的拓撲。以原審查與成品同接法實測。",
+          "reviewCaptureDirectory": "verified-before"
+        }
+      ]
+    },
+    {
+      "issue": "R2",
+      "device": "desktop",
+      "title": "漏電斷路器兩極負載不平衡",
+      "states": [
+        {
+          "state": "客廳",
+          "comparisons": [
+            {
+              "comparison": "R02/desktop-R2-客廳-修前修後.png",
+              "leftSha256": "c3bbb7e54495440ffc6a646ebf5670051f5d5231ba8270275e34771898840cc4",
+              "rightSha256": "519e7dc9e5558e9e76e7e83672e1c699659594339c073c1ef7b8ecede5179592",
+              "comparisonSha256": "64785fc74bedd0452aecbd211e7d547442e7cf542f05d8d1c4bade2f21ce6306"
+            }
+          ],
+          "prototypeScope": "02 示範漏電斷路器元件說明，沒有建模客廳回流經 N 極、L 繞過的拓撲。以原審查與成品同接法實測。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "漏電斷路器",
+          "comparisons": [
+            {
+              "comparison": "R02/desktop-R2-漏電斷路器-修前修後.png",
+              "leftSha256": "2fb4265bf9003b7c8dc3815ce18422400d443bbb95d7fdf413cd23ae949b49db",
+              "rightSha256": "42b7833449da755726a6424d74fa53301348a0b5d1db3e614dbd1cb514f2739d",
+              "comparisonSha256": "7d7ef798821613ea4c5286738cfd68dceae73446e9cd1d05c93b6496738766d7"
+            }
+          ],
+          "prototypeScope": "02 示範漏電斷路器元件說明，沒有建模客廳回流經 N 極、L 繞過的拓撲。以原審查與成品同接法實測。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "臥室",
+          "comparisons": [
+            {
+              "comparison": "R02/desktop-R2-臥室-修前修後.png",
+              "leftSha256": "0a421bcc535da2a907e12a2eb52ee1509b571d8d0e73e6cf57f3633bb0f82675",
+              "rightSha256": "c52e9d5efd44212088e29a4ae0cec045d02da792c1f5deacd7a839b0f816aae4",
+              "comparisonSha256": "2b2a5a43b9e2b1ce18799e44b2e8e597a061f1f8037d5a39f7fd512d41a5d115"
+            }
+          ],
+          "prototypeScope": "02 示範漏電斷路器元件說明，沒有建模客廳回流經 N 極、L 繞過的拓撲。以原審查與成品同接法實測。",
+          "reviewCaptureDirectory": "verified-before"
+        }
+      ]
+    },
+    {
+      "issue": "R3",
+      "device": "mobile",
+      "title": "房間分路復原與重做提示",
+      "states": [
+        {
+          "state": "cross-page",
+          "comparisons": [
+            {
+              "comparison": "R03/mobile-R3-cross-page-修前修後.png",
+              "leftSha256": "5ee23d66dd60a47fc26e3a5fde29ef7a33e3ba64d5b8d3ca1c4f3f564bc337a2",
+              "rightSha256": "e01f4dac0a637a39a60f2f214fe2738ad063e852ae9fe71f9e6314ee3fcb8561",
+              "comparisonSha256": "9887ab8423699b787fd77e077a742703dbd5e5035bb989c70a286020afef1b17"
+            },
+            {
+              "comparison": "R03/mobile-R3-cross-page-目標成品.png",
+              "leftSha256": "04582a0f5e895951ae3f83df3b0fff027635e9950e48420d4bf67d560c81a283",
+              "rightSha256": "e01f4dac0a637a39a60f2f214fe2738ad063e852ae9fe71f9e6314ee3fcb8561",
+              "comparisonSha256": "ca5b357d4f2e742a19f6c4fc401980b6c7ebf82c2b0b37ddbdf8a6f2291506a1"
+            }
+          ],
+          "prototypeScope": "04 §4.2 規定跨頁復原要回到實際編輯頁。以圖稿的復原卡型核對狀態、來源及重做鍵。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/mobile-04-undo.png"
+        },
+        {
+          "state": "redo",
+          "comparisons": [
+            {
+              "comparison": "R03/mobile-R3-redo-修前修後.png",
+              "leftSha256": "6fc49a75e1ef75212f295f4061712e810dd3d48935b380b5a217a8e9bdd2bc34",
+              "rightSha256": "8ccc95cfd32b7acf1a8cbf7999b2176a1280850018f6d40985bdaad184330783",
+              "comparisonSha256": "8e1014b96acd7f425632556e5a681b10d705e89a1d0b535b58174ba935456823"
+            }
+          ],
+          "prototypeScope": "04 §4.1、§4.2 規定復原與重做的提示。目標沒有執行房間換路後重做的範例。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R03/mobile-R3-修前修後.png",
+              "leftSha256": "21fdea27cf108db249d67007e686a4936054be41a37dbe0691f52f7fe3583443",
+              "rightSha256": "bdcd937ab7effdb595f1159c8721e1a5f8fc3ecf43ea544165e23a46b1335128",
+              "comparisonSha256": "d470bf9532cff57b92ea15716f3a349044f0b33cb46e79d2044333a9406aee8d"
+            },
+            {
+              "comparison": "R03/mobile-R3-目標成品.png",
+              "leftSha256": "04582a0f5e895951ae3f83df3b0fff027635e9950e48420d4bf67d560c81a283",
+              "rightSha256": "bdcd937ab7effdb595f1159c8721e1a5f8fc3ecf43ea544165e23a46b1335128",
+              "comparisonSha256": "c9b33a5ce5405187cbd682f282675fb4346eede5e024e021992f5ba3e0b4520e"
+            }
+          ],
+          "prototypeScope": "實際點 04 目標稿的頁首復原，對照「已復原」與「重做」。目標的操作是撤回接線圖移除白線，成品是撤回房間分路變更。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/mobile-04-undo.png"
+        }
+      ]
+    },
+    {
+      "issue": "R3",
+      "device": "desktop",
+      "title": "房間分路復原與重做提示",
+      "states": [
+        {
+          "state": "cross-page",
+          "comparisons": [
+            {
+              "comparison": "R03/desktop-R3-cross-page-修前修後.png",
+              "leftSha256": "a47b7bab13f0c638b742b455afc17c0e48bc1662b56268154dec2e1173f39226",
+              "rightSha256": "97fd40642487f939ec67b40059eec9e1aa1b57aaabb1f625ae8f3c172cc4e37e",
+              "comparisonSha256": "30a1e03f074e88dcf9a659d6e046daab7609fcc6bc7c475c5049bad6101a4706"
+            },
+            {
+              "comparison": "R03/desktop-R3-cross-page-目標成品.png",
+              "leftSha256": "cc5d0af18804fbeb5aac43ba0a761ef78dc5ca63e73d8b2a3d2c2f1f89bfd83d",
+              "rightSha256": "97fd40642487f939ec67b40059eec9e1aa1b57aaabb1f625ae8f3c172cc4e37e",
+              "comparisonSha256": "675ba06667350aa682e6149a4b1ca9595b4176ffb0163bfd9273fdfa9dd7b7dc"
+            }
+          ],
+          "prototypeScope": "04 §4.2 規定跨頁復原要回到實際編輯頁。以圖稿的復原卡型核對狀態、來源及重做鍵。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/desktop-04-undo.png"
+        },
+        {
+          "state": "redo",
+          "comparisons": [
+            {
+              "comparison": "R03/desktop-R3-redo-修前修後.png",
+              "leftSha256": "333705bc73a431b50589eae5b0c511a6992563e66ff87fbb7ad7ecdb6e47fc04",
+              "rightSha256": "27df101223b435ad56a4072875ce056aa2c14c56cb1cef4c99f41046925152e1",
+              "comparisonSha256": "5be43b46ba4e31e5f60a02c0d3feb5e5f6f490b5e61048534f0012f3081294e3"
+            }
+          ],
+          "prototypeScope": "04 §4.1、§4.2 規定復原與重做的提示。目標沒有執行房間換路後重做的範例。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R03/desktop-R3-修前修後.png",
+              "leftSha256": "a585ae875a891eacf75dfb6ee5ff5d72daa134b872c11aa77cd4ea0e8a33763c",
+              "rightSha256": "4a044b64bdc6e4f498aa78be9405769859a76ac019e98e0828619d097374ff3e",
+              "comparisonSha256": "5d21455368853157a5817bfc0937279b74fc3e3d3191b5a7cb88afabbd61df82"
+            },
+            {
+              "comparison": "R03/desktop-R3-目標成品.png",
+              "leftSha256": "cc5d0af18804fbeb5aac43ba0a761ef78dc5ca63e73d8b2a3d2c2f1f89bfd83d",
+              "rightSha256": "4a044b64bdc6e4f498aa78be9405769859a76ac019e98e0828619d097374ff3e",
+              "comparisonSha256": "0bf0e900d98274aba7ba65a62d9614e4b30b71d4d65681d84bda174d2f1d8b20"
+            }
+          ],
+          "prototypeScope": "實際點 04 目標稿的頁首復原，對照「已復原」與「重做」。目標的操作是撤回接線圖移除白線，成品是撤回房間分路變更。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/desktop-04-undo.png"
+        }
+      ]
+    },
+    {
+      "issue": "R4",
+      "device": "mobile",
+      "title": "上游斷電時的 L 母線",
+      "states": [
+        {
+          "state": "L有電而N開路",
+          "comparisons": [
+            {
+              "comparison": "R04/mobile-R4-L有電而N開路-修前修後.png",
+              "leftSha256": "f4f506b9b7d7301409ee50275d9e4837148f45224710f8e3954e70e0c9dc5358",
+              "rightSha256": "f4f506b9b7d7301409ee50275d9e4837148f45224710f8e3954e70e0c9dc5358",
+              "comparisonSha256": "46495672dc85d935d35f0f772c90dbf89f06411927e1df269750b73cca61da9f"
+            }
+          ],
+          "prototypeScope": "01 §5 描述電線的帶電與未供電外觀。目標 01d 是房間牆壁開關關閉，進線 L 仍帶電，不能當作總開關關閉、未指派或漏電跳脫的同一情境。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "完整回路",
+          "comparisons": [
+            {
+              "comparison": "R04/mobile-R4-完整回路-修前修後.png",
+              "leftSha256": "ff2aa800694358e7cff75679149aa84f32efa756797e8a2dfef797a39a6b62fb",
+              "rightSha256": "a385be0594ae6649d021988cb7517fd5a6397d27a69cfecc7751bd1785954e20",
+              "comparisonSha256": "2d25b0fe2a9b80b261c96045bed41cbb74844f0086e741f208d9eeba0ac28fba"
+            },
+            {
+              "comparison": "R04/mobile-R4-完整回路-目標成品.png",
+              "leftSha256": "2905064680679e0db04ec5c6146a356f3f10deca887ab960c7b8baf23e393f48",
+              "rightSha256": "a385be0594ae6649d021988cb7517fd5a6397d27a69cfecc7751bd1785954e20",
+              "comparisonSha256": "57db71d5047908c8559e4a743d5c8463285308edf2b7b07849cbe38a39893cfd"
+            }
+          ],
+          "prototypeScope": "01-01 的完整通電接線可核對正常情境的 L。燈數、配線、顯示模式依各自專案。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target01/shots/mobile-01-整線檢視.png"
+        },
+        {
+          "state": "未指派",
+          "comparisons": [
+            {
+              "comparison": "R04/mobile-R4-未指派-修前修後.png",
+              "leftSha256": "079f20c3caa491742df7106ee1ee2eed1fbc1f9a9f04b86674f8de5679426aa5",
+              "rightSha256": "12767b7ae1ffccfef92242022e36aadfc7079432c7f1f544684f79ca5283a87f",
+              "comparisonSha256": "55c36c45687ee13f03a643da81a8162fdc97d5333d6b9f033fb11df1a9989d43"
+            }
+          ],
+          "prototypeScope": "01 §5 描述電線的帶電與未供電外觀。目標 01d 是房間牆壁開關關閉，進線 L 仍帶電，不能當作總開關關閉、未指派或漏電跳脫的同一情境。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "漏電跳脫",
+          "comparisons": [
+            {
+              "comparison": "R04/mobile-R4-漏電跳脫-修前修後.png",
+              "leftSha256": "0c430eaeb839733557ce6625a1a4c7255d137d921037c457c7861412dcae43ff",
+              "rightSha256": "43c5541517cb5aab1cda1696fcbcca277178cc32d59771069b7f75f7aee6dccd",
+              "comparisonSha256": "eb00d48a5e87e533af6610b7e75648662f0f611d5e1ca430d1b61bc74781b1fc"
+            }
+          ],
+          "prototypeScope": "01 §5 描述電線的帶電與未供電外觀。目標 01d 是房間牆壁開關關閉，進線 L 仍帶電，不能當作總開關關閉、未指派或漏電跳脫的同一情境。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "總開關斷開",
+          "comparisons": [
+            {
+              "comparison": "R04/mobile-R4-總開關斷開-修前修後.png",
+              "leftSha256": "eccc94e280a5d7f82738cba10b253e8da3f584b689fa93a22731185aba3e7767",
+              "rightSha256": "3516424854669c9e72843a260de043a317518210b709a0aed7ebc96e71ec56bf",
+              "comparisonSha256": "da7cbd1985c0d401febea54a845165c339f0c3ac803b483153b420a81a14690f"
+            }
+          ],
+          "prototypeScope": "01 §5 描述電線的帶電與未供電外觀。目標 01d 是房間牆壁開關關閉，進線 L 仍帶電，不能當作總開關關閉、未指派或漏電跳脫的同一情境。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "跳脫但L旁路",
+          "comparisons": [
+            {
+              "comparison": "R04/mobile-R4-跳脫但L旁路-修前修後.png",
+              "leftSha256": "b357f0c46fa174f129db60f513994d82f12d5567fc55340083c500a2ff817c06",
+              "rightSha256": "37b82a7d24e345b88cd8ff6be6d812c229c4df7f9f8f7e3f12de44a84fb5b05f",
+              "comparisonSha256": "744367f3b00fdadb4645b59a62e941eff6f9a33c734e535d3f5ae25365c4f475"
+            }
+          ],
+          "prototypeScope": "01 §5 描述電線的帶電與未供電外觀。目標 01d 是房間牆壁開關關閉，進線 L 仍帶電，不能當作總開關關閉、未指派或漏電跳脫的同一情境。",
+          "reviewCaptureDirectory": "verified-before"
+        }
+      ]
+    },
+    {
+      "issue": "R4",
+      "device": "desktop",
+      "title": "上游斷電時的 L 母線",
+      "states": [
+        {
+          "state": "L有電而N開路",
+          "comparisons": [
+            {
+              "comparison": "R04/desktop-R4-L有電而N開路-修前修後.png",
+              "leftSha256": "c9e6059f7392c6878ab0809f6583999be82de0367af29ce8566a5ebf7cc31e86",
+              "rightSha256": "c9e6059f7392c6878ab0809f6583999be82de0367af29ce8566a5ebf7cc31e86",
+              "comparisonSha256": "a8e3c5e23f083c52cc27731e8daa4c24cf192d3a68f09176e58fa1e99760111a"
+            }
+          ],
+          "prototypeScope": "01 §5 描述電線的帶電與未供電外觀。目標 01d 是房間牆壁開關關閉，進線 L 仍帶電，不能當作總開關關閉、未指派或漏電跳脫的同一情境。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "完整回路",
+          "comparisons": [
+            {
+              "comparison": "R04/desktop-R4-完整回路-修前修後.png",
+              "leftSha256": "b746cd6774b883474b896fb8ba14a6aa5fba978497c4435f986af5f3230190b6",
+              "rightSha256": "b746cd6774b883474b896fb8ba14a6aa5fba978497c4435f986af5f3230190b6",
+              "comparisonSha256": "82cd76e8cf3812c194e969e43fc30992902a9e1adaad1ef585746b713d9a13a4"
+            },
+            {
+              "comparison": "R04/desktop-R4-完整回路-目標成品.png",
+              "leftSha256": "5bcdeac2cbd0b148f886523d8756c7a955186369fb218cd73e74b199139588a3",
+              "rightSha256": "b746cd6774b883474b896fb8ba14a6aa5fba978497c4435f986af5f3230190b6",
+              "comparisonSha256": "803e4b6a949385d16ef414f76b821b8a57964b8b414d97e0d900831d6bf75dc4"
+            }
+          ],
+          "prototypeScope": "01-01 的完整通電接線可核對正常情境的 L。燈數、配線、顯示模式依各自專案。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target01/shots/desktop-01-整線檢視.png"
+        },
+        {
+          "state": "未指派",
+          "comparisons": [
+            {
+              "comparison": "R04/desktop-R4-未指派-修前修後.png",
+              "leftSha256": "4ab30e74c4623bd5d788d9d88f00b6d5d2912574f11a71894547f9ef964f303d",
+              "rightSha256": "3296b816476616eeaa3509a754d65bf0e03ef53a0e358e88d5c10a4b8c4d3627",
+              "comparisonSha256": "f4755585af4d2d3d3a2ac82e2e787b493ad38a26d21b3c8a31bc338a936dfac7"
+            }
+          ],
+          "prototypeScope": "01 §5 描述電線的帶電與未供電外觀。目標 01d 是房間牆壁開關關閉，進線 L 仍帶電，不能當作總開關關閉、未指派或漏電跳脫的同一情境。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "漏電跳脫",
+          "comparisons": [
+            {
+              "comparison": "R04/desktop-R4-漏電跳脫-修前修後.png",
+              "leftSha256": "1a9a809256be932a39145de348eb8092d2f8e4fa4dea45cac1f81751a074b35e",
+              "rightSha256": "ea10f7dc4f15365b8560ea1396ec833b67351a0f34843f56a676ee78c35a9432",
+              "comparisonSha256": "98633b85a0073c99dbc2c6d49880701c8b1f9ba7be7aef9536cfbd33ac7234e0"
+            }
+          ],
+          "prototypeScope": "01 §5 描述電線的帶電與未供電外觀。目標 01d 是房間牆壁開關關閉，進線 L 仍帶電，不能當作總開關關閉、未指派或漏電跳脫的同一情境。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "總開關斷開",
+          "comparisons": [
+            {
+              "comparison": "R04/desktop-R4-總開關斷開-修前修後.png",
+              "leftSha256": "62a05ec994e13c97b4e82347b9ddd0a44974d8f9e384a889a21abe13cde082b5",
+              "rightSha256": "5aaabc35f7211318ff92e00e8b206447f40aeb2dd2bf11207962ad3c91b947c7",
+              "comparisonSha256": "01a03b76fb95f9fb0141605b8762c5372b66ffd5226ae1008e290aa2de19cd6d"
+            }
+          ],
+          "prototypeScope": "01 §5 描述電線的帶電與未供電外觀。目標 01d 是房間牆壁開關關閉，進線 L 仍帶電，不能當作總開關關閉、未指派或漏電跳脫的同一情境。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "跳脫但L旁路",
+          "comparisons": [
+            {
+              "comparison": "R04/desktop-R4-跳脫但L旁路-修前修後.png",
+              "leftSha256": "1f71a700a6974505bdae1c674a378f8abdf59c8aac725fe997b8aeaadbe1bcc9",
+              "rightSha256": "2400ae606ac3ef5923e0be7c20e92e73be627a3b6564fe851238476a87fab0f4",
+              "comparisonSha256": "52f09a5cc5a529c9b4bdd47dc2392d593b92aa8f4f91cd489ddd3a7480938242"
+            }
+          ],
+          "prototypeScope": "01 §5 描述電線的帶電與未供電外觀。目標 01d 是房間牆壁開關關閉，進線 L 仍帶電，不能當作總開關關閉、未指派或漏電跳脫的同一情境。",
+          "reviewCaptureDirectory": "verified-before"
+        }
+      ]
+    },
+    {
+      "issue": "R5",
+      "device": "mobile",
+      "title": "分路燈數只計入實際連到 IC 的燈",
+      "states": [
+        {
+          "state": "已接-分路施工圖",
+          "comparisons": [
+            {
+              "comparison": "R05/mobile-R5-已接-分路施工圖-修前修後.png",
+              "leftSha256": "034fce246d496de52c3061167e6f979c40190deb699c125c3d0172f4a7bc1da6",
+              "rightSha256": "fff53554d9c9dea301aa28e3524cf0d8b5af21b4763116857b43f1c898f75c90",
+              "comparisonSha256": "601ef0a06622446b430ec5bb29d3a29ec7b1ebcedcbf3690e156bf5ebbe6fee8"
+            },
+            {
+              "comparison": "R05/mobile-R5-已接-分路施工圖-目標成品.png",
+              "leftSha256": "804a00281a827c0e0cd6d29866a102a139e4e661b30537cdf8a3fd129bfa293f",
+              "rightSha256": "fff53554d9c9dea301aa28e3524cf0d8b5af21b4763116857b43f1c898f75c90",
+              "comparisonSha256": "8007833170a31f0b979489ac3e886be94b393ffdca394aefebfd62f435a41d46"
+            }
+          ],
+          "prototypeScope": "03 分路施工圖實際點「燈具」，檢查客廳照明分路的最後一盞（6 號）。成品也捲到同一分路清單末端，比對第 7 盞在接上 IC 前後是否列入。03 目標稿為深色卡片，成品沿用淺色施工圖表格，完整施工圖介面規畫在 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/mobile-03-branch-lamps.png"
+        },
+        {
+          "state": "已接-房間施工圖",
+          "comparisons": [
+            {
+              "comparison": "R05/mobile-R5-已接-房間施工圖-修前修後.png",
+              "leftSha256": "034fce246d496de52c3061167e6f979c40190deb699c125c3d0172f4a7bc1da6",
+              "rightSha256": "fff53554d9c9dea301aa28e3524cf0d8b5af21b4763116857b43f1c898f75c90",
+              "comparisonSha256": "601ef0a06622446b430ec5bb29d3a29ec7b1ebcedcbf3690e156bf5ebbe6fee8"
+            },
+            {
+              "comparison": "R05/mobile-R5-已接-房間施工圖-目標成品.png",
+              "leftSha256": "bd06cea85aec489bfa4edee889120b5031e9052ab331db4d495f2595d9fca644",
+              "rightSha256": "fff53554d9c9dea301aa28e3524cf0d8b5af21b4763116857b43f1c898f75c90",
+              "comparisonSha256": "b0b54030e0926ee2d6155459083c9b317be462b8a507986268db646f5a50c2ad"
+            }
+          ],
+          "prototypeScope": "03 房間施工圖的燈具清單列全房燈與分路。目標稿沒有第 7 盞。成品在同一房間新增第 7 盞，會依它是否連到 IC 分別計數。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target03/mobile-07-lamps.png"
+        },
+        {
+          "state": "已接-配電盤",
+          "comparisons": [
+            {
+              "comparison": "R05/mobile-R5-已接-配電盤-修前修後.png",
+              "leftSha256": "4fbdd749c10dcbf7f70051a263bbd9f4c94c10006faea22b9c64799726985760",
+              "rightSha256": "d639c77d410c6178c4d21ef29f47cb77559604171b1e5d951985a47e216ba22e",
+              "comparisonSha256": "9f9d9017038b9902957ebe9533e896f6eff76eed8c36e9a55da6f5743c27f224"
+            },
+            {
+              "comparison": "R05/mobile-R5-已接-配電盤-目標成品.png",
+              "leftSha256": "a5bc67784d8f17c11f858634b08bb9438bfcaf35fa1b7859ff6c0c95fa596c60",
+              "rightSha256": "d639c77d410c6178c4d21ef29f47cb77559604171b1e5d951985a47e216ba22e",
+              "comparisonSha256": "a3cfd6f3b4409d7c68437969c3d84e6f1dee22d59a0be198b9b393c725927f1d"
+            }
+          ],
+          "prototypeScope": "02 分路卡片列出房間和 IC 涵蓋的燈。目標稿沒有第 7 盞。成品在同一房間新增第 7 盞，會依它是否連到 IC 分別計數。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target02/mobile-02-room-branch-selected.png"
+        },
+        {
+          "state": "未接-分路施工圖",
+          "comparisons": [
+            {
+              "comparison": "R05/mobile-R5-未接-分路施工圖-修前修後.png",
+              "leftSha256": "4a4169b85bbc1125f236abcfaa817b9de09801d7378b87d2eb10af3925d64b4e",
+              "rightSha256": "db4b449333d369e3beb345d9119d5fa4b42caca4f3c5d6b59847a7e716a94bf8",
+              "comparisonSha256": "52a71171c1b54f69dd94987137a513664c4dce74383d16827bc6e3761f5a8a12"
+            },
+            {
+              "comparison": "R05/mobile-R5-未接-分路施工圖-目標成品.png",
+              "leftSha256": "804a00281a827c0e0cd6d29866a102a139e4e661b30537cdf8a3fd129bfa293f",
+              "rightSha256": "db4b449333d369e3beb345d9119d5fa4b42caca4f3c5d6b59847a7e716a94bf8",
+              "comparisonSha256": "f7501fef656ba668e4e7d0ef05a8bbf65d9b95de155795bafbc644c5fee38636"
+            }
+          ],
+          "prototypeScope": "03 分路施工圖實際點「燈具」，檢查客廳照明分路的最後一盞（6 號）。成品也捲到同一分路清單末端，比對第 7 盞在接上 IC 前後是否列入。03 目標稿為深色卡片，成品沿用淺色施工圖表格，完整施工圖介面規畫在 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/mobile-03-branch-lamps.png"
+        },
+        {
+          "state": "未接-房間施工圖",
+          "comparisons": [
+            {
+              "comparison": "R05/mobile-R5-未接-房間施工圖-修前修後.png",
+              "leftSha256": "4a4169b85bbc1125f236abcfaa817b9de09801d7378b87d2eb10af3925d64b4e",
+              "rightSha256": "b3c0e1c7af73b3c81078ff584047789048b04205d388a8281e8f7af6689bbfa5",
+              "comparisonSha256": "a0af6319f3ea07e2cf884714da36abe13e002ad1baecc9e0bfdbc3a4e61ab08e"
+            },
+            {
+              "comparison": "R05/mobile-R5-未接-房間施工圖-目標成品.png",
+              "leftSha256": "bd06cea85aec489bfa4edee889120b5031e9052ab331db4d495f2595d9fca644",
+              "rightSha256": "b3c0e1c7af73b3c81078ff584047789048b04205d388a8281e8f7af6689bbfa5",
+              "comparisonSha256": "334891d7a9b5293869021e6ecfc1e04218b0e3e6bc6d3f9fe7be777d2e8942a5"
+            }
+          ],
+          "prototypeScope": "03 房間施工圖的燈具清單列全房燈與分路。目標稿沒有第 7 盞。成品在同一房間新增第 7 盞，會依它是否連到 IC 分別計數。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target03/mobile-07-lamps.png"
+        },
+        {
+          "state": "未接-配電盤",
+          "comparisons": [
+            {
+              "comparison": "R05/mobile-R5-未接-配電盤-修前修後.png",
+              "leftSha256": "147f63ac5e48fd616738523e12e55d56992c4d057e075de6e7581e06633b18af",
+              "rightSha256": "b8afac096769a87d8917cc7757e16d95acb43e9520287c3accc214595b23d768",
+              "comparisonSha256": "d31f2c69ba2afbe063e3f15c671a112f38f1da736f76864a3a2474d4e6ad5348"
+            },
+            {
+              "comparison": "R05/mobile-R5-未接-配電盤-目標成品.png",
+              "leftSha256": "a5bc67784d8f17c11f858634b08bb9438bfcaf35fa1b7859ff6c0c95fa596c60",
+              "rightSha256": "b8afac096769a87d8917cc7757e16d95acb43e9520287c3accc214595b23d768",
+              "comparisonSha256": "87f49ba59eb79612132539e21280a9c02afcd45698b30d274a2a9f5da950cb71"
+            }
+          ],
+          "prototypeScope": "02 分路卡片列出房間和 IC 涵蓋的燈。目標稿沒有第 7 盞。成品在同一房間新增第 7 盞，會依它是否連到 IC 分別計數。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target02/mobile-02-room-branch-selected.png"
+        }
+      ]
+    },
+    {
+      "issue": "R5",
+      "device": "desktop",
+      "title": "分路燈數只計入實際連到 IC 的燈",
+      "states": [
+        {
+          "state": "已接-分路施工圖",
+          "comparisons": [
+            {
+              "comparison": "R05/desktop-R5-已接-分路施工圖-修前修後.png",
+              "leftSha256": "d09adc83467b3b52e81508ca43f339d2653415c31101b159286f4d4de0547be3",
+              "rightSha256": "482afe6b11fe6f5865d786d22763f9e5fff18dcb9c35c4d85692d3682b21fbd3",
+              "comparisonSha256": "e6e8065a8f96674f9a685c0d056febe648c9db2b33a0456b680922a86a423d7a"
+            },
+            {
+              "comparison": "R05/desktop-R5-已接-分路施工圖-目標成品.png",
+              "leftSha256": "a6f847794eafdecb80d0ba90b246e70a21476c36e0090e33b4d36c72dad54323",
+              "rightSha256": "482afe6b11fe6f5865d786d22763f9e5fff18dcb9c35c4d85692d3682b21fbd3",
+              "comparisonSha256": "b8dc60cfb283dcd76141adc827a0a132947a6270c7f6d70fe39e66482c8ba373"
+            }
+          ],
+          "prototypeScope": "03 分路施工圖實際點「燈具」，檢查客廳照明分路的最後一盞（6 號）。成品也捲到同一分路清單末端，比對第 7 盞在接上 IC 前後是否列入。03 目標稿為深色卡片，成品沿用淺色施工圖表格，完整施工圖介面規畫在 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/desktop-03-branch-lamps.png"
+        },
+        {
+          "state": "已接-房間施工圖",
+          "comparisons": [
+            {
+              "comparison": "R05/desktop-R5-已接-房間施工圖-修前修後.png",
+              "leftSha256": "d09adc83467b3b52e81508ca43f339d2653415c31101b159286f4d4de0547be3",
+              "rightSha256": "482afe6b11fe6f5865d786d22763f9e5fff18dcb9c35c4d85692d3682b21fbd3",
+              "comparisonSha256": "e6e8065a8f96674f9a685c0d056febe648c9db2b33a0456b680922a86a423d7a"
+            },
+            {
+              "comparison": "R05/desktop-R5-已接-房間施工圖-目標成品.png",
+              "leftSha256": "9e339be67b7f6e3ead72fb3f8842df9d89f6a9cd5ef815d5568cce172bcf72f5",
+              "rightSha256": "482afe6b11fe6f5865d786d22763f9e5fff18dcb9c35c4d85692d3682b21fbd3",
+              "comparisonSha256": "b1455df1506729cc7d1cfbf12b7349c247525af0dae6267c7c76dcfce3f831e4"
+            }
+          ],
+          "prototypeScope": "03 房間施工圖的燈具清單列全房燈與分路。目標稿沒有第 7 盞。成品在同一房間新增第 7 盞，會依它是否連到 IC 分別計數。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target03/desktop-07-lamps.png"
+        },
+        {
+          "state": "已接-配電盤",
+          "comparisons": [
+            {
+              "comparison": "R05/desktop-R5-已接-配電盤-修前修後.png",
+              "leftSha256": "4497ffeb5bb94744b08f07a01c982d2ccf0c50912769c6a60ce6e1308d2ffdf1",
+              "rightSha256": "bf44fdee0243d3309b9e6622b5f59f83b225d326da5077d57f18e82ab5e80e04",
+              "comparisonSha256": "295535b86b7f811325cb395446246019b62bd3c19dac49c68e83c77e5a5096c8"
+            },
+            {
+              "comparison": "R05/desktop-R5-已接-配電盤-目標成品.png",
+              "leftSha256": "1c9f3332353e25567b3b2dbe8bb740840125c63a262b448a8ac3fee0fa55fae4",
+              "rightSha256": "bf44fdee0243d3309b9e6622b5f59f83b225d326da5077d57f18e82ab5e80e04",
+              "comparisonSha256": "8d2db379a7f8a10c0446e6a7b159a558108329fb4d8bb0f5be571d327521647c"
+            }
+          ],
+          "prototypeScope": "02 分路卡片列出房間和 IC 涵蓋的燈。目標稿沒有第 7 盞。成品在同一房間新增第 7 盞，會依它是否連到 IC 分別計數。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target02/desktop-02-room-branch-selected.png"
+        },
+        {
+          "state": "未接-分路施工圖",
+          "comparisons": [
+            {
+              "comparison": "R05/desktop-R5-未接-分路施工圖-修前修後.png",
+              "leftSha256": "04c0407fa6645c152c5cab55a3b766ce462131b8012ff1702fbd5d20b4623529",
+              "rightSha256": "80364eb44eaad96f3facda5bd7873e75d4862b6e40a4b3dd7f7f526862166e4a",
+              "comparisonSha256": "b8ffbb90370112647892a6d6182d62cd1243c7e1abf0935e341540f8f3ff6fbf"
+            },
+            {
+              "comparison": "R05/desktop-R5-未接-分路施工圖-目標成品.png",
+              "leftSha256": "a6f847794eafdecb80d0ba90b246e70a21476c36e0090e33b4d36c72dad54323",
+              "rightSha256": "80364eb44eaad96f3facda5bd7873e75d4862b6e40a4b3dd7f7f526862166e4a",
+              "comparisonSha256": "a06d3fe5ebb5f6a1b1f88c7fb01b239ad855f66f14d411db37a169d21531c34e"
+            }
+          ],
+          "prototypeScope": "03 分路施工圖實際點「燈具」，檢查客廳照明分路的最後一盞（6 號）。成品也捲到同一分路清單末端，比對第 7 盞在接上 IC 前後是否列入。03 目標稿為深色卡片，成品沿用淺色施工圖表格，完整施工圖介面規畫在 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/desktop-03-branch-lamps.png"
+        },
+        {
+          "state": "未接-房間施工圖",
+          "comparisons": [
+            {
+              "comparison": "R05/desktop-R5-未接-房間施工圖-修前修後.png",
+              "leftSha256": "04c0407fa6645c152c5cab55a3b766ce462131b8012ff1702fbd5d20b4623529",
+              "rightSha256": "1fbcc39aed7d99ce29053858e3ef21b0f004a10fa859b2b7a464183453f4e41b",
+              "comparisonSha256": "27794f072e85c2530d90cb472f2174ca6ceec7945c9ac6440f607cf1ee73e73b"
+            },
+            {
+              "comparison": "R05/desktop-R5-未接-房間施工圖-目標成品.png",
+              "leftSha256": "9e339be67b7f6e3ead72fb3f8842df9d89f6a9cd5ef815d5568cce172bcf72f5",
+              "rightSha256": "1fbcc39aed7d99ce29053858e3ef21b0f004a10fa859b2b7a464183453f4e41b",
+              "comparisonSha256": "71d0b47f5e4cbc816ff6b452676ad9d45a0429811ee9147072d9e84cc960ec3a"
+            }
+          ],
+          "prototypeScope": "03 房間施工圖的燈具清單列全房燈與分路。目標稿沒有第 7 盞。成品在同一房間新增第 7 盞，會依它是否連到 IC 分別計數。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target03/desktop-07-lamps.png"
+        },
+        {
+          "state": "未接-配電盤",
+          "comparisons": [
+            {
+              "comparison": "R05/desktop-R5-未接-配電盤-修前修後.png",
+              "leftSha256": "412c1a2c4bfdc1789c68fd6d62ac5d6b39ae48b828dfe3a246cab700b59f4486",
+              "rightSha256": "90d4b913d4b940a23b136faed92efdcd1806aff5bd2792e2108efe85c5a428ea",
+              "comparisonSha256": "30bb0c1a6d632acd573724609194078ad959f1aff0bba9826009341b69c38f48"
+            },
+            {
+              "comparison": "R05/desktop-R5-未接-配電盤-目標成品.png",
+              "leftSha256": "1c9f3332353e25567b3b2dbe8bb740840125c63a262b448a8ac3fee0fa55fae4",
+              "rightSha256": "90d4b913d4b940a23b136faed92efdcd1806aff5bd2792e2108efe85c5a428ea",
+              "comparisonSha256": "a5ec2bcbf9807842352cfb538a32f866c775cc08671c130875a0af7bcbac92e1"
+            }
+          ],
+          "prototypeScope": "02 分路卡片列出房間和 IC 涵蓋的燈。目標稿沒有第 7 盞。成品在同一房間新增第 7 盞，會依它是否連到 IC 分別計數。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target02/desktop-02-room-branch-selected.png"
+        }
+      ]
+    },
+    {
+      "issue": "R6",
+      "device": "mobile",
+      "title": "空白專案尚未建立配電盤",
+      "states": [
+        {
+          "state": "blank-board",
+          "comparisons": [
+            {
+              "comparison": "R06/mobile-R6-blank-board-修前修後.png",
+              "leftSha256": "98856063f0ce47bb3889c5710388903f4e309ae6491e5c91ad913da61a490d46",
+              "rightSha256": "1ff07c4e7fd5d8f8124c301a64d0930e302b1888d106a19204bb6b4b8d02b012",
+              "comparisonSha256": "64762f6c6ecb9804f4f209a5372eb5b1cce3854b7f077d8c4e5625e9cf809433"
+            }
+          ],
+          "prototypeScope": "02 全部狀態都已建立配電盤。04 空白專案示範選擇畫面及空房布局，沒有空白配電盤頁。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "blank",
+          "comparisons": [
+            {
+              "comparison": "R06/mobile-R6-blank-修前修後.png",
+              "leftSha256": "e788908174129de4fc186ad1d24d88e613bdba80d0a68c8fc115acec3d5c12ca",
+              "rightSha256": "5ef1d44fa30c00583f1fbb52369b6cad739be37d91d0c9ea7c7187ecd0a26255",
+              "comparisonSha256": "f7c420316ac2bf8853b89907bc34aea4a1155decf70519dd663fe46bc227dc25"
+            }
+          ],
+          "prototypeScope": "02 全部狀態都已建立配電盤。04 空白專案示範選擇畫面及空房布局，沒有空白配電盤頁。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "created",
+          "comparisons": [
+            {
+              "comparison": "R06/mobile-R6-created-修前修後.png",
+              "leftSha256": "98856063f0ce47bb3889c5710388903f4e309ae6491e5c91ad913da61a490d46",
+              "rightSha256": "760c6f8effde43b8cbd167f5d08d1ad76907449f92c3c9dbcdb1c36fc78a502e",
+              "comparisonSha256": "6eabfa075ba9b710d64c16e3f897682ba15dcacdfd656206e5cc92990a34619d"
+            },
+            {
+              "comparison": "R06/mobile-R6-created-目標成品.png",
+              "leftSha256": "ba781911a2ff234326e01cf7bc4275aad9bc405cb0b702c52fbbeb668acd4a0b",
+              "rightSha256": "760c6f8effde43b8cbd167f5d08d1ad76907449f92c3c9dbcdb1c36fc78a502e",
+              "comparisonSha256": "6b0cc5a08187c96df546c1e4814940e2605ac81d11ac26c373cea50371d34d23"
+            }
+          ],
+          "prototypeScope": "02-01 對照已建立配電盤可操作的元件清單。空房專案與兩房示範的負載和開關數量不同。",
+          "reviewCaptureDirectory": "verified-before",
+          "oldStateShown": "mobile-R6-blank-board.png",
+          "oldStateLimitation": "原審查版本沒有此建立按鈕。左圖保留對應的空房畫面，右圖涵蓋成品新入口實際建立後的結果。",
+          "targetState": "target02/mobile-05-zoom-unselected.png"
+        }
+      ]
+    },
+    {
+      "issue": "R6",
+      "device": "desktop",
+      "title": "空白專案尚未建立配電盤",
+      "states": [
+        {
+          "state": "blank",
+          "comparisons": [
+            {
+              "comparison": "R06/desktop-R6-blank-修前修後.png",
+              "leftSha256": "04eee8d02dd25b0ffc6ff456034a58fed95253d169de0169a5adda7a5b2cb3cf",
+              "rightSha256": "c00cb8e20444d7b7fc9e5d0a620698f6f44907b82baa7cdfc58dfadaa5eaf202",
+              "comparisonSha256": "fa490ed619f9f61b9e4529bbb371ad422b9c7e424eab04868a568e2079f75158"
+            }
+          ],
+          "prototypeScope": "02 全部狀態都已建立配電盤。04 空白專案示範選擇畫面及空房布局，沒有空白配電盤頁。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "created",
+          "comparisons": [
+            {
+              "comparison": "R06/desktop-R6-created-修前修後.png",
+              "leftSha256": "04eee8d02dd25b0ffc6ff456034a58fed95253d169de0169a5adda7a5b2cb3cf",
+              "rightSha256": "73006196b9565190510aeec7a3755965e2d226cc9ac4192b0df57f6e0479a2f0",
+              "comparisonSha256": "2e2d15e0b9d40761578d0852e56a37b9f760f7d50b8abc4c7803011247019744"
+            },
+            {
+              "comparison": "R06/desktop-R6-created-目標成品.png",
+              "leftSha256": "d4fb56762be1b8a771a2b26d5ada0fc20320f14e627c5d3cf5d7064dc4ede474",
+              "rightSha256": "73006196b9565190510aeec7a3755965e2d226cc9ac4192b0df57f6e0479a2f0",
+              "comparisonSha256": "c92e428ee9c5b149fb3085f172c7a7fd8ada4951af39388d856a2e32ecb55a2b"
+            }
+          ],
+          "prototypeScope": "02-01 對照已建立配電盤可操作的元件清單。空房專案與兩房示範的負載和開關數量不同。",
+          "reviewCaptureDirectory": "verified-before",
+          "oldStateShown": "desktop-R6-blank.png",
+          "oldStateLimitation": "原審查版本沒有此建立按鈕。左圖保留對應的空房畫面，右圖涵蓋成品新入口實際建立後的結果。",
+          "targetState": "target02/desktop-01-overview.png"
+        }
+      ]
+    },
+    {
+      "issue": "R7",
+      "device": "mobile",
+      "title": "配電盤淺底的白色與黑色 N 線",
+      "states": [
+        {
+          "state": "black-thumbnail",
+          "comparisons": [
+            {
+              "comparison": "R07/mobile-R7-black-thumbnail-修前修後.png",
+              "leftSha256": "ae8385377018945e8625e53f955f7d7b25c9aa741b31c35a9332ff20925592d7",
+              "rightSha256": "097027a4a21db65c2e8ee0222f5034e8459d375865292ba7b0197ec5fa92badd",
+              "comparisonSha256": "dc51aa1744c7c8b696b5501a7f99421955bbb36121ff4d4244333ec541c6f708"
+            }
+          ],
+          "prototypeScope": "01 與 03 有暗底上的 N 線雙色。02 沒有淺底白、黑 N 切換的對應畫面，以同一實際盤面操作比較。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "black",
+          "comparisons": [
+            {
+              "comparison": "R07/mobile-R7-black-修前修後.png",
+              "leftSha256": "d82b275caf0e46a59a3bd86bdfa1268274c7a6d800d0a25b69b04bfa12082f0d",
+              "rightSha256": "57018034c58fd4c117064e6c5c6bcf8f324e2787c39e129c047b6fb568564db4",
+              "comparisonSha256": "ab4ff7b9c8cad44ea4c39b4a7bc4e9b8262070e08bd9debd85d900b521f1ece1"
+            }
+          ],
+          "prototypeScope": "01 與 03 有暗底上的 N 線雙色。02 沒有淺底白、黑 N 切換的對應畫面，以同一實際盤面操作比較。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "white-thumbnail",
+          "comparisons": [
+            {
+              "comparison": "R07/mobile-R7-white-thumbnail-修前修後.png",
+              "leftSha256": "723b58cc973928315689d1a7379f89455dc7122ee2cf0fa004cdf54218edc313",
+              "rightSha256": "184aa3d30b5093fdae3a70c5466c7ffc1262978b113243c0efbc77b40edf3305",
+              "comparisonSha256": "153d54f99c0fc70ec10d5a6df4b42ce8d4872bb82154d3611afff3f11cc385bf"
+            }
+          ],
+          "prototypeScope": "01 與 03 有暗底上的 N 線雙色。02 沒有淺底白、黑 N 切換的對應畫面，以同一實際盤面操作比較。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "white",
+          "comparisons": [
+            {
+              "comparison": "R07/mobile-R7-white-修前修後.png",
+              "leftSha256": "1509b2ff4e90265b4f2ad2d316f7c03245fc02bf7f46e3b582f13f277373f579",
+              "rightSha256": "edc49916bf69971a187bfd9fd680b3cbda961ac46a102da52fc2b2fab0311997",
+              "comparisonSha256": "bc943e305ddb5c8126d3e38e844a53b5d512995ef750b57a0b44278b1bc2acc2"
+            }
+          ],
+          "prototypeScope": "01 與 03 有暗底上的 N 線雙色。02 沒有淺底白、黑 N 切換的對應畫面，以同一實際盤面操作比較。",
+          "reviewCaptureDirectory": "verified-before"
+        }
+      ],
+      "neutralColorPairs": [
+        {
+          "state": "盤面",
+          "version": "修前",
+          "appSha256": "814447219b78b68981f747ed300014c8c05986c7a6be4e20113ead76c25d3fee",
+          "comparison": "R07/mobile-R7-盤面-修前白黑N.png",
+          "leftSha256": "1509b2ff4e90265b4f2ad2d316f7c03245fc02bf7f46e3b582f13f277373f579",
+          "rightSha256": "d82b275caf0e46a59a3bd86bdfa1268274c7a6d800d0a25b69b04bfa12082f0d",
+          "comparisonSha256": "7853f6b3337cee723b72139b41de9edbb42647ad1898b1b895a888be8e0f453d"
+        },
+        {
+          "state": "縮圖",
+          "version": "修前",
+          "appSha256": "814447219b78b68981f747ed300014c8c05986c7a6be4e20113ead76c25d3fee",
+          "comparison": "R07/mobile-R7-縮圖-修前白黑N.png",
+          "leftSha256": "723b58cc973928315689d1a7379f89455dc7122ee2cf0fa004cdf54218edc313",
+          "rightSha256": "ae8385377018945e8625e53f955f7d7b25c9aa741b31c35a9332ff20925592d7",
+          "comparisonSha256": "f809c72417d9debb3a1ab50e077a41f8578c6abfd059b9fc8acd89ca5f3c49fb"
+        },
+        {
+          "state": "盤面",
+          "version": "修後",
+          "appSha256": "fcfed551eb6c93e0669b15cc3e038863fe9069fdbf74d6e1a5dc57872819b21c",
+          "comparison": "R07/mobile-R7-盤面-修後白黑N.png",
+          "leftSha256": "edc49916bf69971a187bfd9fd680b3cbda961ac46a102da52fc2b2fab0311997",
+          "rightSha256": "57018034c58fd4c117064e6c5c6bcf8f324e2787c39e129c047b6fb568564db4",
+          "comparisonSha256": "79148786f84af15d1535f6cef09bc13e4a8c59c682dcbb9a581db4be6eca5ab0"
+        },
+        {
+          "state": "縮圖",
+          "version": "修後",
+          "appSha256": "fcfed551eb6c93e0669b15cc3e038863fe9069fdbf74d6e1a5dc57872819b21c",
+          "comparison": "R07/mobile-R7-縮圖-修後白黑N.png",
+          "leftSha256": "184aa3d30b5093fdae3a70c5466c7ffc1262978b113243c0efbc77b40edf3305",
+          "rightSha256": "097027a4a21db65c2e8ee0222f5034e8459d375865292ba7b0197ec5fa92badd",
+          "comparisonSha256": "322b906fbc877c0d9af934a51fd5f3b1e48a901ed5d83bc4a7d90ee569df13c8"
+        }
+      ]
+    },
+    {
+      "issue": "R7",
+      "device": "desktop",
+      "title": "配電盤淺底的白色與黑色 N 線",
+      "states": [
+        {
+          "state": "black",
+          "comparisons": [
+            {
+              "comparison": "R07/desktop-R7-black-修前修後.png",
+              "leftSha256": "6bc4ae0b5841067d5dbe604e9b3585bd746233ba0ace69ddcef9eab4f3eaae88",
+              "rightSha256": "6bc4ae0b5841067d5dbe604e9b3585bd746233ba0ace69ddcef9eab4f3eaae88",
+              "comparisonSha256": "5807723230f66c712b8f280d2249d0708f7fd8a80662c6eac1d67ac7fcffabd4"
+            }
+          ],
+          "prototypeScope": "01 與 03 有暗底上的 N 線雙色。02 沒有淺底白、黑 N 切換的對應畫面，以同一實際盤面操作比較。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "white",
+          "comparisons": [
+            {
+              "comparison": "R07/desktop-R7-white-修前修後.png",
+              "leftSha256": "b4e40960b39f53f7d62f3a33ec7836895bdae6a0f8cc3d79e31838dc6b0052c9",
+              "rightSha256": "f6a525fd9562e4dae14faf1287fafc61b2628e8b031cc7b92a4df53358e25473",
+              "comparisonSha256": "3d1663e945da60cc8678a8aa17323227213ea8e77f3d59dfc0d85431c61ef4fa"
+            }
+          ],
+          "prototypeScope": "01 與 03 有暗底上的 N 線雙色。02 沒有淺底白、黑 N 切換的對應畫面，以同一實際盤面操作比較。",
+          "reviewCaptureDirectory": "verified-before"
+        }
+      ],
+      "neutralColorPairs": [
+        {
+          "state": "盤面",
+          "version": "修前",
+          "appSha256": "814447219b78b68981f747ed300014c8c05986c7a6be4e20113ead76c25d3fee",
+          "comparison": "R07/desktop-R7-盤面-修前白黑N.png",
+          "leftSha256": "b4e40960b39f53f7d62f3a33ec7836895bdae6a0f8cc3d79e31838dc6b0052c9",
+          "rightSha256": "6bc4ae0b5841067d5dbe604e9b3585bd746233ba0ace69ddcef9eab4f3eaae88",
+          "comparisonSha256": "5bdae50f9a449565224a4e28c7c9567e03e6abb5064bd921096449ef5cf8b47c"
+        },
+        {
+          "state": "盤面",
+          "version": "修後",
+          "appSha256": "fcfed551eb6c93e0669b15cc3e038863fe9069fdbf74d6e1a5dc57872819b21c",
+          "comparison": "R07/desktop-R7-盤面-修後白黑N.png",
+          "leftSha256": "f6a525fd9562e4dae14faf1287fafc61b2628e8b031cc7b92a4df53358e25473",
+          "rightSha256": "6bc4ae0b5841067d5dbe604e9b3585bd746233ba0ace69ddcef9eab4f3eaae88",
+          "comparisonSha256": "f128988d680a60ce744795ec1f339989de0b7c90235384f10064595fdab9d907"
+        }
+      ]
+    },
+    {
+      "issue": "R8",
+      "device": "mobile",
+      "title": "施工圖分辨 IC 黑入與 COM",
+      "states": [
+        {
+          "state": "black-plan",
+          "comparisons": [
+            {
+              "comparison": "R08/mobile-R8-black-plan-修前修後.png",
+              "leftSha256": "7ca2a09c73c47b1a31a2367ab2f11fbf92c5a38f3ef2585cf9eeffcfd1be4aa5",
+              "rightSha256": "1afaf5a301b20c9e4cdb07e54a6f545b276f52bad7eb1a1333ff6e2adf340d7d",
+              "comparisonSha256": "0821b9cfa2d8870710b3d088c10335111f43c62308b8abb9caca203b439e5d24"
+            },
+            {
+              "comparison": "R08/mobile-R8-black-plan-目標成品.png",
+              "leftSha256": "7be33df478416f643565670f0b5df413e0f755b35f48110c29140ba93687ffb7",
+              "rightSha256": "1afaf5a301b20c9e4cdb07e54a6f545b276f52bad7eb1a1333ff6e2adf340d7d",
+              "comparisonSha256": "8069b95e622811d4a3e5ab4ea21cb5731286e91cd4a2e9bea6c0d411871bf11e"
+            }
+          ],
+          "prototypeScope": "03-11 示範專案選黑 N 的雙線與標記，成品另呈現黑入與 COM 的實際端點。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target03/mobile-11-nblack.png"
+        },
+        {
+          "state": "black-table",
+          "comparisons": [
+            {
+              "comparison": "R08/mobile-R8-black-table-修前修後.png",
+              "leftSha256": "4d9cc41f9efc38323784ed5101ae3296eaabf1df93305e2af772b8489eb9b761",
+              "rightSha256": "91043375fcc898e4a2af0e366d8adb36dd59cac0c2e3e1b0e2d5d20549a63852",
+              "comparisonSha256": "dbbdb56fc2f65eead7f865099ee8b17f09e2a69a8d0fa72dab2bc69d63ccda28"
+            },
+            {
+              "comparison": "R08/mobile-R8-black-table-目標成品.png",
+              "leftSha256": "84fbfd1c8610b03a740ed9cc3612627815b2c180e444b1027f1ea672e184f4b1",
+              "rightSha256": "91043375fcc898e4a2af0e366d8adb36dd59cac0c2e3e1b0e2d5d20549a63852",
+              "comparisonSha256": "d6dcf8bf9c816267f854b0b8dfd6756927af043add70bb0be4ed58a43d918a57"
+            }
+          ],
+          "prototypeScope": "在 03 黑色 N 房間施工圖點接線表，檢查 N 線（黑）膠囊與行內端點。目標未另畫現在成品中獨立的黑入端。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/mobile-03-black-table.png"
+        },
+        {
+          "state": "white-plan",
+          "comparisons": [
+            {
+              "comparison": "R08/mobile-R8-white-plan-修前修後.png",
+              "leftSha256": "ae6f11536c68a15902ae382774497246e7c7bbb1e19c6cf9ffe299aa592485aa",
+              "rightSha256": "f7ce65d15a8a69eea88fc37ff065b6accc0b8a9e7718c09e60827ebcb9b34b41",
+              "comparisonSha256": "402cbb16cd676e1a1d801a55e4653291ab24ef8c052687e52300bf1c5fc955d2"
+            },
+            {
+              "comparison": "R08/mobile-R8-white-plan-目標成品.png",
+              "leftSha256": "1b39a03621c9adbf0c89836fe0c0328fbfbbebfa76b0872a03ace17efc15bfa7",
+              "rightSha256": "f7ce65d15a8a69eea88fc37ff065b6accc0b8a9e7718c09e60827ebcb9b34b41",
+              "comparisonSha256": "ff36298b8c0149e35d91f1050b40275fe7e45c221f2fb9e6121eda761fb1a538"
+            }
+          ],
+          "prototypeScope": "03-04 的白 N 雙線、圓標與 IC 配線為畫法參照。圖稿的 IC 只有 COM，成品同時有黑入與 COM。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target03/mobile-04-room.png"
+        },
+        {
+          "state": "white-table",
+          "comparisons": [
+            {
+              "comparison": "R08/mobile-R8-white-table-修前修後.png",
+              "leftSha256": "f8e3cfdb1cd72a031462f605e0cd3412788c9afd66439e81f9f867c4a5af7748",
+              "rightSha256": "c6ae988a7d2e412cdfd440328bb0e542a36cee2765bd138cd1969410ddb221a2",
+              "comparisonSha256": "b3959f7ed238eccff6aa60cb6eba6d23f0ace2e2f5610efd1b5961736b10cd3d"
+            },
+            {
+              "comparison": "R08/mobile-R8-white-table-目標成品.png",
+              "leftSha256": "453c6b214f0a9c0584860cb72e878f42a1cebb973ac6a13995e74d1af9e04d13",
+              "rightSha256": "c6ae988a7d2e412cdfd440328bb0e542a36cee2765bd138cd1969410ddb221a2",
+              "comparisonSha256": "e368f45a93b964ef221f4fdc8ab9fce85eff5eedf034bb357fdb4d7471158e99"
+            }
+          ],
+          "prototypeScope": "03-06 接線表呈現真實端點與 COM 標籤。目標未另外畫黑入，成品另列該端。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target03/mobile-06-table.png"
+        }
+      ]
+    },
+    {
+      "issue": "R8",
+      "device": "desktop",
+      "title": "施工圖分辨 IC 黑入與 COM",
+      "states": [
+        {
+          "state": "black-plan",
+          "comparisons": [
+            {
+              "comparison": "R08/desktop-R8-black-plan-修前修後.png",
+              "leftSha256": "6ed92320aa9ab62b3848db47cc0bd31b7523e9202481589e5f70b2e5f609c7a2",
+              "rightSha256": "99c32262bd97cce7a944d86518fd21a723ec88663e8f1db1c3821880c6919c8c",
+              "comparisonSha256": "541f135c9ec92a2316f7ef9675508d9fba7d8850d2806b006f09fc11c28fe2f3"
+            },
+            {
+              "comparison": "R08/desktop-R8-black-plan-目標成品.png",
+              "leftSha256": "6ee3ff95c19f2fc237f099ac81c9900361e8945b9bbda304186fd5521ff7f8a5",
+              "rightSha256": "99c32262bd97cce7a944d86518fd21a723ec88663e8f1db1c3821880c6919c8c",
+              "comparisonSha256": "43284fcc540403cb5e4b99f454c8c38bc731cb265583fc327b475dc63a34750d"
+            }
+          ],
+          "prototypeScope": "03-11 示範專案選黑 N 的雙線與標記，成品另呈現黑入與 COM 的實際端點。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target03/desktop-11-nblack.png"
+        },
+        {
+          "state": "black-table",
+          "comparisons": [
+            {
+              "comparison": "R08/desktop-R8-black-table-修前修後.png",
+              "leftSha256": "9e3b52ac6290f7235c9162c9ace05ac97cf658c931c0c7f6b26cf022079ebb64",
+              "rightSha256": "717ab11c35d3af0f55e01254eae550af108d892b7f2afe0ed6b643bddfe61140",
+              "comparisonSha256": "6bc18123d247b12b4efb631a1921bcfa0d7deabe4f0cbfd0003bdce2ce4f1a59"
+            },
+            {
+              "comparison": "R08/desktop-R8-black-table-目標成品.png",
+              "leftSha256": "7aa2e29db66910e6699cb7513502c3f0177ed9c4fb1137d9c8c028151dce7cf7",
+              "rightSha256": "717ab11c35d3af0f55e01254eae550af108d892b7f2afe0ed6b643bddfe61140",
+              "comparisonSha256": "e394f26a7e511ab049d5b1e650a8e177d4108a58d9d1124e6f24a4e7dcc3a6b4"
+            }
+          ],
+          "prototypeScope": "在 03 黑色 N 房間施工圖點接線表，檢查 N 線（黑）膠囊與行內端點。目標未另畫現在成品中獨立的黑入端。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/desktop-03-black-table.png"
+        },
+        {
+          "state": "white-plan",
+          "comparisons": [
+            {
+              "comparison": "R08/desktop-R8-white-plan-修前修後.png",
+              "leftSha256": "8ba1d27e4c9c412257777a3b26d2507d362e46d51a359a92c949bbeef7e23c2e",
+              "rightSha256": "48a0e27d67bd374f8f237f0a3833a248900de668e7eb4b825f89835950e89832",
+              "comparisonSha256": "ac9446bdedd15a31ea8dc498381eb7b5af59bb649bafcf0fda7d043374cce062"
+            },
+            {
+              "comparison": "R08/desktop-R8-white-plan-目標成品.png",
+              "leftSha256": "81aba8b1bad0a8e37eedba4a3094e0ad2ff85f7e39a041b631a151524ec8bad4",
+              "rightSha256": "48a0e27d67bd374f8f237f0a3833a248900de668e7eb4b825f89835950e89832",
+              "comparisonSha256": "4a280e0e2f3da5a786df2b118e7b8a7cdb1862eb24e2e5017722be77d19dc5a8"
+            }
+          ],
+          "prototypeScope": "03-04 的白 N 雙線、圓標與 IC 配線為畫法參照。圖稿的 IC 只有 COM，成品同時有黑入與 COM。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target03/desktop-04-room.png"
+        },
+        {
+          "state": "white-table",
+          "comparisons": [
+            {
+              "comparison": "R08/desktop-R8-white-table-修前修後.png",
+              "leftSha256": "2c8eee2714b5cd23386165c2861052b4d5580ca2ae45b26d62e9c1f98cacd09f",
+              "rightSha256": "dce8095dfb30ac5f945fba20838c8db041de596feb2911f5803bc25cf4324439",
+              "comparisonSha256": "ebca22828dd61d53193861d826e5342c7b6fed6420590d83d9dac158710193b3"
+            },
+            {
+              "comparison": "R08/desktop-R8-white-table-目標成品.png",
+              "leftSha256": "81aba8b1bad0a8e37eedba4a3094e0ad2ff85f7e39a041b631a151524ec8bad4",
+              "rightSha256": "dce8095dfb30ac5f945fba20838c8db041de596feb2911f5803bc25cf4324439",
+              "comparisonSha256": "c3527619f6facc53b97530ede6489681aef3569df18bbb289d91af7f9fdebb17"
+            }
+          ],
+          "prototypeScope": "03-06 接線表呈現真實端點與 COM 標籤。目標未另外畫黑入，成品另列該端。 03 目標稿為深色施工圖頁，這輪成品截取既有淺色施工圖；本項核對分路內容、端點或線型，完整施工圖介面屬 8.15。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target03/desktop-06-table.png"
+        }
+      ]
+    },
+    {
+      "issue": "R9",
+      "device": "mobile",
+      "title": "燈具布局上的 A/B 文字與 N 線",
+      "states": [
+        {
+          "state": "六燈示範布局",
+          "comparisons": [
+            {
+              "comparison": "R09/mobile-R9-六燈示範布局-修前修後.png",
+              "leftSha256": "9fcbc0fc454eabff5e32f223f7fbd4dfc239121844c62585b263ba1bf20f6868",
+              "rightSha256": "ed73eafef589ea2491424160cae6e6868e2df8cc446e3ca55bf6028abf7d7d64",
+              "comparisonSha256": "f4391a606cb51fa5a658b1984428707d7371fb165f4d9cf79362fd305f075f06"
+            },
+            {
+              "comparison": "R09/mobile-R9-六燈示範布局-目標成品.png",
+              "leftSha256": "67c504785640b21acc6a2baff479948cd9daa8061cf36b661129a234abef8489",
+              "rightSha256": "ed73eafef589ea2491424160cae6e6868e2df8cc446e3ca55bf6028abf7d7d64",
+              "comparisonSha256": "a752c0dc82e7b026bbda92d26685b8ccfc175bf1dcd6fe58af736951b8eaeab4"
+            }
+          ],
+          "prototypeScope": "04-01 示範房間的布局全圖，對照燈端文字、相鄰燈與 N 線。實際亮燈與配線由專案決定。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/01-home-手機.png"
+        }
+      ],
+      "previousPhase": {
+        "appSha256": "cea0ca84ac62d65b35ca42846a3c40d66f0e708958d0f99616ff6702d3003066",
+        "uiCheck": "FAIL",
+        "comparison": "R09/mobile-R9-8.11至8.11b.png",
+        "leftSha256": "480a34609c419e761b3e58a58aebc29ee375cf0e428f71388f4a02346655166e",
+        "rightSha256": "ed73eafef589ea2491424160cae6e6868e2df8cc446e3ca55bf6028abf7d7d64",
+        "comparisonSha256": "afc70225b2a25edb00ec90ae2a4fd63001f1f1939b628adddfc62a45676982d7"
+      }
+    },
+    {
+      "issue": "R9",
+      "device": "desktop",
+      "title": "燈具布局上的 A/B 文字與 N 線",
+      "states": [
+        {
+          "state": "六燈示範布局",
+          "comparisons": [
+            {
+              "comparison": "R09/desktop-R9-六燈示範布局-修前修後.png",
+              "leftSha256": "1780b87e25586e5865d9d13006515488f628d5365ed2f10e2b2d5e7af990761a",
+              "rightSha256": "257b2552ee8b507c883dde9d8ac658486335828c1fb7283a9391b831be2f7b6e",
+              "comparisonSha256": "3f2a3296240fed85e6053bf65e3327e826ab50928b686ee1c5ade51354d8a54f"
+            },
+            {
+              "comparison": "R09/desktop-R9-六燈示範布局-目標成品.png",
+              "leftSha256": "5205c6f82658003623b8e9146918e6e3d17abb2caf083fb70d4061d841938abf",
+              "rightSha256": "257b2552ee8b507c883dde9d8ac658486335828c1fb7283a9391b831be2f7b6e",
+              "comparisonSha256": "b55102509314fe5b06eada0963872585cdbff6b389dd138d8e198fc9c10c62aa"
+            }
+          ],
+          "prototypeScope": "04-01 示範房間的布局全圖，對照燈端文字、相鄰燈與 N 線。實際亮燈與配線由專案決定。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/01-home-桌面.png"
+        }
+      ],
+      "previousPhase": {
+        "appSha256": "cea0ca84ac62d65b35ca42846a3c40d66f0e708958d0f99616ff6702d3003066",
+        "uiCheck": "FAIL",
+        "comparison": "R09/desktop-R9-8.11至8.11b.png",
+        "leftSha256": "4d5cd7f2d940057719d4256f97a4344606259c9926787b06fa6083ef644768ce",
+        "rightSha256": "257b2552ee8b507c883dde9d8ac658486335828c1fb7283a9391b831be2f7b6e",
+        "comparisonSha256": "75b4011f88773114eb3e534d0685102329456e30747878d9e8f1524740d8b39d"
+      }
+    },
+    {
+      "issue": "R10",
+      "device": "mobile",
+      "title": "定位、取消標示及原視角",
+      "states": [
+        {
+          "state": "layout-located",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-layout-located-修前修後.png",
+              "leftSha256": "c8b1b0f800dce7cb965359c6f6c369d17c82ebef5d03287327124a1b27cb8f8c",
+              "rightSha256": "f446b890c817d9b5a9142d24ec033ee91162b22f55d8e7f384903dbf62e3441b",
+              "comparisonSha256": "931b8f0dccebd71156b72ff69737df799bab2eee9b6c94725ee5138ac417f76e"
+            },
+            {
+              "comparison": "R10/mobile-R10-layout-located-目標成品.png",
+              "leftSha256": "effff706f8ab86b319f47ec8d61dc3f21ffb39f6e3ef81d6353e36246c1403e8",
+              "rightSha256": "f446b890c817d9b5a9142d24ec033ee91162b22f55d8e7f384903dbf62e3441b",
+              "comparisonSha256": "40e3f94a5cdc7c71fe4bd675d91ee804ecf40b2ed21e34ea42212fb7847de00f"
+            }
+          ],
+          "prototypeScope": "04-12 定位後在布局標出所有受影響的燈，目標示例三盞，成品依真實專案。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/12-located-手機.png"
+        },
+        {
+          "state": "layout-notice",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-layout-notice-修前修後.png",
+              "leftSha256": "5e8c1a76106bff7bfd7a1fc1e7677da8db323ab21e8493abd4b4d53f98c2eb34",
+              "rightSha256": "93a0bd7d76335f0b094daf0786fd50a3e66c8d1bba9f698b45dd78cada5c96cb",
+              "comparisonSha256": "e05e2a065077f3d8badd22d8872b7d5b1ff9df491560ec2a3f238ce9dbd65b13"
+            },
+            {
+              "comparison": "R10/mobile-R10-layout-notice-目標成品.png",
+              "leftSha256": "7e6af71e9c2186179f6e0baac0839865a42a187d970028c9a72495f3f79aa984",
+              "rightSha256": "93a0bd7d76335f0b094daf0786fd50a3e66c8d1bba9f698b45dd78cada5c96cb",
+              "comparisonSha256": "d8c922625f1dc0a05a32f26c192a709be92a50b2c51b603bf227b3e341defc3a"
+            }
+          ],
+          "prototypeScope": "04-11 布局上的房間分路通知，目標是三盞，成品依實際房間改派數量。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/11-notice-手機.png"
+        },
+        {
+          "state": "panel-cancel",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-panel-cancel-修前修後.png",
+              "leftSha256": "bc07f7e07c0b310ec61bf005cb672778184b0cfb7a71fe68c5d055bd44e20e0d",
+              "rightSha256": "db3e58b20d22b4e6c77c1633c06779176886516e5d024efa905bde3df017ebca",
+              "comparisonSha256": "aeef3433ed60fc0c81e9175f9add8fed03c39690841dd45412f1646e21709992"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "panel-located",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-panel-located-修前修後.png",
+              "leftSha256": "f776baa113e7a2218afb6c86da262942d008c24a4fbe719a3747bddc5b20abad",
+              "rightSha256": "795bf2c6c5d3dbbeb339c8550872f8b0097398fa516c67425cc3a24b610ebdfe",
+              "comparisonSha256": "7fe7f553428f9720877ca7b559c62a2333768b4f941cff29580d08d852c77cad"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "panel-notice",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-panel-notice-修前修後.png",
+              "leftSha256": "d5d6aef70b72f3057903ee3170c4b4584786d8bf2106016c54554ce85a82a5de",
+              "rightSha256": "316ba6e091920bd1f2ebb78fd436bbcaad53c54f71ccc2bcedb8b8d63a189033",
+              "comparisonSha256": "776fd6f4452059074b74544ad51054e9ec1d08c19d707a768a4314993ab7daf4"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "simulator-cancel",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-simulator-cancel-修前修後.png",
+              "leftSha256": "3e56d4663c453f28bea789c34cf4b7b8169afbaeb746c47f37afeed39ca0de2c",
+              "rightSha256": "29f4b63196fbeee861a157b48a23991b65380cc0ecd1d4e96cee6a662b4a92cb",
+              "comparisonSha256": "de4a90895197c67b636ad0983b0539605f760f7ed7640dd0edf64a97c19fed18"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "simulator-located",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-simulator-located-修前修後.png",
+              "leftSha256": "b972efaa9fc342c092324a363c25a6d3f5164f9aabf4393df2e13294cf4832c4",
+              "rightSha256": "6e8152d1e53078a928a43b3c6597ea16426aee13218e588b6456258e7a4c2c6f",
+              "comparisonSha256": "73c6b41b3f96b2451068ae057894037d4a7db69d3512f32c2fbc7fe8a8e2e6f7"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "simulator-notice",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-simulator-notice-修前修後.png",
+              "leftSha256": "3bb7d5c3b1a5d9223843d1abd7a20f94db33ac04bf749470b02c1b01ccdb9058",
+              "rightSha256": "683c0c9149c06f31e057ca83182cf2e0ca76fe240109e9bb4bc3257b5d2aca1a",
+              "comparisonSha256": "1af53d40278ff4cd79d421890322d4ffc4cba48aa7b26da13b4ebc6e4dbf5562"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "space-cancel",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-space-cancel-修前修後.png",
+              "leftSha256": "c4b4bc0612a97fa7183d23c5c052e1049fe1bdee8c12e9431bad0b87e77462ba",
+              "rightSha256": "aecc1d06aefdea8de9021b6d6b0c7c3cd49a6280786d34f1fde49ff62ee92c71",
+              "comparisonSha256": "8b1fc567f03dc930483afd84591c26de0e84e79fd2a059aa499696e9cd0b87bb"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "space-located",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-space-located-修前修後.png",
+              "leftSha256": "3c7b93041ad994d586eca9e91d874433322a17428c6601d34f9becfb1591c89b",
+              "rightSha256": "508d7bc1557e10e8a63c6415b15244b5b81d979adaf1354260dafa40ca5565de",
+              "comparisonSha256": "1e9067de2b6e734014bcea26d4f3259b624af728496260483b223ff2513c9937"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "space-notice",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-space-notice-修前修後.png",
+              "leftSha256": "8b25f89382b5206c0f7ec18406f9250742236caf238e34cf64b39cbc474bd353",
+              "rightSha256": "1e4bb279e65240ce2915382d25d1a6718f9d23d833db8bee12b152440897fb88",
+              "comparisonSha256": "cdb2681502e776a3ceea25f0adb8ddbcf91c5e8bbca1e504536307000569e30a"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R10/mobile-R10-修前修後.png",
+              "leftSha256": "81586fc9c5fb5eceb063cbb30692369201542240bd6e7a992a47e3b40beaee0d",
+              "rightSha256": "ca60fedfd4a8760487b895d4d5f35be4895ca436d58632080e8c9884a66b4d0f",
+              "comparisonSha256": "dc024d3bd149956789dff9ef9e12543abd42ee10aca5813e5ece367d7a35b72f"
+            },
+            {
+              "comparison": "R10/mobile-R10-目標成品.png",
+              "leftSha256": "67c504785640b21acc6a2baff479948cd9daa8061cf36b661129a234abef8489",
+              "rightSha256": "ca60fedfd4a8760487b895d4d5f35be4895ca436d58632080e8c9884a66b4d0f",
+              "comparisonSha256": "1b962366b7e29641399457db2d0b0b3e082e70c03eb945bff1f6c8ac83998efc"
+            }
+          ],
+          "prototypeScope": "04-01 是未定位的一般布局，圖稿沒有記錄一段先定位再取消還原的相機歷程。實際視角另外以成品定位前後座標比對。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/01-home-手機.png"
+        }
+      ],
+      "earlierCandidate": {
+        "appSha256": "074aaa425a1b236872151db06cb90b4c46b676bf17c80de87dead6656224c506",
+        "comparison": "R10/mobile-R10-接線圖定位提示再修.png",
+        "leftSha256": "c01fb6852af0ecc7f5a0e4f801bb43c8bc8d8b0207c1c30e36278a151900bdca",
+        "rightSha256": "6e8152d1e53078a928a43b3c6597ea16426aee13218e588b6456258e7a4c2c6f",
+        "comparisonSha256": "ab84e6ddd1387e71451d5e4e5c2e4f5df5b6945f37662ffc138ada81c981a376"
+      }
+    },
+    {
+      "issue": "R10",
+      "device": "desktop",
+      "title": "定位、取消標示及原視角",
+      "states": [
+        {
+          "state": "layout-located",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-layout-located-修前修後.png",
+              "leftSha256": "faddfadf05f5273236eb624b9a048091e21d8a8344948832bec8870791179f7c",
+              "rightSha256": "60431ebdf1c6dcec38cfc5515937cf416c08ab566d8a1d7d73fa4f3c7f8653d3",
+              "comparisonSha256": "3ad7b3797aa9810adae21384480b3d49d9c57d866db719b3ff234fc92c0ebd91"
+            },
+            {
+              "comparison": "R10/desktop-R10-layout-located-目標成品.png",
+              "leftSha256": "52433ad06d9ed751b1ffcc259ad16e216f658c8720ec70fd2180857208ff4903",
+              "rightSha256": "60431ebdf1c6dcec38cfc5515937cf416c08ab566d8a1d7d73fa4f3c7f8653d3",
+              "comparisonSha256": "eb650787a37ce4da59a85e435663cbf0aec7366eea76147e700cc49909cb6e61"
+            }
+          ],
+          "prototypeScope": "04-12 定位後在布局標出所有受影響的燈，目標示例三盞，成品依真實專案。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/12-located-桌面.png"
+        },
+        {
+          "state": "layout-notice",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-layout-notice-修前修後.png",
+              "leftSha256": "07dab7e1d8b67f07006ff1aae1bf6a2df7caed859848e93281528a723b4e4e30",
+              "rightSha256": "df70441da838feb2addc44b3f58a601160a5de2ef60812ff9ebf90f9b097b075",
+              "comparisonSha256": "192bffadd8c4e92933caeb20fa191d1276f14a55c3d55534ca6daea53714ea91"
+            },
+            {
+              "comparison": "R10/desktop-R10-layout-notice-目標成品.png",
+              "leftSha256": "789c11281cde75d59f77e4a090678285505e29d517642752de3a51c9e17027d6",
+              "rightSha256": "df70441da838feb2addc44b3f58a601160a5de2ef60812ff9ebf90f9b097b075",
+              "comparisonSha256": "4031cb110b3266b39e5a778162d3c210d637e944fb3ba41eec9925db44c40148"
+            }
+          ],
+          "prototypeScope": "04-11 布局上的房間分路通知，目標是三盞，成品依實際房間改派數量。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/11-notice-桌面.png"
+        },
+        {
+          "state": "panel-cancel",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-panel-cancel-修前修後.png",
+              "leftSha256": "201fc33622099cb56a1b85d4a44edfdaeea96578fb9695391ae55c45ac78ebc0",
+              "rightSha256": "386823880c373d6b78d1f442fa10665e5eee0f36658dc9ab956d58102a3cbdc2",
+              "comparisonSha256": "19f816fe4300d193f866290a41e6b03a140350759631a4605f6bae02ed8d6603"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "panel-located",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-panel-located-修前修後.png",
+              "leftSha256": "d576ef05badae7efc4e4292915d5a1da0c97e486725fc6b312b0f078835d963c",
+              "rightSha256": "8cc67b9e8306037a70577c0e0626c20adbf0604d9773c955a818018e07e4b7db",
+              "comparisonSha256": "4a51a7e686bba111ff2cbbf6bf00c513dd973f585171f94e33cc0b013d1cf5a8"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "panel-notice",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-panel-notice-修前修後.png",
+              "leftSha256": "dd596f3d683c606d0be8c15e4b2194975d782d410278d990a709e9848cabeb3b",
+              "rightSha256": "c632928dfc8cf4868c0766c0b5642bb66aa16eda3d15ba2ff369634c490f3c1b",
+              "comparisonSha256": "f040dc6918092b33017f4905fffb8a7b336e39b11ac789b249bb0714ebd8bd1a"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "simulator-cancel",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-simulator-cancel-修前修後.png",
+              "leftSha256": "0cb1fdbe0f8e22a35378a3ff1dcf95563ae37796ff4a2afbb028f2e4335e1fa1",
+              "rightSha256": "cc1eba66b6b07a82b585473942e0c1610bea8d710979536ecf2e6d510d544aff",
+              "comparisonSha256": "d8edab37f792234cb1f12f26565a4f074938cfe5054338f3255210f14d117383"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "simulator-located",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-simulator-located-修前修後.png",
+              "leftSha256": "3381b4433689207eadffdb616c465cc748f8f6f04f600aa70bb002a4b5e009f1",
+              "rightSha256": "5033f1bc34f130b7f07fdfec37f0c42e28ddb537a69fc8d14166b9cff0b55a76",
+              "comparisonSha256": "b4d7c0f240314f50581e06c6e2957fbe66f233529a6c3cc1a7244f1d0a4fd69a"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "simulator-notice",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-simulator-notice-修前修後.png",
+              "leftSha256": "d688b1c2739307e45a5c1072d89af2b4a377cb0f46bdc08d181bed68d1b96c57",
+              "rightSha256": "4814cdbbeffb5aca3860755a2693b3096c0db319faaa655aadc32a6f89e27d90",
+              "comparisonSha256": "46f43e9ef4807ea629b1f83d774da41542fdb9bad7ab89e1c13baf512c2f1c23"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "space-cancel",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-space-cancel-修前修後.png",
+              "leftSha256": "6d19056091820a232ee93a45ca00410c076e40176cf4e848df70ce6677c14f1c",
+              "rightSha256": "3d6ff86377609d8cbe8ec94cb34543c9894ea401ea80e46e6fd8a0a62c7febe3",
+              "comparisonSha256": "e3b8cea3c83190c03733bb97a8f159b273eb5e25dd35c3ef89253a515569acaf"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "space-located",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-space-located-修前修後.png",
+              "leftSha256": "c0cb82d70c83f8a06174214bb224b5ba667a94994febae3f67574eaad715d034",
+              "rightSha256": "02972006329ad74755b27198dd75402a4b900ef4e9e8f555db0b538b5fadf668",
+              "comparisonSha256": "0afb5d006d1f496e616c4ae787bcc325f3fe875e50bafb129cd631b8d2d39bf5"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "space-notice",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-space-notice-修前修後.png",
+              "leftSha256": "bb2adc7e13c25c19acc5e7b464bfe7b317b990e1d04131b995ee4c901426c6e9",
+              "rightSha256": "70482b09d66ceb1f7f8cc2f71fad293bd3fa3eff4bc775096d7968ed6f1b004d",
+              "comparisonSha256": "178153e69e9cd1fe6b0e84c263d5f366c5d23c8ca317722ed8af662c3432e101"
+            }
+          ],
+          "prototypeScope": "04-12 有布局定位狀態。目標沒有使用者先調整視角後再取消的相機歷程，也沒有配電盤上有操作提示時的同一狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R10/desktop-R10-修前修後.png",
+              "leftSha256": "6ae8e535b409c2154feff1af37d396ef018133e2ec43cb2f787d5bc9dc1ab9a1",
+              "rightSha256": "29bf62914e2c70185e9a328289a2b43f794f437ef5243970ce1bd26769e23280",
+              "comparisonSha256": "245da77306f66b5cd6d44a711567d5870c5975d9cc8e1c5eb6a6c067b8fbf854"
+            },
+            {
+              "comparison": "R10/desktop-R10-目標成品.png",
+              "leftSha256": "5205c6f82658003623b8e9146918e6e3d17abb2caf083fb70d4061d841938abf",
+              "rightSha256": "29bf62914e2c70185e9a328289a2b43f794f437ef5243970ce1bd26769e23280",
+              "comparisonSha256": "0e6fe5a576be0297a49d6dc5f5944cf4cec257c2f4a553835f1e6b128cf218af"
+            }
+          ],
+          "prototypeScope": "04-01 是未定位的一般布局，圖稿沒有記錄一段先定位再取消還原的相機歷程。實際視角另外以成品定位前後座標比對。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/01-home-桌面.png"
+        }
+      ],
+      "earlierCandidate": {
+        "appSha256": "074aaa425a1b236872151db06cb90b4c46b676bf17c80de87dead6656224c506",
+        "comparison": "R10/desktop-R10-接線圖定位提示再修.png",
+        "leftSha256": "3381b4433689207eadffdb616c465cc748f8f6f04f600aa70bb002a4b5e009f1",
+        "rightSha256": "5033f1bc34f130b7f07fdfec37f0c42e28ddb537a69fc8d14166b9cff0b55a76",
+        "comparisonSha256": "d9471eb791d07566b532974992c7021690f120c7821a0c931172376360741b8a"
+      }
+    },
+    {
+      "issue": "R11",
+      "device": "mobile",
+      "title": "指派分路後的提示、頁首與工具",
+      "states": [
+        {
+          "state": "after-8s",
+          "comparisons": [
+            {
+              "comparison": "R11/mobile-R11-after-8s-修前修後.png",
+              "leftSha256": "d1b3b362b6226ce6fb26848b01ac5bf12cdac717714ff822ce96d693037c2afb",
+              "rightSha256": "c4ed0afa58fdbb1a5e386dde039217cd1e9cb8b54384f9ecfea0da97c8b5cd6b",
+              "comparisonSha256": "ca7e7219481b50deb87cf9baa5452dd884a59289a36acf1ef90cf5110fe97992"
+            }
+          ],
+          "prototypeScope": "02 沒有八秒後的獨立狀態。使用同一專案計時到第八秒後回到頂部，核對提示是否收起。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R11/mobile-R11-修前修後.png",
+              "leftSha256": "424918304a61441f2b0d2d4ba2df2548aef704ffbdf374e58377b8122e753ec8",
+              "rightSha256": "0d3d05b1eb33ca10abecc7f5a1a46fea0a93204c2fafa9345fdf7eb2b86567d0",
+              "comparisonSha256": "50d89515e67a095f70b88d3a9d54a24c21acf272f0d80bb0d11acb797f7881db"
+            },
+            {
+              "comparison": "R11/mobile-R11-目標成品.png",
+              "leftSha256": "c57bc462ee2d1e3d3c7719e0d769851dd5a23a0d1394013bb722cd256bfc6a6e",
+              "rightSha256": "0d3d05b1eb33ca10abecc7f5a1a46fea0a93204c2fafa9345fdf7eb2b86567d0",
+              "comparisonSha256": "8b20f606ad728f00c39c276b3dd8407a911ca161aa2fce13265b4db26fe35d5e"
+            }
+          ],
+          "prototypeScope": "在 02 真正從分路調整指派、改派整顆 IC。對照指派後的狀態、可復原的動作與清單。提示與頁首的避讓和計時以 04 §4.7 及 R11 驗證。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target02/mobile-assign-transfer.png"
+        }
+      ]
+    },
+    {
+      "issue": "R11",
+      "device": "desktop",
+      "title": "指派分路後的提示、頁首與工具",
+      "states": [
+        {
+          "state": "after-8s",
+          "comparisons": [
+            {
+              "comparison": "R11/desktop-R11-after-8s-修前修後.png",
+              "leftSha256": "5f3f96ea829f55e5280703c2c809b0e228a738495831d8f540cd9ba0b83f6261",
+              "rightSha256": "3eb91fcc1015962a0722e6062d62e64dc85c0eb5a936b29fc528999b7be0df9a",
+              "comparisonSha256": "cd30dea76602184eba31b62d9d27aefb4556ef9609706d36adb4dd8aa4cd6dbc"
+            }
+          ],
+          "prototypeScope": "02 沒有八秒後的獨立狀態。使用同一專案計時到第八秒後回到頂部，核對提示是否收起。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R11/desktop-R11-修前修後.png",
+              "leftSha256": "a4f2ad16b8aa582170238b0f840d4b4aa768c5a27bbe0dfa38cf18682c04b429",
+              "rightSha256": "77ceab045a88ad5eee25ffa4f88ad0118a83b1ce9a362d838f6a7fd7f17c7002",
+              "comparisonSha256": "4928d357d7ead5f8079fc6aeab8f7730e7062404b82204bdc02dffb0baece65c"
+            },
+            {
+              "comparison": "R11/desktop-R11-目標成品.png",
+              "leftSha256": "56feb154f4400176ef0380711f7679212a074ec7897a4a0aad4699a23b9f0aab",
+              "rightSha256": "77ceab045a88ad5eee25ffa4f88ad0118a83b1ce9a362d838f6a7fd7f17c7002",
+              "comparisonSha256": "a09f731befaa05cab5161e383f9e22e95c6c476b4d47c1f52d476cf385485731"
+            }
+          ],
+          "prototypeScope": "在 02 真正從分路調整指派、改派整顆 IC。對照指派後的狀態、可復原的動作與清單。提示與頁首的避讓和計時以 04 §4.7 及 R11 驗證。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target02/desktop-assign-transfer.png"
+        }
+      ]
+    },
+    {
+      "issue": "R12",
+      "device": "mobile",
+      "title": "配電盤摘要顯示跳脫與漏電斷路器名稱",
+      "states": [
+        {
+          "state": "cause",
+          "comparisons": [
+            {
+              "comparison": "R12/mobile-R12-cause-修前修後.png",
+              "leftSha256": "0c430eaeb839733557ce6625a1a4c7255d137d921037c457c7861412dcae43ff",
+              "rightSha256": "43c5541517cb5aab1cda1696fcbcca277178cc32d59771069b7f75f7aee6dccd",
+              "comparisonSha256": "dd6dda846b1103da28341ec55ce5ce89e187628cacb6cbaa2212275e4c0484b3"
+            }
+          ],
+          "prototypeScope": "02 的兩極元件在範例盤尚未接入，未示範兩房、其中一路跳脫的供電摘要。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "normal",
+          "comparisons": [
+            {
+              "comparison": "R12/mobile-R12-normal-修前修後.png",
+              "leftSha256": "368e54c740214a96ef44b09529bff2e8038ca3eced4e418c4d794c660bd0e601",
+              "rightSha256": "fab17286fab7832927bf6adc71ad0aed8f2619cc3c6109a2cd841e19c1cd1f9f",
+              "comparisonSha256": "b78f2111ce3fce00dc75a6299f4d38d2d4a4d41a1e2f6fa4230750b2f480451c"
+            },
+            {
+              "comparison": "R12/mobile-R12-normal-目標成品.png",
+              "leftSha256": "dfd594077bdd8fd754c3236bf8f79468e5ad4c0b66e2f8b2f8635e8cec8d8005",
+              "rightSha256": "fab17286fab7832927bf6adc71ad0aed8f2619cc3c6109a2cd841e19c1cd1f9f",
+              "comparisonSha256": "b68e9d47a0637b6e15f45422b0f05ad8f2a764c21ed057fd9580238aea54089d"
+            }
+          ],
+          "prototypeScope": "02 總覽呈現正常盤況、總開關及分路，實際供電數由專案負載決定。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target02/mobile-01-overview.png"
+        },
+        {
+          "state": "reverse-cause",
+          "comparisons": [
+            {
+              "comparison": "R12/mobile-R12-reverse-cause-修前修後.png",
+              "leftSha256": "e061b4c2146961cefbb60aa3aba1b8ffda0446803f514d5b921f2d4b851d6bfc",
+              "rightSha256": "7a145990b2192864c6f14483321ab3c3a50175d235562e38a6517e2beebb6b0b",
+              "comparisonSha256": "4a39d7b3b7284352eb6bbdd56288389e44c3b87a3ce295ff8d4f5b96a3f551a5"
+            }
+          ],
+          "prototypeScope": "02 的兩極元件在範例盤尚未接入，未示範兩房、其中一路跳脫的供電摘要。",
+          "reviewCaptureDirectory": "before"
+        },
+        {
+          "state": "reverse",
+          "comparisons": [
+            {
+              "comparison": "R12/mobile-R12-reverse-修前修後.png",
+              "leftSha256": "bef81f865f755ad6418992cd7ab0dca63c136ffbfdb0c2b1d299a1bca3ebd71a",
+              "rightSha256": "ad221173262958795e397334a660506f107d1118ea510525d4e72d1076d26ff4",
+              "comparisonSha256": "3279cb33ea3269bfa4f73d2720bc15330794b0ec91b9e79876dda8a066788f22"
+            }
+          ],
+          "prototypeScope": "02 的兩極元件在範例盤尚未接入，未示範兩房、其中一路跳脫的供電摘要。",
+          "reviewCaptureDirectory": "before"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R12/mobile-R12-修前修後.png",
+              "leftSha256": "4ff63fc284a07ae45d586aa9090326708ab595619f5867cd80f1141868bdc867",
+              "rightSha256": "bab1de2e895144872b31f8ad2c866e96c4e09b60bee6ef801bc2570bfc67f542",
+              "comparisonSha256": "981cb78a37465eecdd45ffd9b9fd3a50e23776fb79f3aa07b9ee52f8927e731a"
+            }
+          ],
+          "prototypeScope": "02 的兩極元件在範例盤尚未接入，未示範兩房、其中一路跳脫的供電摘要。",
+          "reviewCaptureDirectory": "verified-before"
+        }
+      ]
+    },
+    {
+      "issue": "R12",
+      "device": "desktop",
+      "title": "配電盤摘要顯示跳脫與漏電斷路器名稱",
+      "states": [
+        {
+          "state": "cause",
+          "comparisons": [
+            {
+              "comparison": "R12/desktop-R12-cause-修前修後.png",
+              "leftSha256": "1a9a809256be932a39145de348eb8092d2f8e4fa4dea45cac1f81751a074b35e",
+              "rightSha256": "ea10f7dc4f15365b8560ea1396ec833b67351a0f34843f56a676ee78c35a9432",
+              "comparisonSha256": "397a409cd12bb60a17c47cdeb18243d582178bda99c8c70be30877b3f57a8182"
+            }
+          ],
+          "prototypeScope": "02 的兩極元件在範例盤尚未接入，未示範兩房、其中一路跳脫的供電摘要。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "normal",
+          "comparisons": [
+            {
+              "comparison": "R12/desktop-R12-normal-修前修後.png",
+              "leftSha256": "3349100135c44c9c65b488a3b2de0afca71f40b63dcc67605af8abfd463b0189",
+              "rightSha256": "8920d4bde896f06166432de02e05d272efb1be099cd2043502f664ce30f2bd7a",
+              "comparisonSha256": "25cf462fc8bb5edf9018763d4d76bf16ba4ecbc15b4652e99bc64564558359aa"
+            },
+            {
+              "comparison": "R12/desktop-R12-normal-目標成品.png",
+              "leftSha256": "d4fb56762be1b8a771a2b26d5ada0fc20320f14e627c5d3cf5d7064dc4ede474",
+              "rightSha256": "8920d4bde896f06166432de02e05d272efb1be099cd2043502f664ce30f2bd7a",
+              "comparisonSha256": "73ab4724be0e907c043b71d429523bf7e782c8080d907c4c140fdb0910e032fe"
+            }
+          ],
+          "prototypeScope": "02 總覽呈現正常盤況、總開關及分路，實際供電數由專案負載決定。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target02/desktop-01-overview.png"
+        },
+        {
+          "state": "reverse-cause",
+          "comparisons": [
+            {
+              "comparison": "R12/desktop-R12-reverse-cause-修前修後.png",
+              "leftSha256": "8aa5b00c8e7dbfc88c7044c79d97dc28101c3ee461963c712078daa337ad86b8",
+              "rightSha256": "465f9f706f5828bacdaa36ecdf9a7ac3098df8d06c78ea7ab86a00c8ab0defb7",
+              "comparisonSha256": "a5b4d3d16fdd387089235987b16b3fc7ab50af4ec0c4b558b62a1f13cc2ca073"
+            }
+          ],
+          "prototypeScope": "02 的兩極元件在範例盤尚未接入，未示範兩房、其中一路跳脫的供電摘要。",
+          "reviewCaptureDirectory": "before"
+        },
+        {
+          "state": "reverse",
+          "comparisons": [
+            {
+              "comparison": "R12/desktop-R12-reverse-修前修後.png",
+              "leftSha256": "1b264c06c5f7e7560a384f96ea66541fd521280164fbdc02117ed24ad23cbeab",
+              "rightSha256": "f9d157b9d7e0ede71e2910b262cf27b1bb077d200ca7d4205479187d1fb7f0ca",
+              "comparisonSha256": "20ae14728e24c99174364b5b538bf430ff416f5936599e7935903c7218a5cfc6"
+            }
+          ],
+          "prototypeScope": "02 的兩極元件在範例盤尚未接入，未示範兩房、其中一路跳脫的供電摘要。",
+          "reviewCaptureDirectory": "before"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R12/desktop-R12-修前修後.png",
+              "leftSha256": "b59c933c998b4e46a0265488c4a95ad0b077309b585e34a17d663eba10cec97d",
+              "rightSha256": "9564b3f715d8921bd301c81c02a946cdc4e73e3b7950d8cfc039ba5c994a6dd8",
+              "comparisonSha256": "4dceafc86679e976b8a0911e02d86f5e923ec4f127f0a6c497543df0e1f57794"
+            }
+          ],
+          "prototypeScope": "02 的兩極元件在範例盤尚未接入，未示範兩房、其中一路跳脫的供電摘要。",
+          "reviewCaptureDirectory": "verified-before"
+        }
+      ]
+    },
+    {
+      "issue": "R13",
+      "device": "mobile",
+      "title": "工作台顯示目前應用版本",
+      "states": [
+        {
+          "state": "footer",
+          "comparisons": [
+            {
+              "comparison": "R13/mobile-R13-footer-修前修後.png",
+              "leftSha256": "1472bfdb4ac629cf80c36ef79b9796a30b5cfcc9cce530470428044cf1c31275",
+              "rightSha256": "39c06e362b8736fc7f345b441262d671c552aabc75e8af55ff36f9630ac9c5d0",
+              "comparisonSha256": "2b566a49e538d250431d5e6b9c8af8d4876d22d46a643bce64d0015dee811b12"
+            }
+          ],
+          "prototypeScope": "接線圖「更多」的進階區可捲到工作台頁尾，舊版仍寫 v4.29 Studio；目標稿沒有這個版本資訊狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "version",
+          "comparisons": [
+            {
+              "comparison": "R13/mobile-R13-version-修前修後.png",
+              "leftSha256": "b15e5401db04e40cde138ef14252974ac2adae1743d99047fcf30d6957170089",
+              "rightSha256": "cbf714c1b02f950b59314b72326a843690f146989b99dc2f2523c6c4a8dcb309",
+              "comparisonSha256": "10cfc533e9edd7b32fcd03e5198097a58695e8e5a19e059cf8af8eb15d9a35d8"
+            },
+            {
+              "comparison": "R13/mobile-R13-version-目標成品.png",
+              "leftSha256": "0518332e48ea8694d37698be3688d7580c81884511abc0d7c7b7e60fe652a79f",
+              "rightSha256": "cbf714c1b02f950b59314b72326a843690f146989b99dc2f2523c6c4a8dcb309",
+              "comparisonSha256": "70d0716032f0d5dc6d9d3fbc0a961a630c025780344dd952070078a395e66283"
+            }
+          ],
+          "prototypeScope": "04-17 對照檔案選單的入口與配置。新版標示依 R13，圖稿中沒有 v4.30 字樣。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/17-file-手機.png"
+        }
+      ]
+    },
+    {
+      "issue": "R13",
+      "device": "desktop",
+      "title": "工作台顯示目前應用版本",
+      "states": [
+        {
+          "state": "footer",
+          "comparisons": [
+            {
+              "comparison": "R13/desktop-R13-footer-修前修後.png",
+              "leftSha256": "23efebff8f8d24aaa8dcfd08e3be85435cd333fd6e3d43fe67bd8c861e6ad628",
+              "rightSha256": "eb08c919a17eacbf6c62412d0794a7f4601526610569d10974799b2ebec02c48",
+              "comparisonSha256": "c5c9990fb81d877d03b487ba77dbaf0f6ee8e64534d26fce59d5d0e30b9a8fa0"
+            }
+          ],
+          "prototypeScope": "接線圖「更多」的進階區可捲到工作台頁尾，舊版仍寫 v4.29 Studio；目標稿沒有這個版本資訊狀態。",
+          "reviewCaptureDirectory": "verified-before"
+        },
+        {
+          "state": "version",
+          "comparisons": [
+            {
+              "comparison": "R13/desktop-R13-version-修前修後.png",
+              "leftSha256": "419405ce9e2de8b96177ce0d5116ab28cda9cf3267e6c77ace8bb420aa83984d",
+              "rightSha256": "d809ef59872b22fbfd49bd6b9ac1eebc42d51b0329aefb35a4171da6886be56e",
+              "comparisonSha256": "f6e3d379330e5abe8642a7f98ff2663aaa571cf07b2da328aecc0897be648b13"
+            },
+            {
+              "comparison": "R13/desktop-R13-version-目標成品.png",
+              "leftSha256": "dda5a6ae74a10e8e82b66fc5ed3a872249ea3a78b58a9bd91d3e7f91f1b1d3ac",
+              "rightSha256": "d809ef59872b22fbfd49bd6b9ac1eebc42d51b0329aefb35a4171da6886be56e",
+              "comparisonSha256": "897bf0d9ab29fe3cc8a1b8553a5c47b40efb90df031b28b29e0b2ad11dd1cb45"
+            }
+          ],
+          "prototypeScope": "04-17 對照檔案選單的入口與配置。新版標示依 R13，圖稿中沒有 v4.30 字樣。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/17-file-桌面.png"
+        }
+      ]
+    },
+    {
+      "issue": "R14",
+      "device": "mobile",
+      "title": "房間選單說清楚是本房燈數",
+      "states": [
+        {
+          "state": "six",
+          "comparisons": [
+            {
+              "comparison": "R14/mobile-R14-six-修前修後.png",
+              "leftSha256": "fd8c2ecce4ac5c383c5cbf261d407708d4753098094b1111b949133b69f1e48f",
+              "rightSha256": "4fc6c3c45b3d248e915ec78bd367f12d12458422bab47a026dd9a8e389cd97a3",
+              "comparisonSha256": "9f6c8e00ccb122abe1a38e09cc442897d8856b82fb40182e99227dd8d44112f9"
+            },
+            {
+              "comparison": "R14/mobile-R14-six-目標成品.png",
+              "leftSha256": "0eb8f48b5f88242070e4942220b705912d07200800cd76446274aff62f9f69f2",
+              "rightSha256": "4fc6c3c45b3d248e915ec78bd367f12d12458422bab47a026dd9a8e389cd97a3",
+              "comparisonSha256": "a2ff8bafde426c3010f5e4e121b2fb241f002a5a746ba3697fc25dd290cae850"
+            }
+          ],
+          "prototypeScope": "04-03 對照房間 1 六盞。舊稿使用「6 盞全部」，R14 更新為「這間 6 盞」。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/03-rooms-手機.png"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R14/mobile-R14-修前修後.png",
+              "leftSha256": "bd8ea5de21eb86478da22843dcd685463d620efbf3d36a720323921a6bf3dfd1",
+              "rightSha256": "2df864085a4788dce4c4df2e465c37a23919108a86e8b33df8e5aaabb8a8c3a8",
+              "comparisonSha256": "99273cb947460b8f49cde80867157faf8e69e4f7c86bcb2b850bf623e7121f2a"
+            },
+            {
+              "comparison": "R14/mobile-R14-目標成品.png",
+              "leftSha256": "6fce28c91ee6471b25c9014309d56a58ee2fa6e8ac68f52c3f2f285c7526236d",
+              "rightSha256": "2df864085a4788dce4c4df2e465c37a23919108a86e8b33df8e5aaabb8a8c3a8",
+              "comparisonSha256": "f501bd31d75f1f8c0571dac8ac7c052031224063d0498cb3677871119edccb28"
+            }
+          ],
+          "prototypeScope": "在 04-03 真正選取臥室並重開房間面板。目標為「4 盞全部」，成品根據 R14 標明「這間 4 盞」。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/mobile-04-bedroom.png"
+        }
+      ]
+    },
+    {
+      "issue": "R14",
+      "device": "desktop",
+      "title": "房間選單說清楚是本房燈數",
+      "states": [
+        {
+          "state": "six",
+          "comparisons": [
+            {
+              "comparison": "R14/desktop-R14-six-修前修後.png",
+              "leftSha256": "72c48346c42f549e22e6af3b07511dc9f1fbe283fd439c5286958455ebd50b40",
+              "rightSha256": "5821facc7e75bfa574eda62dd81167b9a8b093698f88dc9cb68bb30a4f166203",
+              "comparisonSha256": "7913e7daa7bdd24fdfe0e7c3b24f353f4c413d1aff64e7b443a3d6b31cc6c344"
+            },
+            {
+              "comparison": "R14/desktop-R14-six-目標成品.png",
+              "leftSha256": "17bb837057747ac43fd87b76ee5e1525fae65f673c477354f72da972bebdedc3",
+              "rightSha256": "5821facc7e75bfa574eda62dd81167b9a8b093698f88dc9cb68bb30a4f166203",
+              "comparisonSha256": "3a141779c70f83f5b917ccf7e74cd439b5502ea420e1c112a4941a3efce34d05"
+            }
+          ],
+          "prototypeScope": "04-03 對照房間 1 六盞。舊稿使用「6 盞全部」，R14 更新為「這間 6 盞」。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/03-rooms-桌面.png"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R14/desktop-R14-修前修後.png",
+              "leftSha256": "02ec7a3304319655a7275e11e1c0e5ce70dd741f405ec6d2033c6850f3825ec4",
+              "rightSha256": "9a9595646e7e0426787e174db9095d3d0a294b3c23905b507c86edc64902cce8",
+              "comparisonSha256": "8c7ddddc36ba59441e61858048c494fb87dcbbf6e98910863ec20c3d32260252"
+            },
+            {
+              "comparison": "R14/desktop-R14-目標成品.png",
+              "leftSha256": "8b8c312ad2c33deff721393902a8d204a55f866070c3630f32bb77c264b7386b",
+              "rightSha256": "9a9595646e7e0426787e174db9095d3d0a294b3c23905b507c86edc64902cce8",
+              "comparisonSha256": "b2c74520f3bacc5e3c82a4c12528643c042fcb43fdbdce28203e7972e524a221"
+            }
+          ],
+          "prototypeScope": "在 04-03 真正選取臥室並重開房間面板。目標為「4 盞全部」，成品根據 R14 標明「這間 4 盞」。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/desktop-04-bedroom.png"
+        }
+      ]
+    },
+    {
+      "issue": "R15",
+      "device": "mobile",
+      "title": "首次開啟、操作紀錄與空房分路文字",
+      "states": [
+        {
+          "state": "empty",
+          "comparisons": [
+            {
+              "comparison": "R15/mobile-R15-empty-修前修後.png",
+              "leftSha256": "e1c44690abfaaec39977fbb930923d4f5defb577701507164da505874639e02e",
+              "rightSha256": "c460f0d3b91e34ae88e778cc2edef10f2543c106b3ce84d3cc967c92f0d8c0e6",
+              "comparisonSha256": "a4df09349522557eb18415445dd2bc608135527b7efd382d93c392dfbb64aca9"
+            },
+            {
+              "comparison": "R15/mobile-R15-empty-目標成品.png",
+              "leftSha256": "a8d158278dbdd061c0e61bdbf52c8f4c61c6eb6cf93518123eea880cead313c6",
+              "rightSha256": "c460f0d3b91e34ae88e778cc2edef10f2543c106b3ce84d3cc967c92f0d8c0e6",
+              "comparisonSha256": "858bda5478aa33353599d8dce631e89683685efc636765017b69d06155b2a3fc"
+            }
+          ],
+          "prototypeScope": "04-04 點完成命名後，空房分路顯示「還沒有燈」。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/mobile-04-empty-accepted.png"
+        },
+        {
+          "state": "history",
+          "comparisons": [
+            {
+              "comparison": "R15/mobile-R15-history-修前修後.png",
+              "leftSha256": "3f55fe5d258e697fefafc7a1b6d66df7a1781021c92a363a4c745e0759a6264a",
+              "rightSha256": "4c2c4bffa4d41e65ac251df2cf1731179c7bfc92131827483d98255127d8fa7e",
+              "comparisonSha256": "2c4e26ed26de5eae1d896a593d93a31d41d19f0bc0c89d06471f00e9d495ec47"
+            },
+            {
+              "comparison": "R15/mobile-R15-history-目標成品.png",
+              "leftSha256": "52134c3ed3272ab9078bb1edaed95201f2708463a801958bf8dcafe83c890516",
+              "rightSha256": "4c2c4bffa4d41e65ac251df2cf1731179c7bfc92131827483d98255127d8fa7e",
+              "comparisonSha256": "b64467b4627fe41a70226a9dea383777cba322256ab61934c857a52f62854bda"
+            }
+          ],
+          "prototypeScope": "04-02 操作列的來源、時間、房名與說明，具體編輯內容由同一次測試的真實操作產生。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/02-history-手機.png"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R15/mobile-R15-修前修後.png",
+              "leftSha256": "576bfb96079525e962d471175030f3e498f313401ccb2b01442dda55680c3e8e",
+              "rightSha256": "d824b029a7dbb2d54b89534a36993bd887e31e2ac8ef5f98361ed538e7c3786d",
+              "comparisonSha256": "6526fa1910ef366bcb44be29bc458f7dd024017e4170ce94dbe0748ed96d1406"
+            },
+            {
+              "comparison": "R15/mobile-R15-目標成品.png",
+              "leftSha256": "26eb887bd59faf0e21740d2a52238d44a1ed14222a23de8fbfaa6408e2dded16",
+              "rightSha256": "d824b029a7dbb2d54b89534a36993bd887e31e2ac8ef5f98361ed538e7c3786d",
+              "comparisonSha256": "9f5703370a9977ea514ee2b17c720baadb98e33de9d00857c22d4800970596c6"
+            }
+          ],
+          "prototypeScope": "04-07 首次開啟時的標題與兩張選擇卡。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/07-welcome-手機.png"
+        }
+      ]
+    },
+    {
+      "issue": "R15",
+      "device": "desktop",
+      "title": "首次開啟、操作紀錄與空房分路文字",
+      "states": [
+        {
+          "state": "empty",
+          "comparisons": [
+            {
+              "comparison": "R15/desktop-R15-empty-修前修後.png",
+              "leftSha256": "202d84a18d9961902110505ca563bed929e91a56aa3787a22edb0b2db935c085",
+              "rightSha256": "38f78298873f3359418eda6dd3e3caf4135742184066e2b12891cf34241d6984",
+              "comparisonSha256": "45724e893616b3784de99255e3f1e7a24d06e5ce8060ea32b4d2d0a17591163e"
+            },
+            {
+              "comparison": "R15/desktop-R15-empty-目標成品.png",
+              "leftSha256": "5b28e07ab4e7f9b4f65d995e9198ae43d4f119d4f86c2d5c4b25e4c75cd02b7e",
+              "rightSha256": "38f78298873f3359418eda6dd3e3caf4135742184066e2b12891cf34241d6984",
+              "comparisonSha256": "2cb20218d74bf9a8eb45a525da79e16f526b0840fefab2fed4647c53268971cd"
+            }
+          ],
+          "prototypeScope": "04-04 點完成命名後，空房分路顯示「還沒有燈」。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "qa/target-extra/desktop-04-empty-accepted.png"
+        },
+        {
+          "state": "history",
+          "comparisons": [
+            {
+              "comparison": "R15/desktop-R15-history-修前修後.png",
+              "leftSha256": "cb484f89d01b3f382d6e4aad39682a5f12500000baa2d81859bc4a4872a037e8",
+              "rightSha256": "2692d6ce9a05c919d0245120b11226e06d6312f58006500ce250ec33e2d7c314",
+              "comparisonSha256": "ac43c359bc9226bc5d44d0fc0abf8d02825e590588b539a57ce879fe332df11f"
+            },
+            {
+              "comparison": "R15/desktop-R15-history-目標成品.png",
+              "leftSha256": "100167ed30d08b7c634f0d8c55b7f1cc484b4b43e712f8d94c315bf234daba91",
+              "rightSha256": "2692d6ce9a05c919d0245120b11226e06d6312f58006500ce250ec33e2d7c314",
+              "comparisonSha256": "a786408dfe717e8b219c91578c711127085da3c24b04cbda1835f15ded0d4440"
+            }
+          ],
+          "prototypeScope": "04-02 操作列的來源、時間、房名與說明，具體編輯內容由同一次測試的真實操作產生。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/02-history-桌面.png"
+        },
+        {
+          "state": "",
+          "comparisons": [
+            {
+              "comparison": "R15/desktop-R15-修前修後.png",
+              "leftSha256": "970c5abc3a4cef48e0013d820bb1ab49bdf2d1681ad94805a9d746a9f863a80f",
+              "rightSha256": "503444615409b758bde9333d341b4560332a4d122dd082bd478f35a040627ac9",
+              "comparisonSha256": "f02bfcd7f38f76b0f175598d8cef1080f8c9c9417913474b5444a5243d8efe3d"
+            },
+            {
+              "comparison": "R15/desktop-R15-目標成品.png",
+              "leftSha256": "2d01d1cf93ef3adf8e28969f40ee56398cbe5d6022942834a8c0e8c280a3b2d8",
+              "rightSha256": "503444615409b758bde9333d341b4560332a4d122dd082bd478f35a040627ac9",
+              "comparisonSha256": "32d7c0dd8aa836d4d63375612b54659128c05e74522456e5e2ca87c72ae15ac9"
+            }
+          ],
+          "prototypeScope": "04-07 首次開啟時的標題與兩張選擇卡。",
+          "reviewCaptureDirectory": "verified-before",
+          "targetState": "target04/07-welcome-桌面.png"
+        }
+      ]
+    }
+  ],
+  "missing": []
+}
