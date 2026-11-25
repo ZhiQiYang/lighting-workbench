@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const {resolve}=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {reportChecks}=require('./suite-result');
+const {readDrawing}=require('./fixback-audit-device');
 
 async function exercise(page,file,mobile){
   const act=el=>mobile?el.tap():el.click();
@@ -10,16 +11,51 @@ async function exercise(page,file,mobile){
   const frame=page.frameLocator('#layout-frame');
   await act(page.locator('dialog[open] [data-start-project="demo"]'));
   await frame.locator('#plan [data-item="lamp:g1"]').waitFor();
-  const anchors=()=>page.evaluate(()=>{const {ic,box}=LightingProjectHost.get().layout;return {ic,box};});
-  const before=await anchors();
-  await act(frame.locator('#geometry-open'));
+  const state=()=>page.evaluate(()=>{
+    const {entries,cursor}=LightingProjectHost.getHistory();
+    return {layout:LightingProjectHost.get().layout,cursor,label:entries[cursor-1]?.label};
+  });
+  const before=await state();
+  assert.equal(before.layout.room.width,6);
+  assert.equal(before.layout.room.depth,4);
   const ed=frame.locator('#geometry-editor[open]');
-  await act(ed.locator('[data-ge-tab="room"]'));
-  await ed.locator('[data-ge-field="width"]').fill('5');
-  await act(ed.locator('[data-ge-tab="layout"]'));
-  await act(ed.locator('[data-ge-action="apply"]'));
+  const apply=ed.locator('[data-ge-action="apply"]');
+  async function resizeDraft(){
+    await act(frame.locator('#geometry-open'));
+    await act(ed.locator('[data-ge-tab="room"]'));
+    await ed.locator('[data-ge-field="width"]').fill('5');
+    await act(ed.locator('[data-ge-tab="layout"]'));
+    assert.equal(await apply.innerText(),'套用尺寸＋排燈');
+  }
+  async function undo(){
+    await act(frame.locator('[data-history-undo]:visible').first());
+    const restored=await state();
+    assert.equal(restored.cursor,before.cursor);
+    assert.deepEqual(restored.layout,before.layout,'一筆復原應還原房間、設備、燈位與接線');
+  }
+  await resizeDraft();
+  await act(ed.locator('[data-ge-action="discard-size"]'));
+  assert.equal(await apply.innerText(),'套用排燈');
+  await act(apply);
   await ed.waitFor({state:'hidden'});
-  const after=await anchors();
+  const kept=await state();
+  assert.deepEqual(kept.layout.room,before.layout.room);
+  for(const key of ['ic','box'])assert.deepEqual(kept.layout[key],before.layout[key],'只排燈時保留 '+key+' 的安裝點');
+  assert.notDeepEqual(kept.layout.lamps,before.layout.lamps,'只排燈的對照應真的改變燈位');
+  assert.equal(kept.cursor,before.cursor+1);
+  await undo();
+  await resizeDraft();
+  await act(apply);
+  await ed.waitFor({state:'hidden'});
+  const after=await state();
+  assert.equal(after.layout.room.width,5);
+  assert.equal(after.layout.room.depth,4);
+  assert.equal(after.cursor,before.cursor+1,'尺寸、排燈與設備移動應只有一筆紀錄');
+  assert.match(after.label,/IC/);
+  assert.doesNotMatch(after.label,/接線盒/);
+  assert.deepEqual(after.layout.box,before.layout.box,'縮房後未受新牆影響的接線盒應留在原安裝點');
+  assert.deepEqual(after.layout.wires,before.layout.wires,'縮房應保留原來每條接線的兩個端點');
+  assert.deepEqual(after.layout.lamps.map(l=>l.id),before.layout.lamps.map(l=>l.id));
   const output=await frame.locator('#plan').evaluate(svg=>{
     const rect=n=>n.getBoundingClientRect();
     const asCircle=n=>{const r=rect(n);return {x:r.x+r.width/2,y:r.y+r.height/2,r:r.width/2};};
@@ -50,22 +86,41 @@ async function exercise(page,file,mobile){
     const notice=receipt && receipt.getBoundingClientRect();
     const noticeGap=!notice || !notice.width || !notice.height || notice.bottom<b.top || b.bottom<notice.top || notice.right<b.left || b.right<notice.left;
     const dimensionGap=Math.max(b.top-a.bottom,a.top-b.bottom,b.left-a.right,a.left-b.right);
-    const lamp=circles[2];
-    return {gap,error,dimensionGap,wallGap:wall.top-b.bottom,noticeGap,hitHeight:hit.height,aboveLamp:ic.bottom<lamp.y-lamp.r};
+    const icParts=[ic,...[...svg.querySelectorAll('[data-port^="ic:"] .potential-ring')].map(rect)];
+    const room=parent.LightingProjectHost.get().layout.room;
+    const unitX=room.width/wall.width,unitY=room.depth/wall.height;
+    const icGapMeters=Math.min(...icParts.flatMap(p=>[(p.left-wall.left)*unitX,(wall.right-p.right)*unitX,(p.top-wall.top)*unitY,(wall.bottom-p.bottom)*unitY]));
+    const rightOfCenterMeters=(Math.max(...icParts.map(p=>p.right))-(ic.left+ic.width/2))*unitX;
+    return {gap,error,dimensionGap,wallGap:wall.top-b.bottom,noticeGap,hitHeight:hit.height,icGapMeters,rightOfCenterMeters};
   });
-  console.log(mobile?'手機':'桌面',JSON.stringify({before,after,...output}));
-  assert.deepEqual(after,before,'套用燈位時應保留原有的設備安裝點');
-  assert.ok(output.aboveLamp,'上方可容納設備時，應將 IC 留在原上方燈列旁');
+  console.log(mobile?'手機':'桌面',JSON.stringify({before:before.layout.ic,after:after.layout.ic,...output}));
+  assert.ok(after.layout.room.width-before.layout.ic.x-output.rightOfCenterMeters<.1,'若保留原安裝點，新右牆會侵入這顆 IC 的實際機身或端子安全距離');
+  assert.ok(output.icGapMeters>=.099,'調整後 IC 機身及所有真端子距牆至少 0.1m，實測 '+output.icGapMeters);
   assert.ok(output.wallGap>1,'房寬膠囊應完整位在牆外框上方');
   assert.ok(output.hitHeight>=43.9,'尺寸原有的 44px 觸控區要保留');
   assert.ok(output.noticeGap,'操作提示應避開房寬膠囊');
   assert.ok(output.dimensionGap>0,'房間尺寸文字應與接線盒名稱分開');
   assert.ok(output.gap>=1,'IC 與第3燈具/端子的實際可見邊緣間距 '+output.gap.toFixed(2)+' px');
   assert.ok(output.error<0.2,'導線末端與實際端子相差 '+output.error.toFixed(2)+' px');
+  const plan=await frame.locator('#plan').evaluate(readDrawing,false);
+  await act(frame.locator('[data-open-construction]:visible'));
+  const sheet=frame.locator('#construction-sheet[open]');
+  const field=await sheet.locator('[data-sheet-room] svg').first().evaluate(readDrawing,true);
+  for(const id of ['ic','box']){
+    for(const view of [plan,field]){
+      const actual=after.layout[id],drawn=view.centers[id];
+      assert.ok(Math.hypot(actual.x-drawn.x,actual.y-drawn.y)<.025,id+' 在布局、施工圖都應位於專案真實安裝點');
+    }
+  }
+  assert.deepEqual(plan.wireErrors,[],'真端子、接線與設備選取範圍須同時對準');
+  await act(sheet.locator('form[method="dialog"] button'));
   const widthBadge=frame.locator('#plan [data-room-dimension="width"] > g > rect');
   await act(widthBadge);
   await ed.waitFor();
   assert.equal(await ed.locator('[data-ge-field="width"]').inputValue(),'5','點可見的房寬膠囊要能編輯尺寸');
+  await act(ed.locator('.ge-header [data-ge-action="close"]'));
+  await ed.waitFor({state:'hidden'});
+  await undo();
 }
 (async()=>{
   const browser=await chromium.launch();const results=[];

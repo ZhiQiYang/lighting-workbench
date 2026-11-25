@@ -92,12 +92,35 @@ async function run(filename) {
           return p.activeRoomId===id && p.layout.lamps.length===6;
         },p.activeRoomId);
       }
-      async function paint(color) {
+      async function paint(color, checkRenameNotice=false) {
         const m = await manager();
         await page.keyboard.press('Escape');
         await m.waitFor({state:'hidden'});
         const f = layout(), tools = f.locator('#paint-tools');
         if (!await tools.isVisible()) await f.locator('#plan-lamps').click();
+        if (checkRenameNotice) {
+          const receipt=f.locator('[data-history-notice]:visible').filter({hasText:'改名為「客廳」'});
+          await receipt.waitFor();
+          const problems=await receipt.evaluate(note=>{
+            const doc=note.ownerDocument,box=note.getBoundingClientRect();
+            const row=doc.querySelector('#paint-tools'),hint=doc.querySelector('#layout-mode-hint');
+            const errors=[];
+            for (const [node,name] of [[row,'快接列'],[hint,'快接操作說明']]) {
+              const r=node.getBoundingClientRect();
+              if (!r.width || !r.height) errors.push(name+'未顯示');
+              if (Math.min(r.right,box.right)>Math.max(r.left,box.left) &&
+                  Math.min(r.bottom,box.bottom)>Math.max(r.top,box.top)) errors.push(name+'與改名提示重疊');
+            }
+            for (const button of [row,hint,note].flatMap(node=>[...node.querySelectorAll('button')])) {
+              const r=button.getBoundingClientRect();
+              const name=button.getAttribute('aria-label') || button.textContent.trim();
+              if (!r.width || !r.height) errors.push(name+'未顯示');
+              else if (!button.contains(doc.elementFromPoint(r.x+r.width/2,r.y+r.height/2))) errors.push(name+'中心無法點擊');
+            }
+            return errors;
+          });
+          assert.deepEqual(problems,[],'房間改名提示必須與快接列、說明及結束按鈕同時可用');
+        }
         await tools.locator('[data-paint-source="'+color+'"]').click();
         await f.locator('#plan [data-item="lamp:g1"]').click();
         await page.waitForFunction(expected => window.LightingProjectHost.get().layout.wires.some(w =>
@@ -151,7 +174,7 @@ async function run(filename) {
         assert.equal(p.layout.lamps[0].id,'g1');
         assert.equal(p.layout.lamps[0].name,'燈具 1');
         assert.equal(p.layout.wires.length,0,'新房應有獨立的接線資料');
-        await paint(colors[i]);
+        await paint(colors[i],i===0);
         const m=await manager();
         // Select actual branch IDs from the user's panel, avoiding placeholder choices.
         const panelIds=(await state()).panel?.devices.filter(d=>d.kind==='branch').map(d=>d.id) || [];

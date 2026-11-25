@@ -1,0 +1,1516 @@
+{
+  "appSha256": "ea76a6426a86c8765c1661b334ee2b5e26dc5933c571b84388117b0d695f80fe",
+  "reviewedAppSha256": "6ed6cbcea5fc9a1d6331164cf7e1a7aa0a434edec7bb7ec2089ad7d5bac33c0a",
+  "reviewedCommit": "0e6f92a",
+  "intermediateAppSha256": "fcfed551eb6c93e0669b15cc3e038863fe9069fdbf74d6e1a5dc57872819b21c",
+  "addOnlyDevelopmentAppSha256": "f1670bf47d963c58cc8950887939e4e281830419ee70961a1c4a49eaca5532db",
+  "checks": {
+    "S1": {
+      "mobile": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      },
+      "desktop": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      }
+    },
+    "S2": {
+      "mobile": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      },
+      "desktop": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      }
+    },
+    "S3": {
+      "mobile": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      },
+      "desktop": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      }
+    },
+    "S4": {
+      "mobile": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      },
+      "desktop": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      }
+    },
+    "S5": {
+      "mobile": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      },
+      "desktop": {
+        "reviewed": "PASS",
+        "final": "PASS"
+      }
+    },
+    "S6": {
+      "mobile": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      },
+      "desktop": {
+        "reviewed": "PASS",
+        "final": "PASS"
+      }
+    },
+    "S7": {
+      "mobile": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      },
+      "desktop": {
+        "reviewed": "PASS",
+        "final": "PASS"
+      }
+    },
+    "S8": {
+      "mobile": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      },
+      "desktop": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      }
+    },
+    "S9": {
+      "mobile": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      },
+      "desktop": {
+        "reviewed": "FAIL",
+        "final": "PASS"
+      }
+    }
+  },
+  "captures": {
+    "S1": [
+      {
+        "device": "mobile",
+        "state": "五米-布局",
+        "scope": "04-10 的房間從 6×4 改為 5×4。設備實際位置以專案安裝點與施工圖核對。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S1/mobile-S1-五米-布局-修前修後.png",
+            "leftSha256": "f729a1d8c279fd97d18665f8bc5e414e7a25e607d5d3fd1c506ba623b973e93e",
+            "rightSha256": "31e4379d2e3e0f7c6dc13069a8eef5658918ebed7797bdccdd71e7fcc4d0df57",
+            "sha256": "52e4ecb5672bd6f8b41e50a7131340b20b30f175d96600842820fcc1747c064b"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S1/mobile-S1-五米-布局-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "31e4379d2e3e0f7c6dc13069a8eef5658918ebed7797bdccdd71e7fcc4d0df57",
+            "sha256": "ed47df68539c031f325ab347ddc9d3324b80235a85f0182d30dfc1024d4dbdd6"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "五米-施工圖",
+        "scope": "目標是矩形六燈房，沒有該斜牆或與布局同步調整的設備位置。成品依實際套用後的座標對照布局與施工圖。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S1/mobile-S1-五米-施工圖-修前修後.png",
+            "leftSha256": "1e84489e9fe0e8f461d704c59f4e550e21268c1675f8ffbfd7f693127c775789",
+            "rightSha256": "9730f88980b2b24a8551ce55e3803a307a777e0dd1cdd903070933064aa851ab",
+            "sha256": "ba182efd4bf0aa86dee279b875ede332d04df21614e9c7f9b0042a6d03bf7d7e"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S1/mobile-S1-五米-施工圖-目標成品.png",
+            "leftSha256": "1b39a03621c9adbf0c89836fe0c0328fbfbbebfa76b0872a03ace17efc15bfa7",
+            "rightSha256": "9730f88980b2b24a8551ce55e3803a307a777e0dd1cdd903070933064aa851ab",
+            "sha256": "9770db7d98efcff87e582048b8d516e43a321a4fa8cb46d67a8374043c5f7163"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "斜牆-布局",
+        "scope": "目標稿未示範使用者拖成這個斜角的房間。以同一操作的原審查版、成品與施工圖核對安裝位置。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S1/mobile-S1-斜牆-布局-修前修後.png",
+            "leftSha256": "db1a133589aa9ad4ce39ca365627fca2337f8d24fe65baf2d450fffe7ff8d65d",
+            "rightSha256": "fe4d8bb8760cfe82ec67bcde7c36e1b6170e36958712afb2351098ff11a930cd",
+            "sha256": "4d16f6015a09716e2df70cc1fa465335a2e53c4be48b179eb988ae5cb1056d16"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "斜牆-施工圖",
+        "scope": "目標是矩形六燈房，沒有該斜牆或與布局同步調整的設備位置。成品依實際套用後的座標對照布局與施工圖。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S1/mobile-S1-斜牆-施工圖-修前修後.png",
+            "leftSha256": "2b8a9d0dad0999ae59f8aa966b322be5cc1ed95354f0d6d121e0b69ee1f90f6c",
+            "rightSha256": "7330d9eb5ce1a6d1d35004c5292cab428c0af352e77187059ae81cdc0a8b1074",
+            "sha256": "2ce15cf815cf978a9c4a64745a829671adc77f1e597847a6a355de5f1ed760de"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S1/mobile-S1-斜牆-施工圖-目標成品.png",
+            "leftSha256": "1b39a03621c9adbf0c89836fe0c0328fbfbbebfa76b0872a03ace17efc15bfa7",
+            "rightSha256": "7330d9eb5ce1a6d1d35004c5292cab428c0af352e77187059ae81cdc0a8b1074",
+            "sha256": "7e2f8385cef599ec05a067d2ac0fa8da0b7170ff2bb0385900c67ff79d130aa0"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "五米-布局",
+        "scope": "04-10 的房間從 6×4 改為 5×4。設備實際位置以專案安裝點與施工圖核對。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S1/desktop-S1-五米-布局-修前修後.png",
+            "leftSha256": "3cd254f31b4608bedc59d726d56c6208ac2ecb6c8ec71da643c835b292688c99",
+            "rightSha256": "139815d018c2fb5ee9daa874b557eaa3370b29243e579ba6113e84c6621974c9",
+            "sha256": "605873fbf86930ce717daeee6adac0cd50b0dc6cb3e5078fdd78cfcab986c24a"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S1/desktop-S1-五米-布局-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "139815d018c2fb5ee9daa874b557eaa3370b29243e579ba6113e84c6621974c9",
+            "sha256": "4fc8e7afc90ffe0e038689c780e334571fd5989936ea1c74db88ba4411428fc8"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "五米-施工圖",
+        "scope": "目標是矩形六燈房，沒有該斜牆或與布局同步調整的設備位置。成品依實際套用後的座標對照布局與施工圖。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S1/desktop-S1-五米-施工圖-修前修後.png",
+            "leftSha256": "ac5a1cb56b2869a0ec1fabee872a19461a4c13f9e00fdbb193dfa0db4a73c31a",
+            "rightSha256": "8a267e6ca4b6882b5acaafa01417cf538f7378fa0b1ebe06aca67816e1855087",
+            "sha256": "b58c3a60df76b3565a5b290b3bce323760378c4cadeaf890aa3db3e1a53a8231"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S1/desktop-S1-五米-施工圖-目標成品.png",
+            "leftSha256": "81aba8b1bad0a8e37eedba4a3094e0ad2ff85f7e39a041b631a151524ec8bad4",
+            "rightSha256": "8a267e6ca4b6882b5acaafa01417cf538f7378fa0b1ebe06aca67816e1855087",
+            "sha256": "cff0174bc637aa49048261082744c4391144f92529d9fff6915cae5262e6b164"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "斜牆-布局",
+        "scope": "目標稿未示範使用者拖成這個斜角的房間。以同一操作的原審查版、成品與施工圖核對安裝位置。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S1/desktop-S1-斜牆-布局-修前修後.png",
+            "leftSha256": "4742ae03bbe4f956d0df256f11cf309fe29b09de8261fe3bd7e84e8b6bd85fb9",
+            "rightSha256": "e7e2d4fd5709784e3a9e1faa1d86834d6ca34d7f451638ee6fe9ef919ab97483",
+            "sha256": "8c1dc2bc0b423ae10fc398f7951a09e093d078b9c7480305dc0cc7377475f411"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "斜牆-施工圖",
+        "scope": "目標是矩形六燈房，沒有該斜牆或與布局同步調整的設備位置。成品依實際套用後的座標對照布局與施工圖。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S1/desktop-S1-斜牆-施工圖-修前修後.png",
+            "leftSha256": "b9a3962b27df6acfb8e9a0dad7966f2829bb672f8b6cd798002eddc99ae39de5",
+            "rightSha256": "64b5b2d88e5048980ca47ca261f5e0fe2dbd699e03a75cff0f2750ff77ad6128",
+            "sha256": "eda70163437035ff8a52c26ac90e6fefbadaae4a87cb74884e0d39dd5f21a3e1"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S1/desktop-S1-斜牆-施工圖-目標成品.png",
+            "leftSha256": "81aba8b1bad0a8e37eedba4a3094e0ad2ff85f7e39a041b631a151524ec8bad4",
+            "rightSha256": "64b5b2d88e5048980ca47ca261f5e0fe2dbd699e03a75cff0f2750ff77ad6128",
+            "sha256": "521b051dda8d6bed0e15d69829aefe52ae6207379e4b797dba33909f87c1746f"
+          }
+        ]
+      }
+    ],
+    "S2": [
+      {
+        "device": "mobile",
+        "state": "L型操作紀錄",
+        "scope": "操作紀錄版式可對照，實際列出的排燈、輪廓、燈數與配線由此次操作生成。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-L型操作紀錄-修前修後.png",
+            "leftSha256": "7bdc370608d4b5e3a4ce4681c8c9c2656ba4997fec8c7b0e0ca1bd29ac588256",
+            "rightSha256": "f1c64d2d70da004f8d6652c4622f1b5c36d24a0e5eedc372761de259fa3d23d9",
+            "sha256": "7876f4ba30a7715ce2e3d497dbb1b50d3c4cc40d27916ff11b0fd1e8f0096331"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-L型操作紀錄-目標成品.png",
+            "leftSha256": "52134c3ed3272ab9078bb1edaed95201f2708463a801958bf8dcafe83c890516",
+            "rightSha256": "f1c64d2d70da004f8d6652c4622f1b5c36d24a0e5eedc372761de259fa3d23d9",
+            "sha256": "bea0e19996a2813c0f3756b291416801ecd6aafbb8f7679a644a1e7e57cbadc1"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "L型草稿",
+        "scope": "目標稿提供「這次會套用」摘要與各項取消的操作形式。L 型、移除、新增等額外情境以審查原案重現。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-L型草稿-修前修後.png",
+            "leftSha256": "9342a79e67ea599e817bbd33c54c0218994790569023ac3c1b24d152b97c5807",
+            "rightSha256": "a87d319523e446d204bab59670c3b4697483d350dbb7dd6048680b13ada8c8de",
+            "sha256": "4d9cb22a3c321ee94acecb990d0cd923fe1905fe593f736fb64348e814dc8e46"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-L型草稿-目標成品.png",
+            "leftSha256": "ae0a97448395b72e716aa12073104b219140e23372cafc2103b051d1bf18d4c4",
+            "rightSha256": "a87d319523e446d204bab59670c3b4697483d350dbb7dd6048680b13ada8c8de",
+            "sha256": "ae8b5900b66c7efb154ef02027c4c11e0d6b9af1a555dc79cf592a4957bf14b0"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "保留原接線",
+        "scope": "左圖實際點「不改尺寸」，右圖依實際草稿個別取消。圖稿只提供尺寸與排燈兩項。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-保留原接線-修前修後.png",
+            "leftSha256": "9342a79e67ea599e817bbd33c54c0218994790569023ac3c1b24d152b97c5807",
+            "rightSha256": "b9ddd42cecf0324ce63b93fe8c1f6b326a995bea8bc68725ff6c522798a88217",
+            "sha256": "6f033501097f1a0b43b0cdcea1bbfe933d8ad20917e9bb55db7e3961c10d9102"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-保留原接線-目標成品.png",
+            "leftSha256": "50c301df99deba5f4642de35c3b5f196e609591bc0bc1cc2ff4a9523b3d8085d",
+            "rightSha256": "b9ddd42cecf0324ce63b93fe8c1f6b326a995bea8bc68725ff6c522798a88217",
+            "sha256": "68dd54588ce91e2c7c8f1327b3576c9156cbe485dd6c2fd5421d649cb0ea1a1b"
+          }
+        ],
+        "originalStateLimitation": "原審查版在 L 型草稿中無法保留原燈及其已接導線。左圖為確認移除前的舊草稿，右圖取消移除後保留 L 型輪廓。"
+      },
+      {
+        "device": "mobile",
+        "state": "保留原燈數",
+        "scope": "左圖實際點「不改尺寸」，右圖依實際草稿個別取消。圖稿只提供尺寸與排燈兩項。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-保留原燈數-修前修後.png",
+            "leftSha256": "3c0be3a3b2c476b71227ee7da8bb4dca8b834dab4f2ca86d34d8976c8c79ab3c",
+            "rightSha256": "ba296a279f15755c43192c8d9daa8e72911546463c8e6cfc8a7861233df7ec1f",
+            "sha256": "00978082ef5883a4e1d2ff3e340090a63776d71d7b3acd305f8ec5d3646ba8c2"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-保留原燈數-目標成品.png",
+            "leftSha256": "50c301df99deba5f4642de35c3b5f196e609591bc0bc1cc2ff4a9523b3d8085d",
+            "rightSha256": "ba296a279f15755c43192c8d9daa8e72911546463c8e6cfc8a7861233df7ec1f",
+            "sha256": "1a905b9919d109e140bf6c70c95ebf2989a4cc07f2d4aebedc42551cf629bc16"
+          }
+        ],
+        "originalStateLimitation": "原審查版的排燈草稿缺少單獨取消新增燈具的操作。左圖顯示原本四盞一排的草稿，右圖是取消新增後保留既有燈具排位。"
+      },
+      {
+        "device": "mobile",
+        "state": "取消輪廓",
+        "scope": "左圖實際點「不改尺寸」，右圖依實際草稿個別取消。圖稿只提供尺寸與排燈兩項。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-取消輪廓-修前修後.png",
+            "leftSha256": "9342a79e67ea599e817bbd33c54c0218994790569023ac3c1b24d152b97c5807",
+            "rightSha256": "83bbdbd9b1d9cb11d4e496cc82a84ddefb7b5f0a2c1e930879c835180d514e45",
+            "sha256": "65e5f85daff01e8c928eef00e66c9be3058727d4936e65d02288952b88e58989"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-取消輪廓-目標成品.png",
+            "leftSha256": "50c301df99deba5f4642de35c3b5f196e609591bc0bc1cc2ff4a9523b3d8085d",
+            "rightSha256": "83bbdbd9b1d9cb11d4e496cc82a84ddefb7b5f0a2c1e930879c835180d514e45",
+            "sha256": "1084e778711ed46084faab48e61c8f2c5db6eb7c0cdf8aef561f5cc111d0092f"
+          }
+        ],
+        "originalStateLimitation": "原審查版的 L 型草稿缺少單獨的「不改輪廓」入口。左圖顯示舊草稿，右圖是保留尺寸後成功取消輪廓。"
+      },
+      {
+        "device": "mobile",
+        "state": "套用L型",
+        "scope": "04-10 示範套用後的來源、說明與復原鍵。圖稿未提供同一 L 型房的刪燈與移除兩線數據。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-套用L型-修前修後.png",
+            "leftSha256": "a65ece4dbdb405ec6dc4ccc5e0908665f5189f399cada48691b945dc243cda54",
+            "rightSha256": "ed6d570eb819898a6fb248956bbdfe32a87b0f1bf62472d708875926027a2c34",
+            "sha256": "85f42a5d94f1cdc84cac1af771e708115c61755e69b549ea80aa54c03ba5c84e"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-套用L型-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "ed6d570eb819898a6fb248956bbdfe32a87b0f1bf62472d708875926027a2c34",
+            "sha256": "fff0a72423b304757f41c80577dd4f6abee11ad259ade510fd9f22c9387baefa"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "套用保留接線",
+        "scope": "04-10 示範套用後的來源、說明與復原鍵。圖稿未提供同一 L 型房的刪燈與移除兩線數據。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-套用保留接線-修前修後.png",
+            "leftSha256": "9342a79e67ea599e817bbd33c54c0218994790569023ac3c1b24d152b97c5807",
+            "rightSha256": "affb0856ee8e3777a8e4bde0b50d5a852b3a9680d22be4df2590b3fc455e56d8",
+            "sha256": "b0928071b69b84bce386fc0b8cb1393573feedc203da28846f1ef86a4681026a"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-套用保留接線-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "affb0856ee8e3777a8e4bde0b50d5a852b3a9680d22be4df2590b3fc455e56d8",
+            "sha256": "a5116133ce512675ff7b77724f3cbfe5bc318db440808e21a4e801045e068e0e"
+          }
+        ],
+        "originalStateLimitation": "原審查版的 L 型草稿必須允許移除，無法操作相同流程。左圖為原版草稿，右圖顯示套用 L 型並保留原有接線。"
+      },
+      {
+        "device": "mobile",
+        "state": "套用排位",
+        "scope": "04-10 示範套用後的來源、說明與復原鍵。圖稿未提供同一 L 型房的刪燈與移除兩線數據。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-套用排位-修前修後.png",
+            "leftSha256": "3c0be3a3b2c476b71227ee7da8bb4dca8b834dab4f2ca86d34d8976c8c79ab3c",
+            "rightSha256": "8bb22c8afb93005af0a97c6247a4bc5111ceb2897d7063065e5e39ead373d8ea",
+            "sha256": "4c2114d72e7666385ec5ae4cd4b4b3d9b49ceee182753b6efd170db323fdb3db"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-套用排位-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "8bb22c8afb93005af0a97c6247a4bc5111ceb2897d7063065e5e39ead373d8ea",
+            "sha256": "53098e3924bda7136754b57fd5cf7e8558ce6e13633dae3aeebae5a88ccd8bad"
+          }
+        ],
+        "originalStateLimitation": "原審查版無法只取消新增兩盞後再套用重新排位。左圖為舊草稿，右圖是只套用排位的結果。"
+      },
+      {
+        "device": "mobile",
+        "state": "套用斜牆",
+        "scope": "04-10 示範套用後的來源、說明與復原鍵。圖稿未提供同一 L 型房的刪燈與移除兩線數據。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-套用斜牆-修前修後.png",
+            "leftSha256": "1730aeb1d64a30ac81652126d4ecce488bcfebc774d6d6b963a74a720e80b472",
+            "rightSha256": "725ce13df670af1a23297478cc6dc58ccd06d713e28c0f46ffaa3acde03bad6e",
+            "sha256": "2df5e0b4a7771cb86eabdf6330f0f76c592704d7b2ab2aaa8ddc47cc73826887"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-套用斜牆-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "725ce13df670af1a23297478cc6dc58ccd06d713e28c0f46ffaa3acde03bad6e",
+            "sha256": "205c08f133e5e6b8377ba426c00f6909e93b8a1e2b80919d20fb88ac6517a6e0"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "套用新增",
+        "scope": "原審查版的新增和排位連動，左圖會把既有燈具也重新排位。修後可以取消排位，右圖只新增兩盞未接線的燈。04 僅供套用提示版式對照。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-套用新增-修前修後.png",
+            "leftSha256": "08d979768cfa48bfa4c2ec9d7b939428aa9b72b064133618794e1b13b823dad3",
+            "rightSha256": "bc697ab0a14f5d247fc13ae47619055cacfad4db1cd3f617dc2382c736a5244f",
+            "sha256": "17b0899db792c7fee852714c6bd362ecb349e5ca4a9d5fcbe355bda43bbd8c2d"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-套用新增-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "bc697ab0a14f5d247fc13ae47619055cacfad4db1cd3f617dc2382c736a5244f",
+            "sha256": "b7db403ffdcd2c0363c8116d081c2feaa816a1591ef3c0308963956c47b260b9"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "斜牆草稿",
+        "scope": "目標稿提供「這次會套用」摘要與各項取消的操作形式。L 型、移除、新增等額外情境以審查原案重現。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-斜牆草稿-修前修後.png",
+            "leftSha256": "ca7688c502792bd1ad263fa8f06605516ac017562af19c330177000b06587102",
+            "rightSha256": "9564b810182da0cc41b074c3d0b0dc082b985fe199ee3bca6dfa495aedf9fcc1",
+            "sha256": "d8a988d2f3ecd26d2a5b4b9fcc401ffdeb24d55bd59166f02734f5af7c15d4ad"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-斜牆草稿-目標成品.png",
+            "leftSha256": "ae0a97448395b72e716aa12073104b219140e23372cafc2103b051d1bf18d4c4",
+            "rightSha256": "9564b810182da0cc41b074c3d0b0dc082b985fe199ee3bca6dfa495aedf9fcc1",
+            "sha256": "81f4f73bc9e1d89568015faaa8786f603f12168b88efe7e920bf4ee39bbc9315"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "新增未接燈",
+        "scope": "目標稿提供「這次會套用」摘要與各項取消的操作形式。L 型、移除、新增等額外情境以審查原案重現。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-新增未接燈-修前修後.png",
+            "leftSha256": "3c0be3a3b2c476b71227ee7da8bb4dca8b834dab4f2ca86d34d8976c8c79ab3c",
+            "rightSha256": "4edf2a16aab1aeed89e79d7b1ee00237da570737f31cad9064e7540e90163205",
+            "sha256": "480472cd6a86c81464abdfec1bd21bc59c2bfc77078d64e25826c32f6f55f48e"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-新增未接燈-目標成品.png",
+            "leftSha256": "ae0a97448395b72e716aa12073104b219140e23372cafc2103b051d1bf18d4c4",
+            "rightSha256": "4edf2a16aab1aeed89e79d7b1ee00237da570737f31cad9064e7540e90163205",
+            "sha256": "eaea1f5a8a56bb53c0c159d52f445485163173241358d0fc13ed4b5e1b96ad86"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "移除接線清單",
+        "scope": "04 沒有排燈時移除燈具及實際導線的清單。兩側從同一房間打開移除說明，核對列出的接線與端點。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-移除接線清單-修前修後.png",
+            "leftSha256": "af37071f849c2b631f717784e9715501f00bc7c00d93bec3f2e93b52bc3d5e4d",
+            "rightSha256": "0dc06a2b4ca61033a0871fd9f7590e7b203be97e587acd1911e0db2eaa0552c1",
+            "sha256": "c53d521f7169ec52a2e291a742be57ab9929f715827ec86710f167edc0fbc488"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "",
+        "scope": "目標稿提供「這次會套用」摘要與各項取消的操作形式。L 型、移除、新增等額外情境以審查原案重現。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/mobile-S2-修前修後.png",
+            "leftSha256": "9342a79e67ea599e817bbd33c54c0218994790569023ac3c1b24d152b97c5807",
+            "rightSha256": "a87d319523e446d204bab59670c3b4697483d350dbb7dd6048680b13ada8c8de",
+            "sha256": "78a6f7e250f0f0d3d155d98626b490a094b36f3183a311f33045cad7a465dd9a"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/mobile-S2-目標成品.png",
+            "leftSha256": "ae0a97448395b72e716aa12073104b219140e23372cafc2103b051d1bf18d4c4",
+            "rightSha256": "a87d319523e446d204bab59670c3b4697483d350dbb7dd6048680b13ada8c8de",
+            "sha256": "48c43613737d174f6643f3eca24edaa8f1b3ab35d4ba5028ecdf934fe57ceb01"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "L型操作紀錄",
+        "scope": "操作紀錄版式可對照，實際列出的排燈、輪廓、燈數與配線由此次操作生成。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-L型操作紀錄-修前修後.png",
+            "leftSha256": "6c3c386c7b155337883d8fb665714138090b1ac0bd32f7521155a4cc25f85c7c",
+            "rightSha256": "572d0ece1a4c8590df5a9e618e0d7a03c20ce3ca553089b776031436b53576de",
+            "sha256": "b2ad8d29c63860197fbbe30cdcb407b5294ead16fa1105714eb2470f4281bb26"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-L型操作紀錄-目標成品.png",
+            "leftSha256": "100167ed30d08b7c634f0d8c55b7f1cc484b4b43e712f8d94c315bf234daba91",
+            "rightSha256": "572d0ece1a4c8590df5a9e618e0d7a03c20ce3ca553089b776031436b53576de",
+            "sha256": "22d8ab53c732d473992bee7368ef845191de7c41f0e5f092265c7033d85ba5a2"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "L型草稿",
+        "scope": "目標稿提供「這次會套用」摘要與各項取消的操作形式。L 型、移除、新增等額外情境以審查原案重現。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-L型草稿-修前修後.png",
+            "leftSha256": "51b3aab39f5fd04a4dd09337a40b06995effcf956d75e886e81603f76276e967",
+            "rightSha256": "f6b2abdd71892bfab1d8c9939db2a834210cea4a5465d9d5c0628b3b8c0b2e21",
+            "sha256": "02beb15cdf5b07b19d7244aa38bbba997298975874ba113674b6db0fcb4866ce"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-L型草稿-目標成品.png",
+            "leftSha256": "c72bfa09da90594d3d604200f913a2d56b587af1520d12b855f747a16068483c",
+            "rightSha256": "f6b2abdd71892bfab1d8c9939db2a834210cea4a5465d9d5c0628b3b8c0b2e21",
+            "sha256": "19f48ba9b9a02748720fd445753e5002f4e1f909b535f6205bad82d281d7a073"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "保留原接線",
+        "scope": "左圖實際點「不改尺寸」，右圖依實際草稿個別取消。圖稿只提供尺寸與排燈兩項。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-保留原接線-修前修後.png",
+            "leftSha256": "51b3aab39f5fd04a4dd09337a40b06995effcf956d75e886e81603f76276e967",
+            "rightSha256": "60efc272bf54eecdfe942347a4d6bbbecb5c62eb5776d5e4f7e8deda883f42fe",
+            "sha256": "27a9689cbccdfe62255f2c7dc34e3db93762686ab8a9ba7c5ba3ddaa8361ae3b"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-保留原接線-目標成品.png",
+            "leftSha256": "bb8fecc5e9c99120106fa9f66848096c3c6279758c46321eb361ee12733bdf64",
+            "rightSha256": "60efc272bf54eecdfe942347a4d6bbbecb5c62eb5776d5e4f7e8deda883f42fe",
+            "sha256": "2f6e75bdccd191eb4825b0dea77c42ff0a936d2291f2be63e4fc53c40e70af81"
+          }
+        ],
+        "originalStateLimitation": "原審查版在 L 型草稿中無法保留原燈及其已接導線。左圖為確認移除前的舊草稿，右圖取消移除後保留 L 型輪廓。"
+      },
+      {
+        "device": "desktop",
+        "state": "保留原燈數",
+        "scope": "左圖實際點「不改尺寸」，右圖依實際草稿個別取消。圖稿只提供尺寸與排燈兩項。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-保留原燈數-修前修後.png",
+            "leftSha256": "22f5ddf29472f9b653fec136fc0d96eb6e9fe789443f550b1c25ff7ec78551d9",
+            "rightSha256": "baf5810d6ba8f986ba50087da5d667dc02d2742f03029b609e1b6c9f59d0ab4a",
+            "sha256": "2344240e82cdb5215f03d452573ec9216f3a6fd542579ed0d627ce257ef4ce8b"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-保留原燈數-目標成品.png",
+            "leftSha256": "bb8fecc5e9c99120106fa9f66848096c3c6279758c46321eb361ee12733bdf64",
+            "rightSha256": "baf5810d6ba8f986ba50087da5d667dc02d2742f03029b609e1b6c9f59d0ab4a",
+            "sha256": "e9e79f3be97616c31ed70ce1b171c2100d785adadd12135d25517e9cb6e9915f"
+          }
+        ],
+        "originalStateLimitation": "原審查版的排燈草稿缺少單獨取消新增燈具的操作。左圖顯示原本四盞一排的草稿，右圖是取消新增後保留既有燈具排位。"
+      },
+      {
+        "device": "desktop",
+        "state": "取消輪廓",
+        "scope": "左圖實際點「不改尺寸」，右圖依實際草稿個別取消。圖稿只提供尺寸與排燈兩項。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-取消輪廓-修前修後.png",
+            "leftSha256": "51b3aab39f5fd04a4dd09337a40b06995effcf956d75e886e81603f76276e967",
+            "rightSha256": "a41ddfcdba7c5949eb3385e9cef16a87ee9f9599760f9560bde96e38fb88b606",
+            "sha256": "07e340a4da8ece2d4cb2e850be9b0fad3e7ed2348cabcac3571591bf357305e4"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-取消輪廓-目標成品.png",
+            "leftSha256": "bb8fecc5e9c99120106fa9f66848096c3c6279758c46321eb361ee12733bdf64",
+            "rightSha256": "a41ddfcdba7c5949eb3385e9cef16a87ee9f9599760f9560bde96e38fb88b606",
+            "sha256": "09ebf967de8bf90034096962c90554a8ea642ce2eb1960bdf0a8bf499e97dfec"
+          }
+        ],
+        "originalStateLimitation": "原審查版的 L 型草稿缺少單獨的「不改輪廓」入口。左圖顯示舊草稿，右圖是保留尺寸後成功取消輪廓。"
+      },
+      {
+        "device": "desktop",
+        "state": "套用L型",
+        "scope": "04-10 示範套用後的來源、說明與復原鍵。圖稿未提供同一 L 型房的刪燈與移除兩線數據。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-套用L型-修前修後.png",
+            "leftSha256": "8e8fd4cc261a4479815f69c7fede509f04ca52a87ebfd1d04d472f544f5b30ac",
+            "rightSha256": "a3510dcf1394f1da2b9311ab883c461797f3cb3cdb8b51427b30a6210f710711",
+            "sha256": "61c06ca7e21c540aaf09a87da821909d119a41c60ffe2a8632866ddf6c60ac28"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-套用L型-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "a3510dcf1394f1da2b9311ab883c461797f3cb3cdb8b51427b30a6210f710711",
+            "sha256": "7c963b1eaf7b59d1f47c454b22742bd0bd7862ca6f24eeabfb4ba0a241d6fbe1"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "套用保留接線",
+        "scope": "04-10 示範套用後的來源、說明與復原鍵。圖稿未提供同一 L 型房的刪燈與移除兩線數據。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-套用保留接線-修前修後.png",
+            "leftSha256": "51b3aab39f5fd04a4dd09337a40b06995effcf956d75e886e81603f76276e967",
+            "rightSha256": "1e6f177d0491843a9344cbc15bcdca5e3dc32b0fae8fd029976b7d6e4f4bff60",
+            "sha256": "22cb9330a35cbc763c9a418933d12b5b6e5b97f7db9f514d595d1451029ccd49"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-套用保留接線-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "1e6f177d0491843a9344cbc15bcdca5e3dc32b0fae8fd029976b7d6e4f4bff60",
+            "sha256": "978d0ad1d9b97e5a2ca5026844c116eecd9a6bb92611f3427f5c4b3d990b4816"
+          }
+        ],
+        "originalStateLimitation": "原審查版的 L 型草稿必須允許移除，無法操作相同流程。左圖為原版草稿，右圖顯示套用 L 型並保留原有接線。"
+      },
+      {
+        "device": "desktop",
+        "state": "套用排位",
+        "scope": "04-10 示範套用後的來源、說明與復原鍵。圖稿未提供同一 L 型房的刪燈與移除兩線數據。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-套用排位-修前修後.png",
+            "leftSha256": "22f5ddf29472f9b653fec136fc0d96eb6e9fe789443f550b1c25ff7ec78551d9",
+            "rightSha256": "2b4a68cc76e49fbc90b99592a6ffc3a8c6662261228e3a18717c891620d5a09b",
+            "sha256": "7d0d3909cccfd310dbd63d128f83342c62792ebc5eab2f8af4628a047108e8ba"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-套用排位-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "2b4a68cc76e49fbc90b99592a6ffc3a8c6662261228e3a18717c891620d5a09b",
+            "sha256": "3e6cf1ae4532b67e59d5f92ef826aea3124e06621a1d25d39fee7ad45aed6577"
+          }
+        ],
+        "originalStateLimitation": "原審查版無法只取消新增兩盞後再套用重新排位。左圖為舊草稿，右圖是只套用排位的結果。"
+      },
+      {
+        "device": "desktop",
+        "state": "套用斜牆",
+        "scope": "04-10 示範套用後的來源、說明與復原鍵。圖稿未提供同一 L 型房的刪燈與移除兩線數據。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-套用斜牆-修前修後.png",
+            "leftSha256": "c0dbf7fa972d1cf3938f4699557ee74169b58dcd04e190f460e1b57106b99ea4",
+            "rightSha256": "fd7b54260b9f1d042aba627dd44c9708bd111d748f2d3f3f37e4913349e75ae9",
+            "sha256": "b259e0e565de03b37b6efdcb63a887ce89b00f271843e71bc7e2a910b5a06fe8"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-套用斜牆-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "fd7b54260b9f1d042aba627dd44c9708bd111d748f2d3f3f37e4913349e75ae9",
+            "sha256": "a2b4366585f00355a6d0406207e14c7fe5965ff8de6c92268f3e17278574057b"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "套用新增",
+        "scope": "原審查版的新增和排位連動，左圖會把既有燈具也重新排位。修後可以取消排位，右圖只新增兩盞未接線的燈。04 僅供套用提示版式對照。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-套用新增-修前修後.png",
+            "leftSha256": "5bfe881b9269a2b4c54b3bc78525ba80d20da7982d0a5f57739fab31602254be",
+            "rightSha256": "99bd260ee2647f3e693e6c6671abffd2b08bd6ba74d2fa799898f764735c10be",
+            "sha256": "c95f417d8ca027dbf9e852e70386e8a720829448221343e59f3d6956b1a43c13"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-套用新增-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "99bd260ee2647f3e693e6c6671abffd2b08bd6ba74d2fa799898f764735c10be",
+            "sha256": "8ad488ce1a56ff3ad09e757125a3f8ef22c14f654f442641c4724c5cfaa3da62"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "斜牆草稿",
+        "scope": "目標稿提供「這次會套用」摘要與各項取消的操作形式。L 型、移除、新增等額外情境以審查原案重現。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-斜牆草稿-修前修後.png",
+            "leftSha256": "86a3984a499e6d5cf6167b27ee0f23f3ea18627639b658e441a8f2ae4e9dada1",
+            "rightSha256": "410790d2c629eef5dce51fd35383d3e9abe372ce369afe6bccb1c61246ad2ec1",
+            "sha256": "7d5e5de107e647008021a49f3ef5d103866f5b37fd25c78a5f8e98afcd412068"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-斜牆草稿-目標成品.png",
+            "leftSha256": "c72bfa09da90594d3d604200f913a2d56b587af1520d12b855f747a16068483c",
+            "rightSha256": "410790d2c629eef5dce51fd35383d3e9abe372ce369afe6bccb1c61246ad2ec1",
+            "sha256": "eab8d7f47d715bdbaf1a8d0973f2dc73ade680d4b381a7d0600efee9f5d8d2b2"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "新增未接燈",
+        "scope": "目標稿提供「這次會套用」摘要與各項取消的操作形式。L 型、移除、新增等額外情境以審查原案重現。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-新增未接燈-修前修後.png",
+            "leftSha256": "22f5ddf29472f9b653fec136fc0d96eb6e9fe789443f550b1c25ff7ec78551d9",
+            "rightSha256": "15f79488a950bcb7cae8d5f2eff2de1688b7046bc44cc2e1fec91c822fb50f63",
+            "sha256": "ebfde9d25b6f392b2b67293acbdce4380f132e871346d599883f9bc933d31500"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-新增未接燈-目標成品.png",
+            "leftSha256": "c72bfa09da90594d3d604200f913a2d56b587af1520d12b855f747a16068483c",
+            "rightSha256": "15f79488a950bcb7cae8d5f2eff2de1688b7046bc44cc2e1fec91c822fb50f63",
+            "sha256": "ab5696e93d52a1b1db42fe212f226a9fb28e56b566a00e7c2d8bd70f1f25f090"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "移除接線清單",
+        "scope": "04 沒有排燈時移除燈具及實際導線的清單。兩側從同一房間打開移除說明，核對列出的接線與端點。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-移除接線清單-修前修後.png",
+            "leftSha256": "11fbc6b4169b86e329a356b25a31ab4371d05a0e5a56997f1bc9e4fad5059959",
+            "rightSha256": "6247d3f1eb04e1eee561c7cde5adfeffa9c75d1c90443b8c7b82c7b91735a9a0",
+            "sha256": "2e9f41b377be0a6d8d13b92e6ec65cd73373ab970b37624dcbefbc898046373a"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "",
+        "scope": "目標稿提供「這次會套用」摘要與各項取消的操作形式。L 型、移除、新增等額外情境以審查原案重現。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S2/desktop-S2-修前修後.png",
+            "leftSha256": "51b3aab39f5fd04a4dd09337a40b06995effcf956d75e886e81603f76276e967",
+            "rightSha256": "181c6070e267b25df485306479222e7729e3f465d231057f0e5295f1704af5f2",
+            "sha256": "761266d0000c7ffa3f9de18ab1f040d3f948d2f4c67dcc97dda306248ce2f10a"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S2/desktop-S2-目標成品.png",
+            "leftSha256": "c72bfa09da90594d3d604200f913a2d56b587af1520d12b855f747a16068483c",
+            "rightSha256": "181c6070e267b25df485306479222e7729e3f465d231057f0e5295f1704af5f2",
+            "sha256": "9faa8e45e5afe98c9f731b2511edf57b3ee462dd2088d9f955be46bcd4384786"
+          }
+        ]
+      }
+    ],
+    "S3": [
+      {
+        "device": "mobile",
+        "state": "rectangle",
+        "scope": "左圖為目標稿的 5×4 m 矩形全圖；成品同用 5×4 m 房間，核對外框寬深、燈名和實體配線。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S3/mobile-S3-rectangle-修前修後.png",
+            "leftSha256": "f729a1d8c279fd97d18665f8bc5e414e7a25e607d5d3fd1c506ba623b973e93e",
+            "rightSha256": "31e4379d2e3e0f7c6dc13069a8eef5658918ebed7797bdccdd71e7fcc4d0df57",
+            "sha256": "16affe34521dc88b79ff8942f0b9abac98e81c8a8670d43ef375ec9edcb9d38f"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S3/mobile-S3-rectangle-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "31e4379d2e3e0f7c6dc13069a8eef5658918ebed7797bdccdd71e7fcc4d0df57",
+            "sha256": "8fa48e7e3020264967c8af6506d40e2693e48bdcf7e1febf601c5517af9434d8"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "slanted",
+        "scope": "04 沒有將右上角 x 座標改為 4.26 m 的斜牆。兩側都從原示範做相同變更並套用排燈，以真實斜牆的完整畫面核對四個邊長和外框。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S3/mobile-S3-slanted-修前修後.png",
+            "leftSha256": "db1a133589aa9ad4ce39ca365627fca2337f8d24fe65baf2d450fffe7ff8d65d",
+            "rightSha256": "fe4d8bb8760cfe82ec67bcde7c36e1b6170e36958712afb2351098ff11a930cd",
+            "sha256": "ae07b1173d22ac9f9338c2dbc9ed7fbddec33b130abfceba3746fc2653550399"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "",
+        "scope": "目標稿用矩形房示範全圖與底部操作列，沒有 L 型邊長標籤。圖片左欄只對照全圖版面；避讓依同一 L 型房實測。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S3/mobile-S3-修前修後.png",
+            "leftSha256": "a65ece4dbdb405ec6dc4ccc5e0908665f5189f399cada48691b945dc243cda54",
+            "rightSha256": "ed6d570eb819898a6fb248956bbdfe32a87b0f1bf62472d708875926027a2c34",
+            "sha256": "0fec43d3460f34abd21e3d3e1e1d0d06e96fafb771d84c8119dbfd6fb28f31fc"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S3/mobile-S3-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "ed6d570eb819898a6fb248956bbdfe32a87b0f1bf62472d708875926027a2c34",
+            "sha256": "c0a2fa99b13856c28c431bb6d50e5c102288d9e1d93bd5222ec05ae54d2dbc8b"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "rectangle",
+        "scope": "左圖為目標稿的 5×4 m 矩形全圖；成品同用 5×4 m 房間，核對外框寬深、燈名和實體配線。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S3/desktop-S3-rectangle-修前修後.png",
+            "leftSha256": "3cd254f31b4608bedc59d726d56c6208ac2ecb6c8ec71da643c835b292688c99",
+            "rightSha256": "139815d018c2fb5ee9daa874b557eaa3370b29243e579ba6113e84c6621974c9",
+            "sha256": "aedda0342936261ea3dece6d71940cc570d44aac3330fccefde47328d1bb13e0"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S3/desktop-S3-rectangle-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "139815d018c2fb5ee9daa874b557eaa3370b29243e579ba6113e84c6621974c9",
+            "sha256": "b0643f4d59bde2a2825c3f693756fa9c85a9b5ea62357dd188917c8a321445bd"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "slanted",
+        "scope": "04 沒有將右上角 x 座標改為 4.26 m 的斜牆。兩側都從原示範做相同變更並套用排燈，以真實斜牆的完整畫面核對四個邊長和外框。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S3/desktop-S3-slanted-修前修後.png",
+            "leftSha256": "4742ae03bbe4f956d0df256f11cf309fe29b09de8261fe3bd7e84e8b6bd85fb9",
+            "rightSha256": "e7e2d4fd5709784e3a9e1faa1d86834d6ca34d7f451638ee6fe9ef919ab97483",
+            "sha256": "c6b4df05d9cfa97976b161a8ab3fe0246c9a0bc7403b0eabfa442a2b7aa5d41c"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "",
+        "scope": "目標稿用矩形房示範全圖與底部操作列，沒有 L 型邊長標籤。圖片左欄只對照全圖版面；避讓依同一 L 型房實測。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S3/desktop-S3-修前修後.png",
+            "leftSha256": "8e8fd4cc261a4479815f69c7fede509f04ca52a87ebfd1d04d472f544f5b30ac",
+            "rightSha256": "a3510dcf1394f1da2b9311ab883c461797f3cb3cdb8b51427b30a6210f710711",
+            "sha256": "c1220bf06356ded5e96b5fbc997bc66b4d9b531c85987c257859b95127a231fb"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S3/desktop-S3-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "a3510dcf1394f1da2b9311ab883c461797f3cb3cdb8b51427b30a6210f710711",
+            "sha256": "d1fcaa1fa680991471ed05b6a4b26115fa3f02d016f118c78ea266f7e75b5f05"
+          }
+        ]
+      }
+    ],
+    "S4": [
+      {
+        "device": "mobile",
+        "state": "button",
+        "scope": "04 示範已修改尺寸與燈位的草稿，未提供未改動時的相同畫面。以原案與成品實際開啟、檢查按鈕、提示及段位列。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S4/mobile-S4-button-修前修後.png",
+            "leftSha256": "d1e5c6e6de2b788f63b9c167e0b8cb7d41e6b40cba86637d7550ac6c6b44c3a3",
+            "rightSha256": "63ae6bb20147ce522a74313b32c5296eb6ef846a6ece6d8c6435c7c3674fb662",
+            "sha256": "595310e59efb5494d1413b97e1d922abe47d1a120f91a3b8006037e97a810a51"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "changed",
+        "scope": "04-10 同時套用尺寸與排燈；本例只改尺寸，比對套用後提示與段位列的位置。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S4/mobile-S4-changed-修前修後.png",
+            "leftSha256": "123254623fa5332642c4bfc4b9bfeb6b9496dde6cb6f63741fd6a59b4917e5f1",
+            "rightSha256": "f7e146645f9db1313564848a7041d2e95e70c4243f2b19bfcfb6df1e4a2bd951",
+            "sha256": "5c8f6ff0ea734e30ed9724790d46ba0595f5362690580f550b34275d39ecc192"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S4/mobile-S4-changed-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "f7e146645f9db1313564848a7041d2e95e70c4243f2b19bfcfb6df1e4a2bd951",
+            "sha256": "7318c91eeaec4146582dc536a73429f1ce759a9267ae4d7ac74d1399528a8676"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "",
+        "scope": "04 示範已修改尺寸與燈位的草稿，未提供未改動時的相同畫面。以原案與成品實際開啟、檢查按鈕、提示及段位列。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S4/mobile-S4-修前修後.png",
+            "leftSha256": "bd5d4bc4745be0ff5b69e53c0fbd261df88b8cd93896f9d2a81058de28eadb62",
+            "rightSha256": "b59ad30c3bd1bed3e12f30ff7d74698de1e600c7f32334a502d5e2f9ada9b9af",
+            "sha256": "c9350fb556ee1b257cb2b6a6f2ccfaecd0ad434a3efb36841a7713bbe7e2b8bc"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "button",
+        "scope": "04 示範已修改尺寸與燈位的草稿，未提供未改動時的相同畫面。以原案與成品實際開啟、檢查按鈕、提示及段位列。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S4/desktop-S4-button-修前修後.png",
+            "leftSha256": "695715c1bab35e25df9c1389be2f0307e738e317f559a6d10784bc3f47d243ec",
+            "rightSha256": "9959eea7ba949f77b24c9455dd28cf068edc1d9ab937159834a3c172518ab23e",
+            "sha256": "5b3801120c7c7d595d414dfcc1e6ada24ee297fb42ab4c2c36183d61463739b1"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "changed",
+        "scope": "04-10 同時套用尺寸與排燈；本例只改尺寸，比對套用後提示與段位列的位置。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S4/desktop-S4-changed-修前修後.png",
+            "leftSha256": "666547d1148961b471a42fd2cf374c6f0f161ade2df65cfb66fe560689f173cf",
+            "rightSha256": "d7a781c02755023fe8432af18e8320d38d358731cc8ae441b644a91d0fb19ed1",
+            "sha256": "66c09e4bde269fa03666de75005fbc18286fb45a4faf0c2ca5b5f7c96badee84"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S4/desktop-S4-changed-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "d7a781c02755023fe8432af18e8320d38d358731cc8ae441b644a91d0fb19ed1",
+            "sha256": "82863b1a6f8ca42c69dcbe3fb32ee03b2c12f4adc37bca0134cf05a4b9dd87f9"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "",
+        "scope": "04 示範已修改尺寸與燈位的草稿，未提供未改動時的相同畫面。以原案與成品實際開啟、檢查按鈕、提示及段位列。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S4/desktop-S4-修前修後.png",
+            "leftSha256": "cacda2d918d0ebd43e76c4c22649e7d3addad854a6885dd490244358b55c7d76",
+            "rightSha256": "9e1476a96249108c3cac1f30cdcc6b3e4704485b3b6e3436877357a60913f1bf",
+            "sha256": "823b0770e494d25843b8d01d9decd27b08198b71d9f6cd7b495b619f6d31af1b"
+          }
+        ]
+      }
+    ],
+    "S5": [
+      {
+        "device": "mobile",
+        "state": "",
+        "scope": "04-01 對照頁首、復原與施工圖入口。目標未提供此房間點燈後的抽屜狀態。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S5/mobile-S5-修前修後.png",
+            "leftSha256": "a6196b63ce3b778315027fb6632cfcc5f61d09fe1c0f2e023cfb2c384cee029f",
+            "rightSha256": "93f94309a5603fb73e693586aab86e307d53f93ba3fe2078018a9c1c0200cdc5",
+            "sha256": "8358017139d4d848b5469b5b72e7c4478745a600060c85eb0329f0055c7447b1"
+          },
+          {
+            "kind": "8.11b與修後",
+            "path": "S5/mobile-S5-8.11b與修後.png",
+            "leftSha256": "aa83360d2d265024f4a63ad18b2ecc08be47381c70f56449f10124e912de78fd",
+            "rightSha256": "93f94309a5603fb73e693586aab86e307d53f93ba3fe2078018a9c1c0200cdc5",
+            "sha256": "e54206fb24fc3d652018c66c9e78f307b487d6a37a89b2e6469ac7ee1e4b8a16"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S5/mobile-S5-目標成品.png",
+            "leftSha256": "67c504785640b21acc6a2baff479948cd9daa8061cf36b661129a234abef8489",
+            "rightSha256": "93f94309a5603fb73e693586aab86e307d53f93ba3fe2078018a9c1c0200cdc5",
+            "sha256": "3660be8cd5c95a96c33d32fee0c9b2dbb9478b7c658c94e4a288b0b5564348c6"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "",
+        "scope": "04-01 對照頁首、復原與施工圖入口。目標未提供此房間點燈後的抽屜狀態。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S5/desktop-S5-修前修後.png",
+            "leftSha256": "639982e1dd46520a5d036f03f34c6d9d6d3e0fafad68ca78b141cfae2b346980",
+            "rightSha256": "8c8c807677714ebfcdf30b675c49a74f9215b84120b8c00f93a4120e61f53ef6",
+            "sha256": "c207de561f535c5ffe4ef044a5be6f461458b4e3372673cbf88d6032913783cc"
+          },
+          {
+            "kind": "8.11b與修後",
+            "path": "S5/desktop-S5-8.11b與修後.png",
+            "leftSha256": "a4ded1b62c3c22ef13dc253598436252a39744798717a77dddf34b9586ef878d",
+            "rightSha256": "8c8c807677714ebfcdf30b675c49a74f9215b84120b8c00f93a4120e61f53ef6",
+            "sha256": "cba801aae6771e9be90f520f8cfee9789948501d9e0f2b57b430fc1bbbae8125"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S5/desktop-S5-目標成品.png",
+            "leftSha256": "5205c6f82658003623b8e9146918e6e3d17abb2caf083fb70d4061d841938abf",
+            "rightSha256": "8c8c807677714ebfcdf30b675c49a74f9215b84120b8c00f93a4120e61f53ef6",
+            "sha256": "b1afe321fba1ec685e0bc0d02f78ee7d58b9c3965594bd7f6886699995623ddd"
+          }
+        ]
+      }
+    ],
+    "S6": [
+      {
+        "device": "mobile",
+        "state": "",
+        "scope": "左圖實際點復原，目標內容為撤回移除一條接線。成品撤回刪除燈具，核對定位提示與段位列能否同時操作。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S6/mobile-S6-修前修後.png",
+            "leftSha256": "e26bbea93913fb16cc316561c59ac2506a30084fffb4ce2a517b5c8b5e65f20f",
+            "rightSha256": "e159fe869e9579a1caa51e97d86d1cc86d27e4188b7d207227a68fcc5c3d6d35",
+            "sha256": "0b85cbe968ae5decb6ca6a4e8a15ca75308c4297104b4444c1ec5be05b14e839"
+          },
+          {
+            "kind": "8.11b與修後",
+            "path": "S6/mobile-S6-8.11b與修後.png",
+            "leftSha256": "2529f56e5c8ffe5dfcf3d804ffdfa3a5b3c1ec5ac1acaa90c845f9c43310bea0",
+            "rightSha256": "e159fe869e9579a1caa51e97d86d1cc86d27e4188b7d207227a68fcc5c3d6d35",
+            "sha256": "0bd7c5e7561e6bb9706dc93669ee58cd49fb6c1824439836897298af7d25455f"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S6/mobile-S6-目標成品.png",
+            "leftSha256": "128d6b0699fcd846c0842526b7f04b02e5119d4d4ce9ed65da43ae9099c65e07",
+            "rightSha256": "e159fe869e9579a1caa51e97d86d1cc86d27e4188b7d207227a68fcc5c3d6d35",
+            "sha256": "46ea58eff65da444cd197c639295dcfe1f12037b183785d4e5d867a7501e328c"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "",
+        "scope": "左圖實際點復原，目標內容為撤回移除一條接線。成品撤回刪除燈具，核對定位提示與段位列能否同時操作。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S6/desktop-S6-修前修後.png",
+            "leftSha256": "1996249f68592e1baccbd9f74a27601d6c5f1f4ce942d6e11055d99f00114877",
+            "rightSha256": "664f685056c6e3f6f774cadca198eefaf7f4ead73fcd59247ee2a4f204507840",
+            "sha256": "c585c55f5ad865fc441da7a8f05f9e732e3a61a808fdc9fd7a67639a26ab6eb2"
+          },
+          {
+            "kind": "8.11b與修後",
+            "path": "S6/desktop-S6-8.11b與修後.png",
+            "leftSha256": "45b396b0ef3d12efb537b6b41c68288170a705c375ead61f03e2c365416e6dd4",
+            "rightSha256": "664f685056c6e3f6f774cadca198eefaf7f4ead73fcd59247ee2a4f204507840",
+            "sha256": "012401e7b1d1b10ff440b1da6e4fdc0f2f777671cbc924dbffb77d6fd905037c"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S6/desktop-S6-目標成品.png",
+            "leftSha256": "cc5d0af18804fbeb5aac43ba0a761ef78dc5ca63e73d8b2a3d2c2f1f89bfd83d",
+            "rightSha256": "664f685056c6e3f6f774cadca198eefaf7f4ead73fcd59247ee2a4f204507840",
+            "sha256": "66604d50545133e5426d22a229eed0163211b22e9201386b3d6d660e7f030565"
+          }
+        ]
+      }
+    ],
+    "S7": [
+      {
+        "device": "mobile",
+        "state": "add-only",
+        "scope": "04 目標稿未提供取消重新排位、只新增兩盞燈的狀態。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S7/mobile-S7-add-only-修前修後.png",
+            "leftSha256": "3c0be3a3b2c476b71227ee7da8bb4dca8b834dab4f2ca86d34d8976c8c79ab3c",
+            "rightSha256": "bc697ab0a14f5d247fc13ae47619055cacfad4db1cd3f617dc2382c736a5244f",
+            "sha256": "dfd2f18bde95af5844756da7284e15e0f91598979ae32b40486b6b740e349cc6"
+          },
+          {
+            "kind": "開發版與修後",
+            "path": "S7/mobile-S7-add-only-開發版與修後.png",
+            "leftSha256": "30975f171185069bb93c00a9ededa2d518ed51a3dbafb58437c41bb4fc0a7ee0",
+            "rightSha256": "bc697ab0a14f5d247fc13ae47619055cacfad4db1cd3f617dc2382c736a5244f",
+            "sha256": "c5b71ba8ae8c1a0471ad9598da6ee5be97ab5f02d34572d6cb6ba731ab86a336"
+          }
+        ],
+        "originalStateLimitation": "原案無法取消排位並保留新增，左側為四盞一排的草稿。另一組 F1670BF4 開發版有相同操作，左側會出現燈具 2／7 重疊，右側為修正後。"
+      },
+      {
+        "device": "mobile",
+        "state": "keep-six",
+        "scope": "目標為 5×4 六燈的整圖，依本次審查另用六燈與八燈情境核對標籤與 IC 端子。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S7/mobile-S7-keep-six-修前修後.png",
+            "leftSha256": "51a4674acfb5b88f5807a0999867e67c3d61359af8ffa171f43882bfb2c2592f",
+            "rightSha256": "6a9e413bd4658519994c73914e8438783773609484d413ffebf600a46c13b53b",
+            "sha256": "92b247ed186a3202b6760044f7e37a078fe9bccafdc082b1b8bb1f4fbf5fe569"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S7/mobile-S7-keep-six-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "6a9e413bd4658519994c73914e8438783773609484d413ffebf600a46c13b53b",
+            "sha256": "64da9b3704a0af6db6dc4e5bc7dac03be9bcecfa5e40469bda7d380985286a9a"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "l-shape",
+        "scope": "目標為 5×4 六燈的整圖，依本次審查另用六燈與八燈情境核對標籤與 IC 端子。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S7/mobile-S7-l-shape-修前修後.png",
+            "leftSha256": "a65ece4dbdb405ec6dc4ccc5e0908665f5189f399cada48691b945dc243cda54",
+            "rightSha256": "ed6d570eb819898a6fb248956bbdfe32a87b0f1bf62472d708875926027a2c34",
+            "sha256": "c68ea239aee56f39d5b9d3c9a662e9ac4dbdfc23f167ac93d5faa0aa571487b9"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S7/mobile-S7-l-shape-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "ed6d570eb819898a6fb248956bbdfe32a87b0f1bf62472d708875926027a2c34",
+            "sha256": "5aa15b4c0e5b0d8b38f16bff67a73cb404bd9348517ea59a9d8d59f4b8e7e125"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "",
+        "scope": "目標為 5×4 六燈的整圖，依本次審查另用六燈與八燈情境核對標籤與 IC 端子。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S7/mobile-S7-修前修後.png",
+            "leftSha256": "abb6bdbdafdeae144e97c8bafa9b5885c1f97ba25cc9236ed072f106e25afc12",
+            "rightSha256": "ec10b060f971a84e27fe2cea2a48838460b3920e61785305e7841493f154388b",
+            "sha256": "7116454fb7015bb178e63147a0b59e0e723309368b4b946a1c71321b2863c21d"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S7/mobile-S7-目標成品.png",
+            "leftSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+            "rightSha256": "ec10b060f971a84e27fe2cea2a48838460b3920e61785305e7841493f154388b",
+            "sha256": "c370f2d81db828c1ba23b2f469f6ea8ab0c71ccfddea8b0dc8a581dd2936de83"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "add-only",
+        "scope": "04 目標稿未提供取消重新排位、只新增兩盞燈的狀態。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S7/desktop-S7-add-only-修前修後.png",
+            "leftSha256": "22f5ddf29472f9b653fec136fc0d96eb6e9fe789443f550b1c25ff7ec78551d9",
+            "rightSha256": "99bd260ee2647f3e693e6c6671abffd2b08bd6ba74d2fa799898f764735c10be",
+            "sha256": "b93817508ef694846eb0723bf4884f3df80a228ed21b9f7436fe96a7dd746573"
+          },
+          {
+            "kind": "開發版與修後",
+            "path": "S7/desktop-S7-add-only-開發版與修後.png",
+            "leftSha256": "2fb1a2ed39c8a19a7112e68c8c6fe831d8e996b43a925c48d672c9b62613ac9c",
+            "rightSha256": "99bd260ee2647f3e693e6c6671abffd2b08bd6ba74d2fa799898f764735c10be",
+            "sha256": "fe72d8a8e21bcb222bad628a5e8421017f47040d97d26e2194c44a92132059b7"
+          }
+        ],
+        "originalStateLimitation": "原案無法取消排位並保留新增，左側為四盞一排的草稿。另一組 F1670BF4 開發版有相同操作，左側會出現燈具 2／7 重疊，右側為修正後。"
+      },
+      {
+        "device": "desktop",
+        "state": "keep-six",
+        "scope": "目標為 5×4 六燈的整圖，依本次審查另用六燈與八燈情境核對標籤與 IC 端子。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S7/desktop-S7-keep-six-修前修後.png",
+            "leftSha256": "df6e57b2a278fb5aa358126821c795a736ab86bcfdb500ca0b176b93e0229c2b",
+            "rightSha256": "48fd522cc396c647a23f4d142ae58962187c926ef098d7c9a08cd81544bde1e8",
+            "sha256": "98420a560fc8630f33337e36d096308d22b55c5a4c5fce5b6947d5ebeffbefee"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S7/desktop-S7-keep-six-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "48fd522cc396c647a23f4d142ae58962187c926ef098d7c9a08cd81544bde1e8",
+            "sha256": "55f10c3a863e9a370704f2730dc0cc69f76c9c4df6385d6f16ce3ab892281452"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "l-shape",
+        "scope": "目標為 5×4 六燈的整圖，依本次審查另用六燈與八燈情境核對標籤與 IC 端子。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S7/desktop-S7-l-shape-修前修後.png",
+            "leftSha256": "8e8fd4cc261a4479815f69c7fede509f04ca52a87ebfd1d04d472f544f5b30ac",
+            "rightSha256": "a3510dcf1394f1da2b9311ab883c461797f3cb3cdb8b51427b30a6210f710711",
+            "sha256": "6107bf186d9cc0b77d1fa6ca2180a4d6bc6f908afb5f54e9df07fe6620ef4112"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S7/desktop-S7-l-shape-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "a3510dcf1394f1da2b9311ab883c461797f3cb3cdb8b51427b30a6210f710711",
+            "sha256": "dc8c99a73b4f4a212d22596a75618dff6736ee6b3f3a13bac7f2857056e92413"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "",
+        "scope": "目標為 5×4 六燈的整圖，依本次審查另用六燈與八燈情境核對標籤與 IC 端子。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S7/desktop-S7-修前修後.png",
+            "leftSha256": "d0d5f8ba1f5c34984c526afce5d2c91efb8735c47281ca341cac550782d0ca15",
+            "rightSha256": "a0dbef01418aed63aaeac4f0adf81dd2eea547286fc65694310cef28a32c9a38",
+            "sha256": "4d3f6b83d5c96ea5fc114da4f1c8b48676f6a3e0a77c21c480fb6d7e0c6a86d2"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S7/desktop-S7-目標成品.png",
+            "leftSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+            "rightSha256": "a0dbef01418aed63aaeac4f0adf81dd2eea547286fc65694310cef28a32c9a38",
+            "sha256": "a33eeb965b1b20c1dec6ba695b056b9b59f7b10fb118ed8b1afb034886e1e874"
+          }
+        ]
+      }
+    ],
+    "S8": [
+      {
+        "device": "mobile",
+        "state": "add-after-undo",
+        "scope": "目標稿未示範先新增兩盞、復原、再新增一盞所取得的編號。以相同操作觀察燈號、持久化及復原。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S8/mobile-S8-add-after-undo-修前修後.png",
+            "leftSha256": "c551df671fe2bb022bae46e5f16db92f3a2f8dbd6291eaf3a81071ed42ca6140",
+            "rightSha256": "279e34a6203982a2cd92d7a225f6a6c75fc8dbfd410e667b720cfd818f20f928",
+            "sha256": "897ab206019d677c161dc8f1d19e59c969e221ad230fe0272ce37752863823ef"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "after-real-delete",
+        "scope": "目標稿未示範先新增兩盞、復原、再新增一盞所取得的編號。以相同操作觀察燈號、持久化及復原。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S8/mobile-S8-after-real-delete-修前修後.png",
+            "leftSha256": "58fa57c55023c8382d26d1a913446abc58926194f8966118724746e37db7f644",
+            "rightSha256": "21a7c245be45f33a67551ecf96d31ca86e271a40b01a4d713d35f7f6a4281def",
+            "sha256": "fa0895ed9e1e68cc6fd27139f77070ad00dc4e1563d4c93ad4140fb4221896f2"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "add-after-undo",
+        "scope": "目標稿未示範先新增兩盞、復原、再新增一盞所取得的編號。以相同操作觀察燈號、持久化及復原。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S8/desktop-S8-add-after-undo-修前修後.png",
+            "leftSha256": "6d9d050aeb98a3a4161bb495e190d7f1193fc7a3b4f20245a0d4894fb3b7ecb4",
+            "rightSha256": "96bc7c33af959b793314b3a79434555aa1bb775c472bf11495db490c4a3a88f1",
+            "sha256": "6f2008ca188cade9074b6f7365938726b3a58acfaf4cded67bf20bc40ae1a625"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "after-real-delete",
+        "scope": "目標稿未示範先新增兩盞、復原、再新增一盞所取得的編號。以相同操作觀察燈號、持久化及復原。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S8/desktop-S8-after-real-delete-修前修後.png",
+            "leftSha256": "25f122ba5787c6abbe659e548122f689238a7d4ec2fe0565cb3f89fe26c1f848",
+            "rightSha256": "235f784a5a1ea51b5090916f6c4648263c0d1a26f610c980b965ab1b550bbe3d",
+            "sha256": "6916ddc9b7e0dcc85dfd445543941cbdc625c7646af099bb84417acb9cbbe3a1"
+          }
+        ]
+      }
+    ],
+    "S9": [
+      {
+        "device": "mobile",
+        "state": "settings",
+        "scope": "04-08 為手機真正的更多抽屜，核對現場設定及保留的手機工具。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S9/mobile-S9-settings-修前修後.png",
+            "leftSha256": "3ee85a4462e1e085b4e3856b641cca35e2b3ae655b7aedb5018d82bbcf5c1dc6",
+            "rightSha256": "a3e48e792d980077d1364482af9073b273c1d7d27732402e3b1d027f660c415b",
+            "sha256": "1651f6a8c6005261ef9020caae6c1a1708e9f6376596a9000a34995409d3eacc"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S9/mobile-S9-settings-目標成品.png",
+            "leftSha256": "788ff8281bf3f1e6a0fd787d0f4153a78201bf16da61cfbd8d5911730126f8cb",
+            "rightSha256": "a3e48e792d980077d1364482af9073b273c1d7d27732402e3b1d027f660c415b",
+            "sha256": "17acd85dc19f5e0ad0bcedc2320518ea8f502d5c1a46fe2ba9a761cfbf715d72"
+          }
+        ]
+      },
+      {
+        "device": "mobile",
+        "state": "title",
+        "scope": "04-01 提供標題摘要與布局工具列，核對分隔符、換行與頁首。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S9/mobile-S9-title-修前修後.png",
+            "leftSha256": "075f883f75fcd429b301dcce91d78b3e0dcf42b283a6a74f9e9f24397c08b398",
+            "rightSha256": "188a9a372b220685186a1b3026eefb62bcb6a837d13d4df8d1a9c21bafaa6eba",
+            "sha256": "de6685aad03345f6dff9a6c582d2fad3d81ab0ba4476f11ad802b092d0859bcf"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S9/mobile-S9-title-目標成品.png",
+            "leftSha256": "67c504785640b21acc6a2baff479948cd9daa8061cf36b661129a234abef8489",
+            "rightSha256": "188a9a372b220685186a1b3026eefb62bcb6a837d13d4df8d1a9c21bafaa6eba",
+            "sha256": "2bf24720970281834ae44052ede7c3afbefbe381517bff90cd3afcd696090aaf"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "settings",
+        "scope": "04 桌面顯示現場設定入口與獨立左側工具列，沒有畫出桌面專用展開面板。修前／修後另外比對面板內實際內容與左側工具可用性。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S9/desktop-S9-settings-修前修後.png",
+            "leftSha256": "51a01ab01b3c4bdc7fbefc44d16c7fee0197e1f61c326f7ae3423bdce6209837",
+            "rightSha256": "3a811ae4b6ccc1bdfbdb648990618a4a8488255050c70d5b0bd14698a6f12a82",
+            "sha256": "17101e6cffe2cafcbdced34dd854b77039ce6628dafbd4555d20095117c622be"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S9/desktop-S9-settings-目標成品.png",
+            "leftSha256": "5205c6f82658003623b8e9146918e6e3d17abb2caf083fb70d4061d841938abf",
+            "rightSha256": "3a811ae4b6ccc1bdfbdb648990618a4a8488255050c70d5b0bd14698a6f12a82",
+            "sha256": "e29014b2f52ca423abb5f1b33c3db5b768176ba0523f20c7ab80046cfd5db40a"
+          }
+        ]
+      },
+      {
+        "device": "desktop",
+        "state": "title",
+        "scope": "04-01 提供標題摘要與布局工具列，核對分隔符、換行與頁首。",
+        "comparisons": [
+          {
+            "kind": "修前修後",
+            "path": "S9/desktop-S9-title-修前修後.png",
+            "leftSha256": "8a18590afb1cbeaf380eb24356cb3f8bbbc8638e817c9f240b5e4c3400912239",
+            "rightSha256": "2fb61068551ddda012df15305e856c1b837e994fcc6ba462b2a73147d136fb78",
+            "sha256": "13f7c8df8b603c5faf0cda0a728f91b15410fddd40ead07d95ff4de5a997e3c2"
+          },
+          {
+            "kind": "目標成品",
+            "path": "S9/desktop-S9-title-目標成品.png",
+            "leftSha256": "5205c6f82658003623b8e9146918e6e3d17abb2caf083fb70d4061d841938abf",
+            "rightSha256": "2fb61068551ddda012df15305e856c1b837e994fcc6ba462b2a73147d136fb78",
+            "sha256": "2e18c01972bf3da37b68c7c8d818fe8536c5417b006ba4f0786b7b61776af760"
+          }
+        ]
+      }
+    ]
+  },
+  "roomQuickWiring": {
+    "appSha256": "ea76a6426a86c8765c1661b334ee2b5e26dc5933c571b84388117b0d695f80fe",
+    "reviewedAppSha256": "693a0225aa798f872125f4a16998264c08aa3221fbe38ce5a2141462c9fe3c96",
+    "defaultActionTimeoutMs": 3500,
+    "roomChecksPassed": 4,
+    "roomChecksTotal": 4,
+    "noticeOverlapWithControls": false,
+    "quickHintToNoticeGapCssPx": 560,
+    "colorButtonClicks": [
+      {
+        "room": "客廳",
+        "color": "blue",
+        "durationMs": 317
+      },
+      {
+        "room": "臥室",
+        "color": "yellow",
+        "durationMs": 315
+      },
+      {
+        "room": "書房",
+        "color": "white",
+        "durationMs": 338
+      }
+    ],
+    "sourceTraceSha256": "7b78d9299a3b44b42f008e0ad13641404e413b190f9e7a247c51b647ffb2d91e"
+  }
+}

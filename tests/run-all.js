@@ -25,10 +25,15 @@ let failed = 0;
 for (const script of scripts) {
   const shots = path.join(root, 'reports', 'latest-shots', script.replace(/\.js$/, ''));
   fs.mkdirSync(shots, { recursive: true });
-  // 只有 verify-wiring.js 的第二個參數是截圖資料夾；verify-layout.js 的第二個參數是頁別，不能傳。
-  const args = script === 'verify-wiring.js' ? [html, shots] : [html];
+  const fixbackShots = script === 'verify-review-fixback.js' && process.env.FIXBACK_SCREENSHOT_DIR;
+  const args = [html];
+  if (script === 'verify-wiring.js') args.push(shots);
+  if (fixbackShots) args.push(fixbackShots);
   const result = spawnSync(process.execPath, [path.join(__dirname, script), ...args], { cwd: root, encoding: 'utf8' });
   const output = (result.stdout || '') + (result.stderr || '');
+  if (fixbackShots && fs.existsSync(fixbackShots)) {
+    fs.writeFileSync(path.join(fixbackShots, 'run.log'), output);
+  }
   const summary = output.split('\n').filter(line => /項通過|^FAIL/.test(line));
   const failure = suiteFailure(result);
   console.log('── ' + script + (failure ? '：未通過' : '：通過'));

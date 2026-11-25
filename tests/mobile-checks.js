@@ -1,5 +1,6 @@
 // 驗手機上真正的點擊和遮擋，避免提示列與底部抽屜爭用同一塊畫面。
 const assert = require('node:assert/strict');
+const {checkLampTouchTargets} = require('./lamp-touch-targets');
 const phone = {width:390, height:844};
 
 module.exports = async ({check}) => {
@@ -19,7 +20,8 @@ module.exports = async ({check}) => {
       ['simulator','#board [data-edit-lamp="g6"]','#lamp-inline-tools','#lamp-inline-dismiss'],
     ]) {
       if (view === 'simulator') await go(view);
-      await frame().locator(card).first().tap();
+      const visibleLamp = view === 'layout' ? card + ' [data-fixture="trim"]' : card;
+      await frame().locator(visibleLamp).first().tap();
       async function visibleCard() {
         await frame().waitForFunction(({card,drawer}) => {
           const node = document.querySelector(card), sheet = document.querySelector(drawer);
@@ -42,7 +44,7 @@ module.exports = async ({check}) => {
   }, phone, true);
 
   await check('P4.M2', '手機房間與配電盤可同時操作定位及抽屜按鈕，房間縮放可用', async ({frame,go}) => {
-    await frame().locator('#plan [data-item="lamp:g1"]').tap();
+    await frame().locator('#plan [data-item="lamp:g1"] [data-fixture="trim"]').tap();
     await frame().locator('#layout-drawer-close').tap();
     await go('space');
     const previousZoom = await frame().locator('#space-zoom-value').innerText();
@@ -62,5 +64,9 @@ module.exports = async ({check}) => {
     await frame().locator('#panel-drawer').waitFor({state:'hidden'});
     await frame().locator('[data-linked-close]').tap();
     await frame().locator('#linked-selection').waitFor({state:'hidden'});
+  }, phone, true);
+
+  await check('P4.M3', '手機從雙房分支接線案點燈名與接法可選到同一盞燈，A、B 仍可拉線', async ({page, frame}) => {
+    await checkLampTouchTargets(page, frame(), 'g1');
   }, phone, true);
 };

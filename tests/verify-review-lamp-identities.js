@@ -80,20 +80,28 @@ check('8.6p3','兩房可同號，重排、更名、JSON 存讀及切房都保留
   assert.equal(restored.layout.lamps[2].number,3);
   assert.equal(P.switchRoom(restored,original.activeRoomId).layout.lamps[1].name,'床頭燈');
 });
-check('8.6p4','復原新增與重做不倒退計數，復原刪除把原燈號帶回原位', () => {
+check('8.6p4','復原新增退還該號並保留內部 ID 水位，重做或復原刪除把原燈號帶回原位', () => {
   const initial=numberedProject(), more=P.replaceLayout(initial,L.setLampCount(initial.layout,4),initial.layout);
   const newLamp=more.layout.lamps.at(-1), addEntry=P.historyEntry(initial,more);
   assert.equal(newLamp.number,101);
   const undoAdd=P.replayHistory(more,addEntry);
   assert.deepEqual(record(undoAdd.layout.lamps),known);
-  assert.equal(undoAdd.layout.nextLampNumber,102);
+  assert.equal(undoAdd.layout.nextLampNumber,101);
+  assert.equal(undoAdd.layout.nextLampId,more.layout.nextLampId);
   const redone=P.replayHistory(undoAdd,addEntry,{redo:true});
   assert.equal(redone.layout.lamps.at(-1).number,101);
   assert.equal(redone.layout.nextLampNumber,102);
   const deleted=P.replaceLayout(redone,L.removeLamp(redone.layout,'spot_blue'),redone.layout);
   const recovered=P.replayHistory(deleted,P.historyEntry(redone,deleted));
   assert.deepEqual(Array.from(recovered.layout.lamps,lamp=>lamp.number),[10,3,78,101]);
-  assert.equal(L.setLampCount(undoAdd.layout,4).lamps.at(-1).number,102);
+  const nextLamp=L.setLampCount(undoAdd.layout,4).lamps.at(-1);
+  assert.equal(nextLamp.number,101);
+  assert.notEqual(nextLamp.id,newLamp.id);
+  const externalAdd=P.replaceLayout(more,L.setLampCount(more.layout,5),more.layout);
+  const externalDelete=P.replaceLayout(externalAdd,L.setLampCount(externalAdd.layout,4),externalAdd.layout);
+  const concurrentUndo=P.replayHistory(externalDelete,addEntry);
+  assert.equal(concurrentUndo.layout.nextLampNumber,103,'保留另一編輯者真正刪除的 102 號');
+  assert.equal(L.setLampCount(concurrentUndo.layout,4).lamps.at(-1).number,103);
 });
 check('8.6p5','獨立接線圖匯入以檔案內序號為準，技術 ID 相同的舊房不會覆蓋它', () => {
   const existing=numberedProject(), graph=P.toGraph(existing);

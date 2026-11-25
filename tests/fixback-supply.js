@@ -157,7 +157,7 @@ function labelCollisions(svg) {
   return {faults,labels:labels.length,paths:svg.querySelectorAll('[data-wire-group] [data-neutral-outline]').length};
 }
 
-async function readableLabels({file,open,act,shot}) {
+async function readableLabels({file,mobile,open,act,shot}) {
   const {LightingProject:P}=loadProjectModels(file);
   const page=await open(P.toStoredProject(P.createDemoProject()),'layout');
   const frame=await navigate(page,'layout',act);
@@ -167,6 +167,25 @@ async function readableLabels({file,open,act,shot}) {
   assert.equal(measured.labels,6);
   assert.ok(measured.paths>0,'六燈示範的 N 回路應畫在布局圖上');
   assert.deepEqual(measured.faults,[],'燈具的名稱和接腳標籤必須能與其他燈及其回路分辨');
+  if(!mobile) {
+    // The demo has a clear lane between the two rows. Its top-centre lamp
+    // should not be identified by a nameplate sitting directly below lamp 5.
+    const distances=await frame.locator('#plan').evaluate(svg=>{
+      function center(selector) {
+        const b=svg.querySelector(selector).getBoundingClientRect();
+        return {x:b.x+b.width/2,y:b.y+b.height/2};
+      }
+      const label=center('[data-lamp-name="g2"]');
+      function distance(id) {
+        const lamp=center('[data-item="lamp:'+id+'"] [data-fixture="trim"]');
+        return Math.hypot(label.x-lamp.x,label.y-lamp.y);
+      }
+      return {owner:distance('g2'),nextRow:distance('g5')};
+    });
+    console.log('R9 桌面第 2 燈名牌距本燈 '+distances.owner.toFixed(1)+' px，距第 5 燈 '+distances.nextRow.toFixed(1)+' px');
+    assert.ok(distances.owner<distances.nextRow,
+      '六燈示範第 2 燈的名牌應就近辨識：距本燈 '+distances.owner.toFixed(1)+' px，距下排第 5 燈 '+distances.nextRow.toFixed(1)+' px');
+  }
 }
 
 module.exports={cases:[

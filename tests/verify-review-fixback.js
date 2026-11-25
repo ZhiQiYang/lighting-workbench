@@ -1,4 +1,4 @@
-// Real phone and desktop journeys for the follow-up review of stages 8.2–8.10.
+// Real phone and desktop journeys for both follow-up reviews.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -14,7 +14,8 @@ function casesFor(requested) {
     .flatMap(name => require('./' + name).cases);
   const indexed = new Map(cases.map(c => [c.id, c]));
   assert.equal(indexed.size, cases.length, '每個審查編號只能註冊一次');
-  const ids = requested || Array.from({length:15}, (_,i) => 'R' + (i+1));
+  const ids = requested || [...Array.from({length:15}, (_,i) => 'R' + (i+1)),
+    ...Array.from({length:9}, (_,i) => 'S' + (i+1))];
   return ids.map(id => {
     assert.ok(indexed.has(id), '缺少審查驗收 ' + id);
     return indexed.get(id);
@@ -64,7 +65,8 @@ async function run(file, directory, requested) {
           const name = device + '-' + entry.id + (variant ? '-' + variant : '') + '.png';
           await page.screenshot({path:path.join(directory,name),animations:'disabled'});
         }
-        const label = '8.11b-' + entry.id + ' ' + device + ' ' + entry.title;
+        const task = entry.id.startsWith('S') ? '8.11c' : '8.11b';
+        const label = task + '-' + entry.id + ' ' + device + ' ' + entry.title;
         try {
           await entry.run({browser,file,mobile,act,open,shot});
           assert.deepEqual(errors,[],'瀏覽器執行錯誤');

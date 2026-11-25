@@ -257,9 +257,9 @@ async function workflow(f,check,save=async()=>{}){
       await f.act(undo);await awaitView(f,e.view,e.roomId);
     }
     const restored=await snapshot(f.page),expected=structuredClone(original);
-    // D28 keeps the issued seventh lamp's ID and number reserved after undo.
-    expected.layout.nextLampId++;expected.layout.nextLampNumber++;
-    assert.deepEqual(restored,expected,'復原三筆後，除已用過的燈號外，專案應完整還原');
+    // Undo releases the seventh lamp's display number. Its technical ID stays retired.
+    expected.layout.nextLampId++;
+    assert.deepEqual(restored,expected,'復原三筆後，顯示燈號回復初始值，專案只保留已用的內部識別碼');
     assert.equal((await history(f.page)).cursor,0);
     const bar=visible(f.page).locator(header);
     assert.ok(await bar.locator('[data-history-undo]').isDisabled());
