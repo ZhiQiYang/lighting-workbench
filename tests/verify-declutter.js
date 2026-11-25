@@ -36,12 +36,14 @@ function inspect() {
     }
     return right - left >= 2 && bottom - top >= 2;
   }
-  const colors = new Set(), sizes = new Set(), labels = [];
-  function add(paint) {
+  const colors = new Set(), standardColors = new Set(), sizes = new Set(), labels = [];
+  function add(paint, unassignedBorder = false) {
     const channels = /^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(paint);
-    if (!channels) { colors.add(paint); return; }
-    if (channels[4] === '0') return;
-    colors.add(channels.slice(1, 4).map(n => Number(n).toString(16).padStart(2, '0')).join(''));
+    if (channels?.[4] === '0') return;
+    const color = channels ? channels.slice(1, 4).map(n => Number(n).toString(16).padStart(2, '0')).join('') : paint;
+    colors.add(color);
+    // 修正包 02 指定未指派 IC 卡片及狀態膠囊使用 #7F2A2A 邊框。
+    if (!(unassignedBorder && color === '7f2a2a')) standardColors.add(color);
   }
   for (const el of document.body.querySelectorAll('*')) {
     if (!visible(el)) continue;
@@ -54,10 +56,12 @@ function inspect() {
     }
     add(css.backgroundColor);
     for (const edge of ['Top', 'Left', 'Right', 'Bottom']) {
-      if (parseFloat(css['border' + edge + 'Width']) && !['none', 'hidden'].includes(css['border' + edge + 'Style'])) add(css['border' + edge + 'Color']);
+      if (parseFloat(css['border' + edge + 'Width']) && !['none', 'hidden'].includes(css['border' + edge + 'Style'])) {
+        add(css['border' + edge + 'Color'], el.matches('[data-unassigned-controllers], [data-unassigned-controllers] header span'));
+      }
     }
   }
-  return { colors: [...colors], sizes: [...sizes], labels };
+  return { colors: [...colors], standardColors: [...standardColors], sizes: [...sizes], labels };
 }
 
 async function exerciseTools(id, frame) {
@@ -108,31 +112,59 @@ async function run(target) {
         });
         const ui = await frame.evaluate(inspect);
         const id = view.id + '-', prefix = view.label + ' ';
-        await check(id + '1', prefix + '預設常駐標籤與色彩都較 v4.24 少', () => {
-          const measured = ui.labels.length + ' 個標籤、' + ui.colors.length + ' 種色彩';
-          assert.ok(ui.labels.length > 0 && ui.labels.length < view.before[0] && ui.colors.length > 0 && ui.colors.length < view.before[1],
+          const panel = view.id === 'panel';
+          const countTitle = panel ? '全屋總覽使用指定色數，收起後與 v4.24 同狀態比較常駐標籤與色彩' : '預設常駐標籤與色彩都較 v4.24 少';
+          await check(id + '1', prefix + countTitle, async () => {
+            let comparable = ui;
+            if (panel) {
+              const overview = frame.locator('[data-desktop-overview]');
+              assert.ok(await overview.isVisible(), '開啟配電盤時應顯示全屋總覽');
+              assert.ok(ui.colors.length > 0 && ui.colors.length < view.before[1], '總覽的色數：' + ui.colors.length);
+              await frame.locator(view.close).click();
+              await frame.locator(view.drawer).waitFor({state:'hidden'});
+              comparable = await frame.evaluate(inspect);
+              await frame.locator('#panel-overview').click();
+              await overview.waitFor();
+            }
+            const measured = comparable.labels.length + ' 個標籤、' + comparable.colors.length + ' 種色彩';
+            assert.ok(comparable.labels.length > 0 && comparable.labels.length < view.before[0] && comparable.colors.length > 0 && comparable.colors.length < view.before[1],
             '實測 ' + measured + '，基線 ' + view.before.join(' / '));
           console.log('   ' + view.label + ' ' + measured + '，v4.24 為 ' + view.before.join(' / '));
         });
         await check(id + '2', prefix + '可見介面使用定稿色票與指定字級', () => {
-          const extraColors = ui.colors.filter(c => !palette.has(c));
+            const extraColors = ui.standardColors.filter(c => !palette.has(c));
           const extraSizes = ui.sizes.filter(s => !['12px','14px','16px','18px','22px'].includes(s));
           assert.ok(ui.sizes.length && !extraColors.length && !extraSizes.length,
             '色票外 ' + extraColors.join('、') + '；字級外 ' + extraSizes.join('、'));
         });
-        await check(id + '3', prefix + '預設收合，選圖上物件可檢視，關閉後回到圖面', async () => {
+          const drawerJourney = panel ? '預設全屋總覽，選取可檢視；關閉回到圖面後可重開總覽' : '預設收合，選圖上物件可檢視，關閉後回到圖面';
+          await check(id + '3', prefix + drawerJourney, async () => {
           const drawer = frame.locator(view.drawer);
-          assert.equal(await drawer.isVisible(), false, '未選物件時右欄已顯示');
+            if (panel) {
+              assert.equal(await frame.locator('#panel-overview').getAttribute('aria-expanded'), 'true');
+              assert.ok(await drawer.locator('[data-desktop-overview]').isVisible(), '開啟配電盤時應顯示全屋總覽');
+            } else {
+              assert.equal(await drawer.isVisible(), false, '未選物件時右欄已顯示');
+            }
           let object = frame.locator(view.ready).first();
           if (view.id === 'space') object = frame.locator('#space-scene [data-space-wall][role=button]').first();
           if (view.id === 'layout') await object.click();
           else { await object.focus(); await object.press('Enter'); }
           await drawer.waitFor();
+            if (panel) {
+              await drawer.locator('[data-desktop-overview]').waitFor({state:'hidden'});
+              assert.equal(await frame.locator('#panel-overview').getAttribute('aria-expanded'), 'false');
+            }
           const content = await drawer.innerText();
           const expected = {layout:/燈具\s*2/, space:/牆|房間/, panel:/總開關|分路|斷路器/};
           assert.match(content, expected[view.id]);
           await frame.locator(view.close).click();
           await drawer.waitFor({ state: 'hidden' });
+            if (panel) {
+              await frame.locator('#panel-overview').click();
+              await drawer.locator('[data-desktop-overview]').waitFor();
+              assert.equal(await frame.locator('#panel-overview').getAttribute('aria-expanded'), 'true');
+            }
         });
         await check(id + '4', prefix + '既有設定與編輯工具可以操作', () => exerciseTools(view.id, frame));
       } finally { await ctx.close(); }

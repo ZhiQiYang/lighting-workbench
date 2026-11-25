@@ -9,7 +9,7 @@ const selectors = {
   layout: '#plan [data-item="lamp:g1"]',
   simulator: '#board [data-edit-lamp="g1"]',
   space: '#space-scene [data-space-lamp="g1"][data-lamp-state]',
-  panel: '#panel-overview'
+  panel: '#panel-mobile-list:visible, #panel-overview:visible'
 };
 const names = {layout:'燈具布局', simulator:'接線圖', space:'房間建模', panel:'配電盤'};
 
@@ -79,6 +79,8 @@ async function inspectLamp(frame,view) {
 
 async function overview(page,activate) {
   const frame = await navigate(page,'panel',activate);
+  const phoneList=frame.locator('#panel-mobile-list:visible');
+  if (await phoneList.count()) return phoneList;
   const trigger = frame.locator('#panel-overview');
   if ((await trigger.getAttribute('aria-expanded')) !== 'true') await activate(trigger);
   const drawer = frame.locator('#panel-drawer:visible');

@@ -57,17 +57,25 @@ module.exports = async function panelChecks({openView, check}) {
         assert.equal(await ports.first().getAttribute('tabindex'), '0');
       }
     });
-    await check('P3', '操作總開關會切換手柄與機械指示，復原後開關與接線回復', async () => {
-      const toggle = board.locator('[data-part="d1"] [data-toggle]').first();
-      const before = await toggle.getAttribute('aria-pressed');
+      await check('P3', '選取總開關不切電，明確切換後手柄與機械指示改變，復原後開關與接線回復', async () => {
+        const main = board.locator('[data-part="d1"]');
+        const mechanism = main.locator('[data-mechanical-state]');
+        const before = await mechanism.getAttribute('data-mechanical-state');
       const beforePorts = await board.locator('[data-port]').count();
+        const savedPanel = () => frame.evaluate(() => parent.LightingProjectHost.get().panel);
+        const initialPanel = await savedPanel();
+        await main.focus();
+        await main.press('Enter');
+        assert.deepEqual(await savedPanel(), initialPanel, '只選取總開關就改動配電盤設定');
+        assert.equal(await mechanism.getAttribute('data-mechanical-state'), before);
+        const toggle = frame.locator('#panel-toggle-selected');
       await toggle.focus();
       await toggle.press('Enter');
-      await frame.waitForFunction(old => document.querySelector('#panel-board [data-toggle="d1"]').getAttribute('aria-pressed') !== old, before);
-      const after = await toggle.getAttribute('aria-pressed');
-      assert.equal(await board.locator('[data-part="d1"] [data-mechanical-state]').getAttribute('data-mechanical-state', {timeout: 1500}), after === 'true' ? 'on' : 'off');
+        const expected = before === 'on' ? 'off' : 'on';
+        assert.equal((await savedPanel()).devices.find(d => d.id === 'd1').on, expected === 'on');
+        assert.equal(await mechanism.getAttribute('data-mechanical-state'), expected);
       await frame.locator('#panel-undo').click();
-      assert.equal(await toggle.getAttribute('aria-pressed'), before);
+        assert.equal(await mechanism.getAttribute('data-mechanical-state'), before);
       assert.equal(await board.locator('[data-port]').count(), beforePorts);
     });
   } finally {

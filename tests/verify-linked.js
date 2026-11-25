@@ -10,8 +10,8 @@ const {chromium} = require('playwright');
   const results = [];
   const titles = {layout:'燈具布局', simulator:'接線圖', space:'房間建模', panel:'配電盤'};
   const icon = {layout:'#plan [data-item="lamp:g1"]', simulator:'#board [data-edit-lamp="g1"]', space:'#space-scene [data-space-lamp="g1"]', panel:'#panel-board [data-part="d2"]'};
-  async function check(id, title, run, viewport={width:1440,height:900}) {
-    const page = await browser.newPage({viewport});
+  async function check(id, title, run, viewport={width:1440,height:900}, touch=false) {
+    const page = await browser.newPage({viewport, isMobile:touch, hasTouch:touch});
     page.setDefaultTimeout(4000);
     try {
       await page.goto(pathToFileURL(file).href);
@@ -24,7 +24,9 @@ const {chromium} = require('playwright');
       let view='layout';
       const frame = () => page.frame({name:view+'-frame'});
       async function go(target) {
-        await frame().locator('.studio-nav a:visible').filter({hasText:titles[target]}).first().click();
+        const link = frame().locator('.studio-nav a:visible').filter({hasText:titles[target]}).first();
+        if (touch) await link.tap();
+        else await link.click();
         view=target;
         await page.locator('#'+view+'-frame').waitFor({state:'visible'});
         await frame().locator('.studio-nav a:visible').first().waitFor();
@@ -32,6 +34,23 @@ const {chromium} = require('playwright');
       async function highlighted(selector) {
         const el=frame().locator(selector+'[data-linked-highlight]').first();
         await el.waitFor({state:'visible'});
+        const id = view === 'panel' && await el.getAttribute('data-part');
+        if (id) {
+          const ring = frame().locator('#panel-board [data-part] > rect[fill="none"][stroke="#38bdf8"]');
+          await ring.first().waitFor();
+          assert.equal(await el.getAttribute('aria-pressed'),'true','連動的分路應成為目前選取元件');
+          assert.equal(await ring.count(),1,'盤面應只有一個分路選取框');
+          const paint = await ring.evaluate(node => {
+            const css = getComputedStyle(node), r = node.getBoundingClientRect();
+            return {id:node.parentElement.dataset.part, stroke:css.stroke, width:parseFloat(css.strokeWidth),
+              visible:css.visibility === 'visible' && +css.opacity > 0 && +css.strokeOpacity > 0 && r.width > 0 && r.height > 0};
+          });
+          assert.deepEqual(paint,{id, stroke:'rgb(56, 189, 248)', width:2, visible:true});
+          const detail = frame().locator('#panel-inspector [data-b2-device]');
+          await detail.waitFor();
+          assert.equal(await detail.getAttribute('data-b2-device'),id,'抽屜與盤上選取框指向不同分路');
+          return;
+        }
         assert.ok(await el.evaluate(node => {
           const s=getComputedStyle(node);
           return s.filter!=='none' || s.outlineStyle!=='none' || (s.stroke==='rgb(56, 189, 248)' && +s.strokeOpacity>0);

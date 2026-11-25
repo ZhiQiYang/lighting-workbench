@@ -66,9 +66,14 @@ async function main() {
     await check('RC2','盤面與大圖操作同一支雙極手柄，保留手動狀態並標明展示範圍',async () => {
       const device = await installed();
       const part = board.locator('[data-part="'+device.id+'"]');
-      const handle = part.locator('[data-toggle]');
-      await handle.focus();
-      await handle.press('Enter');
+      const initial = await panelState();
+      await part.focus();
+      await part.press('Enter');
+      assert.deepEqual(await panelState(), initial, '選取漏電斷路器不應更改盤內設定');
+      assert.equal(await part.locator('[data-mechanical-state]').getAttribute('data-mechanical-state'),'on');
+      const toggle = frame.locator('#panel-toggle-selected');
+      await toggle.focus();
+      await toggle.press('Enter');
       assert.equal((await panelState()).devices.find(d => d.id === device.id).on,false);
       assert.equal(await part.locator('[data-mechanical-state]').getAttribute('data-mechanical-state'),'off');
       const side = frame.locator('[data-side-panel]');
@@ -79,7 +84,8 @@ async function main() {
       const dialog = frame.locator('#panel-detail-dialog[open]');
       assert.match(await dialog.locator('#panel-detail-spec').innerText(),/36 × 83 mm/);
       await dialog.locator('#panel-detail-switch').click();
-      assert.equal(await handle.getAttribute('aria-pressed'),'true');
+      assert.equal((await panelState()).devices.find(d => d.id === device.id).on,true);
+      assert.equal(await part.locator('[data-mechanical-state]').getAttribute('data-mechanical-state'),'on');
       assert.equal(await dialog.locator('[data-mechanical-state]').getAttribute('data-mechanical-state'),'on');
       if (shots) await page.screenshot({path:join(shots,'detail.png')});
       await dialog.locator('#panel-detail-close').click();

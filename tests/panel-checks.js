@@ -1,6 +1,12 @@
 const assert = require('node:assert/strict');
 
 module.exports = async function panelLinks({ check }) {
+  async function openBranchControls(frame, name) {
+    for (const section of ['more', name]) {
+      const details = frame.locator('details[data-b2-disclosure="' + section + '"]');
+      if (!await details.evaluate(el => el.open)) await details.locator(':scope > summary').click();
+    }
+  }
   await check('P4.7', '從配電盤選分路進線，只標出該路的燈，不混用兩頁的線路代號', async ({page,frame,go,highlighted}) => {
     const wire = await page.evaluate(() => LightingProjectHost.get().panel.wires.find(w => [w.from,w.to].includes('d2:in')).id);
     await go('panel');
@@ -22,6 +28,7 @@ module.exports = async function panelLinks({ check }) {
     await go('panel');
     await frame().locator('#panel-board [data-part="d2"]').focus();
     await page.keyboard.press('Enter');
+    await openBranchControls(frame(), 'locate');
     await frame().locator('[data-locate-lamp="g2"]').click();
     assert.deepEqual(await assignments(), before, '定位改到了分路指派');
     for (const [view,selector] of [['space','[data-space-lamp="g2"]'],['simulator','[data-edit-lamp="g2"]'],['layout','[data-item="lamp:g2"]']]) {
@@ -33,6 +40,7 @@ module.exports = async function panelLinks({ check }) {
     await go('panel');
     await frame().locator('#panel-board [data-part="d2"]').focus();
     await page.keyboard.press('Enter');
+    await openBranchControls(frame(), 'rename');
     await frame().locator('#panel-rename-form input').fill('餐廳照明測試');
     await frame().locator('#panel-rename-form button[type="submit"]').click();
     await page.waitForFunction(() => LightingProjectHost.get().panel.devices.find(d => d.id === 'd2').name === '餐廳照明測試');

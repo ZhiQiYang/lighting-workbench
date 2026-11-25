@@ -10,7 +10,7 @@ module.exports = async ({check}) => {
     await notice.waitFor();
     const [banner, sheet] = await Promise.all([notice.boundingBox(), drawer.boundingBox()]);
     assert.ok(banner.y >= 0 && banner.y + banner.height <= sheet.y + 1, '跨頁提示與抽屜重疊');
-    await frame.locator('[data-linked-locate]').click();
+    await frame.locator('[data-linked-locate]').tap();
   }
 
   await check('P4.M1', '手機從布局和接線圖點燈，燈卡完整可見，定位與收起均可點擊', async ({frame,go}) => {
@@ -19,7 +19,7 @@ module.exports = async ({check}) => {
       ['simulator','#board [data-edit-lamp="g6"]','#lamp-inline-tools','#lamp-inline-dismiss'],
     ]) {
       if (view === 'simulator') await go(view);
-      await frame().locator(card).first().click();
+      await frame().locator(card).first().tap();
       async function visibleCard() {
         await frame().waitForFunction(({card,drawer}) => {
           const node = document.querySelector(card), sheet = document.querySelector(drawer);
@@ -34,30 +34,33 @@ module.exports = async ({check}) => {
       await visibleCard();
       await noticeControls(frame(),drawer);
       await visibleCard();
-      await frame().locator(close).click();
+      await frame().locator(close).tap();
       await frame().locator(drawer).waitFor({state:'hidden'});
     }
-    await frame().locator('[data-linked-close]').click();
+    await frame().locator('[data-linked-close]').tap();
     await frame().locator('#linked-selection').waitFor({state:'hidden'});
-  }, phone);
+  }, phone, true);
 
   await check('P4.M2', '手機房間與配電盤可同時操作定位及抽屜按鈕，房間縮放可用', async ({frame,go}) => {
-    await frame().locator('#plan [data-item="lamp:g1"]').click();
-    await frame().locator('#layout-drawer-close').click();
+    await frame().locator('#plan [data-item="lamp:g1"]').tap();
+    await frame().locator('#layout-drawer-close').tap();
     await go('space');
     const previousZoom = await frame().locator('#space-zoom-value').innerText();
-    await frame().locator('#space-zoom-in').click();
+    await frame().locator('#space-zoom-in').tap();
     assert.notEqual(await frame().locator('#space-zoom-value').innerText(), previousZoom);
-    await frame().locator('#space-room-inspect').click();
+    await frame().locator('#space-room-inspect').tap();
     await noticeControls(frame(),'#space-inspector');
-    await frame().locator('#space-inspector-close').click();
+    await frame().locator('#space-inspector-close').tap();
     await frame().locator('#space-inspector').waitFor({state:'hidden'});
     await go('panel');
-    await frame().locator('#panel-board [data-part="d2"]').first().click();
+    const branch = frame().locator('[data-mobile-device="d2"]');
+    if (await branch.getAttribute('aria-expanded') === 'true') await branch.tap();
+    await branch.tap();
     await noticeControls(frame(),'#panel-drawer');
-    await frame().locator('#panel-drawer-close').click();
+    await branch.tap();
+    assert.equal(await branch.getAttribute('aria-expanded'), 'false');
     await frame().locator('#panel-drawer').waitFor({state:'hidden'});
-    await frame().locator('[data-linked-close]').click();
+    await frame().locator('[data-linked-close]').tap();
     await frame().locator('#linked-selection').waitFor({state:'hidden'});
-  }, phone);
+  }, phone, true);
 };
