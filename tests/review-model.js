@@ -10,6 +10,7 @@ function loadProjectModels(htmlPath) {
     'shared/room-geometry.js', 'panel/branch-current.js', 'panel/protection.js',
     'panel/model.js', 'layout/layout-model.js', 'space/model.js', 'shared/project.js',
   ]);
+  if (html.includes('data-project-module="shared/lamp-numbers.js"')) models.add('shared/lamp-numbers.js');
   for (const match of html.matchAll(/<script\b[^>]*data-project-module="([^"]+)"[^>]*>([\s\S]*?)<\/script>/g)) {
     if (!models.delete(match[1])) continue;
     vm.runInContext(match[2], context, {filename:match[1]});
