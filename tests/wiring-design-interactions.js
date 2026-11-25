@@ -26,6 +26,8 @@ async function loadCircuit(frame, pairs) {
       }));
       layout.nextWireId = pairs.length + 1;
       project.layout = layout;
+      // Room-based projects need a powered branch feeding the IC in this fixture.
+      if (project.activeRoomId) return window.LightingProject.assignRoomBranch(project, project.activeRoomId, 'd2');
     });
   }, pairs);
   await frame.locator('#board [data-edit-lamp="g6"]').waitFor({ state: 'attached' });
