@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>施工圖手機檢視 目標稿</title>
+<style>
+:root{
+  --bg-canvas:#07111E; --bg-surface:#0F1D2E; --bg-elevated:#182B42; --border:#2A4365;
+  --text:#F8FAFC; --text-2:#A8C0D8;
+  --accent:#38BDF8; --accent-ink:#041E2E; --accent-soft:#0E314B;
+  --danger:#EF4444; --danger-text:#FCA5A5; --danger-bg:#3F1419;
+  --wire-l:#F43F5E; --wire-w:#F8FAFC; --wire-b:#3B82F6; --wire-y:#FACC15; --wire-com:#64748B;
+  --wire-n-white:#F8FAFC; --wire-n-black:#0B0F14;
+  --fs-12:12px; --fs-14:14px; --fs-16:16px; --fs-18:18px; --fs-22:22px;
+  --r-sm:6px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+  --gutter:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg-canvas)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--text);font-size:var(--fs-14);font-weight:400;line-height:1.45;min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+b,strong{font-weight:700}
+
+/* ── 設計稿狀態列（不需實作） ── */
+.proto{background:#0A1525;border-bottom:1px solid #1E3A5F;padding:8px var(--gutter);display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.proto-label{font-size:12px;font-weight:700;color:var(--accent);flex:none}
+.proto button{flex:none;font-size:12px;font-weight:700;padding:6px 12px;border-radius:var(--r-pill);background:#13253B;border:1px solid var(--border);color:var(--text-2)}
+.proto button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+body.noproto .proto{display:none}
+
+/* ── App 殼（工作台頁首；只為示範入口） ── */
+.shell{display:none;min-height:calc(100vh - 0px)}
+body[data-view="shell"] .shell{display:block}
+.app-head{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg-surface);position:relative}
+.brand{display:none;align-items:center;gap:8px;font-size:var(--fs-16);font-weight:700;margin-right:auto;white-space:nowrap}
+.brand-icon{width:28px;height:28px;border:2px solid var(--accent);border-radius:var(--r-sm);transform:rotate(45deg) scale(.75)}
+.hbtn{min-height:44px;min-width:44px;padding:0 10px;border-radius:var(--r-md);background:var(--bg-elevated);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:var(--fs-14);font-weight:700;white-space:nowrap}
+.hbtn[disabled]{opacity:.45}
+.hbtn.room{flex:1 1 auto;min-width:0;justify-content:space-between}
+.hbtn.room span{overflow:hidden;text-overflow:ellipsis}
+.hbtn.sheet-entry{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hbtn svg{width:18px;height:18px;flex:none}
+.app-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 12px;background:var(--bg-surface);border-bottom:1px solid var(--border)}
+.app-tabs button{min-height:44px;border-radius:var(--r-md);font-size:var(--fs-14);font-weight:700;color:var(--text-2)}
+.app-tabs button.on{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.shell-body{padding:var(--gutter);color:var(--text-2)}
+.ghost-canvas{height:520px;border-radius:var(--r-lg);border:1px dashed var(--border);background:
+  linear-gradient(var(--bg-canvas),var(--bg-canvas)) padding-box;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:var(--fs-14)}
+.file-menu{display:none;position:absolute;top:58px;right:8px;width:min(340px,calc(100vw - 16px));background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:8px;z-index:30;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.file-menu.open{display:block}
+.fm-item{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 12px;border-radius:var(--r-md);text-align:left;background:var(--bg-elevated);margin-bottom:6px}
+.fm-item .t{font-size:var(--fs-16);font-weight:700;display:block}
+.fm-item .d{font-size:var(--fs-12);color:var(--text-2);display:block}
+.fm-item .k{font-size:var(--fs-12);font-weight:700;color:var(--text-2)}
+.fm-item.hi{box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.fm-item.hi .t{color:var(--accent)}
+.fm-sep{height:1px;background:var(--border);margin:8px 4px}
+.fm-status{font-size:var(--fs-12);color:var(--text-2);padding:4px 12px}
+
+/* ── 施工圖 ── */
+.sheet{display:none}
+body:not([data-view="shell"]) .sheet{display:block}
+.sh-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 12px;background:var(--bg-surface);border-bottom:1px solid var(--border)}
+.back{min-height:44px;min-width:44px;padding:0 12px 0 6px;border-radius:var(--r-md);background:var(--bg-elevated);border:1px solid var(--border);display:inline-flex;align-items:center;gap:2px;font-size:var(--fs-14);font-weight:700;flex:none}
+.back svg{width:20px;height:20px}
+.sh-title{min-width:0;flex:1}
+.sh-title h1{font-size:var(--fs-18);font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-title p{font-size:var(--fs-12);color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-badge{flex:none;font-size:var(--fs-12);font-weight:700;padding:4px 10px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.sh-main{padding:var(--gutter);max-width:1200px;margin:0 auto}
+
+.banner{display:flex;gap:12px;align-items:flex-start;background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r-md);padding:12px;margin-bottom:16px}
+.banner .t{font-size:var(--fs-16);font-weight:700}
+.banner .d{font-size:var(--fs-14);color:var(--text-2)}
+.sec-title{font-size:var(--fs-14);font-weight:700;color:var(--text-2);margin:20px 0 8px}
+.card-list{display:grid;gap:8px}
+.go-card{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:12px;border-radius:var(--r-md);background:var(--bg-surface);border:1px solid var(--border);text-align:left}
+.go-card .ic{flex:none;width:40px;height:40px;border-radius:var(--r-md);background:var(--bg-elevated);display:flex;align-items:center;justify-content:center;font-size:var(--fs-16);font-weight:700;color:var(--accent)}
+.go-card .t{font-size:var(--fs-18);font-weight:700;display:block}
+.go-card .d{font-size:var(--fs-14);color:var(--text-2);display:block}
+.go-card .w{font-size:var(--fs-12);font-weight:700;color:var(--danger-text);display:block}
+.go-card .chev{margin-left:auto;flex:none;color:var(--text-2);font-size:var(--fs-22)}
+.legend{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);padding:12px;display:grid;gap:8px}
+.legend-row{display:flex;align-items:center;gap:10px;font-size:var(--fs-14)}
+.legend-row svg{flex:none}
+.legend-note{font-size:var(--fs-12);color:var(--text-2)}
+.link-btn{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;margin-top:20px;border-radius:var(--r-md);border:1px solid var(--border);color:var(--text-2);font-size:var(--fs-14);font-weight:700}
+
+/* 分頁籤 */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:12px}
+.seg button{min-height:44px;border-radius:var(--r-sm);font-size:var(--fs-16);font-weight:700;color:var(--text-2)}
+.seg button .n{font-size:var(--fs-12);font-weight:400;margin-left:4px}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.pane{display:none}
+.pane.on{display:block}
+
+.branch-info{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);padding:12px;margin-bottom:12px;display:flex;gap:12px;align-items:center}
+.breaker{flex:none;width:36px;height:52px;border-radius:var(--r-sm);background:#1a1d22;border:2px solid #3a4250;display:flex;align-items:center;justify-content:center}
+.breaker i{display:block;width:14px;height:22px;background:#2b2f36;border:1px solid #555;border-radius:3px}
+.branch-info .t{font-size:var(--fs-16);font-weight:700}
+.branch-info .d{font-size:var(--fs-14);color:var(--text-2)}
+.room-h{font-size:var(--fs-16);font-weight:700;margin:4px 0 8px;display:flex;align-items:center;gap:8px}
+.room-h small{font-size:var(--fs-12);font-weight:400;color:var(--text-2)}
+
+/* 平面圖 */
+.plan-wrap{position:relative}
+.plan-vp{width:100%;overflow:auto;border-radius:var(--r-md);background:#0A1626;box-shadow:0 0 0 1px var(--border);touch-action:pan-x pan-y;overscroll-behavior:contain;max-height:70vh}
+.plan-vp svg{display:block;width:100%;height:auto}
+.plan-tools{display:flex;align-items:center;gap:8px;margin-top:8px}
+.zbtn{min-width:44px;min-height:44px;border-radius:var(--r-md);background:var(--bg-elevated);border:1px solid var(--border);font-size:var(--fs-18);font-weight:700}
+.zbtn.fit{font-size:var(--fs-14);padding:0 12px}
+.zval{font-size:var(--fs-14);color:var(--text-2);min-width:44px;text-align:center}
+.plan-hint{font-size:var(--fs-12);color:var(--text-2);margin-left:auto;text-align:right}
+.plan-key{margin-top:12px;display:grid;gap:6px;font-size:var(--fs-14);color:var(--text-2)}
+.plan-key b{color:var(--text)}
+.hl-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 12px;margin-bottom:8px;border-radius:var(--r-pill);background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);font-weight:700;font-size:var(--fs-14)}
+.hl-chip button{min-width:36px;min-height:36px;border-radius:var(--r-pill);font-size:var(--fs-16)}
+svg .lamp{cursor:pointer}
+svg .lamp:focus{outline:none}
+svg .lamp:focus-visible .pill{stroke:var(--accent);stroke-width:3}
+
+/* 接線表 */
+.wgroup{font-size:var(--fs-14);font-weight:700;color:var(--text-2);margin:16px 0 8px}
+.wgroup:first-child{margin-top:0}
+.wrow{display:flex;width:100%;gap:12px;text-align:left;padding:12px 12px 12px 0;min-height:72px;border-radius:var(--r-md);background:var(--bg-surface);border:1px solid var(--border);margin-bottom:8px;overflow:hidden}
+.wrow.hl{box-shadow:inset 0 0 0 2px var(--accent)}
+.wrow .stripe{flex:none;width:10px;align-self:stretch;border-radius:0 var(--r-sm) var(--r-sm) 0}
+.wrow .body{flex:1;min-width:0;display:grid;gap:6px}
+.wtop{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.widx{font-size:var(--fs-12);color:var(--text-2);flex:none}
+.wend{display:flex;gap:8px;align-items:baseline;font-size:var(--fs-16);line-height:1.35}
+.wend .k{flex:none;font-size:var(--fs-12);color:var(--text-2);width:16px}
+.wend .v{min-width:0}
+.term{font-weight:700}
+.wnote{font-size:var(--fs-12);color:var(--text-2)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--r-pill);font-size:var(--fs-14);font-weight:700;white-space:nowrap}
+.chip .nmark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:var(--fs-12);font-weight:700;background:#07111E!important;border:2px solid var(--n-outer,#F8FAFC);color:var(--n-outer,#F8FAFC)!important}
+.no{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 4px;border-radius:var(--r-pill);background:var(--bg-elevated);border:1.5px solid var(--text);font-size:var(--fs-14);font-weight:700;margin-right:4px;vertical-align:1px;line-height:1}
+.filter-bar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+
+/* 燈具清單 */
+.lcard{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);padding:12px;margin-bottom:8px;display:grid;gap:8px}
+.lcard.warn{border-color:var(--danger);background:linear-gradient(var(--bg-surface),var(--bg-surface))}
+.lc-top{display:flex;align-items:center;gap:8px}
+.lc-top .name{font-size:var(--fs-18);font-weight:700}
+.lc-top .br{margin-left:auto;font-size:var(--fs-12);color:var(--text-2)}
+.lc-row{display:flex;gap:8px;align-items:center;font-size:var(--fs-14);flex-wrap:wrap}
+.lc-row .k{width:40px;flex:none;color:var(--text-2);font-size:var(--fs-12)}
+.warn-pill{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 10px;border-radius:var(--r-pill);background:var(--danger-bg);color:var(--danger-text);border:1px solid var(--danger);font-size:var(--fs-14);font-weight:700}
+.ok-text{color:var(--text-2);font-size:var(--fs-14)}
+.lc-btn{min-height:44px;border-radius:var(--r-md);background:var(--bg-elevated);border:1px solid var(--border);font-weight:700;font-size:var(--fs-14)}
+
+/* 燈卡（底部抽屜） */
+.scrim{display:none;position:fixed;inset:0;background:rgba(3,8,16,.55);z-index:40}
+.lampcard{display:none;position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--bg-surface);border-top:1px solid var(--border);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:8px var(--gutter) calc(16px + env(safe-area-inset-bottom));max-height:62vh;overflow:auto;box-shadow:0 -18px 40px rgba(0,0,0,.45)}
+body.card-open .scrim,body.card-open .lampcard{display:block}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 10px}
+.lc-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.lc-head h2{font-size:var(--fs-18);font-weight:700;flex:1}
+.close{min-width:44px;min-height:44px;border-radius:var(--r-md);background:var(--bg-elevated);border:1px solid var(--border);font-size:var(--fs-18)}
+.end-block{border:1px solid var(--border);border-radius:var(--r-md);padding:10px 12px;margin-bottom:8px;display:grid;gap:6px}
+.end-block .h{display:flex;align-items:center;gap:8px;font-size:var(--fs-16);font-weight:700}
+.end-block ul{list-style:none;display:grid;gap:4px;font-size:var(--fs-14)}
+.end-block li::before{content:"→ ";color:var(--text-2)}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+
+/* 返回鍵說明浮窗（設計稿用） */
+.stackdemo{display:none;position:fixed;right:12px;top:72px;z-index:60;width:min(330px,calc(100vw - 24px));background:#0A1525;border:1px dashed var(--accent);border-radius:var(--r-md);padding:12px;font-size:var(--fs-12);color:var(--text-2)}
+body.show-stack .stackdemo{display:block}
+.stackdemo ol{margin:6px 0 8px 18px;display:grid;gap:2px}
+.stackdemo li.cur{color:var(--accent);font-weight:700}
+.stackdemo button{min-height:44px;width:100%;border-radius:var(--r-md);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:var(--fs-14)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--r-pill);padding:10px 16px;font-size:var(--fs-14);z-index:70;display:none;max-width:calc(100vw - 32px)}
+.toast.on{display:block}
+
+/* ── 桌面 ── */
+@media (min-width:960px){
+  .brand{display:flex}
+  .app-head{padding:8px 24px}
+  .hbtn.room{flex:0 0 auto;min-width:140px}
+  .app-tabs{display:flex;justify-content:center;position:absolute;left:50%;top:8px;transform:translateX(-50%);background:none;border:none;padding:0}
+  .app-tabs button{padding:0 16px}
+  .shell .app-head{min-height:60px}
+  .shell-sep{display:none}
+  .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .room-layout{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-areas:"plan seg" "plan side";column-gap:24px;align-items:start}
+  .room-layout>.seg{grid-area:seg}.room-layout>.pane-plan{grid-area:plan}.room-layout>.side-scroll{grid-area:side}
+  .seg{grid-template-columns:repeat(2,1fr)}
+  .seg [data-tab="plan"]{display:none}
+  .pane-plan{display:block!important}
+  .side-scroll{max-height:calc(100vh - 140px);overflow:auto;padding-right:4px}
+  .plan-vp{max-height:calc(100vh - 220px)}
+  .lampcard{left:auto;right:24px;bottom:24px;width:420px;border-radius:var(--r-lg);border:1px solid var(--border)}
+  .scrim{background:rgba(3,8,16,.25)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-view="home">
+
+<!-- 設計稿狀態列：設計稿用，不需實作 -->
+<nav class="proto" id="proto" aria-label="設計稿狀態（不需實作）">
+  <span class="proto-label">設計稿狀態（不需實作）</span>
+  <button data-s="shell">1 頁首入口</button>
+  <button data-s="menu">2 檔案選單</button>
+  <button data-s="handoff">3 師傅開檔</button>
+  <button data-s="room">4 房間平面圖</button>
+  <button data-s="lamp">5 點燈看接法</button>
+  <button data-s="table">6 接線表</button>
+  <button data-s="lamps">7 燈具清單</button>
+  <button data-s="bedroom">8 同名燈＋未接</button>
+  <button data-s="branch">9 分路施工圖</button>
+  <button data-s="zoom">10 雙指放大後</button>
+  <button data-s="nblack">11 N 設為黑色</button>
+  <button data-s="back">12 返回鍵層級</button>
+</nav>
+
+<!-- ───── 工作台頁首（四頁共用；只畫出與施工圖入口有關的部分） ───── -->
+<section class="shell" aria-label="工作台">
+  <header class="app-head">
+    <div class="brand"><span class="brand-icon"></span>天花布局工作台</div>
+    <button class="hbtn room" aria-label="切換房間"><span>房間 1</span><span aria-hidden="true">▾</span></button>
+    <button class="hbtn" aria-label="復原" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="hbtn" aria-label="重做" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button class="hbtn sheet-entry" id="entrySheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>施工圖</button>
+    <button class="hbtn" id="entryFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>檔案</button>
+    <div class="file-menu" id="fileMenu" role="menu" aria-label="檔案">
+      <button class="fm-item hi" role="menuitem" data-act="open-sheet"><span><span class="t">施工圖（手機檢視）</span><span class="d">在這台手機上直接看</span></span><span class="k">開啟</span></button>
+      <button class="fm-item hi" role="menuitem" data-act="dl-sheet"><span><span class="t">下載給師傅的施工圖檔</span><span class="d">傳給師傅，打開就是施工圖</span></span><span class="k">HTML</span></button>
+      <div class="fm-sep"></div>
+      <button class="fm-item" role="menuitem"><span><span class="t">下載整個工作台</span><span class="d">可繼續編輯，打開在「燈具布局」</span></span><span class="k">HTML</span></button>
+      <button class="fm-item" role="menuitem"><span><span class="t">匯出專案資料</span></span><span class="k">JSON</span></button>
+      <button class="fm-item" role="menuitem"><span><span class="t">匯入專案資料…</span></span><span class="k">JSON</span></button>
+      <div class="fm-status">已儲存 · 四頁的檔案選單內容完全相同</div>
+    </div>
+  </header>
+  <nav class="app-tabs" aria-label="頁面">
+    <button>燈具布局</button><button class="on">接線圖</button><button>房間建模</button><button>配電盤</button>
+  </nav>
+  <div class="shell-body">
+    <div class="ghost-canvas">（接線圖頁內容，照 v4.29 不變，此稿略過）<br><br>重點：頁首「施工圖」鍵在四頁都在同一位置，任何一頁都一鍵進施工圖。<br>（工作台頁首的整體排列以修正包 04-頁首復原與房間 為準，此處只示意入口）</div>
+  </div>
+</section>
+
+<!-- ───── 施工圖 ───── -->
+<section class="sheet" aria-label="施工圖">
+  <header class="sh-head" id="shHead"></header>
+  <main class="sh-main" id="shMain"></main>
+</section>
+
+<div class="scrim" id="scrim"></div>
+<aside class="lampcard" id="lampCard" role="dialog" aria-modal="true" aria-labelledby="lcTitle"></aside>
+
+<div class="stackdemo" id="stackDemo">
+  <b style="color:var(--text)">返回鍵層級（設計稿用說明）</b>
+  <ol id="stackList"></ol>
+  <button id="simBack">模擬手機按「返回」</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ========== 假資料（元素、用詞與 v4.29 一致） ========== */
+const P = {
+  exportedAt:'2026-11-25 14:30',
+  nColor:'white',               // D25：專案設定，預設白
+  ic:{model:'WS-5003', type:'C 型（三段）', stages:[{n:1,out:['blue','yellow']},{n:2,out:['yellow']},{n:3,out:['white']}]},
+  branches:[
+    {id:'b1', name:'客廳照明', amp:20, rooms:['r1']},
+    {id:'b2', name:'房間照明', amp:20, rooms:['r2']},
+  ],
+  rooms:[
+    { id:'r1', name:'房間 1', w:6, d:4, h:2.8, drop:0, branch:'b1',
+      vb:[358,284], rect:[8,40,342,228], dimY:30,
+      box:{x:149,y:48,w:60,h:26}, ic:{x:253,y:48,w:80,h:26,outs:{blue:271,yellow:293,white:315}},
+      lamps:[
+        {no:1,name:'燈具 1',x:65, y:128},{no:2,name:'燈具 2',x:179,y:128},{no:3,name:'燈具 3',x:293,y:128},
+        {no:4,name:'燈具 4',x:65, y:210},{no:5,name:'燈具 5',x:179,y:210},{no:6,name:'燈具 6',x:293,y:210},
+      ],
+      wires:[
+        {id:'w1',c:'red',  f:['ic','red'],   t:['box','Lp'],  d:'M253 52 H209', lab:[231,52,'L′']},
+        {id:'w2',c:'com',  f:['ic','com'],   t:['box','N'],   d:'M253 70 H209', lab:[231,70,'COM']},
+        {id:'w3',c:'blue', f:['ic','blue'],  t:['lamp',1,'a'],d:'M271 74 V84 H21 V128'},
+        {id:'w4',c:'blue', f:['lamp',1,'a'], t:['lamp',4,'a'],d:'M21 128 V210'},
+        {id:'w5',c:'yellow',f:['ic','yellow'],t:['lamp',2,'a'],d:'M293 74 V96 H135 V128'},
+        {id:'w6',c:'yellow',f:['lamp',2,'a'],t:['lamp',5,'a'],d:'M135 128 V210'},
+        {id:'w7',c:'white',f:['ic','white'], t:['lamp',3,'a'],d:'M315 74 V108 H249 V128'},
+        {id:'w8',c:'white',f:['lamp',3,'a'], t:['lamp',6,'a'],d:'M249 128 V210'},
+        {id:'w9',c:'N',   f:['box','N'],     t:['lamp',2,'b'],d:'M195 74 V79 A5 5 0 0 1 195 89 V91 A5 5 0 0 1 195 101 V104 H236 V128 H223', lab:[236,116,'N']},
+        {id:'w10',c:'N',  f:['lamp',2,'b'],  t:['lamp',5,'b'],d:'M223 128 V210'},
+        {id:'w11',c:'N',  f:['lamp',5,'b'],  t:['lamp',4,'b'],d:'M223 210 V238 H109 V210', lab:[166,238,'N']},
+        {id:'w12',c:'N',  f:['lamp',4,'b'],  t:['lamp',1,'b'],d:'M109 210 V128'},
+        {id:'w13',c:'N',  f:['lamp',5,'b'],  t:['lamp',6,'b'],d:'M223 210 H236 V254 H345 V210 H337', lab:[290,254,'N']},
+        {id:'w14',c:'N',  f:['lamp',6,'b'],  t:['lamp',3,'b'],d:'M337 210 V128'},
+      ]},
+    { id:'r2', name:'臥室', w:4, d:3, h:2.8, drop:0, branch:'b2',
+      vb:[358,306], rect:[8,40,342,256], dimY:30,
+      box:{x:149,y:53,w:60,h:26}, ic:{x:250,y:53,w:80,h:26,outs:{blue:268,yellow:290,white:312}},
+      lamps:[ {no:1,name:'主燈',x:111,y:185},{no:2,name:'主燈',x:247,y:185} ],
+      wires:[
+        {id:'v1',c:'red', f:['ic','red'],  t:['box','Lp'], d:'M250 57 H209', lab:[229,57,'L′']},
+        {id:'v2',c:'com', f:['ic','com'],  t:['box','N'],  d:'M250 75 H209', lab:[229,75,'COM']},
+        {id:'v3',c:'blue',f:['ic','blue'], t:['lamp',1,'a'],d:'M268 79 V100 H67 V185'},
+        {id:'v4',c:'blue',f:['lamp',1,'a'],t:['lamp',2,'a'],d:'M67 185 V240 H203 V185'},
+        {id:'v5',c:'N',   f:['box','N'],   t:['lamp',1,'b'],d:'M179 79 V95 A5 5 0 0 1 179 105 V185 H155', lab:[179,140,'N']},
+      ],
+      missing:[{lamp:2,side:'b'}] },
+  ]
+};
+const WIRE = { red:'#F43F5E', com:'#64748B', blue:'#3B82F6', yellow:'#FACC15', white:'#F8FAFC' };
+const nHex = () => P.nColor==='white' ? '#F8FAFC' : '#05080D';
+// N 畫法與 01-接線圖 一致：外框色寬 6.5＋芯色寬 2.5（雙線）＋「N」圓標
+const nOuter = () => P.nColor==='white' ? '#F8FAFC' : '#A8B5C4';
+const nCore = () => P.nColor==='white' ? '#07111E' : '#05080D';
+const nName = () => P.nColor==='white' ? '白' : '黑';
+const colorOf = c => c==='N' ? nHex() : WIRE[c];
+const ZH = {blue:'藍',yellow:'黃',white:'白'};
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ========== 共用：燈號、端點、線色 ========== */
+// B3：平面圖、接線表、燈卡、燈具清單全部用同一個函式產生燈號
+const lampNo = (lamp) => '<span class="no">'+lamp.no+'</span>';
+const lampLabel = (lamp) => lampNo(lamp)+esc(lamp.name);
+function endLabel(room, e){
+  if (e[0]==='box') return '接線盒 · <span class="term">'+(e[1]==='Lp'?'L′（開關控制線）':'N')+'</span>';
+  if (e[0]==='ic'){
+    const t = {red:'紅線（L′ 輸入）',com:'黑線 COM',blue:'藍線輸出',yellow:'黃線輸出',white:'白線輸出'}[e[1]];
+    return '控制器 IC · <span class="term">'+t+'</span>';
+  }
+  const lamp = room.lamps.find(l=>l.no===e[1]);
+  return lampLabel(lamp)+' · <span class="term">'+e[2].toUpperCase()+' 端</span>';
+}
+function chip(c){
+  if (c==='N'){
+    const white = P.nColor==='white';
+    return '<span class="chip" style="background:'+nHex()+';color:'+(white?'#07111E':'#F8FAFC')+';box-shadow:inset 0 0 0 2px '+nOuter()+'"><span class="nmark" style="--n-outer:'+nOuter()+'">N</span>N 線（'+nName()+'）</span>';
+  }
+  const map = {red:['IC 紅線 L′','#fff'],com:['IC 黑線 COM','#fff'],blue:['藍線','#fff'],yellow:['黃線','#1F1A00'],white:['白線','#07111E']};
+  return '<span class="chip" style="background:'+WIRE[c]+';color:'+map[c][1]+'">'+map[c][0]+'</span>';
+}
+function stripeStyle(c){
+  if (c==='N') return 'background:linear-gradient(90deg,'+nOuter()+' 0 3px,'+nCore()+' 3px 7px,'+nOuter()+' 7px 10px)';
+  return 'background:'+WIRE[c];
+}
+function lampWires(room, no, side){
+  return room.wires.filter(w => [w.f,w.t].some(e => e[0]==='lamp' && e[1]===no && (!side || e[2]===side)));
+}
+function lampAColor(room, no){ const w = lampWires(room,no,'a')[0]; return w ? w.c : null; }
+function lampBok(room, no){ return lampWires(room,no,'b').length>0; }
+function stagesFor(color){ return P.ic.stages.filter(s=>s.out.includes(color)).map(s=>s.n); }
+const roomById = id => P.rooms.find(r=>r.id===id);
+const branchById = id => P.branches.find(b=>b.id===id);
+const missingCount = r => r.lamps.filter(l=>!lampAColor(r,l.no)||!lampBok(r,l.no)).length;
+
+/* ========== 平面圖 SVG ========== */
+function pinPos(room, e){
+  if (e[0]==='lamp'){ const l = room.lamps.find(x=>x.no===e[1]); return [l.x+(e[2]==='a'?-44:44), l.y]; }
+  return null;
+}
+function planSVG(room, focus){
+  const [W,H] = room.vb, [rx,ry,rw,rh] = room.rect;
+  const fWires = focus.lamp ? new Set(lampWires(room, focus.lamp).map(w=>w.id)) : focus.wire ? new Set([focus.wire]) : null;
+  let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(room.name)+' 施工平面圖" font-family="-apple-system,BlinkMacSystemFont,Noto Sans TC,Microsoft JhengHei,sans-serif">';
+  // 房間外框與尺寸
+  s += '<rect x="'+rx+'" y="'+ry+'" width="'+rw+'" height="'+rh+'" fill="#0F1D2E" stroke="#A8C0D8" stroke-width="2.5"/>';
+  s += '<g stroke="#A8C0D8" stroke-width="1"><path d="M'+rx+' '+(room.dimY)+' H'+(rx+rw)+' M'+rx+' '+(room.dimY-5)+' V'+(room.dimY+5)+' M'+(rx+rw)+' '+(room.dimY-5)+' V'+(room.dimY+5)+'"/></g>';
+  s += '<rect x="'+(rx+rw/2-22)+'" y="'+(room.dimY-9)+'" width="44" height="18" fill="#0A1626"/><text x="'+(rx+rw/2)+'" y="'+(room.dimY+4)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#A8C0D8">'+room.w+' m</text>';
+  // 接線盒、IC
+  const b = room.box, ic = room.ic;
+  s += '<rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" rx="6" fill="#182B42" stroke="#A8C0D8" stroke-width="1.5"/><text x="'+(b.x+b.w/2)+'" y="'+(b.y+b.h/2+4.5)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#F8FAFC">接線盒</text>';
+  s += '<rect x="'+ic.x+'" y="'+ic.y+'" width="'+ic.w+'" height="'+ic.h+'" rx="6" fill="#111827" stroke="#64748B" stroke-width="1.5"/><text x="'+(ic.x+ic.w/2)+'" y="'+(ic.y+ic.h/2+4.5)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#F8FAFC">控制器 IC</text>';
+  // 電線
+  for (const w of room.wires){
+    const dim = fWires && !fWires.has(w.id);
+    const op = dim ? ' opacity="0.22"' : '';
+    const col = colorOf(w.c);
+    const casing = '#07111E', isN = w.c==='N', emph = fWires && !dim;
+    s += '<g data-plan-wire="'+w.id+'"'+(isN?' data-wire="N"':'')+op+'>';
+    if (isN){
+      s += '<path d="'+w.d+'" fill="none" stroke="'+casing+'" stroke-width="'+(emph?10:8.5)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+      s += '<path d="'+w.d+'" fill="none" stroke="'+nOuter()+'" stroke-width="'+(emph?8:6.5)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+      s += '<path d="'+w.d+'" fill="none" stroke="'+nCore()+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    } else {
+      s += '<path d="'+w.d+'" fill="none" stroke="'+casing+'" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>';
+      s += '<path d="'+w.d+'" fill="none" stroke="'+col+'" stroke-width="'+(emph ? 4.5 : 3.5)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    // 落點圓點（N：外圈 r5.5 外框色＋內圈 r2.2 芯色）
+    for (const e of [w.f,w.t]){ const p = pinPos(room,e); if (!p) continue;
+      s += isN ? '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.5" fill="'+nOuter()+'" stroke="'+casing+'" stroke-width="1.5"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.2" fill="'+nCore()+'"/>'
+               : '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+col+'" stroke="'+casing+'" stroke-width="1.5"/>'; }
+    if (w.lab && isN){
+      const [lx,ly] = w.lab;
+      s += '<g data-n-badge><circle cx="'+lx+'" cy="'+ly+'" r="10" fill="#07111E" stroke="'+nOuter()+'" stroke-width="2"/><text x="'+lx+'" y="'+(ly+4.5)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+nOuter()+'">N</text></g>';
+    } else if (w.lab){
+      const [lx,ly,t] = w.lab, tw = t.length>1 ? 34 : 20;
+      const isN = w.c==='N', fill = isN ? nHex() : col, ink = (isN && P.nColor==='white') || w.c==='white' || w.c==='yellow' ? '#07111E' : '#F8FAFC';
+      s += '<rect x="'+(lx-tw/2)+'" y="'+(ly-8)+'" width="'+tw+'" height="16" rx="8" fill="'+fill+'" stroke="#07111E" stroke-width="1.5"/><text x="'+lx+'" y="'+(ly+4.5)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+ink+'">'+t+'</text>';
+    }
+    s += '</g>';
+  }
+  // IC 輸出端圓點
+  for (const [c,x] of Object.entries(ic.outs)) s += '<circle cx="'+x+'" cy="'+(ic.y+ic.h)+'" r="4" fill="'+WIRE[c]+'" stroke="#07111E" stroke-width="1.5"/>';
+  // 未接的 B 端：紅虛線短線
+  for (const m of (room.missing||[])){
+    const l = room.lamps.find(x=>x.no===m.lamp), px = l.x+44;
+    s += '<path d="M'+px+' '+l.y+' H'+(px+22)+'" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="4 3"/>';
+  }
+  // 燈具：[A 色] (燈號) [B N]，兩端圓點就是接線落點
+  for (const l of room.lamps){
+    const ac = lampAColor(room,l.no), bok = lampBok(room,l.no);
+    const sel = focus.lamp===l.no, dim = focus.lamp && !sel;
+    s += '<g class="lamp" data-lamp="'+l.no+'" tabindex="0" role="button" aria-label="燈 '+l.no+' '+esc(l.name)+'，A 端 '+(ac?(ac==='N'?'N':ZH[ac]+'線'):'未接')+'，B 端 '+(bok?'N':'未接')+'" transform="translate('+l.x+' '+l.y+')"'+(dim?' opacity="0.45"':'')+'>';
+    s += '<rect x="-50" y="-22" width="100" height="44" fill="transparent"/>';
+    s += '<rect class="pill" x="-44" y="-12" width="88" height="24" rx="12" fill="#182B42" stroke="'+(sel?'#38BDF8':(bok&&ac?'#A8C0D8':'#EF4444'))+'" stroke-width="'+(sel?3:1.5)+'"/>';
+    // A 端標籤
+    if (ac){ const ink = ac==='blue'?'#FFFFFF':'#07111E';
+      s += '<path d="M-32 -11 H-15 V11 H-32 A11 11 0 0 1 -32 -11 Z" fill="'+WIRE[ac]+'"/><text x="-26" y="4.5" text-anchor="middle" font-size="13" font-weight="700" fill="'+ink+'">A'+ZH[ac]+'</text>';
+    } else s += '<text x="-27" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#FCA5A5">A未接</text>';
+    // B 端標籤
+    if (bok){ const white = P.nColor==='white';
+      s += '<path d="M15 -11 H32 A11 11 0 0 1 32 11 H15 Z" fill="'+nHex()+'"'+(white?'':' stroke="#A8B5C4" stroke-width="1.5"')+'/><text x="27" y="4.5" text-anchor="middle" font-size="13" font-weight="700" fill="'+(white?'#07111E':'#F8FAFC')+'">B N</text>';
+    } else s += '<path d="M15 -11 H32 A11 11 0 0 1 32 11 H15 Z" fill="#3F1419"/><text x="27" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#FCA5A5">B未接</text>';
+    // 燈號
+    s += '<circle r="12" fill="#07111E" stroke="#F8FAFC" stroke-width="1.5"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#F8FAFC">'+l.no+'</text>';
+    s += '</g>';
+  }
+  s += '</svg>';
+  return s;
+}
+
+/* ========== 狀態與 history（A9） ========== */
+let mode = 'app';          // 'app'＝從工作台頁首進入；'handoff'＝師傅打開下載的施工圖檔
+let state = {v:'shell'};
+let zoom = 1;
+function render(){
+  document.body.dataset.view = state.v;
+  document.body.classList.toggle('card-open', !!state.lamp);
+  document.getElementById('fileMenu').classList.toggle('open', !!state.menu);
+  if (state.v==='shell'){ renderStack(); return; }
+  const head = document.getElementById('shHead'), main = document.getElementById('shMain');
+  if (state.v==='home'){
+    const backBtn = mode==='app' ? '<button class="back" data-back>'+chev()+'工作台</button>' : '';
+    head.innerHTML = backBtn+'<div class="sh-title"><h1>照明施工圖</h1><p>'+P.rooms.length+' 個房間 · '+P.rooms.reduce((a,r)=>a+r.lamps.length,0)+' 盞燈 · '+P.exportedAt+' 版</p></div>';
+    main.innerHTML = homeHTML();
+  } else {
+    const isRoom = state.v==='room';
+    const title = isRoom ? roomById(state.id).name : branchById(state.id).name;
+    const sub = isRoom ? (()=>{const r=roomById(state.id);return r.w+' m × '+r.d+' m · '+r.lamps.length+' 盞 · '+P.ic.model+' '+P.ic.type;})() : '配電盤分路 · '+branchById(state.id).amp+'A';
+    head.innerHTML = '<button class="back" data-back>'+chev()+'首頁</button><div class="sh-title"><h1>'+esc(title)+'</h1><p>'+esc(sub)+'</p></div>';
+    main.innerHTML = detailHTML(isRoom);
+    applyZoom();
+    bindPinch();
+  }
+  renderCard();
+  renderStack();
+}
+const chev = () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+function push(next){ state = next; history.pushState(next,''); render(); window.scrollTo(0,0); }
+function replace(next){ state = next; history.replaceState(next,''); render(); }
+window.addEventListener('popstate', e => {
+  if (!e.state){ return; }
+  if (e.state.guard){ // 施工圖檔最上層：再按一次才離開
+    toast('再按一次「返回」會關閉施工圖');
+    history.pushState(state,''); return;
+  }
+  state = e.state; render();
+});
+
+/* ========== 首頁 ========== */
+function homeHTML(){
+  let h = '';
+  if (mode==='handoff') h += '<div class="banner"><div><div class="t">這是給師傅的施工圖</div><div class="d">'+P.exportedAt+' 下載。點下面的房間或分路，看燈位和每條線怎麼接。</div></div></div>';
+  h += '<div class="home-grid"><div>';
+  h += '<h2 class="sec-title">依房間</h2><div class="card-list">';
+  for (const r of P.rooms){
+    const miss = missingCount(r);
+    h += '<button class="go-card" data-go-room="'+r.id+'"><span class="ic">房</span><span><span class="t">'+esc(r.name)+'</span><span class="d">'+r.w+' m × '+r.d+' m · '+r.lamps.length+' 盞燈 · '+esc(branchById(r.branch).name)+'</span>'+(miss?'<span class="w">⚠ '+miss+' 盞還有線沒接</span>':'')+'</span><span class="chev">›</span></button>';
+  }
+  h += '</div><h2 class="sec-title">依配電盤分路</h2><div class="card-list">';
+  for (const b of P.branches){
+    const rs = b.rooms.map(roomById), n = rs.reduce((a,r)=>a+r.lamps.length,0);
+    h += '<button class="go-card" data-go-branch="'+b.id+'"><span class="ic">'+b.amp+'A</span><span><span class="t">'+esc(b.name)+'</span><span class="d">'+rs.map(r=>esc(r.name)).join('、')+' · '+n+' 盞燈</span></span><span class="chev">›</span></button>';
+  }
+  h += '</div></div><div>';
+  h += '<h2 class="sec-title">線色說明（本案）</h2>'+legendHTML();
+  h += '</div></div>';
+  if (mode==='handoff') h += '<button class="link-btn">開啟完整工作台（屋主編輯用）</button>';
+  return h;
+}
+function legendLine(c){
+  if (c==='N') return '<svg width="44" height="14" aria-hidden="true"><path d="M3 7H41" stroke="'+nOuter()+'" stroke-width="6.5" stroke-linecap="round"/><path d="M3 7H41" stroke="'+nCore()+'" stroke-width="2.5" stroke-linecap="round"/></svg>';
+  return '<svg width="44" height="14" aria-hidden="true"><path d="M2 7H42" stroke="#07111E" stroke-width="7" stroke-linecap="round"/><path d="M2 7H42" stroke="'+colorOf(c)+'" stroke-width="3.5" stroke-linecap="round"/></svg>';
+}
+function legendHTML(){
+  return '<div class="legend">'+
+    '<div class="legend-row">'+legendLine('N')+chip('N')+'<span>接燈具 <b>B 端</b></span></div>'+
+    '<div class="legend-note">N 線色是本案設定（工班選'+nName()+'色）。圖上 N 線畫成雙線（外框＋深色芯）並有「N」圓標，燈的 B 端標「B N」，和 IC 的'+(P.nColor==='white'?'白色輸出線':'黑色 COM 線')+'區分。</div>'+
+    '<div class="legend-row">'+legendLine('blue')+chip('blue')+chip('yellow')+chip('white')+'</div>'+
+    '<div class="legend-note">IC 輸出線，接燈具 <b>A 端</b>。燈上標「A藍」「A黃」「A白」。</div>'+
+    '<div class="legend-row">'+legendLine('red')+chip('red')+'</div>'+
+    '<div class="legend-row">'+legendLine('com')+chip('com')+'<span>接接線盒 N</span></div>'+
+    '<div class="legend-note">綠色只代表接地線，本圖不畫接地。</div>'+
+  '</div>';
+}
+
+/* ========== 房間／分路頁 ========== */
+function sectionRooms(){ return state.v==='room' ? [roomById(state.id)] : branchById(state.id).rooms.map(roomById); }
+function detailHTML(isRoom){
+  const rooms = sectionRooms(), tab = state.tab || 'plan';
+  const nW = rooms.reduce((a,r)=>a+r.wires.length,0), nL = rooms.reduce((a,r)=>a+r.lamps.length,0);
+  let h = '';
+  if (!isRoom){
+    const b = branchById(state.id);
+    h += '<div class="branch-info"><span class="breaker"><i></i></span><div><div class="t">配電盤「'+esc(b.name)+'」斷路器（'+b.amp+'A）</div><div class="d">供電給：'+rooms.map(r=>esc(r.name)+'（燈 1–'+r.lamps.length+'）').join('、')+'。關掉這個斷路器，下面這些燈都會斷電。</div></div></div>';
+  }
+  h += '<div class="room-layout"><div class="seg" role="tablist">'+
+    segBtn('plan','平面圖','')+segBtn('table','接線表',nW+' 條')+segBtn('lamps','燈具',nL+' 盞')+'</div>';
+  h += '<div class="pane pane-plan'+(tab==='plan'?' on':'')+'">';
+  for (const r of rooms){
+    if (!isRoom) h += '<h2 class="room-h">'+esc(r.name)+' <small>'+r.w+' m × '+r.d+' m · '+P.ic.model+'</small></h2>';
+    if (state.hl) h += '<div class="hl-chip">只標出：第 '+(r.wires.findIndex(w=>w.id===state.hl)+1)+' 條線<button data-clear-hl aria-label="取消標出">✕</button></div>';
+    h += '<div class="plan-wrap"><div class="plan-vp" data-vp>'+planSVG(r,{lamp:state.lamp,wire:state.hl})+'</div></div>';
+  }
+  h += '<div class="plan-tools"><button class="zbtn" data-z="-1" aria-label="縮小">−</button><span class="zval" id="zval">'+Math.round(zoom*100)+'%</span><button class="zbtn" data-z="1" aria-label="放大">＋</button><button class="zbtn fit" data-z="0">全圖</button><span class="plan-hint">雙指可放大<br>點燈號看怎麼接</span></div>';
+  h += '<div class="plan-key"><div>燈上標籤：<b>A藍</b>＝A 端接藍線；<b>B N</b>＝B 端接 N 線。圓點是線的落點。</div><div>燈號 ① ② … 和接線表、燈具清單是同一套編號。</div></div>';
+  h += '</div><div class="side-scroll"><div class="pane pane-table'+(tab==='table'||(tab==='plan'&&isDesk())?' on':'')+'">'+tableHTML(rooms, isRoom)+'</div>'+
+    '<div class="pane pane-lamps'+(tab==='lamps'?' on':'')+'">'+lampsHTML(rooms, isRoom)+'</div></div></div>';
+  return h;
+}
+const isDesk = () => matchMedia('(min-width:960px)').matches;
+function segBtn(k,t,n){ const on = (state.tab||'plan')===k || (k==='table' && (state.tab||'plan')==='plan' && isDesk()); return '<button role="tab" data-tab="'+k+'" class="'+(on?'on':'')+'" aria-selected="'+on+'">'+t+(n?'<span class="n">'+n+'</span>':'')+'</button>'; }
+
+function tableHTML(rooms, isRoom){
+  let h = '';
+  if (state.only) h += '<div class="filter-bar"><span class="hl-chip">只看 燈 '+state.only+' 的線<button data-clear-only aria-label="顯示全部">✕</button></span></div>';
+  for (const r of rooms){
+    if (!isRoom) h += '<h2 class="room-h">'+esc(r.name)+'</h2>';
+    const groups = [
+      ['IC 電源線（接線盒 ↔ 控制器）', w=>w.c==='red'||w.c==='com'],
+      ['IC 輸出線 → 燈具 A 端', w=>['blue','yellow','white'].includes(w.c)],
+      ['N 線 → 燈具 B 端', w=>w.c==='N'],
+    ];
+    for (const [title, test] of groups){
+      let list = r.wires.map((w,i)=>({w,i})).filter(x=>test(x.w));
+      if (state.only) list = list.filter(x=>[x.w.f,x.w.t].some(e=>e[0]==='lamp'&&e[1]===state.only));
+      if (!list.length) continue;
+      h += '<div class="wgroup">'+title+'</div>';
+      for (const {w,i} of list){
+        const note = w.c==='com' ? '<div class="wnote">IC 出廠黑線，接到 N（不是火線）</div>' : '';
+        h += '<button class="wrow'+(state.hl===w.id?' hl':'')+'" data-wire-row="'+w.id+'" aria-label="第 '+(i+1)+' 條，在平面圖上標出"><span class="stripe" style="'+stripeStyle(w.c)+'"></span><span class="body">'+
+          '<span class="wtop">'+chip(w.c)+'<span class="widx">第 '+(i+1)+' 條 · 圖上看 ›</span></span>'+
+          '<span class="wend"><span class="k">從</span><span class="v">'+endLabel(r,w.f)+'</span></span>'+
+          '<span class="wend"><span class="k">到</span><span class="v">'+endLabel(r,w.t)+'</span></span>'+note+'</span></button>';
+      }
+    }
+    for (const m of (r.missing||[])){
+      if (state.only && state.only!==m.lamp) continue;
+      const l = r.lamps.find(x=>x.no===m.lamp);
+      h += '<div class="wgroup">還沒接的端子</div><div class="lcard warn"><div class="lc-row"><span class="warn-pill">⚠ '+lampLabel(l)+' · '+m.side.toUpperCase()+' 端還沒畫線</span></div><div class="ok-text">設計上這一端要接 N 線。請和屋主確認後再施工。</div></div>';
+    }
+  }
+  return h;
+}
+function lampsHTML(rooms, isRoom){
+  let h = '';
+  for (const r of rooms){
+    if (!isRoom) h += '<h2 class="room-h">'+esc(r.name)+'</h2>';
+    for (const l of r.lamps){
+      const ac = lampAColor(r,l.no), bok = lampBok(r,l.no), st = ac ? stagesFor(ac) : [];
+      const ok = ac && bok;
+      h += '<div class="lcard'+(ok?'':' warn')+'"><div class="lc-top">'+lampLabel(l).replace('class="no"','class="no" style="min-width:28px;height:28px;font-size:16px"')+'<span class="br">分路：'+esc(branchById(r.branch).name)+'</span></div>'+
+        '<div class="lc-row"><span class="k">A 端</span>'+(ac?chip(ac):'<span class="warn-pill">未接</span>')+'</div>'+
+        '<div class="lc-row"><span class="k">B 端</span>'+(bok?chip('N'):'<span class="warn-pill">⚠ 還沒接（要接 N）</span>')+'</div>'+
+        '<div class="lc-row"><span class="k">驗收</span><span class="ok-text">'+(st.length?'開關切到第 '+st.join('、')+' 段時這盞會亮':'—')+'</span></div>'+
+        '<button class="lc-btn" data-open-lamp="'+r.id+':'+l.no+'">在平面圖看這盞</button></div>';
+    }
+  }
+  return h;
+}
+
+/* ========== 燈卡 ========== */
+function renderCard(){
+  const el = document.getElementById('lampCard');
+  if (!state.lamp){ el.innerHTML=''; return; }
+  const r = state.lampRoom ? roomById(state.lampRoom) : sectionRooms()[0];
+  const l = r.lamps.find(x=>x.no===state.lamp);
+  const block = side => {
+    const ws = lampWires(r,l.no,side);
+    if (!ws.length) return '<div class="end-block" style="border-color:var(--danger)"><div class="h">'+side.toUpperCase()+' 端 <span class="warn-pill">⚠ 還沒接（要接 N）</span></div></div>';
+    const others = ws.map(w => { const o = (w.f[0]==='lamp'&&w.f[1]===l.no&&w.f[2]===side) ? w.t : w.f; return '<li>'+endLabel(r,o)+'</li>'; }).join('');
+    return '<div class="end-block"><div class="h">'+side.toUpperCase()+' 端 '+chip(ws[0].c)+'</div><ul>'+others+'</ul></div>';
+  };
+  const ac = lampAColor(r,l.no), st = ac?stagesFor(ac):[];
+  el.innerHTML = '<div class="grab"></div><div class="lc-head">'+lampNo(l).replace('class="no"','class="no" style="min-width:32px;height:32px;font-size:18px"')+'<h2 id="lcTitle">'+esc(l.name)+'<span style="font-size:12px;font-weight:400;color:var(--text-2)"> · '+esc(r.name)+'</span></h2><button class="close" data-back aria-label="關閉">✕</button></div>'+
+    block('a')+block('b')+
+    '<div class="ok-text" style="margin:4px 0">分路：'+esc(branchById(r.branch).name)+(st.length?' · 驗收：開關切到第 '+st.join('、')+' 段會亮':'')+'</div>'+
+    '<div class="card-actions"><button class="lc-btn" data-only="'+l.no+'">接線表只看這盞</button><button class="lc-btn" data-back>關閉</button></div>';
+}
+
+/* ========== 縮放（按鈕＋雙指） ========== */
+function applyZoom(){
+  document.querySelectorAll('[data-vp] svg').forEach(svg => { svg.style.width = (zoom*100)+'%'; });
+  const z = document.getElementById('zval'); if (z) z.textContent = Math.round(zoom*100)+'%';
+}
+function setZoom(z){ zoom = Math.min(4, Math.max(1, z)); applyZoom(); }
+function bindPinch(){
+  document.querySelectorAll('[data-vp]').forEach(vp => {
+    const pts = new Map(); let d0 = 0, z0 = 1;
+    vp.addEventListener('pointerdown', e => { pts.set(e.pointerId,e); if (pts.size===2){ const [a,b]=[...pts.values()]; d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); z0=zoom; } });
+    vp.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId,e); if (pts.size===2 && d0){ const [a,b]=[...pts.values()]; setZoom(z0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/d0); } });
+    const up = e => { pts.delete(e.pointerId); if (pts.size<2) d0=0; };
+    vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
+  });
+}
+
+/* ========== 事件 ========== */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-lamp]'); if (!t) return;
+  if (t.matches('[data-back]')){ history.back(); return; }
+  if (t.id==='entrySheet'){ mode='app'; push({v:'home'}); return; }
+  if (t.id==='entryFile'){ state.menu ? replace({v:'shell'}) : replace({v:'shell',menu:true}); return; }
+  if (t.dataset.act==='open-sheet'){ mode='app'; replace({v:'shell'}); push({v:'home'}); return; }
+  if (t.dataset.act==='dl-sheet'){ toast('已下載「照明施工圖-2026-11-25.html」，傳給師傅即可'); replace({v:'shell'}); return; }
+  if (t.dataset.goRoom){ zoom=1; push({v:'room',id:t.dataset.goRoom,tab:'plan'}); return; }
+  if (t.dataset.goBranch){ zoom=1; push({v:'branch',id:t.dataset.goBranch,tab:'plan'}); return; }
+  if (t.dataset.tab){ replace({...state,tab:t.dataset.tab,hl:null}); return; }
+  if (t.dataset.z!==undefined){ const z=+t.dataset.z; setZoom(z===0?1:zoom+(z*0.5)); return; }
+  if (t.dataset.lamp){ const vp = t.closest('[data-vp]'); const roomName = vp.querySelector('svg').getAttribute('aria-label'); const r = P.rooms.find(x=>roomName.startsWith(x.name+' ')); push({...state,lamp:+t.dataset.lamp,lampRoom:r.id}); return; }
+  if (t.dataset.wireRow){ replace({...state,tab:'plan',hl:t.dataset.wireRow,only:null}); window.scrollTo(0,0); return; }
+  if (t.matches('[data-clear-hl]')){ replace({...state,hl:null}); return; }
+  if (t.matches('[data-clear-only]')){ replace({...state,only:null}); return; }
+  if (t.dataset.only){ const n=+t.dataset.only; history.back(); setTimeout(()=>replace({...state,tab:'table',only:n,lamp:null}),30); return; }
+  if (t.dataset.openLamp){ const [rid,n]=t.dataset.openLamp.split(':'); replace({...state,tab:'plan'}); push({...state,lamp:+n,lampRoom:rid}); return; }
+  if (t.id==='simBack'){ history.back(); return; }
+});
+document.addEventListener('keydown', e => {
+  const g = e.target.closest && e.target.closest('[data-lamp]');
+  if (g && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); g.dispatchEvent(new MouseEvent('click',{bubbles:true})); }
+  if (e.key==='Escape' && state.lamp) history.back();
+});
+document.getElementById('scrim').addEventListener('click', () => history.back());
+let toastT; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2400); }
+
+/* ========== 返回鍵層級說明（設計稿用） ========== */
+function renderStack(){
+  const L = [];
+  if (mode==='app') L.push('工作台（接線圖頁）');
+  else L.push('（施工圖檔最上層：按返回先提示，再按一次才關閉）');
+  if (state.v!=='shell') L.push('施工圖首頁');
+  if (state.v==='room'||state.v==='branch') L.push((state.v==='room'?roomById(state.id).name:branchById(state.id).name)+'（平面圖／接線表／燈具 切換不算一層）');
+  if (state.lamp) L.push('燈 '+state.lamp+' 的接線卡');
+  document.getElementById('stackList').innerHTML = L.map((x,i)=>'<li class="'+(i===L.length-1?'cur':'')+'">'+esc(x)+'</li>').join('');
+}
+
+/* ========== 設計稿狀態 ========== */
+function setProto(s){
+  document.querySelectorAll('.proto button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  document.body.classList.toggle('show-stack', s==='back');
+  P.nColor = s==='nblack' ? 'black' : 'white';
+  zoom = 1;
+  const base = (m, first) => { mode=m; history.replaceState(m==='handoff'?{guard:true}:first,''); if (m==='handoff') history.pushState(first,''); state=first; };
+  switch(s){
+    case 'shell':   base('app',{v:'shell'}); break;
+    case 'menu':    base('app',{v:'shell',menu:true}); break;
+    case 'handoff': base('handoff',{v:'home'}); break;
+    case 'room':    base('handoff',{v:'home'}); push({v:'room',id:'r1',tab:'plan'}); return;
+    case 'lamp':    base('handoff',{v:'home'}); push({v:'room',id:'r1',tab:'plan'}); push({v:'room',id:'r1',tab:'plan',lamp:2,lampRoom:'r1'}); return;
+    case 'table':   base('handoff',{v:'home'}); push({v:'room',id:'r1',tab:'table'}); return;
+    case 'lamps':   base('handoff',{v:'home'}); push({v:'room',id:'r1',tab:'lamps'}); return;
+    case 'bedroom': base('handoff',{v:'home'}); push({v:'room',id:'r2',tab:'table'}); return;
+    case 'branch':  base('handoff',{v:'home'}); push({v:'branch',id:'b1',tab:'plan'}); return;
+    case 'zoom':    base('handoff',{v:'home'}); push({v:'room',id:'r1',tab:'plan'}); setZoom(2); const vp=document.querySelector('[data-vp]'); vp.scrollLeft=0; return;
+    case 'nblack':  base('handoff',{v:'home'}); push({v:'room',id:'r1',tab:'plan'}); return;
+    case 'back':    base('app',{v:'shell'}); push({v:'home'}); push({v:'room',id:'r1',tab:'plan'}); push({v:'room',id:'r1',tab:'plan',lamp:2,lampRoom:'r1'}); return;
+  }
+  render();
+}
+document.getElementById('proto').addEventListener('click', e => { const b=e.target.closest('button'); if (b) setProto(b.dataset.s); });
+const q = new URLSearchParams(location.search);
+if (q.get('bar')==='0') document.body.classList.add('noproto');
+setProto(q.get('s') || 'handoff');
+</script>
+</body>
+</html>

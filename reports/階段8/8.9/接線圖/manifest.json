@@ -1,0 +1,92 @@
+{
+  "appSHA256": "4155a018e3910dc47e6b4b1c7fe94b2919cd8f818a38555aa2cc7a891608179d",
+  "targetSHA256": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+  "files": [
+    {
+      "device": "mobile",
+      "file": "mobile-接線圖快修提示.png",
+      "targetCaptureSHA256": "5497ce1add8153167cf485b80bed75d327618fb2cbcaa17cba4240891f6da4d6",
+      "productCaptureSHA256": "2a7c3f515002a49edab7fa6869b2a8af04567fcfe8efdf3b14f10a3f7f2f0c12",
+      "comparisonSHA256": "ab3d8fe20509d47eea547fb521bf73a314b88b21516dc3a8903e167cdbe9fbdc"
+    },
+    {
+      "device": "desktop",
+      "file": "desktop-接線圖快修提示.png",
+      "targetCaptureSHA256": "efcb6ab1a229747bbd1437a809c15ed19a6f5d9b08a2e65e6294ff638d2ee465",
+      "productCaptureSHA256": "8de1008a5081f7a964b142ed2ee8def1da3fbd11becaa9ead63261d497ec7c08",
+      "comparisonSHA256": "f1efc3fc14abfd5d4c055052d27915aad4b1f11a08f9172526946f7e02f87b14"
+    }
+  ],
+  "measurements": [
+    {
+      "device": "mobile",
+      "geometry": {
+        "box": {
+          "x": 12,
+          "y": 269,
+          "w": 366,
+          "h": 62
+        },
+        "ui": {
+          "lamp-inline-tools": {
+            "x": 0,
+            "y": 424,
+            "w": 390,
+            "h": 420,
+            "overlap": 0
+          },
+          "wiring-tools": {
+            "x": 324.28125,
+            "y": 217,
+            "w": 44,
+            "h": 44.1875,
+            "overlap": 0
+          }
+        },
+        "clickable": true
+      }
+    },
+    {
+      "device": "desktop",
+      "geometry": {
+        "box": {
+          "x": 550.546875,
+          "y": 144,
+          "w": 338.90625,
+          "h": 62
+        },
+        "ui": {
+          "lamp-inline-tools": {
+            "x": 1104,
+            "y": 68,
+            "w": 320,
+            "h": 820,
+            "overlap": 0
+          },
+          "circuit-power-panel": {
+            "x": 249,
+            "y": 808,
+            "w": 590,
+            "h": 78,
+            "overlap": 0
+          },
+          "open-comparison": {
+            "x": 752,
+            "y": 825,
+            "w": 74,
+            "h": 44,
+            "overlap": 0
+          },
+          "wiring-tools": {
+            "x": 23,
+            "y": 568,
+            "w": 58,
+            "h": 52,
+            "overlap": 0
+          }
+        },
+        "clickable": true
+      }
+    }
+  ]
+}

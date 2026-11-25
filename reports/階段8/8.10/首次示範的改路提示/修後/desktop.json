@@ -1,0 +1,19 @@
+{
+  "appSha256": "3f3cce0fe5fe0cf332c55b9061ec396bea511211b10efd49c8c74e7c48332fb3",
+  "after": {
+    "rooms": [
+      [
+        "房間 1",
+        "d2"
+      ],
+      [
+        "臥室",
+        "d3"
+      ]
+    ],
+    "cursor": 0,
+    "entries": [],
+    "change": null,
+    "visibleCards": []
+  }
+}

@@ -2,6 +2,7 @@
 //   npm i -D playwright && npx playwright install chromium
 //   node verify-ui.js 路徑/輸出的單一檔案.html
 // 每一項對應 UI-FIXES.md 的編號。全部 PASS 才算完成；有 FAIL 時結束碼為 1。
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const { chromium } = require('playwright');
 const path = require('path');
 
@@ -25,6 +26,11 @@ const baseline = (minHit) => {
   }
   return { fails, small, weights: [...weights].sort(), sizes: [...sizes].sort((a, b) => a - b), overflowX: document.documentElement.scrollWidth - innerWidth };
 };
+// 抽屜讓位後，房間在視窗中的投影大小可變；實際房間外框與燈位要保留。
+const modelGeometry = () => {
+  const { room, placement, lamps } = parent.LightingProjectHost.get().layout;
+  return JSON.stringify({ room, placement, lamps: lamps.map(({ id, x, y }) => [id, x, y]) });
+};
 const rectOf = sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]; };
 const powerBar = () => { const bar = document.querySelector('[data-power-bar]'), sw = document.querySelector('[data-power-switch]'); if (!bar || !sw) return null; const b = bar.getBoundingClientRect(), s = sw.getBoundingClientRect(); let fixed = false; for (let n = bar; n && n.nodeType === 1; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') fixed = true; return { fixed, barH: Math.round(b.height), swW: Math.round(s.width), swH: Math.round(s.height) }; };
 const fixedOffenders = () => Array.from(document.body.querySelectorAll('*')).filter(e => getComputedStyle(e).position === 'fixed' && e.getBoundingClientRect().height > 40 && !e.closest('dialog,.studio-nav,[aria-live],[role=status],[role=alert]')).map(e => (e.id ? '#' + e.id : '.' + String(e.className).split(' ')[0]) + ' ' + Math.round(e.getBoundingClientRect().height) + 'px');
@@ -35,10 +41,15 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
 
 (async () => {
   const src = path.resolve(process.argv[2] || ''); if (!process.argv[2]) { console.error('用法：node verify-ui.js <html 檔>'); process.exit(2); }
+  const version = /^lighting-layout-v(\d+)\.(\d+)/.exec(path.basename(src));
+  const wiringRedesign = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 23);
+  const declutter = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 25);
   const R = []; const check = (id, name, pass, detail) => R.push({ id, name, pass: !!pass, detail: detail === undefined ? '' : (typeof detail === 'string' ? detail : JSON.stringify(detail)) });
   const browser = await chromium.launch(); const errors = [];
   const open = async (vp, mobile) => { const ctx = await browser.newContext({ viewport: vp, hasTouch: mobile, isMobile: mobile }); await ctx.route('**/*', r => { const u = r.request().url(); if (/^(file|blob|data|about):/.test(u)) r.continue(); else r.abort(); });
-    const page = await ctx.newPage(); page.on('pageerror', e => errors.push(String(e).slice(0, 160))); page.on('dialog', d => d.accept()); await page.goto('file://' + src); await page.waitForTimeout(3000); return page; };
+    const page = await ctx.newPage(); page.on('pageerror', e => errors.push(String(e).slice(0, 160))); page.on('dialog', d => d.accept());
+    await seedLegacyWorkbench(page);
+    await page.goto('file://' + src); await page.waitForTimeout(3000); return page; };
   const go = async (page, frame, label, name) => { await frame.locator('.studio-nav a', { hasText: label }).first().click(); await page.waitForTimeout(3500); return page.frame({ name }); };
   const safe = async (id, name, fn) => { try { await fn(); } catch (e) { check(id, name, false, '腳本無法完成這一步：' + String(e).split('\n')[0].slice(0, 140)); } };
 
@@ -50,13 +61,21 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
   await safe('2', '沒有蓋在內容上的固定元素', async () => { const f = await L.evaluate(fixedOffenders); check('2', '布局頁沒有固定在視窗上、會蓋住內容的元素', f.length === 0, f); });
   await safe('3', '圖面大小不變', async () => {
     const idle = await L.evaluate(rectOf, '#plan [data-room]');
+    const beforeGeometry = declutter ? await L.evaluate(modelGeometry) : null;
     await L.locator('#plan [data-item="lamp:g2"]').click(); await page.waitForTimeout(600); const sel = await L.evaluate(rectOf, '#plan [data-room]');
+    const afterGeometry = declutter ? await L.evaluate(modelGeometry) : null;
     const pinSel = await L.evaluate(pinDiameter, 'g2');
     await page.keyboard.press('Escape'); await page.waitForTimeout(300);
     await L.locator('#plan-lamps').click(); await page.waitForTimeout(600); const quick = await L.evaluate(rectOf, '#plan [data-room]'); const toolsOn = await L.evaluate(accentTools);
     await L.locator('#plan-lamps').click().catch(() => {}); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
     await L.locator('#configuration > summary').click(); await page.waitForTimeout(600); const conf = await L.evaluate(rectOf, '#plan [data-room]'); await L.locator('#configuration > summary').click(); await page.waitForTimeout(300);
-    check('3a', '選一盞燈後，房間外框的位置與大小不變', near(idle, sel), { 原本: idle, 選取後: sel });
+    if (declutter) {
+      const undistorted = idle && sel && sel[2] > 0 && sel[3] > 0 &&
+        Math.abs(sel[2] - idle[2] / idle[3] * sel[3]) <= 2;
+      const roomSizeUnchanged = idle && sel && idle[2] === sel[2] && idle[3] === sel[3];
+      check('3a', '選燈後房間與燈位實際座標維持相同，畫面外框大小不變、只可位移',
+        beforeGeometry === afterGeometry && undistorted && roomSizeUnchanged, { 選取前外框: idle, 選取後外框: sel });
+    } else check('3a', '選一盞燈後，房間外框的位置與大小不變', near(idle, sel), { 原本: idle, 選取後: sel });
     check('3b', '進入「整燈快接」後，房間外框不變', near(idle, quick), { 原本: idle, 快接: quick });
     check('3c', '打開「現場設定」後，房間外框不變', near(idle, conf), { 原本: idle, 設定打開: conf });
     check('4b', '選取的燈：接腳恢復原本大小（直徑 ≥ 14px）', pinSel >= 14, pinSel + 'px');
@@ -73,21 +92,43 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
     const b = await L.evaluate(baseline, 0); check('0c', '接線圖 文字對比不足 = 0', b.fails.length === 0, b.fails.slice(0, 5)); check('15b', '接線圖 字級不超過 7 種', b.sizes.length <= 7, b.sizes);
     bars.wiring = await L.evaluate(powerBar); check('1b', '接線圖有 [data-power-bar] 與 [data-power-switch]', bars.wiring, bars.wiring);
     brands.push(await L.evaluate(() => document.querySelector('.studio-brand')?.textContent.trim()));
-    const rects = () => L.evaluate(() => Array.from(document.querySelectorAll('#board [data-edit-lamp]')).map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y)]; }));
-    const before = await rects(); await L.locator('#board [data-edit-lamp]').first().click(); await page.waitForTimeout(600); const after = await rects();
-    const moved = before.map((r, i) => i && (Math.abs(r[0] - after[i][0]) > 1 || Math.abs(r[1] - after[i][1]) > 1) ? i + 1 : 0).filter(Boolean);
-    check('7', '點一盞燈後，其他燈的位置不變', before.length > 1 && moved.length === 0, moved.length ? '被移動的燈：第 ' + moved.join('、') + ' 盞' : before.length + ' 盞');
+    const lampPositions = () => L.evaluate(useDiagramCoordinates => {
+      const board = document.querySelector('#board');
+      const toDiagram = useDiagramCoordinates ? board.getScreenCTM().inverse() : null;
+      return Array.from(board.querySelectorAll('[data-edit-lamp]'), lamp => {
+        const rect = lamp.getBoundingClientRect();
+        const screen = new DOMPoint(rect.left, rect.top);
+        const position = toDiagram ? screen.matrixTransform(toDiagram) : screen;
+        return { id: lamp.dataset.editLamp, x: position.x, y: position.y };
+      });
+    }, wiringRedesign);
+    const before = await lampPositions();
+    await L.locator('#board [data-edit-lamp]').first().click();
+    await page.waitForTimeout(600);
+    const after = await lampPositions();
+    const byId = new Map(after.map(lamp => [lamp.id, lamp]));
+    const sameLamps = before.length === after.length && byId.size === before.length &&
+      before.every(lamp => byId.has(lamp.id));
+    const moved = before.slice(1).filter(lamp => {
+      const other = byId.get(lamp.id);
+      return !other || Math.abs(lamp.x - other.x) > 1 || Math.abs(lamp.y - other.y) > 1;
+    });
+    check('7', wiringRedesign ? '點一盞燈後，其他燈在接線圖中的位置不變' : '點一盞燈後，其他燈的位置不變',
+      before.length > 1 && sameLamps && moved.length === 0,
+      { 選取前: before.length, 選取後: after.length, 位置改變或消失: moved.map(lamp => lamp.id) });
     await page.keyboard.press('Escape');
-    await L.locator('#open-comparison').click(); await page.waitForTimeout(400);
-    const warn = await L.evaluate(() => { const mk = v => { const d = document.createElement('i'); d.style.color = 'var(' + v + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; }; const w = [mk('--warn-text'), mk('--warn-line')];
-      const els = Array.from(document.body.querySelectorAll('*')).filter(e => !e.closest('svg') && e.children.length === 0 && e.textContent.trim() === '未接線' && e.offsetParent); return { n: els.length, bad: els.filter(e => { const s = getComputedStyle(e); return w.includes(s.color) || w.includes(s.borderTopColor); }).length }; });
+    if (wiringRedesign) await L.locator('#open-comparison').click();
+    const warn = await L.evaluate(wiringRedesign => { const mk = v => { const d = document.createElement('i'); d.style.color = 'var(' + v + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; }; const w = [mk('--warn-text'), mk('--warn-line')];
+      const els = Array.from(document.querySelectorAll(wiringRedesign ? '#comparison *' : 'body *')).filter(e => !e.closest('svg') && e.children.length === 0 && e.textContent.trim() === '未接線' && e.offsetParent); return { n: els.length, bad: els.filter(e => { const s = getComputedStyle(e); return w.includes(s.color) || w.includes(s.borderTopColor); }).length }; }, wiringRedesign);
     check('8', '結果表的「未接線」不用警告色', warn.n > 0 && warn.bad === 0, warn);
+    if (wiringRedesign) await page.keyboard.press('Escape');
   });
   await safe('P', '房間建模', async () => {
     L = await go(page, L, '房間建模', 'space-frame');
     const b = await L.evaluate(baseline, 0); check('0d', '房間建模 文字對比不足 = 0', b.fails.length === 0, b.fails.slice(0, 5)); check('15c', '房間建模 字級不超過 7 種', b.sizes.length <= 7, b.sizes);
     bars.space = await L.evaluate(powerBar); check('1c', '房間建模有 [data-power-bar] 與 [data-power-switch]', bars.space, bars.space);
     brands.push(await L.evaluate(() => document.querySelector('.studio-brand')?.textContent.trim()));
+    if (declutter) await L.locator('#space-room-inspect').click();
     const gap = await L.evaluate(() => { const tab = document.getElementById('space-openings-tab'), panel = ['space-room-panel', 'space-openings-panel'].map(id => document.getElementById(id)).find(e => e && e.offsetParent !== null); return tab && panel ? Math.round(panel.getBoundingClientRect().y - tab.getBoundingClientRect().bottom) : null; });
     check('9', '「房間｜門窗」分頁列緊貼它切換的內容（距離 ≤ 24px）', gap !== null && gap <= 24, gap + 'px');
     const glyph = await L.evaluate(() => ['space-undo', 'space-redo', 'space-rotate-left', 'space-rotate-right'].map(id => (document.getElementById(id)?.textContent || '').trim()));

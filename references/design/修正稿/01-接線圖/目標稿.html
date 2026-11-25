@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>接線圖修正稿 01</title>
+<style>
+  :root {
+    --bg-canvas: #07111E;
+    --bg-surface: #0F1D2E;
+    --bg-elevated: #182B42;
+    --border-subtle: #2A4365;
+    --text-primary: #F8FAFC;
+    --text-secondary: #A8C0D8;
+    --accent-ui: #38BDF8;
+    --accent-ui-ink: #041E2E;
+    --accent-ui-soft: #0E314B;
+    --danger: #EF4444;
+    --danger-text: #FCA5A5;
+    --danger-bg: #3F1419;
+
+    --wire-l: #F43F5E;
+    --wire-w: #F8FAFC;
+    --wire-b: #3B82F6;
+    --wire-y: #FACC15;
+    --wire-com: #64748B;          /* IC 黑線（黑入、COM） */
+    --wire-n-white-edge: #F8FAFC; /* N＝白（預設）：白色雙線 */
+    --wire-n-black-edge: #A8B5C4; /* N＝黑：淺灰描邊 */
+    --wire-n-black-core: #05080D; /* N＝黑：黑色芯 */
+    --bulb-lit: #FDE047;
+
+    --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-18: 18px; --fs-22: 22px;
+    --fw-normal: 400; --fw-bold: 700;
+    --r-sm: 6px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+    --touch: 44px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: #030810; color: var(--text-primary);
+    font-size: var(--fs-14); line-height: 1.45;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; font-size: inherit; }
+  button:focus-visible, .svg-hit:focus-visible { outline: 2px solid var(--accent-ui); outline-offset: 2px; }
+  .svg-hit { cursor: pointer; }
+  .svg-hit:focus { outline: none; }
+  .svg-hit .hover-ring { opacity: 0; transition: opacity .15s; }
+  .svg-hit:hover .hover-ring, .svg-hit:focus-visible .hover-ring { opacity: .7; }
+
+  @keyframes flowPulse { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+  .flow-stream { stroke-dasharray: 5 13; animation: flowPulse 1.1s linear infinite; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .flow-stream { animation: none; } }
+
+  /* ── 設計稿用狀態列（不需實作） ── */
+  .proto-bar { background: #0A1525; border-bottom: 1px solid #1E3A5F; padding: 6px 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; flex-shrink: 0; }
+  .proto-label { font-size: var(--fs-12); font-weight: 700; color: var(--accent-ui); }
+  .proto-label small { font-size: var(--fs-12); font-weight: 400; color: var(--text-secondary); }
+  .proto-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .proto-group > span { font-size: var(--fs-12); color: var(--text-secondary); }
+  .proto-btn { font-size: var(--fs-12); font-weight: 700; padding: 5px 10px; border-radius: var(--r-pill); background: #13253B; border: 1px solid #2A4365; color: var(--text-secondary); }
+  .proto-btn.active { background: var(--accent-ui); color: var(--accent-ui-ink); border-color: var(--accent-ui); }
+  body.bare .proto-bar { display: none; }
+
+  .app-viewport { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: stretch; }
+  .app-viewport.mobile-frame { padding: 16px 12px; align-items: flex-start; overflow: auto; background: #02050A; }
+  .app-shell { width: 100%; height: 100%; background: var(--bg-canvas); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .app-viewport.mobile-frame .app-shell { width: 390px; height: 844px; flex-shrink: 0; border: 2px solid #2A4365; border-radius: 28px; box-shadow: 0 24px 64px rgba(0,0,0,.8); }
+  body.bare .app-shell { width: 100%; height: 100%; border: 0; border-radius: 0; }
+
+  /* ── 頁首 ── */
+  /* ── 頁首：完全照 修正稿/04-頁首復原與房間（四頁共用同一個元件）── */
+  .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block}
+  .hdr{flex-shrink:0;display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"brand room tabs act";align-items:center;gap:12px;height:56px;padding:0 16px;background:var(--bg-surface);border-bottom:1px solid var(--border-subtle);position:relative;z-index:40}
+  .brand{grid-area:brand;display:flex;align-items:center;gap:10px;font-size:var(--fs-18);font-weight:700;white-space:nowrap}
+  .logo{width:32px;height:32px;border-radius:var(--r-sm);background:var(--accent-ui-soft);border:1px solid var(--accent-ui);display:grid;place-items:center;color:var(--accent-ui)}
+  .room-btn{grid-area:room;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px 0 10px;border-radius:var(--r-md);background:var(--bg-elevated);border:1px solid var(--border-subtle);min-width:0;max-width:260px;text-align:left}
+  .room-btn .rb-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+  .room-btn .rb-cap{font-size:var(--fs-12);color:var(--text-secondary);white-space:nowrap}
+  .room-btn .rb-name{font-size:var(--fs-14);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .room-btn .caret{margin-left:auto;color:var(--text-secondary)}
+  .tabs{grid-area:tabs;justify-self:center;display:flex;gap:4px;padding:4px;background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:var(--r-md)}
+  .tab{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--r-sm);color:var(--text-secondary);white-space:nowrap}
+  .tab.on{background:var(--accent-ui);color:var(--accent-ui-ink);font-weight:700}
+  .act{grid-area:act;display:flex;align-items:center;gap:8px}
+  .hbtn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:var(--r-sm);background:var(--bg-elevated);border:1px solid var(--border-subtle);white-space:nowrap}
+  .hbtn:disabled{opacity:.4;cursor:default}
+  .hbtn.icon-only{width:40px;padding:0;justify-content:center}
+  .act .sep{width:1px;height:24px;background:var(--border-subtle);margin:0 2px}
+  .hbtn .lbl-s{display:none}
+  .hbtn.sheet-btn{background:var(--accent-ui);border-color:var(--accent-ui);color:var(--accent-ui-ink);font-weight:700}
+
+  /* ── 圖面 ── */
+  .canvas-stage-wrap { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden;
+    background-color: var(--bg-canvas);
+    background-image: linear-gradient(to right, rgba(42,67,101,.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(42,67,101,.16) 1px, transparent 1px);
+    background-size: 28px 28px; }
+  .floating-top-bar { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; z-index: 15; }
+  .floating-top-bar > * { pointer-events: auto; }
+  .config-pill { display: flex; align-items: center; gap: 10px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-pill); padding: 6px 14px; box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+  .ic-select { font-size: var(--fs-14); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .divider-v { width: 1px; height: 18px; background: var(--border-subtle); }
+  .count-ctrl { display: flex; align-items: center; gap: 8px; font-size: var(--fs-14); font-weight: 700; }
+  .mini-sq-btn { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-elevated); border: 1px solid var(--border-subtle); display: grid; place-items: center; font-weight: 700; }
+  .issue-pill-btn { background: var(--danger-bg); border: 1.5px solid var(--danger); color: var(--danger-text); padding: 8px 16px; border-radius: var(--r-pill); font-size: var(--fs-14); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 10px 28px rgba(0,0,0,.5); }
+  .issue-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+  .issue-banner { display: none; }
+
+  .issue-popover { position: absolute; top: 64px; right: 16px; width: 340px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); padding: 14px; box-shadow: 0 20px 48px rgba(0,0,0,.65); z-index: 30; display: none; }
+  .issue-popover.open { display: block; }
+  .issue-item { margin-top: 10px; background: var(--bg-elevated); border: 1px solid rgba(239,68,68,.5); border-radius: var(--r-md); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .issue-name { font-size: var(--fs-14); font-weight: 700; }
+  .issue-why { font-size: var(--fs-12); color: var(--danger-text); }
+  .issue-acts { display: flex; gap: 6px; flex-shrink: 0; }
+  .locate-btn { padding: 6px 12px; min-height: 32px; background: var(--bg-surface); border: 1px solid var(--border-subtle); font-size: var(--fs-12); font-weight: 700; border-radius: var(--r-sm); }
+  .locate-btn.primary { background: var(--accent-ui); color: var(--accent-ui-ink); border-color: var(--accent-ui); }
+
+  .floating-left-dock { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); padding: 8px 6px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 14px 36px rgba(0,0,0,.5); z-index: 15; }
+  .tool-btn { width: 58px; min-height: 52px; padding: 6px 4px; border-radius: var(--r-md); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--text-secondary); font-size: var(--fs-12); border: 1px solid transparent; }
+  .tool-btn:hover { background: var(--bg-elevated); color: var(--text-primary); }
+  .tool-btn.active { background: var(--accent-ui); color: var(--accent-ui-ink); font-weight: 700; }
+  .dock-sep { height: 1px; background: var(--border-subtle); margin: 2px 6px; }
+  .mob-only { display: none !important; }
+
+  .svg-stage { flex: 1; min-height: 0; overflow: auto; padding: 66px 24px 100px 96px; position: relative; }
+  .canvas-stage-wrap.has-drawer .svg-stage { padding-right: 352px; }
+  .wiring-svg { display: block; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+  .scroll-hint { position: absolute; left: 0; right: 0; height: 36px; padding-top: 16px; text-align: center; font-size: var(--fs-12); font-weight: 700; color: var(--text-secondary); background: linear-gradient(to bottom, rgba(7,17,30,0), rgba(7,17,30,.95) 70%); z-index: 14; pointer-events: none; display: none; }
+
+  .wiremode-bar { display: none; }
+
+  /* ── 底部 ── */
+  .floating-bottom-bar { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; pointer-events: none; z-index: 15; }
+  .floating-bottom-bar > * { pointer-events: auto; }
+  .legend-btn { background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 9px 14px; border-radius: var(--r-pill); display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+  .segment-dock { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); padding: 8px 12px; display: flex; align-items: center; gap: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.6); }
+  .mobile-seg-top { display: flex; align-items: center; gap: 10px; }
+  .wall-switch-btn { display: flex; align-items: center; gap: 8px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: var(--r-md); font-weight: 700; white-space: nowrap; min-height: 44px; }
+  .switch-rocker { width: 20px; height: 28px; border-radius: 4px; background: #E2E8F0; border: 2px solid #94A3B8; display: grid; place-items: center; }
+  .switch-rocker::after { content: ""; width: 10px; height: 3px; background: #10B981; border-radius: 2px; }
+  .wall-switch-btn.is-off .switch-rocker { background: #334155; border-color: #475569; }
+  .wall-switch-btn.is-off .switch-rocker::after { background: #94A3B8; }
+  .segment-group { display: flex; gap: 6px; }
+  .seg-btn { padding: 6px 14px; border-radius: var(--r-md); background: var(--bg-elevated); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 92px; min-height: 44px; }
+  .seg-btn-top { font-size: var(--fs-12); color: var(--text-secondary); font-weight: 700; }
+  .seg-btn-main { font-size: var(--fs-14); font-weight: 700; display: flex; align-items: center; gap: 5px; }
+  .seg-btn.active { background: var(--accent-ui-soft); border: 2px solid var(--accent-ui); }
+  .seg-btn.active .seg-btn-top, .seg-btn.active .seg-btn-main { color: var(--accent-ui); }
+  .dot-swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+  .dock-summary { display: flex; align-items: center; gap: 10px; padding-left: 10px; border-left: 1px solid var(--border-subtle); }
+  .kpi-num { font-size: var(--fs-18); font-weight: 700; line-height: 1.1; white-space: nowrap; }
+  .kpi-num .bad { color: var(--danger-text); font-size: var(--fs-14); }
+  .kpi-hint { font-size: var(--fs-12); color: var(--text-secondary); white-space: nowrap; }
+  .table-btn { padding: 8px 12px; min-height: 44px; border-radius: var(--r-md); background: var(--bg-elevated); border: 1px solid var(--border-subtle); font-weight: 700; white-space: nowrap; }
+  .zoom-pill { display: flex; align-items: center; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-pill); padding: 4px 6px; gap: 2px; box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+  .zoom-btn { padding: 5px 10px; border-radius: var(--r-pill); }
+  .zoom-val { padding: 0 6px; font-weight: 700; color: var(--text-secondary); }
+  .legend-inline { display: none; }
+
+  /* ── 提示小卡（A10：不蓋抽屜、不蓋段位列） ── */
+  .toast { position: absolute; top: 66px; left: 50%; transform: translateX(-50%); z-index: 24; background: var(--bg-elevated); border: 1px solid var(--accent-ui); border-radius: var(--r-md); padding: 6px 6px 6px 14px; display: none; align-items: center; gap: 10px; box-shadow: 0 14px 36px rgba(0,0,0,.6); max-width: calc(100% - 32px); }
+  .toast.open { display: flex; }
+  .toast-text { font-size: var(--fs-14); }
+  .toast .locate-btn { min-height: 36px; }
+
+  /* ── 圖例 ── */
+  .legend-popover { position: absolute; left: 16px; bottom: 70px; width: 360px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); padding: 14px; box-shadow: 0 20px 48px rgba(0,0,0,.65); z-index: 30; display: none; }
+  .legend-popover.open { display: block; }
+  .legend-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; font-size: var(--fs-12); }
+  .legend-row { display: flex; align-items: center; gap: 10px; }
+  .legend-row svg { flex-shrink: 0; }
+  .legend-row b { font-weight: 700; color: var(--text-primary); }
+  .legend-row span { color: var(--text-secondary); }
+
+  /* ── 抽屜 ── */
+  .inspector-drawer { position: absolute; top: 66px; right: 16px; bottom: 96px; width: 320px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); box-shadow: 0 24px 60px rgba(0,0,0,.72); display: none; flex-direction: column; z-index: 25; overflow: hidden; }
+  .inspector-drawer.open { display: flex; }
+  .insp-header { padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .insp-title { font-size: var(--fs-18); font-weight: 700; }
+  .insp-sub { font-size: var(--fs-12); color: var(--text-secondary); }
+  .close-btn { width: 36px; height: 36px; border-radius: var(--r-sm); background: var(--bg-elevated); display: grid; place-items: center; font-size: var(--fs-16); color: var(--text-secondary); flex-shrink: 0; }
+  .insp-body { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  .insp-foot { padding: 12px 16px; border-top: 1px solid var(--border-subtle); display: flex; gap: 8px; }
+  .insp-foot:empty { display: none; }
+  .alert-card { background: var(--danger-bg); border: 1.5px solid var(--danger); border-radius: var(--r-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .alert-card.is-ok { background: var(--accent-ui-soft); border-color: var(--accent-ui); }
+  .alert-title { font-size: var(--fs-16); font-weight: 700; color: var(--danger-text); }
+  .alert-card.is-ok .alert-title { color: var(--accent-ui); }
+  .alert-desc { font-size: var(--fs-14); }
+  .alert-note { font-size: var(--fs-12); color: var(--text-secondary); border-top: 1px solid rgba(239,68,68,.35); padding-top: 8px; }
+  .info-note { font-size: var(--fs-12); color: var(--text-secondary); background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 8px 10px; }
+  .primary-action-btn, .secondary-action-btn { width: 100%; min-height: 44px; padding: 10px 14px; border-radius: var(--r-md); font-weight: 700; text-align: center; }
+  .primary-action-btn { background: var(--accent-ui); color: var(--accent-ui-ink); }
+  .secondary-action-btn { background: var(--bg-elevated); border: 1px solid var(--border-subtle); }
+  .insp-section-label { font-size: var(--fs-12); font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; }
+  .wire-choice-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .wire-choice-row.two { grid-template-columns: repeat(2, 1fr); }
+  .wire-choice-btn { min-height: 44px; padding: 8px; border-radius: var(--r-md); background: var(--bg-elevated); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; }
+  .wire-choice-btn.active { border: 2px solid var(--accent-ui); background: var(--accent-ui-soft); color: var(--accent-ui); }
+  .term-list { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--r-md); overflow: hidden; }
+  .term-row { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-subtle); }
+  .term-row:last-child { border-bottom: none; }
+  .term-row > span { color: var(--text-secondary); white-space: nowrap; }
+  .term-row strong { display: inline-flex; align-items: center; gap: 6px; text-align: right; }
+  .term-row.bad { background: var(--danger-bg); }
+  .term-row.bad strong { color: var(--danger-text); }
+  .stage-mini-list { display: flex; flex-direction: column; gap: 6px; }
+  .stage-mini-row { padding: 8px 12px; border-radius: var(--r-sm); background: var(--bg-elevated); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .stage-mini-row.is-current { box-shadow: inset 0 0 0 1px var(--accent-ui); }
+  .edit-banner { background: var(--accent-ui-soft); border: 1px solid var(--accent-ui); color: var(--accent-ui); border-radius: var(--r-md); padding: 8px 12px; font-size: var(--fs-14); font-weight: 700; }
+
+  /* ── 對話框 ── */
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(3,8,16,.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 40; }
+  .modal-backdrop.open { display: flex; }
+  .modal-card { width: 100%; max-width: 540px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.7); }
+  .modal-head { padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
+  .modal-body { padding: 16px; max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th, .data-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border-subtle); }
+  .data-table th { font-size: var(--fs-12); color: var(--text-secondary); font-weight: 700; }
+
+  /* ════════ 手機（≤ 430px）：為手機重新排，不是等比縮小 ════════ */
+  /* 手機頁首：照 04（第 1 列＝房間切換、復原、重做、施工圖、檔案；第 2 列＝四頁分頁） */
+  .is-mobile .hdr{grid-template-columns:1fr auto;grid-template-areas:"room act" "tabs tabs";gap:8px 6px;padding:6px 12px 0;height:auto}
+  .is-mobile .brand{display:none}
+  .is-mobile .room-btn > .ico:first-child{display:none}
+  .is-mobile .room-btn{padding:0 8px 0 12px;max-width:none;width:100%;height:48px}
+  .is-mobile .room-btn .rb-name{font-size:var(--fs-16)}
+  .is-mobile .act{gap:4px}
+  .is-mobile .act .sep, .is-mobile .act .d-only{display:none}
+  .is-mobile .hbtn{flex-direction:column;justify-content:center;gap:0;width:48px;height:48px;padding:0;font-size:var(--fs-12);line-height:1.1;position:relative}
+  .is-mobile .hbtn.sheet-btn{width:56px}
+  .is-mobile .hbtn .lbl-d{display:none}
+  .is-mobile .hbtn .lbl-s{display:block}
+  .is-mobile .tabs{justify-self:stretch;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0;border:none;background:none;border-radius:0;margin:0 -12px;border-top:1px solid var(--border-subtle)}
+  .is-mobile .tab{height:48px;justify-content:center;gap:4px;padding:0 2px;border-radius:0;font-size:var(--fs-14);border-bottom:3px solid transparent}
+  .is-mobile .tab .ico{width:16px;height:16px}
+  .is-mobile .tab.on{background:var(--accent-ui-soft);color:var(--accent-ui);border-bottom-color:var(--accent-ui)}
+  .is-mobile .floating-top-bar { position: static; padding: 8px 8px 0; justify-content: flex-start; }
+  .is-mobile .config-pill { padding: 0 6px; gap: 4px; border-radius: var(--r-md); width: 100%; }
+  .is-mobile .ic-select { display: inline-flex; min-height: 44px; padding: 0 8px; }
+  .is-mobile .mini-sq-btn { display: none; }
+  .is-mobile .count-ctrl { margin-left: auto; padding-right: 6px; color: var(--text-secondary); }
+  .is-mobile .issue-pill-btn { display: none !important; }
+  .is-mobile .issue-banner { display: flex; margin: 8px 8px 0; background: var(--danger-bg); border: 1.5px solid var(--danger); border-radius: var(--r-md); padding: 4px 4px 4px 12px; align-items: center; gap: 8px; color: var(--danger-text); font-weight: 700; }
+  .is-mobile .issue-banner[hidden] { display: none; }
+  .is-mobile .issue-banner .txt { flex: 1; min-width: 0; font-size: var(--fs-14); }
+  .is-mobile .issue-banner .locate-btn { min-height: 44px; min-width: 64px; }
+  .is-mobile .issue-popover { display: none !important; }
+  .is-mobile .floating-left-dock { position: static; transform: none; flex-direction: row; margin: 8px 8px 0; padding: 4px; gap: 4px; border-radius: var(--r-md); box-shadow: none; }
+  .is-mobile .dock-sep, .is-mobile .desk-only { display: none !important; }
+  .is-mobile .mob-only { display: flex !important; }
+  .is-mobile .tool-btn { width: auto; flex: 1; min-width: 44px; min-height: 48px; padding: 4px 2px; }
+  .is-mobile .svg-stage { padding: 8px; overflow-x: hidden; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; }
+  .is-mobile .canvas-stage-wrap.has-drawer .svg-stage { padding-right: 8px; }
+  .is-mobile .wiremode-bar { display: none; }
+  .is-mobile .wiremode-bar.open { display: flex; margin: 8px 8px 0; background: var(--accent-ui-soft); border: 1.5px solid var(--accent-ui); border-radius: var(--r-md); padding: 4px 4px 4px 12px; align-items: center; gap: 8px; }
+  .wiremode-bar .txt { flex: 1; font-size: var(--fs-12); color: var(--text-primary); }
+  .wiremode-bar .txt b { color: var(--accent-ui); font-size: var(--fs-14); display: block; }
+  .wiremode-bar .done { min-height: 44px; min-width: 64px; background: var(--accent-ui); color: var(--accent-ui-ink); border-radius: var(--r-sm); font-weight: 700; }
+  .is-mobile .floating-bottom-bar { position: static; flex-direction: column; align-items: stretch; gap: 0; }
+  .is-mobile .legend-btn, .is-mobile .zoom-pill { display: none; }
+  .is-mobile .segment-dock { border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; flex-direction: column; align-items: stretch; padding: 8px; gap: 6px; box-shadow: none; }
+  .is-mobile .mobile-seg-top { gap: 6px; }
+  .is-mobile .wall-switch-btn { min-width: 48px; justify-content: center; padding: 4px 8px; gap: 6px; font-size: var(--fs-12); }
+  .is-mobile .wall-switch-btn #wallSwitchLabel { display: none; }
+  .is-mobile .segment-group { flex: 1; gap: 4px; }
+  .is-mobile .seg-btn { min-width: 0; flex: 1; padding: 4px 2px; }
+  .is-mobile .seg-btn-main { font-size: var(--fs-12); }
+  .is-mobile .dock-summary { border-left: 0; padding-left: 0; gap: 6px; }
+  .is-mobile .dock-summary .grow { flex: 1; min-width: 0; }
+  .is-mobile .kpi-num { font-size: var(--fs-16); }
+  .is-mobile .kpi-hint { display: none; }
+  .is-mobile .legend-inline { display: inline-flex; align-items: center; }
+  .is-mobile .table-btn { padding: 6px 10px; }
+  .is-mobile .toast { top: auto; left: 8px; right: 8px; transform: none; max-width: none; }
+  .is-mobile .legend-popover { left: 8px; right: 8px; width: auto; bottom: 124px; }
+  .is-mobile .inspector-drawer.open { top: auto; left: 0; right: 0; bottom: 0; width: 100%; max-height: 54%; border-radius: 16px 16px 0 0; border-left: 0; border-right: 0; border-bottom: 0; border-top: 2px solid var(--accent-ui); }
+  .is-mobile .close-btn { width: 44px; height: 44px; }
+  .is-mobile .sheet-grip { display: block; }
+  .sheet-grip { display: none; width: 40px; height: 4px; border-radius: 2px; background: var(--border-subtle); margin: 6px auto 0; }
+</style>
+</head>
+<body>
+
+<div class="proto-bar" role="toolbar" aria-label="設計稿狀態切換">
+  <div class="proto-label">接線圖修正稿 01 <small>（這一列是設計稿用，不需實作）</small></div>
+  <div class="proto-group"><span>裝置</span>
+    <button class="proto-btn" data-device="mobile">手機 390</button>
+    <button class="proto-btn" data-device="desktop">桌面</button>
+  </div>
+  <div class="proto-group"><span>狀態</span>
+    <button class="proto-btn" data-preset="1">1 整線檢視</button>
+    <button class="proto-btn" data-preset="2">2 點燈具 4（查看）</button>
+    <button class="proto-btn" data-preset="3">3 改接線（明確進入）</button>
+    <button class="proto-btn" data-preset="4">4 接錯腳：燈 5 B→L</button>
+    <button class="proto-btn" data-preset="5">5 N 線改黑色</button>
+    <button class="proto-btn" data-preset="6">6 接線模式（拉線）</button>
+  </div>
+</div>
+
+<div class="app-viewport" id="appViewport">
+  <div class="app-shell" id="appShell">
+
+    <!-- 頁首：完全照 修正稿/04-頁首復原與房間（四頁共用同一個元件；本稿照抄只為對照，以 04 為準） -->
+    <header class="hdr" id="hdr">
+      <div class="brand" aria-label="天花布局工作台">
+        <div class="logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div>
+        <span class="brand-name">天花布局工作台</span>
+      </div>
+      <button class="room-btn" id="roomBtn" aria-haspopup="dialog" aria-expanded="false" title="切換、新增、改名、刪除房間">
+        <svg class="ico" viewBox="0 0 24 24" style="color:var(--accent-ui)"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>
+        <span class="rb-txt"><span class="rb-cap">房間 1／2</span><span class="rb-name">房間 1</span></span>
+        <svg class="ico caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <nav class="tabs" aria-label="主要頁面">
+        <button class="tab"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>燈具布局</button>
+        <button class="tab on" aria-current="page"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5l-6 5M12 12l6 5"/></svg>接線圖</button>
+        <button class="tab"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>房間建模</button>
+        <button class="tab"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8v3M15 8v3M8 15h8"/></svg>配電盤</button>
+      </nav>
+      <div class="act">
+        <button class="hbtn" id="undoBtn" aria-label="復原" disabled><svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="lbl-d">復原</span><span class="lbl-s">復原</span></button>
+        <button class="hbtn" aria-label="重做" disabled><svg class="ico" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg><span class="lbl-d">重做</span><span class="lbl-s">重做</span></button>
+        <button class="hbtn icon-only d-only" title="操作紀錄" aria-label="操作紀錄"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+        <span class="sep"></span>
+        <button class="hbtn sheet-btn" title="施工圖（手機檢視）"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="lbl-d">施工圖</span><span class="lbl-s">施工圖</span></button>
+        <button class="hbtn" aria-haspopup="menu"><svg class="ico" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="lbl-d">檔案</span><span class="lbl-s">檔案</span></button>
+      </div>
+    </header>
+
+    <main class="canvas-stage-wrap" id="stageWrap">
+      <div class="floating-top-bar">
+        <div class="config-pill">
+          <button class="ic-select" title="選擇 IC 型號">WS-5003 C 型 ▾</button>
+          <div class="divider-v desk-only"></div>
+          <div class="count-ctrl">
+            <button class="mini-sq-btn" aria-label="減少組數">－</button>
+            <span id="countLabel">6 組</span>
+            <button class="mini-sq-btn" aria-label="增加組數">＋</button>
+          </div>
+        </div>
+        <button class="issue-pill-btn" id="issuePillBtn"><span class="issue-dot"></span><span>1 組需檢查 ▾</span></button>
+      </div>
+
+      <div class="issue-banner" id="issueBanner" role="alert" hidden></div>
+
+      <div class="issue-popover" id="issuePopover" role="dialog" aria-label="需檢查清單"><div id="issueList"></div></div>
+
+      <aside class="floating-left-dock" aria-label="接線工具">
+        <button class="tool-btn mob-only" id="btnWireMode" aria-pressed="false" title="進入接線模式才可以拉線">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 16 17 8"/></svg><span>接線模式</span>
+        </button>
+        <button class="tool-btn" id="btnJoint" title="新增分線共接點"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 3v18M3 12h18"/></svg><span>共接點</span></button>
+        <button class="tool-btn" id="btnAutoN" title="把未接 B 端一次補接到 N"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17h6l4-10h6"/><circle cx="20" cy="7" r="2.2"/></svg><span>補接 N</span></button>
+        <button class="tool-btn desk-only" id="btnTidy" aria-pressed="false" title="切換整線檢視"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h12M4 17h16"/></svg><span>整線</span></button>
+        <button class="tool-btn" id="btnWireList" title="所有燈具接線表"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>接線表</span></button>
+        <div class="dock-sep"></div>
+        <button class="tool-btn" id="btnMore" title="N 線顏色、換段時間"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="18" r="1.5" fill="currentColor"/></svg><span>更多</span></button>
+      </aside>
+
+      <div class="wiremode-bar" id="wireModeBar" role="status">
+        <div class="txt" id="wireModeText"></div>
+        <button class="done" id="wireModeDone">完成</button>
+      </div>
+
+      <div class="svg-stage" id="svgStage"></div>
+      <div class="scroll-hint" id="scrollHint">往下捲動，還有燈具</div>
+
+      <div class="toast" id="toast" role="status"><span class="toast-text" id="toastText"></span><button class="locate-btn" id="toastUndo">復原</button><button class="locate-btn" id="toastClose" aria-label="關閉提示">✕</button></div>
+
+      <aside class="inspector-drawer" id="drawer" aria-label="燈具細節">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <div class="insp-header">
+          <div><div class="insp-title" id="inspTitle">燈具 4</div><div class="insp-sub" id="inspSub"></div></div>
+          <button class="close-btn" id="closeInspBtn" aria-label="關閉">✕</button>
+        </div>
+        <div class="insp-body" id="inspBody"></div>
+        <div class="insp-foot" id="inspFoot"></div>
+      </aside>
+
+      <div class="floating-bottom-bar">
+        <button class="legend-btn" id="legendBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg><span>圖例</span></button>
+        <div class="segment-dock">
+          <div class="mobile-seg-top">
+            <button class="wall-switch-btn" id="wallSwitchBtn" aria-pressed="true" aria-label="牆壁開關"><span class="switch-rocker"></span><span id="wallSwitchLabel">開關：開</span></button>
+            <div class="segment-group" role="group" aria-label="段位切換">
+              <button class="seg-btn" data-stage="1"><span class="seg-btn-top">第 1 段</span><span class="seg-btn-main"><span class="dot-swatch" style="background:var(--wire-b)"></span><span class="dot-swatch" style="background:var(--wire-y)"></span>藍＋黃</span></button>
+              <button class="seg-btn" data-stage="2"><span class="seg-btn-top">第 2 段</span><span class="seg-btn-main"><span class="dot-swatch" style="background:var(--wire-y)"></span>黃</span></button>
+              <button class="seg-btn" data-stage="3"><span class="seg-btn-top">第 3 段</span><span class="seg-btn-main"><span class="dot-swatch" style="background:var(--wire-w)"></span>白</span></button>
+            </div>
+          </div>
+          <div class="dock-summary">
+            <div class="grow"><div class="kpi-num" id="litSummary">3 / 6 組亮</div><div class="kpi-hint">關掉 3 秒內再開換段</div></div>
+            <button class="table-btn legend-inline" id="legendBtnMob">圖例</button>
+            <button class="table-btn" id="stageTableBtn">三段結果</button>
+          </div>
+        </div>
+        <div class="zoom-pill">
+          <button class="zoom-btn" id="zoomOutBtn" aria-label="縮小">－</button>
+          <span class="zoom-val" id="zoomVal">100%</span>
+          <button class="zoom-btn" id="zoomInBtn" aria-label="放大">＋</button>
+          <button class="zoom-btn" id="zoomFitBtn" title="回到 100%，不會縮到字看不清">實際大小</button>
+        </div>
+      </div>
+
+      <div class="legend-popover" id="legendPopover">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:16px">圖例</strong><button class="close-btn" id="closeLegendBtn" aria-label="關閉">✕</button></div>
+        <div class="legend-list" id="legendList"></div>
+      </div>
+
+      <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-card" role="dialog" aria-modal="true">
+          <div class="modal-head"><strong style="font-size:16px" id="modalTitle"></strong><button class="close-btn" id="closeModalBtn" aria-label="關閉">✕</button></div>
+          <div class="modal-body" id="modalBody"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ═════════════ 設計稿資料（與 v4.29 預設專案一致：房間 1、6 盞、WS-5003 C 型） ═════════════ */
+const WIRE = {
+  white:  { label: '白線', short: '白', color: '#F8FAFC', pulse: '#0B1A2B' },
+  blue:   { label: '藍線', short: '藍', color: '#3B82F6', pulse: '#FFFFFF' },
+  yellow: { label: '黃線', short: '黃', color: '#FACC15', pulse: '#3B2A00' }
+};
+const ORDER = ['white', 'blue', 'yellow'];
+const C = { l: '#F43F5E', danger: '#EF4444', dangerText: '#FCA5A5', ui: '#38BDF8', text: '#F8FAFC', text2: '#A8C0D8', surface: '#0F1D2E', elevated: '#182B42', border: '#2A4365', canvas: '#07111E', com: '#64748B', comEdge: '#94A3B8' };
+const CIRCUIT = () => '客廳照明';   // D31：分路以 IC 為單位，同一顆 IC 的燈必然同一分路
+const DEFAULT_LAMPS = () => [1, 2, 3, 4, 5, 6].map(id => ({ id, name: '燈具 ' + id, a: ['white', 'blue', 'yellow'][(id - 1) % 3], b: 'N' }));
+
+const P = new URLSearchParams(location.search);
+const state = { device: 'desktop', stage: 1, wallOn: true, tidy: false, sel: null, edit: false, draft: null, wireMode: false, pick: null, nColor: 'white', zoom: 100, lamps: DEFAULT_LAMPS(), undo: null };
+
+/* N 線畫法（D25）：形狀固定是「雙線＋N 標記」，顏色跟專案設定（白／黑）。IC 白輸出是單線；COM 是灰色單線＋COM 字樣。 */
+function nStyle() {
+  return state.nColor === 'white'
+    ? { edge: '#F8FAFC', core: C.canvas, pulse: '#F8FAFC', text: '#F8FAFC', name: '白' }
+    : { edge: '#A8B5C4', core: '#05080D', pulse: '#F8FAFC', text: '#CBD5E1', name: '黑' };
+}
+
+/* ═════════════ 電氣狀態 ═════════════ */
+const active = (stage = state.stage, wallOn = state.wallOn) => !wallOn ? [] : stage === 1 ? ['blue', 'yellow'] : stage === 2 ? ['yellow'] : ['white'];
+const isLit = (f, stage, wallOn) => f.b === 'N' && active(stage, wallOn).includes(f.a);
+const issues = () => state.lamps.filter(f => f.b !== 'N');
+const wrongOnSameWire = f => state.lamps.filter(x => x !== f && x.a === f.a && x.b === 'L');
+const feedMode = key => !active().includes(key) ? 'idle' : state.lamps.some(f => f.a === key && isLit(f)) ? 'flow' : 'live';
+const lampMode = f => !active().includes(f.a) ? 'idle' : isLit(f) ? 'flow' : 'live';
+const anyLit = () => state.lamps.some(f => isLit(f));
+
+/* ═════════════ 畫線工具（沿用定稿：只用水平/垂直，真的交叉才畫拱橋） ═════════════ */
+const HOP = 6;
+function hopsOn(a, b, obs) {
+  const hz = a.y === b.y, hits = [];
+  for (const o of obs) {
+    if (hz && o.kind === 'v') { const lo = Math.min(a.x, b.x), hi = Math.max(a.x, b.x); if (o.x > lo + HOP && o.x < hi - HOP && a.y > o.y1 + 1 && a.y < o.y2 - 1) hits.push(o.x); }
+    else if (!hz && o.kind === 'h') { const lo = Math.min(a.y, b.y), hi = Math.max(a.y, b.y); if (o.y > lo + HOP && o.y < hi - HOP && a.x > o.x1 + 1 && a.x < o.x2 - 1) hits.push(o.y); }
+  }
+  const fwd = hz ? b.x > a.x : b.y > a.y;
+  return [...new Set(hits)].sort((p, q) => fwd ? p - q : q - p);
+}
+function pathD(pts, obs = []) {
+  let d = 'M ' + pts[0].x + ' ' + pts[0].y;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], hz = a.y === b.y, dir = hz ? Math.sign(b.x - a.x) : Math.sign(b.y - a.y);
+    for (const c of hopsOn(a, b, obs)) {
+      if (hz) d += ` H ${c - dir * HOP} A ${HOP} ${HOP} 0 0 ${dir > 0 ? 1 : 0} ${c + dir * HOP} ${a.y}`;
+      else d += ` V ${c - dir * HOP} A ${HOP} ${HOP} 0 0 ${dir > 0 ? 0 : 1} ${a.x} ${c + dir * HOP}`;
+    }
+    d += hz ? ' H ' + b.x : ' V ' + b.y;
+  }
+  return d;
+}
+let HOPCOUNT = 0;
+function countHops(pts, obs) { let n = 0; for (let i = 1; i < pts.length; i++) n += hopsOn(pts[i - 1], pts[i], obs).length; return n; }
+function wire(pts, color, mode, obs = [], o = {}) {
+  HOPCOUNT += countHops(pts, obs);
+  const d = pathD(pts, obs), w = o.width || (mode === 'idle' ? 2.5 : 3.5);
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${mode === 'idle' ? .28 : 1}" data-wire="${o.tag || ''}"/>` +
+    (mode === 'flow' ? `<path d="${d}" fill="none" stroke="${o.pulse || '#fff'}" stroke-width="2" stroke-linecap="round" class="flow-stream" opacity=".85"/>` : '');
+}
+function nWire(pts, mode, obs = []) {
+  HOPCOUNT += countHops(pts, obs);
+  const d = pathD(pts, obs), s = nStyle();
+  return `<g opacity="${mode === 'idle' ? .28 : 1}" data-wire="N"><path d="${d}" fill="none" stroke="${s.edge}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${s.core}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` +
+    (mode === 'flow' ? `<path d="${d}" fill="none" stroke="${s.pulse}" stroke-width="1.6" class="flow-stream"/>` : '') + '</g>';
+}
+const dot = (x, y, c, r = 4.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const nDot = (x, y) => { const s = nStyle(); return `<circle cx="${x}" cy="${y}" r="5.5" fill="${s.edge}"/><circle cx="${x}" cy="${y}" r="2.2" fill="${s.core}"/>`; };
+const nBadge = (x, y) => { const s = nStyle(); return `<g data-n-badge="1"><circle cx="${x}" cy="${y}" r="10" fill="${C.canvas}" stroke="${s.edge}" stroke-width="2"/><text x="${x}" y="${y + 4.5}" fill="${s.text}" font-size="12" font-weight="700" text-anchor="middle">N</text></g>`; };
+const T = (x, y, t, c, anchor = 'start', size = 12, w = 700) => `<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="${w}" text-anchor="${anchor}">${t}</text>`;
+const nMode = () => state.wallOn ? (anyLit() ? 'flow' : 'live') : 'idle';
+const lMode = () => state.wallOn ? (anyLit() ? 'flow' : 'live') : 'idle';
+
+/* 接線模式：可點的接腳（≥44×44 的透明感應圈）。一般瀏覽時不存在，所以單指拖動一定是捲動（A1）。 */
+function port(x, y, id, kind) {
+  if (!state.wireMode) return '';
+  const picked = state.pick === id;
+  const target = state.pick && validTarget(state.pick, id);
+  const dim = state.pick && !picked && !target;
+  return `<g class="svg-hit port-hit" data-port="${id}" tabindex="0" role="button" aria-label="${portName(id)}">
+    <circle cx="${x}" cy="${y}" r="22" fill="${picked ? 'rgba(56,189,248,.28)' : target ? 'rgba(56,189,248,.12)' : 'rgba(255,255,255,0.001)'}" stroke="${picked || target ? C.ui : '#5B7BA3'}" stroke-width="${picked ? 2.5 : 1.5}" stroke-dasharray="${picked ? '' : '4 3'}" opacity="${dim ? .25 : 1}"/></g>`;
+}
+function portName(id) {
+  const [k, v, end] = id.split(':');
+  if (k === 'lamp') return '燈具 ' + v + ' ' + end + ' 端';
+  if (k === 'out') return 'IC ' + WIRE[v].label + '輸出';
+  return '中性線 N';
+}
+function validTarget(from, to) {
+  const [k, v, end] = from.split(':');
+  if (k !== 'lamp') return false;
+  const [tk, tv] = to.split(':');
+  return end === 'A' ? tk === 'out' : tk === 'n';
+}
+
+/* ═════════════ IC 與前段硬體 ═════════════ */
+// 桌面：IC 輸出腳在 IC 底邊；輸出順序依資料決定（一般檢視：越往右延伸的越靠右；整線：最上面那組在最右）。
+function hardwareDesk(outs) {
+  const on = state.wallOn;
+  const outTxt = outs.map(o => `${T(o.x, 188, WIRE[o.key].short, WIRE[o.key].color === '#F8FAFC' ? C.text : WIRE[o.key].color, 'middle')}<circle cx="${o.x}" cy="200" r="6" fill="${WIRE[o.key].color}" stroke="${C.canvas}" stroke-width="2"/>`).join('');
+  return `
+    ${T(40, 34, 'L 火線', C.l, 'middle', 14)}
+    ${dot(40, 48, C.l, 5)}
+    ${wire([{ x: 40, y: 48 }, { x: 40, y: 110 }, { x: 64, y: 110 }], C.l, lMode())}
+    <g class="svg-hit" tabindex="0" role="button" aria-label="牆壁開關（${on ? '開' : '關'}），按一下切換" data-action="wall" transform="translate(64, 82)">
+      <rect class="hover-ring" x="-3" y="-3" width="66" height="62" rx="10" fill="none" stroke="${C.ui}" stroke-width="1.5"/>
+      <rect width="60" height="56" rx="8" fill="${C.elevated}" stroke="#3B5578" stroke-width="2"/>
+      <rect x="14" y="10" width="32" height="36" rx="4" fill="${on ? '#E2E8F0' : '#334155'}" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="22" y="${on ? 15 : 35}" width="16" height="4" rx="2" fill="${on ? '#10B981' : '#64748B'}"/>
+    </g>
+    ${T(94, 156, '牆壁開關（' + (on ? '開' : '關') + '）', C.text2, 'middle')}
+    ${wire([{ x: 124, y: 110 }, { x: 180, y: 110 }], C.l, lMode())}
+    ${T(152, 100, '紅線 L′', C.dangerText, 'middle')}
+    <g>
+      <rect x="180" y="50" width="240" height="150" rx="14" fill="${C.surface}" stroke="#3B5578" stroke-width="2"/>
+      <rect x="190" y="60" width="220" height="130" rx="10" fill="#091320" stroke="#1E3A5F"/>
+      ${T(200, 84, 'WS-5003', C.text, 'start', 18)}
+      ${T(200, 104, 'C 型・三段控制', C.text2, 'start', 12, 400)}
+      <rect x="200" y="114" width="112" height="24" rx="12" fill="${on ? '#0E314B' : '#1E293B'}" stroke="${on ? C.ui : '#475569'}"/>
+      ${T(256, 130, on ? `第 ${state.stage} 段啟用` : '已斷電', on ? C.ui : C.text2, 'middle')}
+      <circle cx="180" cy="110" r="6" fill="${C.l}" stroke="${C.canvas}" stroke-width="2"/>
+      ${T(404, 100, '黑入', C.text2, 'end')}${T(404, 154, 'COM', C.text2, 'end')}
+      <circle cx="420" cy="96" r="6" fill="#1E293B" stroke="${C.comEdge}" stroke-width="2"/>
+      <circle cx="420" cy="150" r="6" fill="#1E293B" stroke="${C.comEdge}" stroke-width="2"/>
+      ${outTxt}
+    </g>
+    ${wire([{ x: 426, y: 96 }, { x: 470, y: 96 }, { x: 470, y: 150 }], C.com, on ? 'live' : 'idle', [], { width: 3, tag: 'com' })}
+    ${wire([{ x: 426, y: 150 }, { x: 470, y: 150 }], C.com, on ? 'live' : 'idle', [], { width: 3, tag: 'com' })}
+    ${nWire([{ x: 470, y: 150 }, { x: 944, y: 150 }], nMode())}
+    ${nDot(470, 150)}
+    ${T(490, 136, 'IC 黑線（黑入、COM）在這裡接 N', C.text2, 'start', 12, 400)}
+    ${T(926, 38, '中性線 N', nStyle().text, 'end', 14)}
+    ${T(926, 58, '現場' + nStyle().name + '線', C.text2, 'end', 12, 400)}
+  `;
+}
+
+// 燈具卡片（桌面一般檢視 128×90；有問題 128×106）。端點寫「A 藍」「B N」（C7）。
+function lampCardDesk(f, cx, cy) {
+  const lit = isLit(f), err = f.b !== 'N', sel = state.sel === f.id, col = WIRE[f.a].color, s = nStyle();
+  const bTxt = f.b === 'N' ? 'B N' : f.b === 'L' ? 'B L' : 'B 空';
+  const badge = f.b === 'L' ? '⚠ B 端接到火線 L' : '⚠ 缺 B 端・不亮';
+  return `
+  <g class="svg-hit" tabindex="0" role="button" data-lamp="${f.id}" aria-label="${f.name}，${err ? badge.slice(2) : lit ? '亮' : '滅'}，按一下查看">
+    <rect class="hover-ring" x="${cx - 67}" y="${cy - 47}" width="134" height="${err ? 112 : 96}" rx="14" fill="none" stroke="${C.ui}" stroke-width="1.5"/>
+    <rect x="${cx - 64}" y="${cy - 44}" width="128" height="${err ? 106 : 90}" rx="12" fill="${C.surface}" stroke="${sel ? C.ui : err ? C.danger : C.border}" stroke-width="${sel ? 2.5 : err ? 2 : 1.5}"/>
+    ${lit ? `<circle cx="${cx}" cy="${cy - 8}" r="36" fill="url(#bulbGlow)"/>` : ''}
+    <circle cx="${cx}" cy="${cy - 8}" r="20" fill="${lit ? '#FDE047' : C.elevated}" stroke="${lit ? '#FACC15' : err ? C.danger : '#475569'}" stroke-width="2"/>
+    <path d="M ${cx - 7} ${cy - 15} L ${cx + 7} ${cy - 1} M ${cx + 7} ${cy - 15} L ${cx - 7} ${cy - 1}" stroke="${lit ? '#92400E' : '#64748B'}" stroke-width="2" stroke-linecap="round"/>
+    <rect x="${cx - 70}" y="${cy - 18}" width="12" height="20" rx="3" fill="${C.elevated}" stroke="${col}" stroke-width="2"/>
+    ${T(cx - 40, cy - 4, 'A ' + WIRE[f.a].short, C.text2, 'middle')}
+    ${f.b === 'L' ? `<circle cx="${cx + 64}" cy="${cy - 8}" r="11" fill="none" stroke="${C.danger}" stroke-width="2.5"/>` : ''}
+    <rect x="${cx + 58}" y="${cy - 18}" width="12" height="20" rx="3" fill="${f.b === 'N' ? s.core : C.elevated}" stroke="${f.b === 'N' ? s.edge : f.b === 'L' ? C.l : C.danger}" stroke-width="2"${f.b ? '' : ' stroke-dasharray="3 2"'}/>
+    ${T(cx + 38, cy - 4, bTxt, err ? C.dangerText : C.text2, 'middle')}
+    ${T(cx, cy + 32, f.name, C.text, 'middle', 14)}
+    ${err ? `<g transform="translate(${cx - 60}, ${cy + 40})"><rect width="120" height="20" rx="10" fill="#3F1419" stroke="${C.danger}"/>${T(60, 14, badge, C.dangerText, 'middle')}</g>` : ''}
+  </g>`;
+}
+
+/* ═════════════ 桌面・一般檢視（C9：輸出排序依資料，N 回流走欄位旁再匯到底部，0 拱橋） ═════════════ */
+function normalViewDesk() {
+  const cols = [360, 590, 820], rowsY = [350, 530], NX = 944;
+  const pos = new Map(state.lamps.map((f, i) => [f.id, { cx: cols[i % 3], cy: rowsY[Math.floor(i / 3)], col: i % 3 }]));
+  // 每欄每色一條下引線
+  const drops = [];
+  for (let c = 0; c < 3; c++) {
+    const keys = ORDER.filter(k => state.lamps.some(f => f.a === k && pos.get(f.id).col === c));
+    keys.forEach((k, j) => {
+      const lamps = state.lamps.filter(f => f.a === k && pos.get(f.id).col === c);
+      drops.push({ key: k, col: c, x: cols[c] - 98 + j * 10, y2: Math.max(...lamps.map(f => pos.get(f.id).cy - 8)), lamps });
+    });
+  }
+  const used = ORDER.filter(k => drops.some(d => d.key === k));
+  const reach = k => Math.max(...drops.filter(d => d.key === k).map(d => d.x));
+  const sorted = [...used].sort((a, b) => reach(a) - reach(b));          // 延伸越短越靠左、越靠下
+  const outX = [240, 290, 340], railY = [270, 250, 230];
+  const outs = sorted.map((k, i) => ({ key: k, x: outX[i], railY: railY[i] }));
+  HOPCOUNT = 0;
+  let out = '';
+  const leftEnd = k => Math.min(...drops.filter(d => d.key === k).map(d => d.x));
+  const railObs = outs.map(o => ({ kind: 'h', y: o.railY, x1: Math.min(o.x, leftEnd(o.key)), x2: reach(o.key) }));
+  const outObs = outs.map(o => ({ kind: 'v', x: o.x, y1: 200, y2: o.railY }));
+  for (const o of outs) {
+    const obs = [...railObs.filter(r => r.y !== o.railY), ...outObs.filter(v => v.x !== o.x)];
+    out += wire([{ x: o.x, y: 206 }, { x: o.x, y: o.railY }], WIRE[o.key].color, feedMode(o.key), [], { pulse: WIRE[o.key].pulse, tag: o.key });   // 輸出腳往下這段不畫拱橋（拱橋由橫向的線槽畫，同一個交叉只畫一次）
+    out += wire([{ x: o.x, y: o.railY }, { x: reach(o.key), y: o.railY }], WIRE[o.key].color, feedMode(o.key), obs, { pulse: WIRE[o.key].pulse, tag: o.key });
+    // 有下引線在輸出腳左邊時，線槽也往左延伸（真的跨過別的輸出才畫拱橋）
+    if (leftEnd(o.key) < o.x) { out += wire([{ x: o.x, y: o.railY }, { x: leftEnd(o.key), y: o.railY }], WIRE[o.key].color, feedMode(o.key), obs, { pulse: WIRE[o.key].pulse, tag: o.key }); out += dot(o.x, o.railY, WIRE[o.key].color); }
+  }
+  const dropObs = drops.map(d => ({ kind: 'v', x: d.x, y1: outs.find(o => o.key === d.key).railY, y2: d.y2 }));
+  for (const d of drops) {
+    const y1 = outs.find(o => o.key === d.key).railY;
+    const mode = !active().includes(d.key) ? 'idle' : d.lamps.some(f => isLit(f)) ? 'flow' : 'live';
+    out += wire([{ x: d.x, y: y1 }, { x: d.x, y: d.y2 }], WIRE[d.key].color, mode, railObs.filter(r => r.y !== y1), { pulse: WIRE[d.key].pulse, tag: d.key });
+    if (d.x !== reach(d.key) && d.x !== leftEnd(d.key)) out += dot(d.x, y1, WIRE[d.key].color);
+  }
+  // N：每欄一條回流（燈卡右側 +12），匯到底部 N 匯流線，再到右側 N 主幹
+  const busY = rowsY[1] + 62 + 26;
+  const nCols = [0, 1, 2].map(c => {
+    const ok = state.lamps.filter(f => pos.get(f.id).col === c && f.b === 'N');
+    return ok.length ? { x: cols[c] + 84, y1: Math.min(...ok.map(f => pos.get(f.id).cy - 8)), lit: ok.some(f => isLit(f)) } : null;
+  }).filter(Boolean);
+  const nm = nMode();
+  out += nWire([{ x: NX, y: 64 }, { x: NX, y: busY }], nm);
+  out += nBadge(NX, 236) + nBadge(NX, 452);
+  if (nCols.length) {
+    const x0 = Math.min(...nCols.map(n => n.x));
+    out += nWire([{ x: x0, y: busY }, { x: NX, y: busY }], nm);
+    out += nBadge((x0 + NX) / 2 + 40, busY);
+    for (const n of nCols) { out += nWire([{ x: n.x, y: n.y1 }, { x: n.x, y: busY }], state.wallOn ? (n.lit ? 'flow' : 'live') : 'idle'); out += nDot(n.x, busY); }
+  }
+  out += nDot(NX, busY) + nDot(NX, 150);
+  // 燈的分支
+  for (const f of state.lamps) {
+    const p = pos.get(f.id), d = drops.find(x => x.key === f.a && x.col === p.col), y = p.cy - 8;
+    out += wire([{ x: d.x, y }, { x: p.cx - 70, y }], WIRE[f.a].color, lampMode(f), dropObs.filter(o => o.x !== d.x), { pulse: WIRE[f.a].pulse, tag: f.a });
+    if (y !== d.y2) out += dot(d.x, y, WIRE[f.a].color);
+    if (f.b === 'N') { out += nWire([{ x: p.cx + 70, y }, { x: p.cx + 84, y }], state.wallOn ? (isLit(f) ? 'flow' : 'live') : 'idle'); out += nDot(p.cx + 84, y); }
+    else if (!f.b) out += `<path d="M ${p.cx + 70} ${y} H ${p.cx + 86}" stroke="${C.danger}" stroke-width="2" stroke-dasharray="4 3"/>`;
+    out += port(p.cx - 64, y, 'lamp:' + f.id + ':A') + port(p.cx + 64, y, 'lamp:' + f.id + ':B');
+  }
+  for (const f of state.lamps) { const p = pos.get(f.id); out += lampCardDesk(f, p.cx, p.cy); }
+  const hops = HOPCOUNT;
+  return { body: hardwareDesk(outs) + out, w: 980, h: busY + 40, hops };
+}
+
+/* ═════════════ 整線排法（桌面／手機共用排序） ═════════════ */
+function tidyGroups() { return ORDER.map(k => ({ key: k, lamps: state.lamps.filter(f => f.a === k) })).filter(g => g.lamps.length); }
+
+function tidyViewDesk() {
+  const groups = tidyGroups(), NX = 944, CX0 = 540, CW = 150;
+  const outs = groups.map((g, i) => ({ key: g.key, x: 340 - 50 * i }));   // 最上面那組 → 最右邊的主幹
+  HOPCOUNT = 0;
+  const rows = []; let y = 268;
+  groups.forEach((g, gi) => { g.lamps.forEach((f, i) => { rows.push({ f, y, group: i === 0 ? g : null }); y += 60; }); y += 28; });
+  const last = rows[rows.length - 1].y;
+  let out = '';
+  const trunkObs = [];
+  for (const o of outs) {
+    const ys = rows.filter(r => r.f.a === o.key).map(r => r.y);
+    out += wire([{ x: o.x, y: 206 }, { x: o.x, y: Math.max(...ys) }], WIRE[o.key].color, feedMode(o.key), [], { pulse: WIRE[o.key].pulse, tag: o.key });
+    trunkObs.push({ kind: 'v', x: o.x, y1: 200, y2: Math.max(...ys) });
+  }
+  const nm = nMode();
+  out += nWire([{ x: NX, y: 64 }, { x: NX, y: last }], nm);
+  out += nBadge(NX, 236);
+  out += nDot(NX, 150);
+  for (const r of rows) {
+    const f = r.f, o = outs.find(x => x.key === f.a), lit = isLit(f), err = f.b !== 'N', sel = state.sel === f.id;
+    if (r.group) out += T(CX0, r.y - 36, `${WIRE[r.group.key].label}組・${r.group.lamps.length} 盞`, C.text2, 'start', 12);
+    out += wire([{ x: o.x, y: r.y }, { x: CX0, y: r.y }], WIRE[f.a].color, lampMode(f), trunkObs.filter(t => t.x !== o.x), { pulse: WIRE[f.a].pulse, tag: f.a });
+    out += dot(o.x, r.y, WIRE[f.a].color);
+    out += T(CX0 - 12, r.y - 9, 'A ' + WIRE[f.a].short, C.text2, 'end');
+    if (f.b === 'N') { out += nWire([{ x: CX0 + CW, y: r.y }, { x: NX, y: r.y }], state.wallOn ? (lit ? 'flow' : 'live') : 'idle'); out += nDot(NX, r.y); out += T(CX0 + CW + 14, r.y - 10, 'B N', C.text2); }
+    else if (f.b === 'L') { out += `<circle cx="${CX0 + CW}" cy="${r.y}" r="15" fill="none" stroke="${C.danger}" stroke-width="2.5"/>`; out += T(CX0 + CW + 22, r.y + 5, '⚠ B 端接到火線 L（應接 N）', C.dangerText); }
+    else { out += `<path d="M ${CX0 + CW} ${r.y} H ${CX0 + CW + 40}" stroke="${C.danger}" stroke-width="2" stroke-dasharray="4 3"/>`; out += T(CX0 + CW + 48, r.y + 5, '⚠ 缺 B 端・不亮', C.dangerText); }
+    out += port(CX0, r.y, 'lamp:' + f.id + ':A') + port(CX0 + CW, r.y, 'lamp:' + f.id + ':B');
+    out += `
+      <g class="svg-hit" tabindex="0" role="button" data-lamp="${f.id}" aria-label="${f.name}，${err ? '接法有問題' : lit ? '亮' : '滅'}，按一下查看">
+        <rect class="hover-ring" x="${CX0 - 3}" y="${r.y - 25}" width="${CW + 6}" height="50" rx="12" fill="none" stroke="${C.ui}" stroke-width="1.5"/>
+        <rect x="${CX0}" y="${r.y - 22}" width="${CW}" height="44" rx="10" fill="${C.surface}" stroke="${sel ? C.ui : err ? C.danger : C.border}" stroke-width="${sel ? 2.5 : err ? 2 : 1.5}"/>
+        ${lit ? `<circle cx="${CX0 + 24}" cy="${r.y}" r="22" fill="url(#bulbGlow)"/>` : ''}
+        <circle cx="${CX0 + 24}" cy="${r.y}" r="12" fill="${lit ? '#FDE047' : C.elevated}" stroke="${lit ? '#FACC15' : err ? C.danger : '#475569'}" stroke-width="2"/>
+        ${T(CX0 + 46, r.y + 5, f.name, C.text, 'start', 14)}
+        ${T(CX0 + CW - 10, r.y + 5, f.b === 'N' ? (lit ? '亮' : '滅') : '⚠', f.b === 'N' ? (lit ? '#FDE047' : C.text2) : C.dangerText, 'end', 12)}
+      </g>`;
+  }
+  return { body: hardwareDesk(outs) + out, w: 980, h: last + 48, hops: HOPCOUNT };
+}
+
+/* ═════════════ 手機・整線（寬 374，1:1，不縮放；所有接點間距 ≥ 44） ═════════════ */
+function mobileView() {
+  const on = state.wallOn, groups = tidyGroups(), NX = 360, AX = 196, BX = 316;
+  const outs = groups.map((g, i) => ({ key: g.key, x: 152 - 44 * i }));
+  HOPCOUNT = 0;
+  const rows = []; let y = 266;
+  groups.forEach(g => { g.lamps.forEach((f, i) => { rows.push({ f, y, group: i === 0 ? g : null }); y += 68; }); y += 26; });
+  const last = rows[rows.length - 1].y, s = nStyle();
+  let out = `
+    ${T(14, 20, 'L 火線', C.l, 'start', 12)}
+    ${dot(20, 40, C.l, 5)}
+    ${wire([{ x: 20, y: 40 }, { x: 56, y: 40 }], C.l, lMode())}
+    <g class="svg-hit" tabindex="0" role="button" aria-label="牆壁開關（${on ? '開' : '關'}），按一下切換" data-action="wall" transform="translate(56, 16)">
+      <rect width="44" height="48" rx="8" fill="${C.elevated}" stroke="#3B5578" stroke-width="2"/>
+      <rect x="10" y="8" width="24" height="32" rx="4" fill="${on ? '#E2E8F0' : '#334155'}" stroke="#94A3B8" stroke-width="1.5"/>
+      <rect x="15" y="${on ? 12 : 30}" width="14" height="4" rx="2" fill="${on ? '#10B981' : '#64748B'}"/>
+    </g>
+    ${wire([{ x: 100, y: 40 }, { x: 150, y: 40 }, { x: 150, y: 64 }], C.l, lMode())}
+    ${T(126, 30, 'L′', C.dangerText, 'middle')}
+    <rect x="40" y="64" width="260" height="132" rx="12" fill="${C.surface}" stroke="#3B5578" stroke-width="2"/>
+    <circle cx="150" cy="64" r="5" fill="${C.l}" stroke="${C.canvas}" stroke-width="2"/>
+    ${T(56, 92, 'WS-5003', C.text, 'start', 16)}
+    ${T(56, 110, 'C 型・三段控制', C.text2, 'start', 12, 400)}
+    <rect x="56" y="120" width="104" height="24" rx="12" fill="${on ? '#0E314B' : '#1E293B'}" stroke="${on ? C.ui : '#475569'}"/>
+    ${T(108, 136, on ? `第 ${state.stage} 段啟用` : '已斷電', on ? C.ui : C.text2, 'middle')}
+    ${T(286, 100, '黑入', C.text2, 'end')}${T(286, 148, 'COM', C.text2, 'end')}
+    <circle cx="300" cy="96" r="5" fill="#1E293B" stroke="${C.comEdge}" stroke-width="2"/>
+    <circle cx="300" cy="144" r="5" fill="#1E293B" stroke="${C.comEdge}" stroke-width="2"/>
+    ${outs.map(o => `${T(o.x, 186, WIRE[o.key].short, WIRE[o.key].color === '#F8FAFC' ? C.text : WIRE[o.key].color, 'middle')}<circle cx="${o.x}" cy="196" r="5.5" fill="${WIRE[o.key].color}" stroke="${C.canvas}" stroke-width="2"/>`).join('')}
+    ${wire([{ x: 305, y: 96 }, { x: NX, y: 96 }], C.com, on ? 'live' : 'idle', [], { width: 2.5, tag: 'com' })}
+    ${wire([{ x: 305, y: 144 }, { x: NX, y: 144 }], C.com, on ? 'live' : 'idle', [], { width: 2.5, tag: 'com' })}
+    ${T(346, 24, '中性線 N', s.text, 'end', 12)}
+    ${nWire([{ x: NX, y: 40 }, { x: NX, y: last }], nMode())}
+    ${nDot(NX, 96)}${nDot(NX, 144)}${nBadge(NX, 30)}
+  `;
+  const trunkObs = [];
+  for (const o of outs) {
+    const ys = rows.filter(r => r.f.a === o.key).map(r => r.y);
+    out += wire([{ x: o.x, y: 202 }, { x: o.x, y: Math.max(...ys) }], WIRE[o.key].color, feedMode(o.key), [], { pulse: WIRE[o.key].pulse, tag: o.key });
+    trunkObs.push({ kind: 'v', x: o.x, y1: 196, y2: Math.max(...ys) });
+    out += port(o.x, 196, 'out:' + o.key);
+  }
+  for (const r of rows) {
+    const f = r.f, o = outs.find(x => x.key === f.a), lit = isLit(f), err = f.b !== 'N', sel = state.sel === f.id;
+    if (r.group) out += T(AX, r.y - 36, `${WIRE[r.group.key].label}組・${r.group.lamps.length} 盞`, C.text2, 'start', 12);
+    if (r.group && r !== rows[0]) out += nBadge(NX, r.y - 40);
+    out += wire([{ x: o.x, y: r.y }, { x: AX - 6, y: r.y }], WIRE[f.a].color, lampMode(f), trunkObs.filter(t => t.x !== o.x), { pulse: WIRE[f.a].pulse, tag: f.a });
+    out += dot(o.x, r.y, WIRE[f.a].color);
+    if (f.b === 'N') { out += nWire([{ x: BX + 6, y: r.y }, { x: NX, y: r.y }], state.wallOn ? (lit ? 'flow' : 'live') : 'idle'); out += nDot(NX, r.y); }
+    else if (!f.b) out += `<path d="M ${BX + 6} ${r.y} H ${BX + 22}" stroke="${C.danger}" stroke-width="2" stroke-dasharray="3 2"/>`;
+    const bTxt = f.b === 'N' ? 'B N' : f.b === 'L' ? '⚠ B 接火線' : '⚠ B 空';
+    out += `
+      <g class="svg-hit" tabindex="0" role="button" data-lamp="${f.id}" aria-label="${f.name}，${err ? '接法有問題' : lit ? '亮' : '滅'}，按一下查看接法">
+        <rect x="${AX}" y="${r.y - 26}" width="${BX - AX}" height="52" rx="10" fill="${C.surface}" stroke="${sel ? C.ui : err ? C.danger : C.border}" stroke-width="${sel ? 2.5 : err ? 2 : 1.5}"/>
+        ${lit ? `<circle cx="${AX + 20}" cy="${r.y - 8}" r="18" fill="url(#bulbGlow)"/>` : ''}
+        <circle cx="${AX + 20}" cy="${r.y - 8}" r="9" fill="${lit ? '#FDE047' : C.elevated}" stroke="${lit ? '#FACC15' : err ? C.danger : '#475569'}" stroke-width="2"/>
+        ${T(AX + 36, r.y - 3, f.name, C.text, 'start', 14)}
+        ${T(AX + 12, r.y + 19, 'A ' + WIRE[f.a].short, C.text2, 'start')}
+        ${T(BX - 12, r.y + 19, bTxt, err ? C.dangerText : C.text2, 'end')}
+        <rect x="${AX - 6}" y="${r.y - 9}" width="10" height="18" rx="3" fill="${C.elevated}" stroke="${WIRE[f.a].color}" stroke-width="2"/>
+        <rect x="${BX - 4}" y="${r.y - 9}" width="10" height="18" rx="3" fill="${f.b === 'N' ? s.core : C.elevated}" stroke="${f.b === 'N' ? s.edge : f.b === 'L' ? C.l : C.danger}" stroke-width="2"${f.b ? '' : ' stroke-dasharray="3 2"'}/>
+        ${f.b === 'L' ? `<circle cx="${BX + 1}" cy="${r.y}" r="14" fill="none" stroke="${C.danger}" stroke-width="2.5"/>` : ''}
+      </g>`;
+    out += port(AX, r.y, 'lamp:' + f.id + ':A') + port(BX, r.y, 'lamp:' + f.id + ':B') + port(NX, r.y, 'n:' + r.f.id);
+  }
+  return { body: out, w: 374, h: last + 44, hops: HOPCOUNT };
+}
+
+/* ═════════════ 繪製 ═════════════ */
+function renderSVG() {
+  const mob = state.device === 'mobile';
+  const v = mob ? mobileView() : state.tidy ? tidyViewDesk() : normalViewDesk();
+  const z = mob ? 1 : state.zoom / 100;
+  const defs = `<defs><radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FDE047" stop-opacity=".65"/><stop offset="100%" stop-color="#FDE047" stop-opacity="0"/></radialGradient></defs>`;
+  document.getElementById('svgStage').innerHTML =
+    `<svg class="wiring-svg" id="wiringSvg" data-hops="${v.hops}" viewBox="0 0 ${v.w} ${v.h}" width="${v.w * z}" height="${v.h * z}" role="img" aria-label="接線圖">${defs}${v.body}</svg>`;
+  updateScrollHint();
+}
+function updateScrollHint() {
+  const st = document.getElementById('svgStage'), h = document.getElementById('scrollHint');
+  const more = st.scrollHeight - st.clientHeight - st.scrollTop > 24 && !state.sel;
+  h.style.display = more ? 'block' : 'none';
+  const wrapTop = document.getElementById('stageWrap').getBoundingClientRect().top, sb = st.getBoundingClientRect().bottom;
+  h.style.top = (sb - wrapTop - 36 - (state.device === 'mobile' ? 0 : 92)) + 'px';
+  if (more && state.device === 'mobile') { const rest = hiddenLampsBelow(); h.textContent = rest ? `往下捲動，還有 ${rest} 盞` : '往下捲動看更多'; }
+  else h.textContent = '往下捲動看更多';
+}
+function hiddenLampsBelow() {
+  const st = document.getElementById('svgStage').getBoundingClientRect();
+  return [...document.querySelectorAll('#svgStage [data-lamp]')].filter(g => g.getBoundingClientRect().top > st.bottom - 10).length;
+}
+
+function swatch(key) { return `<span class="dot-swatch" style="background:${WIRE[key].color}"></span>`; }
+function nSample(w = 26) { const s = nStyle(); return `<svg width="${w}" height="10" aria-hidden="true"><line x1="2" y1="5" x2="${w - 2}" y2="5" stroke="${s.edge}" stroke-width="6.5" stroke-linecap="round"/><line x1="2" y1="5" x2="${w - 2}" y2="5" stroke="${s.core}" stroke-width="2.5" stroke-linecap="round"/></svg>`; }
+
+function renderDrawer() {
+  const d = document.getElementById('drawer'), wrap = document.getElementById('stageWrap');
+  const f = state.lamps.find(x => x.id === state.sel);
+  d.classList.toggle('open', !!f); wrap.classList.toggle('has-drawer', !!f);
+  if (!f) return;
+  const s = nStyle(), draft = state.edit ? state.draft : f;
+  document.getElementById('inspTitle').textContent = f.name;
+  document.getElementById('inspSub').textContent = '配電盤分路：' + CIRCUIT() + `（這顆 IC 的 ${state.lamps.length} 盞燈）`;
+  let status;
+  if (f.b === 'L') {
+    const mates = state.lamps.filter(x => x !== f && x.a === f.a && x.b === 'N');
+    status = `<div class="alert-card"><div class="alert-title">⚠ 接錯腳：B 端接到火線 L</div>
+      <div class="alert-desc">B 端應該接回<strong>中性線 N</strong>。現在 A 端接${WIRE[f.a].label}、B 端接開關前的火線 L，兩端都是火線，這盞燈不會亮。</div>
+      <button class="primary-action-btn" data-fix="${f.id}">一鍵修正：B 端改接 N</button>
+      ${mates.length ? `<div class="alert-note">同在${WIRE[f.a].label}上的 ${mates.map(m => m.name).join('、')} 接法正確，不用改。</div>` : ''}</div>`;
+  } else if (!f.b) {
+    status = `<div class="alert-card"><div class="alert-title">⚠ 缺 B 端・不亮</div><div class="alert-desc">A 端接${WIRE[f.a].label}，但 B 端沒有接回中性線 N。</div><button class="primary-action-btn" data-fix="${f.id}">把 B 端接到 N</button></div>`;
+  } else {
+    const lit = isLit(f), bad = wrongOnSameWire(f);
+    status = `<div class="alert-card is-ok"><div class="alert-title">${lit ? '● 這一段亮' : '○ 這一段不亮'}</div><div class="alert-desc">接法正確。${lit ? '迴路完整，電流正在流過。' : `這一段${WIRE[f.a].label}沒有輸出。`}</div></div>` +
+      (bad.length ? `<div class="info-note">ⓘ 同在${WIRE[f.a].label}上的 ${bad.map(b => b.name).join('、')} 接錯腳。修好之前，${WIRE[f.a].label}沒輸出的那幾段，這盞的亮滅結果可能不準。</div>` : '');
+  }
+  const stages = [1, 2, 3].map(st => {
+    const on = isLit(f, st, true), name = st === 1 ? '第 1 段（藍＋黃）' : st === 2 ? '第 2 段（黃）' : '第 3 段（白）';
+    const txt = f.b === 'L' ? '不亮（接錯腳）' : !f.b ? '不亮（缺 B 端）' : on ? '亮' : '滅';
+    const col = f.b !== 'N' ? 'var(--danger-text)' : on ? 'var(--bulb-lit)' : 'var(--text-secondary)';
+    return `<div class="stage-mini-row${st === state.stage ? ' is-current' : ''}"><span>${name}</span><strong style="color:${col}">${txt}</strong></div>`;
+  }).join('');
+  const bRow = f.b === 'N' ? `<div class="term-row"><span>B 端</span><strong>${nSample()}中性線 N（現場${s.name}線）</strong></div>`
+    : f.b === 'L' ? `<div class="term-row bad"><span>B 端</span><strong>✗ 火線 L（開關前）・應接 N</strong></div>`
+    : `<div class="term-row bad"><span>B 端</span><strong>✗ 未接・應接 N</strong></div>`;
+  const foot = document.getElementById('inspFoot');
+  if (!state.edit) {
+    document.getElementById('inspBody').innerHTML = `${status}
+      <div><div class="insp-section-label">接法（只看，不會改到線）</div><div class="term-list">
+        <div class="term-row"><span>A 端</span><strong>${swatch(f.a)}IC ${WIRE[f.a].label}輸出</strong></div>${bRow}</div></div>
+      <div><div class="insp-section-label">三段亮滅</div><div class="stage-mini-list">${stages}</div></div>`;
+    foot.innerHTML = `<button class="secondary-action-btn" data-edit>✎ 改接線</button><button class="secondary-action-btn" data-settings>燈具設定</button>`;
+  } else {
+    document.getElementById('inspBody').innerHTML = `<div class="edit-banner">改接中：選好後按「完成」才會套用</div>
+      <div><div class="insp-section-label">A 端接哪條輸出線</div><div class="wire-choice-row">
+        ${ORDER.map(k => `<button class="wire-choice-btn${draft.a === k ? ' active' : ''}" data-da="${k}" aria-pressed="${draft.a === k}">${swatch(k)}${WIRE[k].short}</button>`).join('')}</div></div>
+      <div><div class="insp-section-label">B 端接到</div><div class="wire-choice-row two">
+        <button class="wire-choice-btn${draft.b === 'N' ? ' active' : ''}" data-db="N" aria-pressed="${draft.b === 'N'}">${nSample(22)}中性線 N</button>
+        <button class="wire-choice-btn${!draft.b ? ' active' : ''}" data-db="" aria-pressed="${!draft.b}">拔除（不接）</button></div></div>
+      <div class="info-note">要接到別盞燈（跳線）或共接點：${state.device === 'mobile' ? '按上方「接線模式」後在圖上點接腳' : '直接從圖上的接腳拖曳'}。</div>`;
+    foot.innerHTML = `<button class="secondary-action-btn" data-cancel>取消</button><button class="primary-action-btn" data-done>完成</button>`;
+  }
+}
+
+function renderIssues() {
+  const bad = issues(), pill = document.getElementById('issuePillBtn'), ban = document.getElementById('issueBanner');
+  pill.style.display = bad.length ? 'inline-flex' : 'none';
+  pill.innerHTML = `<span class="issue-dot"></span><span>${bad.length} 組需檢查 ▾</span>`;
+  const why = f => f.b === 'L' ? 'B 端接到火線 L，應接 N' : '缺 B 端，電流回不到 N';
+  document.getElementById('issueList').innerHTML = `<strong style="font-size:16px">需檢查（${bad.length}）</strong>` + bad.map(f => `
+    <div class="issue-item"><div><div class="issue-name">${f.name}</div><div class="issue-why">⚠ ${why(f)}</div></div>
+    <div class="issue-acts"><button class="locate-btn" data-locate="${f.id}">定位</button><button class="locate-btn primary" data-fix="${f.id}">修正</button></div></div>`).join('');
+  ban.hidden = !bad.length || !!state.sel || state.wireMode;
+  if (bad.length) {
+    const f = bad[0];
+    ban.innerHTML = `<span class="txt">⚠ ${bad.length > 1 ? bad.length + ' 盞需檢查・' : ''}${f.name}：${f.b === 'L' ? 'B 端接到火線 L' : '缺 B 端'}</span><button class="locate-btn primary" data-locate="${f.id}">查看</button>`;
+  }
+}
+
+function renderLegend() {
+  const s = nStyle();
+  const line = (c, w = 3.5) => `<svg width="34" height="12"><line x1="2" y1="6" x2="32" y2="6" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/></svg>`;
+  const nl = `<svg width="34" height="20"><line x1="2" y1="10" x2="32" y2="10" stroke="${s.edge}" stroke-width="6.5" stroke-linecap="round"/><line x1="2" y1="10" x2="32" y2="10" stroke="${s.core}" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="10" r="8" fill="${C.canvas}" stroke="${s.edge}" stroke-width="1.5"/><text x="17" y="14" fill="${s.text}" font-size="12" font-weight="700" text-anchor="middle">N</text></svg>`;
+  document.getElementById('legendList').innerHTML = `
+    <div class="legend-row">${line(C.l)}<div><b>L／L′ 火線</b><br><span>紅線 L′ 是牆壁開關之後進 IC 的線</span></div></div>
+    <div class="legend-row">${nl}<div><b>N 中性線（現場${s.name}線）</b><br><span>一律畫成雙線＋「N」圓標，燈卡寫「B N」</span></div></div>
+    <div class="legend-row">${line('#F8FAFC')}<div><b>IC 白色輸出線</b><br><span>單線，燈卡寫「A 白」</span></div></div>
+    <div class="legend-row">${line('#3B82F6')}<div><b>IC 藍色輸出線</b>　${line('#FACC15')}<b>黃色</b></div></div>
+    <div class="legend-row">${line(C.com, 3)}<div><b>IC 黑線（黑入、COM）</b><br><span>灰色單線，IC 上標「黑入」「COM」</span></div></div>
+    <div class="legend-row"><span>流動光點＝有電流；實線不動＝有電壓沒電流；淡色＝這一段沒用到。綠色保留給接地線，本頁不使用。</span></div>`;
+}
+
+function syncUI() {
+  const mob = state.device === 'mobile';
+  const bare = P.get('bare') === '1';
+  document.body.classList.toggle('bare', bare);
+  document.getElementById('appViewport').classList.toggle('mobile-frame', mob && !bare);
+  document.getElementById('appShell').classList.toggle('is-mobile', mob);
+  const tidy = document.getElementById('btnTidy'); tidy.classList.toggle('active', state.tidy); tidy.setAttribute('aria-pressed', state.tidy);
+  const wm = document.getElementById('btnWireMode'); wm.classList.toggle('active', state.wireMode); wm.setAttribute('aria-pressed', state.wireMode);
+  const bar = document.getElementById('wireModeBar'); bar.classList.toggle('open', state.wireMode);
+  document.getElementById('wireModeText').innerHTML = state.pick
+    ? `<b>已選 ${portName(state.pick)}</b>再點一個藍框目標；圖面單指拖動仍是捲動`
+    : `<b>接線模式</b>點接腳選起點（或從接腳拖出）；圖面空白處單指拖動仍是捲動`;
+  const ws = document.getElementById('wallSwitchBtn'); ws.classList.toggle('is-off', !state.wallOn); ws.setAttribute('aria-pressed', state.wallOn);
+  document.getElementById('wallSwitchLabel').textContent = state.wallOn ? '開關：開' : '開關：關';
+  document.querySelectorAll('.seg-btn').forEach(b => { const on = +b.dataset.stage === state.stage; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+  const lit = state.lamps.filter(f => isLit(f)).length, bad = issues().length;
+  document.getElementById('litSummary').innerHTML = `${lit} / ${state.lamps.length} 組亮${bad ? ` <span class="bad">・${bad} 組需檢查</span>` : ''}`;
+  document.getElementById('zoomVal').textContent = state.zoom + '%';
+  document.getElementById('undoBtn').disabled = !state.undo;
+  document.querySelectorAll('.proto-btn[data-device]').forEach(b => b.classList.toggle('active', b.dataset.device === state.device));
+  renderIssues(); renderLegend(); renderSVG(); renderDrawer();
+  const st = document.getElementById('svgStage');
+  st.style.paddingBottom = mob && state.sel ? document.getElementById('drawer').offsetHeight + 'px' : '';
+  updateScrollHint();
+}
+
+/* 選燈：不改縮放（C11）。手機把那盞燈捲到抽屜上方的可見區中間。 */
+function select(id, toggle = true) {
+  state.sel = toggle && state.sel === id ? null : id;
+  state.edit = false; state.draft = null;
+  document.getElementById('issuePopover').classList.remove('open');
+  syncUI();
+  if (state.sel) revealLamp(id);
+}
+function revealLamp(id) {
+  const st = document.getElementById('svgStage'), el = st.querySelector(`[data-lamp="${id}"]`);
+  if (!el) return;
+  const r = el.getBoundingClientRect(), sr = st.getBoundingClientRect();
+  let bottom = sr.bottom;
+  if (state.device === 'mobile') { const d = document.getElementById('drawer').getBoundingClientRect(); bottom = Math.min(bottom, d.top); }
+  const visH = bottom - sr.top;
+  if (r.top < sr.top + 8 || r.bottom > bottom - 8) st.scrollTop += (r.top + r.height / 2) - (sr.top + visH / 2);
+  if (state.device !== 'mobile') {
+    const right = sr.right - (state.sel ? 352 : 0);
+    if (r.left < sr.left || r.right > right) st.scrollLeft += (r.left + r.width / 2) - (sr.left + (right - sr.left) / 2);
+  }
+}
+
+let toastTimer;
+function toast(text, undo) {
+  state.undo = undo || null;
+  const t = document.getElementById('toast');
+  document.getElementById('toastText').textContent = text;
+  document.getElementById('toastUndo').style.display = undo ? '' : 'none';
+  t.classList.add('open');
+  if (state.device === 'mobile') {   // 手機：貼在圖面上緣，不蓋抽屜、不蓋段位列
+    const st = document.getElementById('svgStage'), wrap = document.getElementById('stageWrap');
+    t.style.top = (st.getBoundingClientRect().top - wrap.getBoundingClientRect().top + 8) + 'px';
+    t.style.left = '';
+  } else {                           // 桌面：置中在「沒有被抽屜蓋住」的圖面
+    t.style.top = ''; t.style.left = state.sel ? 'calc((100% - 352px) / 2)' : '50%';
+  }
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('open'), 6000);
+  syncUI();
+}
+function snapshot() { return JSON.stringify(state.lamps); }
+function restore(s) { state.lamps = JSON.parse(s); }
+
+/* ═════════════ 預設狀態 ═════════════ */
+function applyPreset(n) {
+  state.lamps = DEFAULT_LAMPS();
+  Object.assign(state, { stage: 1, wallOn: true, zoom: 100, tidy: n === 1 || n === 5 || n === 6, sel: null, edit: false, draft: null, wireMode: n === 6, pick: n === 6 ? 'lamp:4:A' : null, nColor: n === 5 ? 'black' : 'white', undo: null });
+  if (n === 2 || n === 3) state.sel = 4;
+  if (n === 3) { state.edit = true; state.draft = { ...state.lamps[3] }; }
+  if (n === 4) { state.lamps[4].b = 'L'; state.sel = 5; }
+  if (P.has('sel')) state.sel = +P.get('sel') || null;
+  if (P.has('tidy')) state.tidy = P.get('tidy') === '1';
+  document.getElementById('toast').classList.remove('open');
+  ['issuePopover', 'legendPopover', 'modalBackdrop'].forEach(id => document.getElementById(id).classList.remove('open'));
+  document.querySelectorAll('.proto-btn[data-preset]').forEach(b => b.classList.toggle('active', +b.dataset.preset === n));
+  syncUI();
+  if (state.sel) requestAnimationFrame(() => revealLamp(state.sel));
+}
+
+/* ═════════════ 事件 ═════════════ */
+document.querySelectorAll('.proto-btn[data-preset]').forEach(b => b.addEventListener('click', () => applyPreset(+b.dataset.preset)));
+document.querySelectorAll('.proto-btn[data-device]').forEach(b => b.addEventListener('click', () => { state.device = b.dataset.device; syncUI(); }));
+document.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => { state.stage = +b.dataset.stage; syncUI(); }));
+document.getElementById('wallSwitchBtn').addEventListener('click', () => { state.wallOn = !state.wallOn; syncUI(); });
+document.getElementById('btnTidy').addEventListener('click', () => { state.tidy = !state.tidy; syncUI(); });
+document.getElementById('btnWireMode').addEventListener('click', () => { state.wireMode = !state.wireMode; state.pick = null; if (state.wireMode) state.sel = null; syncUI(); });
+document.getElementById('wireModeDone').addEventListener('click', () => { state.wireMode = false; state.pick = null; syncUI(); });
+document.getElementById('closeInspBtn').addEventListener('click', () => { state.sel = null; state.edit = false; syncUI(); });
+document.getElementById('svgStage').addEventListener('scroll', updateScrollHint);
+
+const stageEl = document.getElementById('svgStage');
+function activate(target) {
+  const p = target.closest('[data-port]');
+  if (p) {
+    const id = p.dataset.port;
+    if (state.pick && validTarget(state.pick, id)) {
+      const [, lid, end] = state.pick.split(':'), f = state.lamps.find(x => x.id === +lid), before = snapshot();
+      if (end === 'A') f.a = id.split(':')[1]; else f.b = 'N';
+      state.pick = null;
+      toast(`已接：${f.name} ${end} 端 → ${portName(id)}`, before);
+    } else { state.pick = state.pick === id || !id.startsWith('lamp') ? null : id; syncUI(); }
+    return;
+  }
+  const lamp = target.closest('[data-lamp]');
+  if (lamp && !state.wireMode) return select(+lamp.dataset.lamp);
+  if (target.closest('[data-action="wall"]')) { state.wallOn = !state.wallOn; syncUI(); }
+}
+stageEl.addEventListener('click', e => activate(e.target));
+stageEl.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.svg-hit')) { e.preventDefault(); activate(e.target); } });
+
+function fixLamp(id) {
+  const f = state.lamps.find(x => x.id === id), before = snapshot();
+  f.b = 'N';
+  toast(`已把 ${f.name} 的 B 端改接 N`, before);
+}
+document.getElementById('drawer').addEventListener('click', e => {
+  const f = state.lamps.find(x => x.id === state.sel); if (!f) return;
+  if (e.target.closest('[data-fix]')) return fixLamp(f.id);
+  if (e.target.closest('[data-edit]')) { state.edit = true; state.draft = { ...f }; return syncUI(); }
+  if (e.target.closest('[data-cancel]')) { state.edit = false; state.draft = null; return syncUI(); }
+  const da = e.target.closest('[data-da]'); if (da) { state.draft.a = da.dataset.da; return renderDrawer(); }
+  const db = e.target.closest('[data-db]'); if (db) { state.draft.b = db.dataset.db || null; return renderDrawer(); }
+  if (e.target.closest('[data-done]')) {
+    const before = snapshot(), changed = state.draft.a !== f.a || state.draft.b !== f.b;
+    Object.assign(f, { a: state.draft.a, b: state.draft.b }); state.edit = false; state.draft = null;
+    return changed ? toast(`已改接 ${f.name}：A ${WIRE[f.a].short}、B ${f.b === 'N' ? 'N' : '不接'}`, before) : syncUI();
+  }
+  if (e.target.closest('[data-settings]')) openModal(f.name + ' 設定', '<p>名稱、瓦數、數量等欄位（沿用現有燈具設定）。</p>');
+});
+document.getElementById('toastUndo').addEventListener('click', () => { if (state.undo) { restore(state.undo); state.undo = null; } document.getElementById('toast').classList.remove('open'); syncUI(); });
+document.getElementById('toastClose').addEventListener('click', () => document.getElementById('toast').classList.remove('open'));
+
+document.getElementById('issuePillBtn').addEventListener('click', () => document.getElementById('issuePopover').classList.toggle('open'));
+function issueClick(e) {
+  const loc = e.target.closest('[data-locate]'); if (loc) return select(+loc.dataset.locate, false);
+  const fx = e.target.closest('[data-fix]'); if (fx) { document.getElementById('issuePopover').classList.remove('open'); fixLamp(+fx.dataset.fix); }
+}
+document.getElementById('issuePopover').addEventListener('click', issueClick);
+document.getElementById('issueBanner').addEventListener('click', issueClick);
+const legendToggle = () => document.getElementById('legendPopover').classList.toggle('open');
+document.getElementById('legendBtn').addEventListener('click', legendToggle);
+document.getElementById('legendBtnMob').addEventListener('click', legendToggle);
+document.getElementById('closeLegendBtn').addEventListener('click', () => document.getElementById('legendPopover').classList.remove('open'));
+document.getElementById('zoomInBtn').addEventListener('click', () => { state.zoom = Math.min(160, state.zoom + 10); syncUI(); });
+document.getElementById('zoomOutBtn').addEventListener('click', () => { state.zoom = Math.max(70, state.zoom - 10); syncUI(); });
+document.getElementById('zoomFitBtn').addEventListener('click', () => { state.zoom = 100; syncUI(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  ['issuePopover', 'legendPopover', 'modalBackdrop'].forEach(id => document.getElementById(id).classList.remove('open'));
+  if (state.wireMode && state.pick) { state.pick = null; return syncUI(); }
+  if (state.edit) { state.edit = false; return syncUI(); }
+  if (state.sel) { state.sel = null; syncUI(); }
+});
+
+function openModal(title, html) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalBackdrop').classList.add('open');
+  document.getElementById('closeModalBtn').focus();
+}
+document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('modalBackdrop').classList.remove('open'));
+document.getElementById('modalBody').addEventListener('click', e => {
+  const nc = e.target.closest('[data-ncolor]'); if (nc) { state.nColor = nc.dataset.ncolor; syncUI(); openMore(); }
+  if (e.target.closest('[data-fix-all]')) { const before = snapshot(); state.lamps.forEach(f => { if (f.b !== 'N') f.b = 'N'; }); document.getElementById('modalBackdrop').classList.remove('open'); toast('已補接 N', before); }
+});
+document.getElementById('stageTableBtn').addEventListener('click', () => {
+  const cell = (f, st) => f.b === 'L' ? '<span style="color:var(--danger-text)">接錯腳</span>' : !f.b ? '<span style="color:var(--danger-text)">缺 B 端</span>' : isLit(f, st, true) ? '<strong style="color:var(--bulb-lit)">亮</strong>' : '<span style="color:var(--text-secondary)">滅</span>';
+  openModal('三段結果總表', `<table class="data-table"><thead><tr><th>燈具</th><th>A 端</th><th>第 1 段<br>藍＋黃</th><th>第 2 段<br>黃</th><th>第 3 段<br>白</th></tr></thead><tbody>${state.lamps.map(f => `<tr><td><strong>${f.name}</strong></td><td>${WIRE[f.a].short}</td><td>${cell(f, 1)}</td><td>${cell(f, 2)}</td><td>${cell(f, 3)}</td></tr>`).join('')}</tbody></table>`);
+});
+document.getElementById('btnWireList').addEventListener('click', () => {
+  openModal('接線表', `<table class="data-table"><thead><tr><th>燈具</th><th>A 端</th><th>B 端</th></tr></thead><tbody>${state.lamps.map(f => `<tr><td><strong>${f.name}</strong></td><td>${swatch(f.a)} ${WIRE[f.a].label}</td><td style="color:${f.b === 'N' ? 'inherit' : 'var(--danger-text)'}">${f.b === 'N' ? nSample(20) + ' 中性線 N' : f.b === 'L' ? '⚠ 火線 L（應接 N）' : '⚠ 未接'}</td></tr>`).join('')}</tbody></table>`);
+});
+document.getElementById('btnAutoN').addEventListener('click', () => {
+  const bad = state.lamps.filter(f => !f.b);
+  openModal('補接 N（預覽）', bad.length ? `<p>會把 ${bad.length} 盞燈的 B 端接到 N：${bad.map(f => f.name).join('、')}。</p><button class="primary-action-btn" data-fix-all>補接 ${bad.length} 盞</button>` : '<p>沒有 B 端未接的燈。B 端接錯腳的燈請在「需檢查」裡逐盞修正。</p>');
+});
+function openMore() {
+  openModal('更多', `<div><div class="insp-section-label">現場 N 線顏色（專案設定，四頁與施工圖一起改）</div><div class="wire-choice-row two">
+      <button class="wire-choice-btn${state.nColor === 'white' ? ' active' : ''}" data-ncolor="white">白（預設）</button>
+      <button class="wire-choice-btn${state.nColor === 'black' ? ' active' : ''}" data-ncolor="black">黑</button></div></div>
+    <div class="term-list"><div class="term-row"><span>換段時間</span><strong>3 秒內再開換段</strong></div></div>
+    <button class="secondary-action-btn">試用示範接線</button>`);
+}
+document.getElementById('btnMore').addEventListener('click', openMore);
+document.getElementById('btnJoint').addEventListener('click', () => openModal('新增共接點', '<p>會在圖面放一個新的共接點，再把電線拉到它上面。</p>'));
+
+state.device = P.get('device') || (innerWidth <= 430 ? 'mobile' : 'desktop');
+applyPreset(+(P.get('state') || 1));
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "task": "8.8",
+  "app": "app/lighting-layout-v4.30-review-fixes.html",
+  "appSHA256": "D5D5591AC53682C7A642A1672C30805685BDC3BA279EB467F5C7C77E9DB26FD3",
+  "target": "references/design/修正稿/01-接線圖/目標稿.html",
+  "targetSHA256": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+  "test": "tests/verify-review-wiring-neutral.js",
+  "viewports": {
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "hasTouch": true,
+      "input": "tap"
+    },
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "input": "click"
+    }
+  },
+  "comparisons": [
+    {
+      "file": "mobile-白色中性線.png",
+      "device": "mobile",
+      "state": "白色中性線",
+      "referenceState": "mobile-01-整線檢視",
+      "targetCaptureSHA256": "2905064680679e0db04ec5c6146a356f3f10deca887ab960c7b8baf23e393f48",
+      "productCaptureSHA256": "113aff8183f13e840a86a7334bb2e76b66d35c14ecdfd333e6815693063ac321",
+      "comparisonSHA256": "f63abb9bc9e0a407130740d7200a5f41071719f2e237245921038fd49e7e76b5"
+    },
+    {
+      "file": "mobile-圖例與三種線.png",
+      "device": "mobile",
+      "state": "圖例與三種線",
+      "referenceState": "mobile-05d-圖例",
+      "targetCaptureSHA256": "0bf16be9d747e3bddbdf4acef9bc11aa716d1d7294bd52ca54b5cf5ceaa5a1e5",
+      "productCaptureSHA256": "1903a3bf1a379cb23cbc4c5187d8e130e88438d8c92dd0e05922e31c26abea29",
+      "comparisonSHA256": "aeff23335558961ba5175174a57d2d31f2bb00830e2814672a074eb49247c66f"
+    },
+    {
+      "file": "mobile-第三段白輸出.png",
+      "device": "mobile",
+      "state": "第三段白輸出",
+      "referenceState": "mobile-01c-第三段",
+      "targetCaptureSHA256": "1f77ee0f211826c120ed2078ecaf5dff3b8028baf8a52ed86e13d745aa85c4b7",
+      "productCaptureSHA256": "135c31602e7d53bcf0afc614da7fd4a97e7aa2fd2bcf1f1be8dd2d6de452fc1b",
+      "comparisonSHA256": "9fcee7fc6db05ac44f053b1c8a1e6cc98005f0368254f70b192e7e1624a7aca2"
+    },
+    {
+      "file": "mobile-更多選擇黑線.png",
+      "device": "mobile",
+      "state": "更多選擇黑線",
+      "referenceState": "mobile-05b-更多黑線",
+      "targetCaptureSHA256": "975a24a44450f8fa73f67f0aab350b71e47a1a82f186984b8e2bfe8ce8cfaece",
+      "productCaptureSHA256": "14940a27b18a12f784c43485d82fabd051152d3f1eaee89160ef3dd05acbe0f6",
+      "comparisonSHA256": "e1f14c0395a7b143627f28f566015a5dfb1fd3001eb1c7904b7faed816e27137"
+    },
+    {
+      "file": "mobile-黑色中性線.png",
+      "device": "mobile",
+      "state": "黑色中性線",
+      "referenceState": "mobile-05-N線黑色",
+      "targetCaptureSHA256": "4463f2191001c4d344e613ab136428a41404c1959d89444f453f461441fe1efd",
+      "productCaptureSHA256": "4c70e5d095fef571b426a55c13014c6aa1e9616bbce78cdf2f6c9272b340b31e",
+      "comparisonSHA256": "30c34e8838ccefba211043a3cf50b538dc57023d46ffaa126b9c71712bde0a7f"
+    },
+    {
+      "file": "desktop-白色中性線.png",
+      "device": "desktop",
+      "state": "白色中性線",
+      "referenceState": "desktop-01-整線檢視",
+      "targetCaptureSHA256": "5bcdeac2cbd0b148f886523d8756c7a955186369fb218cd73e74b199139588a3",
+      "productCaptureSHA256": "0db5b63c06d944f478dc5f55644fb8d9039a9b0a9bb2648cbbc8f603111b9f4c",
+      "comparisonSHA256": "eedd509ad1f19e12e1092c73d074bb9902cc077d0ff0f6e26089a004d7704768"
+    },
+    {
+      "file": "desktop-圖例與三種線.png",
+      "device": "desktop",
+      "state": "圖例與三種線",
+      "referenceState": "desktop-05d-圖例",
+      "targetCaptureSHA256": "8443c69ac086dc430c754f6f8469c58fadb66b7e02658ee62e84fa9a46595614",
+      "productCaptureSHA256": "f4d747596c2a703fa38af74dce8ff44fffb9d69724dd1248330eaa69f73bd9c7",
+      "comparisonSHA256": "c2402cd086556cea94093a1ae67d8b22813e519ca283a2e7333be9d2993064b0"
+    },
+    {
+      "file": "desktop-第三段白輸出.png",
+      "device": "desktop",
+      "state": "第三段白輸出",
+      "referenceState": "desktop-01c-第三段",
+      "targetCaptureSHA256": "c80f2faf42690eb1212fc3cfddc8b9518a7807e2f305ae2b920020b96115b454",
+      "productCaptureSHA256": "3fd051a251d5767a9207c84607bced2856b1dd3c22091a4479b68cd485d47236",
+      "comparisonSHA256": "01a7c57c6abdd4f1627800207fe11e04fbd95727b4f7a38a3bcc3002377a9893"
+    },
+    {
+      "file": "desktop-更多選擇黑線.png",
+      "device": "desktop",
+      "state": "更多選擇黑線",
+      "referenceState": "desktop-05b-更多黑線",
+      "targetCaptureSHA256": "d444925df7f1dd920eca55b6c8bb39b016efec4b3047f8d1b9579a1c7147eda3",
+      "productCaptureSHA256": "27940a672533ab70ee424fa550220188da945a5831f169fa2364422bc1fe4d07",
+      "comparisonSHA256": "0fac93076d3e2d698e445d15627f9487ab1e37897240195cd6cce3e7c2eb9e65"
+    },
+    {
+      "file": "desktop-黑色中性線.png",
+      "device": "desktop",
+      "state": "黑色中性線",
+      "referenceState": "desktop-05-N線黑色",
+      "targetCaptureSHA256": "25c31a687207859bcca90dc697ee2ee4c0ff091d969743d776b5c48febd20619",
+      "productCaptureSHA256": "7ad742bcab1d58de5a0d47db1cf65be761afa45751bff6eff58204dc483344e4",
+      "comparisonSHA256": "50e30c7ae9a2dfb9dbd14f325b5a8fe81dc195f8102e4523b020b9ed4f8d6585"
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "appSha256": "4155a018e3910dc47e6b4b1c7fe94b2919cd8f818a38555aa2cc7a891608179d",
+  "images": [
+    {
+      "file": "mobile-layout.png",
+      "device": "mobile",
+      "scenario": "燈具布局頁首",
+      "viewport": [
+        390,
+        844
+      ],
+      "left": "目標稿 04・燈具布局頁首",
+      "right": "成品・燈具布局頁首",
+      "targetOrBeforeSha256": "67c504785640b21acc6a2baff479948cd9daa8061cf36b661129a234abef8489",
+      "productSha256": "71c683b1c9d87b1233c99a6c1fbbdbfbaf8f2b8e991cf50f0dc883790ebb405f",
+      "comparisonSha256": "4c9fc8c612693708c55452a6598f8d926fd916182230faf4d7b4aa4eafba1fe8"
+    },
+    {
+      "file": "mobile-file.png",
+      "device": "mobile",
+      "scenario": "共用檔案選單",
+      "viewport": [
+        390,
+        844
+      ],
+      "left": "目標稿 04・共用檔案選單",
+      "right": "成品・共用檔案選單",
+      "targetOrBeforeSha256": "0518332e48ea8694d37698be3688d7580c81884511abc0d7c7b7e60fe652a79f",
+      "productSha256": "ee85415dafd4083ea785ae745ab3f9ef2d341ddfbb71fce7494c02b82839ab0f",
+      "comparisonSha256": "9f69fd8fa7e8f6ec8aa5f8827b8195a7f65e8256580511270d484a8c8bac978c"
+    },
+    {
+      "file": "mobile-simulator.png",
+      "device": "mobile",
+      "scenario": "接線圖頁首",
+      "viewport": [
+        390,
+        844
+      ],
+      "left": "目標稿 04・接線圖頁首",
+      "right": "成品・接線圖頁首",
+      "targetOrBeforeSha256": "b95180e66f20a48e89b4b011371895ac2c09d82c80a7bd3cb41031deb69141e7",
+      "productSha256": "ff2aa800694358e7cff75679149aa84f32efa756797e8a2dfef797a39a6b62fb",
+      "comparisonSha256": "cf402b1eee907d3e3799510b8d9dbde976818984104439d652f392bdc36344fa"
+    },
+    {
+      "file": "mobile-space.png",
+      "device": "mobile",
+      "scenario": "房間建模頁首",
+      "viewport": [
+        390,
+        844
+      ],
+      "left": "目標稿 04・房間建模頁首",
+      "right": "成品・房間建模頁首",
+      "targetOrBeforeSha256": "74e6174a8939dbcea34caaf27c3ff6d5e983afd759ef0275fbc307645cb8572c",
+      "productSha256": "66d3c5d93378f647d913303090634211fd63e0f9cd77d6b9f5c87259bf12a6c0",
+      "comparisonSha256": "e1c5dbfc18c61c3e12a615ed8865dab21369c92b61918d2dcb52d542156a3735"
+    },
+    {
+      "file": "mobile-panel.png",
+      "device": "mobile",
+      "scenario": "配電盤頁首",
+      "viewport": [
+        390,
+        844
+      ],
+      "left": "目標稿 04・配電盤頁首",
+      "right": "成品・配電盤頁首",
+      "targetOrBeforeSha256": "731d60a93a6cf6a56299905a32c12f52cf88adaf178475b4eb61b87f260a94d6",
+      "productSha256": "073f89d00e7edcb84316851dddf42c44fc642a5a799896cb26396e56a2ffd375",
+      "comparisonSha256": "d927082e5e66b336e2e3ceb325fea6cc3cb6b56e0db8eee2e29edc9830dd3298"
+    },
+    {
+      "file": "mobile-reload.png",
+      "device": "mobile",
+      "scenario": "重新開啟前後都能跨頁復原",
+      "viewport": [
+        390,
+        844
+      ],
+      "left": "成品・重新整理前跨頁復原",
+      "right": "成品・相同專案重新開啟後",
+      "targetOrBeforeSha256": "f588befa97c6b4448ec34ce0eebd194eb86ffc9e56c61bb743a2fc56a8ad5f68",
+      "productSha256": "4ed8d7a38d56dd767711bf8dbafa9a3128b97f42ee002b8298a3eaad0e5968a8",
+      "comparisonSha256": "51023d3aad9e8daf02449de6273bd86a897c74e4b0f1779fd278695f9e9d0532"
+    },
+    {
+      "file": "mobile-undo-toast.png",
+      "device": "mobile",
+      "scenario": "跨頁復原後的操作提示",
+      "viewport": [
+        390,
+        844
+      ],
+      "left": "目標稿 04・操作提示樣式",
+      "right": "成品・跨頁復原後的操作提示",
+      "targetOrBeforeSha256": "7e6af71e9c2186179f6e0baac0839865a42a187d970028c9a72495f3f79aa984",
+      "productSha256": "8ed196e35bdc4c5c7cfc0c6cfc52fa667c01429ec6ee76603b59967e3a832fed",
+      "comparisonSha256": "d1e7a586daf4cf296fbbe8d197b0837796531cc10215904d3b45e933d1633662"
+    },
+    {
+      "file": "mobile-history.png",
+      "device": "mobile",
+      "scenario": "三頁實際修改的操作紀錄",
+      "viewport": [
+        390,
+        844
+      ],
+      "left": "目標稿 04・操作紀錄",
+      "right": "成品・三頁實際修改的操作紀錄",
+      "targetOrBeforeSha256": "52134c3ed3272ab9078bb1edaed95201f2708463a801958bf8dcafe83c890516",
+      "productSha256": "a3e21060f207803d60aa5c33314d7e694d7686c65c040c45b5550689c58f0531",
+      "comparisonSha256": "e78f0a12ccc25befec1890396d3c3552486df2c5c833296a41c236db25ed0095"
+    },
+    {
+      "file": "mobile-redo-history.png",
+      "device": "mobile",
+      "scenario": "三筆已復原的操作紀錄",
+      "viewport": [
+        390,
+        844
+      ],
+      "left": "目標稿 04・可重做的紀錄",
+      "right": "成品・三筆已復原的操作紀錄",
+      "targetOrBeforeSha256": "52134c3ed3272ab9078bb1edaed95201f2708463a801958bf8dcafe83c890516",
+      "productSha256": "7a3e9ee5c6c4e48a96249cfa284ea46abf193d851e77962664a243a1a6a0d3b6",
+      "comparisonSha256": "8d3225b75d937ba77b157f24d9a4fed5220c03354a7a23f174334387f3209cab"
+    },
+    {
+      "file": "desktop-layout.png",
+      "device": "desktop",
+      "scenario": "燈具布局頁首",
+      "viewport": [
+        1440,
+        900
+      ],
+      "left": "目標稿 04・燈具布局頁首",
+      "right": "成品・燈具布局頁首",
+      "targetOrBeforeSha256": "5205c6f82658003623b8e9146918e6e3d17abb2caf083fb70d4061d841938abf",
+      "productSha256": "8261d552623804c838f501a993b3edacf08c74d42ebc8206d17227ad0cbcd98a",
+      "comparisonSha256": "2688fdbcd15028fabf4a24aafab904a746900179dfb3e4d05a461ca0b9cc2ee7"
+    },
+    {
+      "file": "desktop-file.png",
+      "device": "desktop",
+      "scenario": "共用檔案選單",
+      "viewport": [
+        1440,
+        900
+      ],
+      "left": "目標稿 04・共用檔案選單",
+      "right": "成品・共用檔案選單",
+      "targetOrBeforeSha256": "dda5a6ae74a10e8e82b66fc5ed3a872249ea3a78b58a9bd91d3e7f91f1b1d3ac",
+      "productSha256": "9582a5fc1fed64c8dc6584ee83f32275d278738d0e224937f923c550f55c7c58",
+      "comparisonSha256": "a6ce32c26fd68888b0d4cedb5fca631c3e2a93d8814a5e8656a8bd8080618c0f"
+    },
+    {
+      "file": "desktop-simulator.png",
+      "device": "desktop",
+      "scenario": "接線圖頁首",
+      "viewport": [
+        1440,
+        900
+      ],
+      "left": "目標稿 04・接線圖頁首",
+      "right": "成品・接線圖頁首",
+      "targetOrBeforeSha256": "00d596712a4c871e42cb83cc115b068925c0cfe42eaae5978c8618294155337c",
+      "productSha256": "b746cd6774b883474b896fb8ba14a6aa5fba978497c4435f986af5f3230190b6",
+      "comparisonSha256": "fb8dd0d93515421a772a4906cf693e9097ea995b09d03c80de2e1ee2a780b37a"
+    },
+    {
+      "file": "desktop-space.png",
+      "device": "desktop",
+      "scenario": "房間建模頁首",
+      "viewport": [
+        1440,
+        900
+      ],
+      "left": "目標稿 04・房間建模頁首",
+      "right": "成品・房間建模頁首",
+      "targetOrBeforeSha256": "5991856276a1e6490d13a50ebd0dad772b8987b53970e2fdfc57ec1f14b70e88",
+      "productSha256": "fb1b2e3e9e3f681ca3b2abba9f4123707c42de95d7d8e3d5dad3e8d2f6dfa941",
+      "comparisonSha256": "faaa658eb113d80825197f93c84cedec91426942a0cb6c9b10993b478b2baa2a"
+    },
+    {
+      "file": "desktop-panel.png",
+      "device": "desktop",
+      "scenario": "配電盤頁首",
+      "viewport": [
+        1440,
+        900
+      ],
+      "left": "目標稿 04・配電盤頁首",
+      "right": "成品・配電盤頁首",
+      "targetOrBeforeSha256": "45a1b0ba09ac65768cc98d0f274f79d2e96e2082d09451673893ba19f636a952",
+      "productSha256": "8ebdb7c45d95d3c305f3a01cd5ce6e041c05f6c9d7d1d6a9473c204446e3bb1d",
+      "comparisonSha256": "da888f1a3a817d868222d4a0d9b4ad32f29c577f142c692d617fb0bb3520664a"
+    },
+    {
+      "file": "desktop-reload.png",
+      "device": "desktop",
+      "scenario": "重新開啟前後都能跨頁復原",
+      "viewport": [
+        1440,
+        900
+      ],
+      "left": "成品・重新整理前跨頁復原",
+      "right": "成品・相同專案重新開啟後",
+      "targetOrBeforeSha256": "f918263bbecbf53c020d8549d6d30ee6e72c6cc998667ccc4c7f60c824d5e30d",
+      "productSha256": "43072356ab9d5d16e6508ddb17a6890fa9982253165a067e9af27fb49222f830",
+      "comparisonSha256": "37b127a6e177f231704425e0c78d69dc29bf4765459a8c720d32719db913142d"
+    },
+    {
+      "file": "desktop-undo-toast.png",
+      "device": "desktop",
+      "scenario": "跨頁復原後的操作提示",
+      "viewport": [
+        1440,
+        900
+      ],
+      "left": "目標稿 04・操作提示樣式",
+      "right": "成品・跨頁復原後的操作提示",
+      "targetOrBeforeSha256": "789c11281cde75d59f77e4a090678285505e29d517642752de3a51c9e17027d6",
+      "productSha256": "92152887489ff279f96fd4f44e881bbcaac310851046d9d42b6fd2fb193e22f3",
+      "comparisonSha256": "28d8c1bc875281acc70c89cfa928ef4b95c5d109575c1cabf7f7bca210f8ee5b"
+    },
+    {
+      "file": "desktop-history.png",
+      "device": "desktop",
+      "scenario": "三頁實際修改的操作紀錄",
+      "viewport": [
+        1440,
+        900
+      ],
+      "left": "目標稿 04・操作紀錄",
+      "right": "成品・三頁實際修改的操作紀錄",
+      "targetOrBeforeSha256": "100167ed30d08b7c634f0d8c55b7f1cc484b4b43e712f8d94c315bf234daba91",
+      "productSha256": "baefe4d0dca5398d20322d3e0cd4fc77d11bb72b1c55fd747b2ef05c9b2971e6",
+      "comparisonSha256": "88756dc6ab70f9968e9c61bfd6db17fbf493b38227e244d158da4fe8abb2f594"
+    },
+    {
+      "file": "desktop-redo-history.png",
+      "device": "desktop",
+      "scenario": "三筆已復原的操作紀錄",
+      "viewport": [
+        1440,
+        900
+      ],
+      "left": "目標稿 04・可重做的紀錄",
+      "right": "成品・三筆已復原的操作紀錄",
+      "targetOrBeforeSha256": "100167ed30d08b7c634f0d8c55b7f1cc484b4b43e712f8d94c315bf234daba91",
+      "productSha256": "c924e1161df9a787488b128677dbd0325db8e2f7edd452ec2dc18a5b476c8796",
+      "comparisonSha256": "3473cfad484bdce1b588f00f58ccac03e9f5371fc8d651d3c1e8e7eb8025e774"
+    }
+  ]
+}
