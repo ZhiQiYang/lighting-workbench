@@ -1,4 +1,5 @@
 // 用實際接線、跨燈跳線、同名燈具及不同分路核對施工圖。
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const {resolve} = require('node:path');
@@ -41,6 +42,7 @@ async function run(filename) {
   try {
     const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     page.setDefaultTimeout(10000);
+    await seedLegacyWorkbench(page);
     await page.goto(pathToFileURL(resolve(filename)).href);
     const layout=page.frameLocator('#layout-frame');
     await layout.locator('.studio-nav').waitFor();

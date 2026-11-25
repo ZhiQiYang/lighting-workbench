@@ -1,0 +1,197 @@
+{
+  "appSha256": "3f3cce0fe5fe0cf332c55b9061ec396bea511211b10efd49c8c74e7c48332fb3",
+  "images": [
+    {
+      "file": "mobile-07-welcome.png",
+      "device": "mobile",
+      "state": "第一次開啟",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "26eb887bd59faf0e21740d2a52238d44a1ed14222a23de8fbfaa6408e2dded16",
+      "productSha256": "23511710492050b8ece32822efe2f8b3856d9de10ff93d6271eb146546c48033",
+      "comparisonSha256": "13dbfdd7d07d2a5d33d36b5b367509ae72e7f7ade9c11f3c0a90368f5c87511d"
+    },
+    {
+      "file": "mobile-空房.png",
+      "device": "mobile",
+      "state": "空房中央的排燈指引",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "8ae5582f3d2dd16802aabe791de58922e3cd2069c1864aa2aee26ffbd833353f",
+      "productSha256": "8e775cfe4b73b3d168867224e343244b552203331d1cafaffd5c6d482f30e9bf",
+      "comparisonSha256": "9787d4b0313453db597c188353deb477d6c0f024ac9c476d777711025370d871"
+    },
+    {
+      "file": "mobile-03-rooms.png",
+      "device": "mobile",
+      "state": "房間清單",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "0eb8f48b5f88242070e4942220b705912d07200800cd76446274aff62f9f69f2",
+      "productSha256": "fd8c2ecce4ac5c383c5cbf261d407708d4753098094b1111b949133b69f1e48f",
+      "comparisonSha256": "8088d99b319e880910dfd2240d4ca07fd666ff6d36de585c972151aaabb2c26f"
+    },
+    {
+      "file": "mobile-04-newroom.png",
+      "device": "mobile",
+      "state": "新增房間並命名",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "58d2a8647450ddb394945b023bf2bf50fb344cc793f4728d599ee999dd13ef82",
+      "productSha256": "6125d642a10e4e1d6038b5931c12a07c3be2bf6eb2a44ac8f3a1e15971d167a6",
+      "comparisonSha256": "3b13993e8e602ce8354cdec02d673d4c8c7404b9f14d07b1aa9c5cc6a7a7a144"
+    },
+    {
+      "file": "mobile-05-delete.png",
+      "device": "mobile",
+      "state": "刪除臥室前確認",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "1fe3a8d5bb93ef9f5060138669ebb6f685d71ea79696c145bd3ea4b621783764",
+      "productSha256": "c32d6af0c8ae24e6bcb7eb8d450bef4e81febe445121655f01ce9dbfb0f915f6",
+      "comparisonSha256": "7825de8d70f343998bada4b7cfa3de65529412a88dc17d90aeec2c79b696e0f8"
+    },
+    {
+      "file": "mobile-06-deleted.png",
+      "device": "mobile",
+      "state": "刪除後可復原",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "e1660ca1b0521c119fb5d31720e83d5a320ea6c6a078d126a943c2f1e7596d51",
+      "productSha256": "72f5d3f7639c559622319c6a0570d64926bba81801988e1c9b22a19df5edc5ba",
+      "comparisonSha256": "a954eb94faafb2bd53fabc530cb171411b71c0448662001e3aff40e8b0238b8b"
+    },
+    {
+      "file": "mobile-11-notice.png",
+      "device": "mobile",
+      "state": "整房變更分路",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "7e6af71e9c2186179f6e0baac0839865a42a187d970028c9a72495f3f79aa984",
+      "productSha256": "feef4d37b7ccbb7608a86915421df79ae7daa8e77d7df57a720f500087ec8d68",
+      "comparisonSha256": "881498dd150a9fd5cdbdfc8ea37430f47a9caa2b536f6c171519d1dae5f186b1"
+    },
+    {
+      "file": "mobile-12-located.png",
+      "device": "mobile",
+      "state": "定位三盞受影響的燈",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "effff706f8ab86b319f47ec8d61dc3f21ffb39f6e3ef81d6353e36246c1403e8",
+      "productSha256": "bc8f854a6972e683bd189bacb11fb88e33c3214ad65ea6139ff8e14a7cdd81ab",
+      "comparisonSha256": "3d3c844904ce8c87bb73d874e20de2b257b759b3b666fe43333d7aec2bd04e80"
+    },
+    {
+      "file": "desktop-07-welcome.png",
+      "device": "desktop",
+      "state": "第一次開啟",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "2d01d1cf93ef3adf8e28969f40ee56398cbe5d6022942834a8c0e8c280a3b2d8",
+      "productSha256": "fd5a4c50b9b8b549c33b4967a0b928b3063b0fa51c0ad74cb73b770b27396668",
+      "comparisonSha256": "cdb904088ad52f9de7a976c8ba06fd637993194223c3dfcfa67a53854ca67d81"
+    },
+    {
+      "file": "desktop-空房.png",
+      "device": "desktop",
+      "state": "空房中央的排燈指引",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "b59567543b08aa0c707f4a21982a3fd08c93fe398312218afc519dae04e6dacd",
+      "productSha256": "d1fae7d9ffb58e045594f2e1782c50962c556025906c4dfcf2fc0a6390a4c700",
+      "comparisonSha256": "741a32a2ddf8ac32ccbda7e014da36fac4f377d31086691f5cf2583132cd5a03"
+    },
+    {
+      "file": "desktop-03-rooms.png",
+      "device": "desktop",
+      "state": "房間清單",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "17bb837057747ac43fd87b76ee5e1525fae65f673c477354f72da972bebdedc3",
+      "productSha256": "72c48346c42f549e22e6af3b07511dc9f1fbe283fd439c5286958455ebd50b40",
+      "comparisonSha256": "426d4eb0d040198b6883bb741b371f87ad1a900ed5343e0f87d1d0f4672690f5"
+    },
+    {
+      "file": "desktop-04-newroom.png",
+      "device": "desktop",
+      "state": "新增房間並命名",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "a6805f993349fc02592f7d8b122902a6eb00ffe8bc83a0d70e2108774a972725",
+      "productSha256": "3ea17ad21b96f36f24e4da925c61d702444f7589785d6f08114d79f55275ec71",
+      "comparisonSha256": "417b5e5be5eaeed7ae64f13b8197a76a6c2d68b244a194a2bdc914d9077a144a"
+    },
+    {
+      "file": "desktop-05-delete.png",
+      "device": "desktop",
+      "state": "刪除臥室前確認",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "9a89ff20cca14156746a6694805ae962331941d2564c9c3dc295acf20431a343",
+      "productSha256": "832a41385e161b8825bf1c997217601357a56ac14c5a58b31250714afecde0f8",
+      "comparisonSha256": "ebc8eed3156c3d5ff08595c1fdc9a0a78b3a2adb54ea7d66da48a99733a989e9"
+    },
+    {
+      "file": "desktop-06-deleted.png",
+      "device": "desktop",
+      "state": "刪除後可復原",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "fce514321de0f56fefb93f208bb85e13521603840ed9ee0b6269c772cfb1e7cd",
+      "productSha256": "1bf154107beb42bbc12cf59cbfcb9c87118a061dfff41c1c00b6e2a602778c3c",
+      "comparisonSha256": "994d88fa9da2037a1b16f88c282fa998fb1783e36df6e2bd84cb4c4a530d2fe5"
+    },
+    {
+      "file": "desktop-11-notice.png",
+      "device": "desktop",
+      "state": "整房變更分路",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "789c11281cde75d59f77e4a090678285505e29d517642752de3a51c9e17027d6",
+      "productSha256": "9fddd4ded9363dc72763a7bb01e14f83ce8900ab9c46e60b4b14fd0b76abb775",
+      "comparisonSha256": "ad9f7b5187526bab60f071535b802210ef93c85165722d870d6d60f68b506e5c"
+    },
+    {
+      "file": "desktop-12-located.png",
+      "device": "desktop",
+      "state": "定位三盞受影響的燈",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "52433ad06d9ed751b1ffcc259ad16e216f658c8720ec70fd2180857208ff4903",
+      "productSha256": "04d78b6a54e86399cd3b14bac348cb6b41352068ca10d0a2013c1e3ea03ba60d",
+      "comparisonSha256": "04bdd752597ac72fb72769ef87876907ad23daeb841e308d2ceff4c32df98191"
+    }
+  ]
+}

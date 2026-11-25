@@ -1,3 +1,4 @@
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -109,6 +110,7 @@ async function run(file){
       const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile});
       try{
         const page=await context.newPage();
+        await seedLegacyWorkbench(page);
         await page.goto(pathToFileURL(resolve(file)).href);
         await exercise({page,mobile,check:async(title,fn)=>{
           try{await fn();console.log('PASS',mobile?'手機':'桌面',title);checks.push(true);}

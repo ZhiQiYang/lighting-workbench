@@ -1,4 +1,5 @@
 // A visible lamp number belongs to the fixture, including when another fixture has the same name.
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -8,6 +9,7 @@ const {reportChecks} = require('./suite-result');
 
 async function wiringNumbers({page,mobile,file,check,save=async()=>{}}) {
   const activate = locator => mobile ? locator.tap() : locator.click();
+  await seedLegacyWorkbench(page);
   await page.goto(pathToFileURL(resolve(file)).href);
   await page.frameLocator('#layout-frame').locator('#plan').waitFor();
   await page.evaluate(() => {

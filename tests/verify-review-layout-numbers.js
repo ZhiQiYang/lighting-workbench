@@ -1,3 +1,4 @@
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -7,6 +8,7 @@ const {reportChecks} = require('./suite-result');
 
 async function layoutNumbers({page,file,mobile,check,save=async()=>{}}) {
   const activate=locator=>mobile?locator.tap():locator.click();
+  await seedLegacyWorkbench(page);
   await page.goto(pathToFileURL(resolve(file)).href);
   const layout=page.frameLocator('#layout-frame');
   await layout.locator('#plan').waitFor();

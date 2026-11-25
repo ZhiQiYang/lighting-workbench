@@ -1,0 +1,120 @@
+{
+  "file": "D:\\lighting-workbench\\work\\stage8\\8.10\\qa\\first-notice-baseline-06636cc6.html",
+  "sha": "06636cc65c3af57cb0a617cfdab8c300b214b328577cb975745ba299574c9b40",
+  "before": {
+    "storageBeforeApp": [],
+    "roomCount": 1,
+    "rooms": [
+      [
+        "房間 1",
+        null
+      ]
+    ],
+    "cursor": 0,
+    "entries": [],
+    "change": null,
+    "visibleCard": null,
+    "roomDialogOpen": false
+  },
+  "after": {
+    "storageBeforeApp": [],
+    "roomCount": 1,
+    "rooms": [
+      [
+        "房間 1",
+        null
+      ]
+    ],
+    "cursor": 0,
+    "entries": [],
+    "source": null,
+    "change": {
+      "source": null,
+      "title": "已更新6 盞燈・影響 6 盞燈",
+      "detail": "燈具 1、2、3 等 6 盞",
+      "listed": "燈具 1、2、3 等 6 盞",
+      "toName": "",
+      "quantity": 6,
+      "rooms": [
+        {
+          "roomId": "r1",
+          "roomName": "房間 1",
+          "lamps": [
+            {
+              "id": "g1",
+              "number": 1,
+              "name": "燈具 1",
+              "x": 1.5,
+              "y": 1.84,
+              "watts": null,
+              "quantity": 1
+            },
+            {
+              "id": "g2",
+              "number": 2,
+              "name": "燈具 2",
+              "x": 3,
+              "y": 1.84,
+              "watts": null,
+              "quantity": 1
+            },
+            {
+              "id": "g3",
+              "number": 3,
+              "name": "燈具 3",
+              "x": 4.5,
+              "y": 1.84,
+              "watts": null,
+              "quantity": 1
+            },
+            {
+              "id": "g4",
+              "number": 4,
+              "name": "燈具 4",
+              "x": 1.5,
+              "y": 3.2,
+              "watts": null,
+              "quantity": 1
+            },
+            {
+              "id": "g5",
+              "number": 5,
+              "name": "燈具 5",
+              "x": 3,
+              "y": 3.2,
+              "watts": null,
+              "quantity": 1
+            },
+            {
+              "id": "g6",
+              "number": 6,
+              "name": "燈具 6",
+              "x": 4.5,
+              "y": 3.2,
+              "watts": null,
+              "quantity": 1
+            }
+          ],
+          "lampIds": [
+            "g1",
+            "g2",
+            "g3",
+            "g4",
+            "g5",
+            "g6"
+          ],
+          "liveLampIds": [],
+          "liveQuantity": 0,
+          "wireIds": [],
+          "branchId": null
+        }
+      ],
+      "branchIds": [],
+      "panelWireIds": [],
+      "message": "共用專案・已更新6 盞燈・影響 6 盞燈 燈具 1、2、3 等 6 盞",
+      "id": 1
+    },
+    "visibleCard": "共用專案已更新6 盞燈・影響 6 盞燈\n燈具 1、2、3 等 6 盞\n×",
+    "roomDialogOpen": false
+  }
+}

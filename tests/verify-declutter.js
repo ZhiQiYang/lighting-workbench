@@ -1,5 +1,6 @@
 // 階段 3。用同一份預設專案在 1440×900 量測各頁的常駐文字與介面色彩。
 // v4.24 的基線用本檔相同的 inspect 函式取得。元件與圖面的實物配色依 D15 單獨處理。
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -100,6 +101,7 @@ async function run(target) {
       try {
         const page = await ctx.newPage();
         page.setDefaultTimeout(2800);
+        await seedLegacyWorkbench(page);
         await page.goto(pathToFileURL(resolve(target)).href);
         const layout = page.frameLocator('#layout-frame');
         await layout.locator('#plan [data-item="lamp:g1"]').waitFor();

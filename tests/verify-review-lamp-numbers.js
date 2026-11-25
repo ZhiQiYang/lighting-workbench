@@ -54,7 +54,19 @@ for (const {name,model,field,expand,remove,counter} of models) {
     assert.equal(full[field][1].number,6);
     assert.equal(full[field].at(-1).number,52);
     assert.equal(full.nextLampNumber,53);
-    assert.throws(()=>expand(full,49)); assert.throws(()=>expand(full,0));
+    assert.throws(()=>expand(full,49));
+    assert.throws(()=>expand(full,-1));
+    const cleared=expand(full,0), lastRemoved=remove(one,one[field][0].id);
+    for (const [empty,prior] of [[cleared,full],[lastRemoved,one]]) {
+      const reopened=model.sanitize(JSON.parse(JSON.stringify(empty)));
+      assert.equal(reopened[field].length,0);
+      assert.equal(reopened.nextLampNumber,prior.nextLampNumber);
+      assert.equal(reopened[counter],prior[counter]);
+      const grown=expand(reopened,2);
+      assert.deepEqual(numbers(grown[field]),[prior.nextLampNumber,prior.nextLampNumber+1]);
+      assert.equal(grown[field][0].id,'g'+prior[counter]);
+      assert.equal(grown.nextLampNumber,prior.nextLampNumber+2);
+    }
   });
   check('8.6m3',name+'可保留大燈號並拒絕衝突或無效燈號，耗盡號碼時原資料仍可開啟',()=>{
     const state=model.sanitize(oldFile());

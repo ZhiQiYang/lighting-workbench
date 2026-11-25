@@ -1,3 +1,4 @@
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {resolve} = require('node:path');
@@ -44,6 +45,7 @@ function modelCheck(file){
 
 async function viewCheck({page,file,mobile,nColor,save=async()=>{}}){
   const activate=button=>mobile?button.tap():button.click();
+  await seedLegacyWorkbench(page);
   await page.goto(pathToFileURL(resolve(file)).href);
   const frame=page.frameLocator('#layout-frame');
   await frame.locator('#plan').waitFor();

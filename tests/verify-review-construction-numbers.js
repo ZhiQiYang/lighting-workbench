@@ -1,4 +1,5 @@
 // D28 / B3: follow one lamp number from the plan through both ends of a wire to the load list.
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert=require('node:assert/strict');
 const {resolve}=require('node:path');
 const {pathToFileURL}=require('node:url');
@@ -100,6 +101,7 @@ async function run(file){
       const ctx=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile});
       try{
         const page=await ctx.newPage();page.setDefaultTimeout(8000);
+        await seedLegacyWorkbench(page);
         await page.goto(pathToFileURL(resolve(file)).href);
         await exercise({page,mobile,check:async(title,fn)=>{
           try{await fn();checks.push(true);console.log('PASS',prefix,title);}

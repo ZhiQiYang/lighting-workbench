@@ -1,3 +1,4 @@
+const {seedLegacyWorkbench,selectRoom} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -10,6 +11,7 @@ async function run(file) {
   const checks = [];
   try {
     const page = await browser.newPage({viewport:{width:1440,height:900}});
+    await seedLegacyWorkbench(page);
     await page.goto(pathToFileURL(resolve(file)).href);
     await page.frameLocator('#layout-frame').locator('[data-open-rooms]').first().waitFor();
     const ids = await page.evaluate(() => {
@@ -53,9 +55,19 @@ async function run(file) {
     await check('從空盤開始使兩間房的 IC 都未指派，房間管理顯示同一結果',async () => {
       await preset('#panel-empty');
       assert.deepEqual(await branches(),[[null,[null]],[null,[null]]]);
-      const modal = await manager(page,activate);
-      assert.equal(await modal.locator('#room-branch').inputValue(),'');
-      assert.match(await modal.locator('label[for=room-branch]').innerText(),/IC/);
+      const names = ['房間 1','書房'];
+      for (const [index,id] of ids.entries()) {
+        let modal = await manager(page,activate);
+        if (index) {
+          await selectRoom(modal,id,activate);
+          modal = await manager(page,activate);
+        }
+        const option = modal.getByLabel('「'+names[index]+'」的燈接到哪個照明分路',{exact:true});
+        assert.equal(await option.inputValue(),'');
+        assert.equal(await option.locator('option:checked').innerText(),'尚未指派・不亮');
+        assert.match(await modal.locator('[data-select-room="'+id+'"] small').innerText(),/尚未指派/);
+        await activate(modal.locator('#room-close'));
+      }
     });
   } finally {await browser.close();}
   return reportChecks(checks);

@@ -1,4 +1,5 @@
 // Room changes must remain reversible from the foremost dialog and from its originating page.
+const {currentRow, editRoomName} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -58,7 +59,7 @@ async function exerciseRoomNotice(page, mobile, {duringDialog, afterClose} = {})
   }
   await activate(layout.locator('[data-open-rooms]'));
   const manager = page.locator('dialog[data-room-manager][open]');
-  const name = manager.locator('#room-name');
+  const name = await editRoomName(manager,activate);
   await activate(name);
   await name.fill(newName);
   await activate(manager.locator('#room-rename'));
@@ -72,14 +73,14 @@ async function exerciseRoomNotice(page, mobile, {duringDialog, afterClose} = {})
   if (duringDialog) await duringDialog(dialogNotice, hit);
   await activate(undo);
   await verifySavedName(oldName);
-  assert.equal(await name.inputValue(), oldName);
+  assert.equal(await currentRow(manager).locator('[data-list-room-name]').innerText(), oldName);
   assert.deepEqual(await projectContents(page), before);
 
   const redo = dialogNotice.locator('[data-history-action="redo"]');
   await assertClickable(redo);
   await activate(redo);
   await verifySavedName(newName);
-  assert.equal(await name.inputValue(), newName);
+  assert.equal(await currentRow(manager).locator('[data-list-room-name]').innerText(), newName);
   assert.deepEqual(await projectContents(page), renamed);
 
   await activate(manager.getByRole('button', {name:'關閉', exact:true}));

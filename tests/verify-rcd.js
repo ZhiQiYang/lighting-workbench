@@ -1,4 +1,5 @@
 // ETEK EKL6-100B 原廠型錄第 59 頁，2P 正視圖與可操作端子。
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve, join} = require('node:path');
 const {mkdir} = require('node:fs/promises');
@@ -20,6 +21,7 @@ async function main() {
   try {
     const page = await context.newPage();
     page.setDefaultTimeout(1800);
+    await seedLegacyWorkbench(page);
     await page.goto(pathToFileURL(resolve(file)).href);
     await page.frameLocator('#layout-frame').locator('.studio-nav').getByText('配電盤',{exact:true}).click();
     const frame = page.frame({name:'panel-frame'});

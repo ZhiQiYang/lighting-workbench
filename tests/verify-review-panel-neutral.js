@@ -1,4 +1,5 @@
 // D29 checks the actual editable panel, its phone thumbnail and its static drawing.
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve, join} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -14,6 +15,7 @@ async function exercise(page, file, mobile, check, shots) {
   const earth = wires.find(w => [w.from,w.to].includes('supply:PE')).id;
   const url = pathToFileURL(resolve(file));
   url.searchParams.set('view','panel');
+  await seedLegacyWorkbench(page);
   await page.goto(url.href, {waitUntil:'domcontentloaded'});
   const frame = page.frameLocator('#panel-frame');
   const board = frame.locator('#panel-board');

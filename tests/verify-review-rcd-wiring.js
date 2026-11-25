@@ -1,4 +1,5 @@
 // D31: follow one real RCD from the shared panel to the downstream room and the independent room.
+const {seedLegacyWorkbench, selectRoom} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -23,8 +24,7 @@ async function wiringFlow({file,page,mobile,check,save=async()=>{}}) {
   const lamp = id=>board.locator('[data-edit-lamp="' + id + '"]').first();
   async function switchRoom(id) {
     const dialog=await manager(page,activate);
-    await dialog.locator('#room-choice').selectOption(id);
-    await activate(dialog.getByRole('button',{name:'關閉',exact:true}));
+    await selectRoom(dialog,id,activate);
     await page.waitForFunction(id=>LightingProjectHost.get().activeRoomId===id,id);
     await lamp('g1').waitFor();
   }
@@ -85,6 +85,7 @@ async function run(file) {
       const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});
       try{
         const page=await context.newPage(); page.setDefaultTimeout(12000);
+        await seedLegacyWorkbench(page);
         await page.goto(pathToFileURL(resolve(file)).href);
         await wiringFlow({file,page,mobile,check:async(label,fn)=>{
           try{await fn();checks.push(true);console.log('PASS',prefix,label);}

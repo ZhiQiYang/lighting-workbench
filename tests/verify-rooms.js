@@ -1,4 +1,5 @@
 // node tests/verify-rooms.js app/<version>.html
+const {seedLegacyWorkbench, legacyWorkbenchProject, currentRow, selectRoom, editRoomName} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {readFile} = require('node:fs/promises');
 const {resolve} = require('node:path');
@@ -22,8 +23,7 @@ function inspectRoom(project, id) {
 }
 
 async function run(filename) {
-  const html = await readFile(filename,'utf8');
-  const embedded = JSON.parse(html.match(/<script id="project-initial-state"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  const embedded = legacyWorkbenchProject();
   const url = pathToFileURL(resolve(filename)).href;
   const browser = await chromium.launch();
   const results = [];
@@ -41,6 +41,7 @@ async function run(filename) {
       page.on('dialog',dialog => dialog.accept());
       const scriptErrors = [];
       page.on('pageerror', e => scriptErrors.push(String(e)));
+      if (!fixture) await seedLegacyWorkbench(page);
       await page.goto(url);
       const layout = () => page.frame({name:'layout-frame'});
       const state = () => page.evaluate(() => window.LightingProjectHost.get());
@@ -64,16 +65,32 @@ async function run(filename) {
       }
       async function create(name) {
         const m=await manager();
-        await m.locator('#room-name').fill(name);
         await m.locator('#room-create').click();
+        await m.locator('#room-name').fill(name);
+        await m.locator('#room-rename').click();
         const p = await state();
         assert.equal(p.rooms.find(r => r.id === p.activeRoomId)?.name,name);
         return p.activeRoomId;
       }
       async function switchRoom(id) {
         const m=await manager();
-        await m.locator('#room-choice').selectOption(id);
+        await selectRoom(m,id,control=>control.click());
         assert.equal((await state()).activeRoomId, id);
+      }
+      async function installLampsInNewRoom() {
+        const p=await state();
+        assert.deepEqual([p.layout.lamps.length,p.layout.wires.length],[0,0],'新增的空房不應有燈具或接線');
+        const m=await manager();
+        await m.locator('#room-close').click();
+        await m.waitFor({state:'hidden'});
+        const f=layout(),count=f.locator('#lamp-count');
+        if (!await count.isVisible()) await f.locator('#configuration > summary').click();
+        await count.fill('6');
+        await count.press('Enter');
+        await page.waitForFunction(id=>{
+          const p=LightingProjectHost.get();
+          return p.activeRoomId===id && p.layout.lamps.length===6;
+        },p.activeRoomId);
       }
       async function paint(color) {
         const m = await manager();
@@ -88,16 +105,15 @@ async function run(filename) {
         if (await tools.isVisible()) await f.locator('#plan-lamps').click();
       }
       async function rename(name) {
-        const m=await manager();
-        await m.locator('#room-name').fill(name);
+        const m=await manager(), input=await editRoomName(m,control=>control.click());
+        await input.fill(name);
         await m.locator('#room-rename').click();
       }
       async function assign(value) {
         const m=await manager();
         await m.locator('#room-branch').selectOption(value);
-        await m.locator('#room-assign').click();
       }
-      await task({page,layout,state,manager,create,rename,switchRoom,paint,assign});
+      await task({page,layout,state,manager,create,rename,switchRoom,paint,assign,installLampsInNewRoom});
       assert.deepEqual(scriptErrors,[]);
       results.push(true); console.log('PASS',id,title);
     } catch(e) {
@@ -121,15 +137,16 @@ async function run(filename) {
       assert.equal(p.materials.lampDropM,1.25);
       assert.deepEqual(inspectRoom(p,p.activeRoomId).feed,['blue']);
       const m=await manager();
-      assert.equal(await m.locator('#room-choice').inputValue(),p.activeRoomId);
+      assert.equal(await currentRow(m).getAttribute('data-room-row'),p.activeRoomId);
     },old);
 
-    await scenario('R2','三間房各自快接同 ID 燈具、對應分路，重開和匯出保留每一條線', async ({page,layout,state,manager,create,rename,switchRoom,paint,assign}) => {
+    await scenario('R2','三間房各自快接同 ID 燈具、對應分路，重開和匯出保留每一條線', async ({page,layout,state,manager,create,rename,switchRoom,paint,assign,installLampsInNewRoom}) => {
       const ids=[], branches=[];
       await rename(names[0]);
       for (const [i,name] of names.entries()) {
         const roomId = i===0 ? (await state()).activeRoomId : await create(name);
         ids.push(roomId);
+        if (i>0) await installLampsInNewRoom();
         const p=await state();
         assert.equal(p.layout.lamps[0].id,'g1');
         assert.equal(p.layout.lamps[0].name,'燈具 1');
@@ -190,19 +207,26 @@ async function run(filename) {
       await paint('blue');
       const second=await create('客房');
       await headerReplay(page,'undo');
+      const defaultName=inspectRoom(await state(),second).name;
+      assert.match(defaultName,/^房間 [1-9]\d*$/);
+      await headerReplay(page,'undo');
       let p=await state();assert.equal(p.activeRoomId,first);assert.equal(p.rooms.length,1);
       assert.deepEqual(inspectRoom(p,first).feed,['blue']);
       await headerReplay(page,'redo');
       p=await state();assert.equal(p.activeRoomId,second);assert.equal(p.rooms.length,2);
+      assert.equal(inspectRoom(p,second).name,defaultName);
+      await headerReplay(page,'redo');
+      assert.equal(inspectRoom(await state(),second).name,'客房');
       await rename('臨時書房');
       await headerReplay(page,'undo');
       assert.equal(inspectRoom(await state(),second).name,'客房');
       await headerReplay(page,'redo');
       assert.equal(inspectRoom(await state(),second).name,'臨時書房');
     });
-    await scenario('R4','跨房依時間復原與重做接線，其他房相同 ID 的燈不變', async ({page,state,create,switchRoom,paint}) => {
+    await scenario('R4','跨房依時間復原與重做接線，其他房相同 ID 的燈不變', async ({page,state,create,switchRoom,paint,installLampsInNewRoom}) => {
       const a=(await state()).activeRoomId;
       const b=await create('乙房');
+      await installLampsInNewRoom();
       const c=await create('丙房');
       await switchRoom(a); await paint('blue');
       await switchRoom(b); await paint('yellow');

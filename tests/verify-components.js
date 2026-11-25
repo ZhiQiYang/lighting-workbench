@@ -1,4 +1,5 @@
 // 元件外觀、位置和操作驗收。第一個參數為單檔應用程式的路徑。
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const { chromium } = require('playwright');
 const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -15,6 +16,7 @@ async function main() {
     const context = await browser.newContext({viewport});
     const page = await context.newPage();
     try {
+      await seedLegacyWorkbench(page);
       await page.goto(url);
       const layout = page.frameLocator('#layout-frame');
       await layout.locator('.studio-nav').waitFor();

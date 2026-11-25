@@ -1,4 +1,5 @@
 // D28. Begin with an actual v6 save and use the UI to delete the middle lamp and add another.
+const {selectRoom} = require('./existing-workbench');
 const assert=require('node:assert/strict');
 const {readFile,mkdtemp,unlink,rmdir}=require('node:fs/promises');
 const {tmpdir}=require('node:os');
@@ -138,8 +139,7 @@ async function runJourney({page,browser,mobile,file,check,record=async()=>{}}) {
   async function switchRoom(id){
     if(await page.evaluate(id=>LightingProjectHost.get().activeRoomId===id,id)) return;
     const dialog=await manager(page,activate);
-    await dialog.locator('#room-choice').selectOption(id);
-    await activate(dialog.getByRole('button',{name:'關閉',exact:true}));
+    await selectRoom(dialog,id,activate);
   }
   // The app keeps a local lamp selected on this page. Locating another room
   // navigates to its plan, where we can also verify which duplicate actually lights up.
@@ -182,17 +182,35 @@ async function runJourney({page,browser,mobile,file,check,record=async()=>{}}) {
   await check('下載的 JSON 與重新匯入到另一份工作台皆保存同號、缺號及高水位',async()=>{
     const raw=JSON.parse(bytes);
     assert.deepEqual(raw.layout.lamps.map(x=>x.number),[1,3,4]);assert.equal(raw.layout.nextLampNumber,5);
-    const fresh=await browser.newContext(options);
-    try{
-      const reopened=await fresh.newPage();await open(reopened,file);
-      const f=reopened.frameLocator('#layout-frame');
-      await activate(f.locator('#file-menu > summary'));
-      const [picker]=await Promise.all([reopened.waitForEvent('filechooser'),activate(f.locator('#import-json'))]);
-      await picker.setFiles({name:'燈號專案.json',mimeType:'application/json',buffer:bytes});
-      await activate(f.locator('dialog[open] [data-import-action="confirm"]'));
-      expectNumbers(await state(reopened),[1,3,4]);
-      await sheetNumbers(reopened,activate);
-    }finally{await fresh.close();}
+    const exported=await state(page);
+    for (const existing of [false,true]) {
+      const destination=await browser.newContext(options);
+      try {
+        if (existing) await seed(destination,{...legacyFixture(),id:'otherSavedWorkbench'});
+        const reopened=await destination.newPage();
+        await reopened.goto(pathToFileURL(resolve(file)).href,{waitUntil:'domcontentloaded',timeout:30000});
+        const editor=reopened.frameLocator('#layout-frame');
+        const controls=existing ? editor : reopened;
+        let button;
+        if (existing) {
+          await activate(editor.locator('#file-menu > summary'));
+          button=editor.locator('#import-json');
+        } else {
+          button=reopened.locator('dialog[data-workbench-welcome-dialog][open] [data-welcome-import]');
+        }
+        const [picker]=await Promise.all([reopened.waitForEvent('filechooser'),activate(button)]);
+        await picker.setFiles({name:'燈號專案.json',mimeType:'application/json',buffer:bytes});
+        const preview=controls.locator('dialog.project-import-dialog[open]');
+        await preview.waitFor();
+        assert.notEqual((await state(reopened)).id,exported.id,'確認之前仍應保留目的工作台原有狀態');
+        await activate(preview.locator('[data-import-action="confirm"]'));
+        await preview.waitFor({state:'hidden'});
+        const imported=await state(reopened);
+        expectNumbers(imported,[1,3,4]);
+        assert.deepEqual(imported,exported,'每一房的燈名、永久編號及下一個可用號都應完整保留');
+        await sheetNumbers(reopened,activate);
+      } finally {await destination.close();}
+    }
   });
   const html=await download(page,activate,'#save-html');
   await check('下載完整工作台 HTML，離線獨立開啟仍可查正確的燈號與接線表',async()=>{

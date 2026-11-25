@@ -1,4 +1,5 @@
 // 8.5 UI checks use actual panel wires, two room controllers and local lamp loads.
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert=require('node:assert/strict');
 const {resolve}=require('node:path');
 const {pathToFileURL}=require('node:url');
@@ -51,6 +52,7 @@ function createFixture(file,{neutral='bypassed',missingB=false,referenceHouse=fa
 async function openPanel(page,file,fixture) {
   const url=pathToFileURL(resolve(file));
   url.searchParams.set('view','panel');
+  await seedLegacyWorkbench(page);
   await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:30000});
   const frame=page.frameLocator('#panel-frame');
   await frame.locator('.studio-nav').waitFor();

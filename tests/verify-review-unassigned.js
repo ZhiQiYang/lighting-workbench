@@ -1,4 +1,5 @@
 // B1 / D31: a real branch and an unassigned room share the same panel and lamp ID.
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -152,6 +153,7 @@ async function run(file) {
       try {
         const page = await context.newPage();
         page.setDefaultTimeout(5000);
+        await seedLegacyWorkbench(page);
         await page.goto(pathToFileURL(resolve(file)).href);
         await exercise(page,mobile, async (label,fn) => {
           try { await fn(); checks.push(true); console.log('PASS 8.2h',device,label); }

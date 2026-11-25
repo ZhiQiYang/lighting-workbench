@@ -1,5 +1,6 @@
 // 接線圖兩個功能的驗收腳本。用法：node verify-wiring.js 路徑/輸出的單一檔案.html [截圖資料夾]
 // 編號對應 WIRING-FEATURES.md。它會塞兩組測試接線進瀏覽器的儲存區，不會動到你的專案檔。
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const { chromium } = require('playwright');
 const path = require('path');
 
@@ -18,11 +19,24 @@ const onN = (wires, port) => { const f = nets(wires); return f(port) === f('box:
   const R = []; const check = (id, name, pass, detail) => R.push({ id, name, pass: !!pass, detail: detail === undefined ? '' : (typeof detail === 'string' ? detail : JSON.stringify(detail)) });
   const browser = await chromium.launch(); const errors = [];
   const start = async (pairs) => { const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); await ctx.route('**/*', r => { const u = r.request().url(); if (/^(file|blob|data|about):/.test(u)) r.continue(); else r.abort(); });
-    const page = await ctx.newPage(); page.on('pageerror', e => errors.push(String(e).slice(0, 160))); page.on('dialog', d => d.accept()); await page.goto('file://' + src); await page.waitForTimeout(3000);
+    const page = await ctx.newPage(); page.on('pageerror', e => errors.push(String(e).slice(0, 160))); page.on('dialog', d => d.accept());
+    await seedLegacyWorkbench(page);
+    await page.goto('file://' + src); await page.waitForTimeout(3000);
     let L = page.frame({ name: 'layout-frame' }); await L.locator('#plan-lamps').click(); await L.locator('#paint-tools [data-paint-source="blue"]').click(); await L.locator('#plan [data-item="lamp:g1"]').click(); await page.waitForTimeout(400);
-    await L.evaluate(pairs => { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), v = localStorage.getItem(k); if (!v || !v.includes('"wires"')) continue; const st = JSON.parse(v); st.layout.wires = pairs.map((p, i) => ({ id: 'w' + (i + 1), from: p[0], to: p[1], bends: [], color: null, routeOrigin: 'manual' })); st.layout.junctions = []; st.layout.nextWireId = pairs.length + 1; st.revision = (st.revision || 0) + 1; st.updatedAt = new Date().toISOString(); localStorage.setItem(k, JSON.stringify(st)); } }, pairs);
+    await page.evaluate(pairs => {
+      const project = LightingProjectHost.get(), layout = structuredClone(project.layout);
+      layout.wires = pairs.map(([from,to],i) => ({id:'w'+(i+1),from,to,bends:[],color:null,routeOrigin:'manual'}));
+      layout.junctions = [];
+      layout.nextWireId = pairs.length + 1;
+      LightingProjectHost.replace(LightingProject.replaceLayout(project,layout));
+    }, pairs);
     await page.reload(); await page.waitForTimeout(3000); L = page.frame({ name: 'layout-frame' }); await L.locator('.studio-nav a', { hasText: '接線圖' }).first().click(); await page.waitForTimeout(3500); return { page, L: page.frame({ name: 'simulator-frame' }) }; };
-  const stored = L => L.evaluate(() => { for (let i = 0; i < localStorage.length; i++) { const v = localStorage.getItem(localStorage.key(i)); if (v && v.includes('"wires"')) { const l = JSON.parse(v).layout; return { wires: l.wires.map(w => ({ from: w.from, to: w.to })), junctions: (l.junctions || []).length }; } } return null; });
+  const stored = L => L.evaluate(() => {
+    const raw = localStorage.getItem('ws5003-lighting-project-v7');
+    if (!raw) return null;
+    const layout = JSON.parse(raw).layout;
+    return {wires:layout.wires.map(({from,to}) => ({from,to})),junctions:layout.junctions.length};
+  });
   const shot = async (page, name) => { if (shots) await page.screenshot({ path: path.join(shots, name + '.png') }); };
   const safe = async (id, name, fn) => { try { await fn(); } catch (e) { check(id, name, false, '腳本無法完成這一步：' + String(e).split('\n')[0].slice(0, 150)); } };
 

@@ -2,6 +2,7 @@
 //   npm i -D playwright && npx playwright install chromium
 //   node verify-ui.js 路徑/輸出的單一檔案.html
 // 每一項對應 UI-FIXES.md 的編號。全部 PASS 才算完成；有 FAIL 時結束碼為 1。
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const { chromium } = require('playwright');
 const path = require('path');
 
@@ -46,7 +47,9 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
   const R = []; const check = (id, name, pass, detail) => R.push({ id, name, pass: !!pass, detail: detail === undefined ? '' : (typeof detail === 'string' ? detail : JSON.stringify(detail)) });
   const browser = await chromium.launch(); const errors = [];
   const open = async (vp, mobile) => { const ctx = await browser.newContext({ viewport: vp, hasTouch: mobile, isMobile: mobile }); await ctx.route('**/*', r => { const u = r.request().url(); if (/^(file|blob|data|about):/.test(u)) r.continue(); else r.abort(); });
-    const page = await ctx.newPage(); page.on('pageerror', e => errors.push(String(e).slice(0, 160))); page.on('dialog', d => d.accept()); await page.goto('file://' + src); await page.waitForTimeout(3000); return page; };
+    const page = await ctx.newPage(); page.on('pageerror', e => errors.push(String(e).slice(0, 160))); page.on('dialog', d => d.accept());
+    await seedLegacyWorkbench(page);
+    await page.goto('file://' + src); await page.waitForTimeout(3000); return page; };
   const go = async (page, frame, label, name) => { await frame.locator('.studio-nav a', { hasText: label }).first().click(); await page.waitForTimeout(3500); return page.frame({ name }); };
   const safe = async (id, name, fn) => { try { await fn(); } catch (e) { check(id, name, false, '腳本無法完成這一步：' + String(e).split('\n')[0].slice(0, 140)); } };
 

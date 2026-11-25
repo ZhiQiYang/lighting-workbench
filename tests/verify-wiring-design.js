@@ -1,5 +1,6 @@
 // 接線圖定稿驗收。node tests/verify-wiring-design.js app/lighting-layout-v4.23-wiring-design.html
 // 也可指定同一份應用的 HTTP URL，供瀏覽器環境診斷。
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -131,6 +132,7 @@ async function run(target) {
       const page = await context.newPage();
       page.on('pageerror', e => errors.push(e.message));
       page.on('dialog', dialog => dialog.accept());
+      await seedLegacyWorkbench(page);
       await page.goto(url.href);
       const layout = page.frameLocator('iframe#layout-frame');
       await layout.locator('.studio-nav a').filter({ hasText: '接線圖' }).first().click();

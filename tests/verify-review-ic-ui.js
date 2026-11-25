@@ -1,4 +1,5 @@
 // Exercise both user entry points with the same genuine split-assignment v6 project.
+const {selectRoom} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -36,11 +37,10 @@ async function seedStored(context,raw) {
   },{key:oldStorageKey,raw});
 }
 async function enterFile(page,raw,activate) {
-  const layout=page.frameLocator('#layout-frame');
-  await activate(layout.locator('#file-menu > summary'));
-  const [picker]=await Promise.all([page.waitForEvent('filechooser'),activate(layout.locator('#import-json'))]);
+  const welcome=page.locator('dialog[data-workbench-welcome-dialog][open]');
+  const [picker]=await Promise.all([page.waitForEvent('filechooser'),activate(welcome.locator('[data-welcome-import]'))]);
   await picker.setFiles({name:'舊版兩房.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(raw))});
-  const preview=layout.locator('dialog[open] [data-import-action=confirm]');
+  const preview=page.locator('dialog.project-import-dialog[open] [data-import-action=confirm]');
   await preview.waitFor();
   assert.notEqual(await page.evaluate(()=>LightingProjectHost.get().id),raw.id,'匯入預覽不可先替換專案');
   await activate(preview);
@@ -172,20 +172,19 @@ async function runFlow(page,raw,mobile,record=async()=>{},pass=()=>{}) {
   await page.frameLocator('#layout-frame').locator('.studio-nav').waitFor();
   assert.equal(await dialog.count(),0);
   assert.deepEqual(await roomsState(page),final);
-  const closed=await manager(page,activate);
+  let closed=await manager(page,activate);
   assert.equal(await closed.locator('[data-migration-reopen]:visible').count(),0);
   pass('確認第二房未指派後，原分路衝突全部清除，重開不再提示');
-  await closed.locator('#room-choice').selectOption(roomIds[0]);
+  await selectRoom(closed,roomIds[0],activate);
+  closed=await manager(page,activate);
   assert.equal(await closed.locator('#room-branch').inputValue(),'d3');
   await closed.locator('#room-branch').selectOption('d2');
-  // A room change reloads its srcdoc editor while the host dialog stays open.
-  // Deliver a real iframe load before Apply so this race is reproducible even on a fast device.
+  // A branch selection commits immediately. Reload the real editor to verify both its UI and saved assignment survive.
   await page.locator('#layout-frame').evaluate(frame=>new Promise(done=>{
     frame.addEventListener('load',()=>done(true),{once:true});
     frame.srcdoc=frame.srcdoc;
   }));
   assert.equal(await closed.locator('#room-branch').inputValue(),'d2','編輯頁載入時清掉了選好的分路');
-  await activate(closed.locator('#room-assign'));
   const reassigned=await roomsState(page);
   assert.deepEqual(reassigned[0].assignments,['d2','d2','d2']);
   assert.equal(reassigned[0].branch,'d2');

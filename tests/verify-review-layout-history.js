@@ -1,3 +1,4 @@
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {resolve}=require('node:path');
@@ -15,7 +16,8 @@ function draftControls(file){
 }
 async function exercise(page,file,mobile){
   const activate=control=>mobile?control.tap():control.click();
-  await page.goto(pathToFileURL(resolve(file)).href);
+  await seedLegacyWorkbench(page);
+  await page.goto(pathToFileURL(resolve(file)).href,{waitUntil:'domcontentloaded',timeout:30000});
   const layout=page.frameLocator('#layout-frame');
   await layout.locator('#geometry-open').waitFor();
   const history=()=>page.evaluate(()=>LightingProjectHost.getHistory());

@@ -1,4 +1,5 @@
 // Phase 8.9. Real edits in three views are replayed through one shared project history.
+const {selectRoom, editRoomName} = require('./existing-workbench');
 const assert=require('node:assert/strict');
 const {resolve}=require('node:path');
 const {chromium}=require('playwright');
@@ -49,8 +50,7 @@ async function room(f,id){
     });
     throw Error('打開房間管理失敗 '+JSON.stringify(details)+' '+error.message);
   });
-  await dialog.locator('#room-choice').selectOption(id);
-  if(await dialog.isVisible()) await f.act(dialog.getByRole('button',{name:'關閉',exact:true}));
+  await selectRoom(dialog,id,f.act);
   assert.equal(await f.page.evaluate(()=>LightingProjectHost.get().activeRoomId),id);
 }
 async function inspectHeader(f,view){
@@ -265,7 +265,7 @@ async function workflow(f,check,save=async()=>{}){
     await visible(f.page).locator(header+' [data-history-redo]').focus();
     await f.page.keyboard.press('Control+Shift+z');
     await f.page.waitForFunction(()=>LightingProjectHost.getHistory().cursor===1);
-    const dialog=await manager(f.page,f.act),input=dialog.locator('#room-name');
+    const dialog=await manager(f.page,f.act),input=await editRoomName(dialog,f.act);
     await input.fill('測試輸入');await input.press('End');await input.press('A');
     await input.press('Control+z');
     assert.equal((await history(f.page)).cursor,1);

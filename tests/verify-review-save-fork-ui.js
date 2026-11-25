@@ -1,4 +1,5 @@
 // Open real releases on one origin so the older workbench, not the test, writes its save.
+const {currentRow, editRoomName} = require('./existing-workbench');
 const assert=require('node:assert/strict');
 const http=require('node:http');
 const {readFile,writeFile,mkdtemp,unlink,rmdir}=require('node:fs/promises');
@@ -43,7 +44,9 @@ const state=page=>page.evaluate(()=>{
 async function rename(f,name){
   const {page,activate}=f;
   const rooms=await manager(page,activate);
-  await rooms.locator('#room-name').fill(name);
+  // The historical v4.29 release has a permanent name field. The current release edits a row.
+  const input = await rooms.locator('#room-choice').count() ? rooms.locator('#room-name') : await editRoomName(rooms,activate);
+  await input.fill(name);
   await activate(rooms.locator('#room-rename'));
   await page.waitForFunction(name=>{const p=LightingProjectHost.get();return p.rooms.find(r=>r.id===p.activeRoomId)?.name===name;},name);
   await activate(rooms.getByRole('button',{name:'關閉',exact:true}));
@@ -55,8 +58,11 @@ async function download(f,selector){
   return readFile(await file.path());
 }
 async function importProject(f,bytes,preview=async()=>{}){
-  const frame=f.page.frameLocator('#layout-frame'),button=frame.locator('#import-json');
-  if(!await button.isVisible()) await f.activate(frame.locator('#file-menu > summary'));
+  const welcome = f.page.locator('dialog[data-workbench-welcome-dialog][open]');
+  const firstRun = await welcome.isVisible();
+  const frame = firstRun ? f.page : f.page.frameLocator('#layout-frame');
+  const button = firstRun ? welcome.locator('[data-welcome-import]') : frame.locator('#import-json');
+  if(!firstRun && !await button.isVisible()) await f.activate(frame.locator('#file-menu > summary'));
   const [picker]=await Promise.all([f.page.waitForEvent('filechooser'),f.activate(button)]);
   await picker.setFiles({name:'另一案.json',mimeType:'application/json',buffer:bytes});
   const prompt=frame.locator('dialog[open]:has([data-import-target])');
@@ -117,7 +123,7 @@ async function decide(f,choice){
 async function visibleSavedRoom(f,expected){
   assert.equal((await state(f.page)).name,expected);
   const rooms=await manager(f.page,f.activate);
-  assert.ok((await rooms.locator('#room-choice option:checked').innerText()).includes(expected));
+  assert.ok((await currentRow(rooms).innerText()).includes(expected));
   await f.activate(rooms.getByRole('button',{name:'關閉',exact:true}));
 }
 async function offlineCopy(f){

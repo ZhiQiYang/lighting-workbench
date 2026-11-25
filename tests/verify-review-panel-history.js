@@ -1,4 +1,5 @@
 // A2/A3: remove a real branch, then restore its hardware, wiring and room assignments.
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -74,6 +75,7 @@ async function exercise(page,file,mobile) {
   const branch = 'd3';
   const url = pathToFileURL(resolve(file));
   url.searchParams.set('view','panel');
+  await seedLegacyWorkbench(page);
   await page.goto(url.href);
   const panel = page.frameLocator('#panel-frame');
   const activate = locator => mobile ? locator.tap() : locator.click();

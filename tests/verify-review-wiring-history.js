@@ -1,3 +1,4 @@
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -19,6 +20,7 @@ function seedMissingReturn() {
 
 async function wiringHistory({page,file,mobile,check,onNotice=async()=>{}}) {
   const use = locator => mobile ? locator.tap() : locator.click();
+  await seedLegacyWorkbench(page);
   await page.goto(pathToFileURL(resolve(file)).href);
   await page.frameLocator('#layout-frame').locator('#plan').waitFor();
   await page.evaluate(seedMissingReturn);

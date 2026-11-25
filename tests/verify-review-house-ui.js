@@ -1,4 +1,5 @@
 // B2: count physical lamps per room, including inactive rooms with the same local IDs.
+const {seedLegacyWorkbench, selectRoom} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -182,8 +183,7 @@ async function houseFlow({page,mobile,grouped=true,check,save=async()=>{}}) {
   await check('從已指派房間看全屋總覽仍是六盞，另一條分路零盞',()=>counts(6,[rooms.first]));
   await getOverview();
   const dialog=await manager(page,activate);
-  await dialog.locator('#room-choice').selectOption(rooms.second);
-  await activate(dialog.getByRole('button',{name:'關閉',exact:true}));
+  await selectRoom(dialog,rooms.second,activate);
   await check('切到未指派臥室，總數和各 IC 亮燈歸屬保持',async()=>{
     assert.equal(await page.evaluate(()=>LightingProjectHost.get().activeRoomId),rooms.second);
     await counts(6,[rooms.first]);
@@ -264,6 +264,7 @@ async function run(file) {
       try{
         const page=await context.newPage();
         page.setDefaultTimeout(5000);
+        await seedLegacyWorkbench(page);
         await page.goto(pathToFileURL(resolve(file)).href);
         await houseFlow({page,mobile,check:async(title,verify)=>{
           try{await verify();checks.push(true);console.log('PASS 8.3u',name,title);}

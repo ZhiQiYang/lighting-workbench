@@ -2,6 +2,7 @@
 //   node verify-layout.js 路徑/輸出的單一檔案.html            （三頁都檢查）
 //   node verify-layout.js 路徑/輸出的單一檔案.html A          （只看燈具布局；B＝接線圖，C＝房間建模）
 // 編號對應 LAYOUT-REWORK.md。最後會再跑一次同資料夾的 verify-ui.js，確認上一輪的 32 項沒有被弄壞。
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const { chromium } = require('playwright');
 const path = require('path');
 const { spawnSync } = require('child_process');
@@ -51,7 +52,9 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
   const R = []; const check = (id, name, pass, detail) => R.push({ id, name, pass: !!pass, detail: detail === undefined ? '' : (typeof detail === 'string' ? detail : JSON.stringify(detail)) });
   const browser = await chromium.launch(); const errors = [];
   const open = async (vp) => { const ctx = await browser.newContext({ viewport: vp }); await ctx.route('**/*', r => { const u = r.request().url(); if (/^(file|blob|data|about):/.test(u)) r.continue(); else r.abort(); });
-    const page = await ctx.newPage(); page.on('pageerror', e => errors.push(String(e).slice(0, 160))); page.on('dialog', d => d.accept()); await page.goto('file://' + src); await page.waitForTimeout(3000); return page; };
+    const page = await ctx.newPage(); page.on('pageerror', e => errors.push(String(e).slice(0, 160))); page.on('dialog', d => d.accept());
+    await seedLegacyWorkbench(page);
+    await page.goto('file://' + src); await page.waitForTimeout(3000); return page; };
   const frameFor = async (page, cfg) => { if (cfg.nav) { const any = page.frames().find(f => /-frame$/.test(f.name()) && f.url() !== 'about:blank') || page.frame({ name: 'layout-frame' }); await page.frame({ name: 'layout-frame' }).locator('.studio-nav a', { hasText: cfg.nav }).first().click().catch(async () => { for (const f of page.frames()) { try { await f.locator('.studio-nav a', { hasText: cfg.nav }).first().click({ timeout: 1500 }); break; } catch (e) {} } }); await page.waitForTimeout(3500); } return page.frame({ name: cfg.frame }); };
   const safe = async (id, name, fn) => { try { await fn(); } catch (e) { check(id, name, false, '腳本無法完成這一步：' + String(e).split('\n')[0].slice(0, 140)); } };
   const pages = PAGES.filter(p => !only || p.key === only);

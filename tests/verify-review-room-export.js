@@ -1,3 +1,4 @@
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {mkdtemp, readFile, unlink, rmdir} = require('node:fs/promises');
 const {tmpdir} = require('node:os');
@@ -70,6 +71,7 @@ async function run(target) {
   }
   try {
     const page = await browser.newPage({acceptDownloads:true});
+    await seedLegacyWorkbench(page);
     await page.goto(pathToFileURL(resolve(target)).href);
     await page.frameLocator('#layout-frame').locator('#plan').waitFor();
     const ids = await page.evaluate(installLegacyHouse);

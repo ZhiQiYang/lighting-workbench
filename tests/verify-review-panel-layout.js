@@ -1,4 +1,5 @@
 // B2: the whole-house overview, branch detail and removal sheet at their intended sizes.
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -194,6 +195,7 @@ async function run(file) {
       try {
         const page = await context.newPage();
         page.setDefaultTimeout(15000);
+        await seedLegacyWorkbench(page);
         await page.goto(pathToFileURL(resolve(file)).href);
         await exercise(page, mobile, check);
       } catch (err) { checks.push(false); console.log('FAIL', prefix, '操作流程 →', err.message); }

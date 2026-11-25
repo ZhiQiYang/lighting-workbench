@@ -1,3 +1,4 @@
+const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -23,6 +24,7 @@ function install() {
 
 async function wiringNeutral({page,mobile,file,check,save = async()=>{}}) {
   const activate = target => mobile ? target.tap() : target.click();
+  await seedLegacyWorkbench(page);
   await page.goto(pathToFileURL(resolve(file)).href);
   await page.frameLocator('#layout-frame').locator('#plan').waitFor();
   await page.evaluate(install);

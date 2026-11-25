@@ -1,4 +1,5 @@
 // 四頁的燈、實體導線、配電分路使用同一份選取及更新提示。
+const {seedLegacyWorkbench, selectRoom} = require('./existing-workbench');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -15,6 +16,7 @@ const {manager} = require('./verify-review-unassigned');
     const page = await browser.newPage({viewport, isMobile:touch, hasTouch:touch});
     page.setDefaultTimeout(4000);
     try {
+      await seedLegacyWorkbench(page);
       await page.goto(pathToFileURL(file).href);
       await page.locator('#layout-frame').contentFrame().locator('#plan [data-item="lamp:g1"]').waitFor();
       const rooms = await page.evaluate(() => {
@@ -73,8 +75,7 @@ const {manager} = require('./verify-review-unassigned');
       }
       async function excludeOtherRoom(kind, id) {
         const dialog = await manager(page, loc => loc.click());
-        await dialog.locator('#room-choice').selectOption(rooms.second);
-        await dialog.getByRole('button',{name:'關閉',exact:true}).click();
+        await selectRoom(dialog,rooms.second,n => n.click());
         await go('panel');
         const part = kind === 'branch' ? 'data-part' : 'data-wire';
         const selected = frame().locator('#panel-board [' + part + '="' + id + '"]');
