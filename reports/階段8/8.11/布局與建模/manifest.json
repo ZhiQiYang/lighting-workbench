@@ -1,0 +1,264 @@
+{
+  "appSha256": "cea0ca84ac62d65b35ca42846a3c40d66f0e708958d0f99616ff6702d3003066",
+  "summary": "從首次示範專案經由真實按鈕操作。桌面沿用左側工具列，08 的成品以現場設定按鈕展開，目標稿的桌面08只能從設計狀態列開啟。",
+  "mobileH17": [
+    {
+      "state": "home",
+      "pageWidth": 390,
+      "visibleControls": 19,
+      "smallControls": [],
+      "smallText": [],
+      "missingSurface": false
+    },
+    {
+      "state": "more",
+      "pageWidth": 390,
+      "visibleControls": 23,
+      "smallControls": [],
+      "smallText": [],
+      "missingSurface": false
+    },
+    {
+      "state": "keep",
+      "pageWidth": 390,
+      "visibleControls": 10,
+      "smallControls": [],
+      "smallText": [],
+      "missingSurface": false
+    },
+    {
+      "state": "arrange",
+      "pageWidth": 390,
+      "visibleControls": 9,
+      "smallControls": [],
+      "smallText": [],
+      "missingSurface": false
+    },
+    {
+      "state": "applied",
+      "pageWidth": 390,
+      "visibleControls": 21,
+      "smallControls": [],
+      "smallText": [],
+      "missingSurface": false
+    },
+    {
+      "state": "space",
+      "pageWidth": 390,
+      "visibleControls": 21,
+      "smallControls": [],
+      "smallText": [],
+      "missingSurface": false
+    },
+    {
+      "state": "spaceHelp",
+      "pageWidth": 390,
+      "visibleControls": 21,
+      "smallControls": [],
+      "smallText": [],
+      "missingSurface": false
+    },
+    {
+      "state": "display",
+      "pageWidth": 390,
+      "visibleControls": 26,
+      "smallControls": [],
+      "smallText": [],
+      "missingSurface": false
+    }
+  ],
+  "images": [
+    {
+      "file": "mobile-01-home.png",
+      "device": "mobile",
+      "title": "燈具布局工具列",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "67c504785640b21acc6a2baff479948cd9daa8061cf36b661129a234abef8489",
+      "productSha256": "075f883f75fcd429b301dcce91d78b3e0dcf42b283a6a74f9e9f24397c08b398",
+      "comparisonSha256": "1829d57150693065da64bcdd5eb73a202d1107fd64465e85c47c10b8b5885c1f"
+    },
+    {
+      "file": "mobile-08-more.png",
+      "device": "mobile",
+      "title": "更多工具與現場設定",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "788ff8281bf3f1e6a0fd787d0f4153a78201bf16da61cfbd8d5911730126f8cb",
+      "productSha256": "3ee85a4462e1e085b4e3856b641cca35e2b3ae655b7aedb5018d82bbcf5c1dc6",
+      "comparisonSha256": "670be550fc1f4d081764217cdbdd5a86a4a018bc1ab0b2b51bec8da4468f92f6"
+    },
+    {
+      "file": "mobile-09-keep.png",
+      "device": "mobile",
+      "title": "選不改尺寸後只排燈",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "50c301df99deba5f4642de35c3b5f196e609591bc0bc1cc2ff4a9523b3d8085d",
+      "productSha256": "5c3ac1cf60b6a57c39dedbdec95a00a849fbbac10b3fef77f8a1820d22222990",
+      "comparisonSha256": "4c2164871cb52cf882d22a6ccc85a23a26f6a29f6ef3c576ee466c50f03ebb93"
+    },
+    {
+      "file": "mobile-09-arrange.png",
+      "device": "mobile",
+      "title": "排燈與尺寸均待套用",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "ae0a97448395b72e716aa12073104b219140e23372cafc2103b051d1bf18d4c4",
+      "productSha256": "e4afa5495fe2d35e049f793481f6f459ec7cacc40adab35084ae94907423268e",
+      "comparisonSha256": "8a189d92daab9f1c5266fcdb2ebd21df72cd967aeb69ba504c8d7838d9d313eb"
+    },
+    {
+      "file": "mobile-10-applied.png",
+      "device": "mobile",
+      "title": "尺寸與排燈一起套用後全圖",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+      "productSha256": "f729a1d8c279fd97d18665f8bc5e414e7a25e607d5d3fd1c506ba623b973e93e",
+      "comparisonSha256": "6bbd6b231880b7ef1ef1a0c3477d6ab6d9c5f25ee4d6b57f7180c878e2867179"
+    },
+    {
+      "file": "mobile-13-space.png",
+      "device": "mobile",
+      "title": "房間建模操作",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "74e6174a8939dbcea34caaf27c3ff6d5e983afd759ef0275fbc307645cb8572c",
+      "productSha256": "db369222512b63fcb409d7bbe7453240d362449255784a0fa36985d6cc7d5407",
+      "comparisonSha256": "f5668df0f3acf385d69952c227d1457586ec7321316a25b156b5b8310e88b27e"
+    },
+    {
+      "file": "mobile-13-help.png",
+      "device": "mobile",
+      "title": "房間建模操作說明",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "f8f2d2e8e0682e6bebc342afaef065b0cedbb6622a8c4bdf4b8a33e9c584fb63",
+      "productSha256": "73784c78a440ae36a3363b97b83d343898b6a46a478161c4aa8b5f0af5847228",
+      "comparisonSha256": "0668417cd70a69589d19ff767b58e8139c71feb7ac12d2d7a28cc09187b1da2a"
+    },
+    {
+      "file": "mobile-14-spacedisp.png",
+      "device": "mobile",
+      "title": "房間建模顯示選項",
+      "viewport": [
+        390,
+        844
+      ],
+      "targetSha256": "cdeed3032d784780156de3ce122590937220af9ca6e27f68f944d0e1f1f8f64d",
+      "productSha256": "3fd6861b761dc9a3cbf93d897aa3530169e79b3a202e365496650b746a7354f9",
+      "comparisonSha256": "2e13e0e6bfe3f06ea20faf902e5e9d47132200d25cb2b00452f643da2c6fbcf4"
+    },
+    {
+      "file": "desktop-01-home.png",
+      "device": "desktop",
+      "title": "燈具布局工具列",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "5205c6f82658003623b8e9146918e6e3d17abb2caf083fb70d4061d841938abf",
+      "productSha256": "8a18590afb1cbeaf380eb24356cb3f8bbbc8638e817c9f240b5e4c3400912239",
+      "comparisonSha256": "5e013ca4f4b9bc6d109c2a3c6adbd32a6db01f73477ae28024ff87539923b7f5"
+    },
+    {
+      "file": "desktop-08-more.png",
+      "device": "desktop",
+      "title": "更多工具與現場設定",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "2cd95044757902c9df63616f43d1f7ed8ab827a03962f7da91fc60013ffc847f",
+      "productSha256": "51a01ab01b3c4bdc7fbefc44d16c7fee0197e1f61c326f7ae3423bdce6209837",
+      "comparisonSha256": "dff510243e04c09293e8c0debd6881ee6fdf7bd4330a97dfdf495b2a9bb2277f"
+    },
+    {
+      "file": "desktop-09-keep.png",
+      "device": "desktop",
+      "title": "選不改尺寸後只排燈",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "bb8fecc5e9c99120106fa9f66848096c3c6279758c46321eb361ee12733bdf64",
+      "productSha256": "39205b5822f593c821882c153a7d4187065942773b1ed6bf39f8560bf3602170",
+      "comparisonSha256": "7ef545f9799cbfa835b4379e1ff043ea4b13023eff4fd270f5e95ac0dc01133a"
+    },
+    {
+      "file": "desktop-09-arrange.png",
+      "device": "desktop",
+      "title": "排燈與尺寸均待套用",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "c72bfa09da90594d3d604200f913a2d56b587af1520d12b855f747a16068483c",
+      "productSha256": "6a3cb607e7ac5f87b0da893d86adca97a2209ada5ba5069bb037d2bdf76730f3",
+      "comparisonSha256": "ac5fc5373dbcbd5b613c0e56518df8d37c9fc91e6ae9825f4e720e0d2d973bd7"
+    },
+    {
+      "file": "desktop-10-applied.png",
+      "device": "desktop",
+      "title": "尺寸與排燈一起套用後全圖",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+      "productSha256": "8066165574fc14b4f1febb692a864b0b50d9175fc2a875902ba6a4a0f64239ca",
+      "comparisonSha256": "725929d420073696807f76faf5ed0e1d2b72630a66efb8421fe3795de41fb835"
+    },
+    {
+      "file": "desktop-13-space.png",
+      "device": "desktop",
+      "title": "房間建模操作",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "5991856276a1e6490d13a50ebd0dad772b8987b53970e2fdfc57ec1f14b70e88",
+      "productSha256": "6f9a6cbf21dda868cba51a629639f9f80893114df2f22e69c95441a759037a9c",
+      "comparisonSha256": "536d65a96ecc235911663fd200816c99075b1e4b5d3bc1698f4f27b289b72dca"
+    },
+    {
+      "file": "desktop-13-help.png",
+      "device": "desktop",
+      "title": "房間建模操作說明",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "4bb0366b8a8afe4a2993147cf5674425d93522871dd9443fe1b0f34c8792655a",
+      "productSha256": "121e2b84e7c1ebef6f3bebb01f93607a874ec2367fca1547d7fc9aa0dcf8afea",
+      "comparisonSha256": "851cda1930a5135b90564be243f52712ecf71523033cf021d49fe90c8d802dd5"
+    },
+    {
+      "file": "desktop-14-spacedisp.png",
+      "device": "desktop",
+      "title": "房間建模顯示選項",
+      "viewport": [
+        1440,
+        900
+      ],
+      "targetSha256": "09dcccf5268c720a0ad5d6a005c54c9d5fa14f1e68233b161e47e72ee891dbd7",
+      "productSha256": "278686313d76e722111a2d760a25bc9cccc2b388a0f928f94606b88ee0e7a968",
+      "comparisonSha256": "093c90d7dd5f1416afd94780cdc3a8d9cac147fcb714edbb0977fb20378d0cbd"
+    }
+  ]
+}

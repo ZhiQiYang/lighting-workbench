@@ -1,0 +1,86 @@
+{
+  "beforeSha256": "f4fa43994d993154d1adc6229bbe5ad3a1267686714f0ad018f5666d7a58631a",
+  "appSha256": "6a26821e725afa673ced0da0bb3c872d7ad93af11534841d63ece4f97ef56f73",
+  "states": [
+    {
+      "file": "mobile-01-home.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "mobile-08-more.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "mobile-09-keep.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "mobile-09-arrange.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "mobile-10-applied.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "mobile-13-space.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "mobile-13-help.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "mobile-14-spacedisp.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "desktop-01-home.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "desktop-08-more.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "desktop-09-keep.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "desktop-09-arrange.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "desktop-10-applied.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "desktop-13-space.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "desktop-13-help.png",
+      "differentPixels": 0,
+      "diffBox": null
+    },
+    {
+      "file": "desktop-14-spacedisp.png",
+      "differentPixels": 0,
+      "diffBox": null
+    }
+  ]
+}

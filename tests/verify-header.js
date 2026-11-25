@@ -143,7 +143,10 @@ async function changeLayout(f){
   if(!await count.isVisible()) await f.act(frame.locator('#configuration > summary'));
   await count.fill('7');await count.press('Enter');
   await f.page.waitForFunction(()=>LightingProjectHost.get().layout.lamps.length===7);
-  if(await frame.locator('#configuration').evaluate(n=>n.open)) await f.act(frame.locator('#configuration > summary'));
+  if(await frame.locator('#configuration').evaluate(n=>n.open)){
+    await f.act(frame.locator(f.mobile?'[data-layout-more-close]':'#configuration > summary'));
+    await frame.locator('.configuration-popover').waitFor({state:'hidden'});
+  }
 }
 async function changePanel(f){
   const list=await overview(f.page,f.act),id='d2';

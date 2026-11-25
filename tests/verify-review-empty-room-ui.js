@@ -50,6 +50,7 @@ async function exercise(browser, app, mobile) {
     await input.fill('1');
     await input.press('Enter');
     await page.waitForFunction(()=>LightingProjectHost.get().layout.lamps[0]?.number===1);
+    if(mobile) await activate(layout.locator('[data-layout-more-close]'));
     await activate(layout.locator('[data-history-undo]'));
     await page.waitForFunction(()=>LightingProjectHost.get().layout.lamps.length===0);
     assert.deepEqual(errors,[]);

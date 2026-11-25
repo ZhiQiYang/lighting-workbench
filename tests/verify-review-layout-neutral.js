@@ -99,8 +99,10 @@ async function viewCheck({page,file,mobile,nColor,save=async()=>{}}){
   assert.equal(await legend.locator('[data-n-badge]').count(),1);
   await save(page,'layout-legend');
   const space=await navigate(page,'space',activate);
-  const spaceLegend=space.locator('[data-space-neutral-legend]');
-  if(!await spaceLegend.isVisible()) await activate(space.locator('.space-legend-menu [data-legend-toggle]'));
+  const legendContainer=space.locator(mobile?'#space-display-panel':'.space-legend-menu');
+  const spaceLegend=legendContainer.locator('[data-space-neutral-legend]');
+  assert.ok(!await spaceLegend.isVisible(),'建模圖例預設收起');
+  await activate(mobile?space.locator('#space-display-toggle'):legendContainer.locator('[data-legend-toggle]'));
   assert.ok(await spaceLegend.isVisible());
   assert.match(await spaceLegend.innerText(),nColor==='black'?/N 線（黑）/:/N 線（白）/);
   assert.equal(await spaceLegend.locator('[data-neutral-wire="'+nColor+'"] [data-n-badge]').count(),1);

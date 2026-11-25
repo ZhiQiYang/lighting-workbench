@@ -5,6 +5,7 @@
 const {seedLegacyWorkbench} = require('./existing-workbench');
 const { chromium } = require('playwright');
 const path = require('path');
+const {pathToFileURL} = require('node:url');
 
 const baseline = (minHit) => {
   const parse = c => { const m = c && c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[,\s\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
@@ -49,8 +50,20 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
   const open = async (vp, mobile) => { const ctx = await browser.newContext({ viewport: vp, hasTouch: mobile, isMobile: mobile }); await ctx.route('**/*', r => { const u = r.request().url(); if (/^(file|blob|data|about):/.test(u)) r.continue(); else r.abort(); });
     const page = await ctx.newPage(); page.on('pageerror', e => errors.push(String(e).slice(0, 160))); page.on('dialog', d => d.accept());
     await seedLegacyWorkbench(page);
-    await page.goto('file://' + src); await page.waitForTimeout(3000); return page; };
-  const go = async (page, frame, label, name) => { await frame.locator('.studio-nav a', { hasText: label }).first().click(); await page.waitForTimeout(3500); return page.frame({ name }); };
+    await page.goto(pathToFileURL(src).href,{waitUntil:'domcontentloaded'});
+    const plan=page.frameLocator('#layout-frame').locator('#plan [data-item="lamp:g2"]');
+    await plan.waitFor();
+    await plan.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+    return page; };
+  const go = async (page, frame, label, name) => {
+    await frame.locator('.studio-nav a', {hasText:label}).first().click();
+    const ready = name==='simulator-frame'?'#board [data-edit-lamp]':'#space-scene [data-space-wall]';
+    await page.frameLocator('#'+name).locator(ready).first().waitFor();
+    return page.frame({name});
+  };
   const safe = async (id, name, fn) => { try { await fn(); } catch (e) { check(id, name, false, '腳本無法完成這一步：' + String(e).split('\n')[0].slice(0, 140)); } };
 
   // ───────── 桌面 1440 × 900 ─────────
@@ -146,7 +159,8 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
   await safe('12', '手機', async () => {
     const b = await L.evaluate(baseline, 44); check('0e', '手機 布局頁沒有水平溢出', b.overflowX <= 0, b.overflowX + 'px'); check('12c', '手機 布局頁沒有小於 44px 的按鈕', b.small.length === 0, b.small.slice(0, 6));
     const plan = await L.evaluate(rectOf, '#plan'); check('12a', '手機 圖面高度至少佔畫面一半（≥ 422px）', plan && plan[3] >= 422, plan && plan[3] + 'px');
-    await L.locator('#plan [data-item="lamp:g2"]').click(); await page.waitForTimeout(600);
+    await L.locator('#plan [data-item="lamp:g2"]').tap();
+    await L.locator('[data-direct-action="item-details"]:visible').first().waitFor();
     const tall = await L.evaluate(() => Array.from(document.querySelectorAll('button')).filter(e => e.offsetParent && /＋N|名稱與位置/.test(e.textContent)).map(e => e.textContent.trim() + ' ' + Math.round(e.getBoundingClientRect().height) + 'px').filter(t => parseInt(t.split(' ').pop()) > 48));
     check('12b', '手機 選取列的按鈕文字不換行（高度 ≤ 48px）', tall.length === 0, tall);
   });

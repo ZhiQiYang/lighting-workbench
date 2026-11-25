@@ -66,13 +66,16 @@ async function removeMiddle(page,activate) {
   await activate(dialog.locator('button[data-action="remove-lamp"]'));
   await f.locator('#plan [data-item="lamp:g2"]').waitFor({state:'detached'});
 }
-async function addLamp(page,activate) {
+async function addLamp(page,activate,mobile) {
   const f=page.frameLocator('#layout-frame');
   const count=f.locator('#lamp-count');
   if(!await count.isVisible()) await activate(f.locator('#configuration > summary'));
   await count.fill('3');await count.press('Enter');
   await page.waitForFunction(()=>LightingProjectHost.get().layout.lamps.length===3);
-  if(await f.locator('#configuration').evaluate(node=>node.open)) await activate(f.locator('#configuration > summary'));
+  if(await f.locator('#configuration').evaluate(node=>node.open)){
+    await activate(f.locator(mobile?'[data-layout-more-close]':'#configuration > summary'));
+    await f.locator('.configuration-popover').waitFor({state:'hidden'});
+  }
 }
 const label=(n)=>new RegExp('(?:^|[^0-9])'+n+'\\s*號\\s*主燈');
 async function panelDetail(page,activate,mobile) {
@@ -164,7 +167,7 @@ async function runJourney({page,browser,mobile,file,check,record=async()=>{}}) {
   await navigate(page,'layout',activate);
   await switchRoom('r1');
   await check('施工圖兩房的平面圖、清單與同名 A 端跨燈導線一致',()=>sheetNumbers(page,activate));
-  await addLamp(page,activate);
+  await addLamp(page,activate,mobile);
   await check('新增燈不補空號，取得 4 並保存下一個可用號',async()=>{
     const snapshot=await state(page);expectNumbers(snapshot,[1,3,4]);
     assert.equal(snapshot.rooms[0].next,5);
