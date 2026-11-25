@@ -19,10 +19,14 @@ function inspectStyles(palette) {
   const sizes = new Set();
   const weights = new Set();
   const radii = new Set();
-  function color(value, element) {
+  function color(value, element, paint) {
     for (const match of value.matchAll(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/g)) {
       if (match[4] !== undefined && Number(match[4]) === 0) continue;
       const rgb = match.slice(1, 4).map(n => Number(n).toString(16).padStart(2, '0')).join('');
+      // D25／D29 的 01 修正稿指定 IC 黑入與 COM 接點使用深底與灰框。
+      const icPin = element.localName === 'circle' &&
+        element.nextElementSibling?.matches('path[data-wire-role="ic-black"],path[data-wire-role="ic-common"]');
+      if (icPin && ((paint === 'fill' && rgb === '1e293b') || (paint === 'stroke' && rgb === '94a3b8'))) continue;
       if (!palette.includes(rgb)) colors.set(rgb, element.id || element.localName);
     }
   }
@@ -42,10 +46,10 @@ function inspectStyles(palette) {
     }
     if (svg) {
       if (box.width > 0 && box.height > 0 && element.matches('rect,circle,ellipse,polygon,polyline,path,text,tspan') && Number(style.fillOpacity) > 0) {
-        color(style.fill, element);
+        color(style.fill, element, 'fill');
       }
       if (element.matches('rect,circle,ellipse,polygon,polyline,path,text,tspan,line') &&
-          Number(style.strokeOpacity) > 0 && parseFloat(style.strokeWidth) > 0) color(style.stroke, element);
+          Number(style.strokeOpacity) > 0 && parseFloat(style.strokeWidth) > 0) color(style.stroke, element, 'stroke');
       continue;
     }
     color(style.backgroundColor, element);
