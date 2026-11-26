@@ -21,9 +21,9 @@ function run(file) {
     assert.equal(typeof ctx.constructionData,'function','缺少跨圖面共用的施工資料');
     return JSON.parse(JSON.stringify(ctx.constructionData(p,ctx.LightingConstructionSheets)));
   };
-  function check(name,test) {
-    try{test();console.log('PASS 8.15d',name);results.push(true);}
-    catch(e){console.error('FAIL 8.15d',name,e.message);results.push(false);}
+  function check(name,test,id='8.15d') {
+    try{test();console.log('PASS',id,name);results.push(true);}
+    catch(e){console.error('FAIL',id,name,e.message);results.push(false);}
   }
   let state=L.setLampCount(L.defaultState(),4);
   state=L.removeLamp(state,'g2');
@@ -64,6 +64,17 @@ function run(file) {
     assert.equal(model.branches.find(b=>b.id==='d2').ratingAmps,20);
     assert.equal(model.branches.find(b=>b.id==='d3').ratingAmps,null);
   });
+  check('COM 導線繞經燈具回到 N 時，卡片指出真正的下一個端子',()=>{
+    const wireNote=p=>data(p).rooms[0].routes.find(w=>[w.from,w.to].includes('ic:common'));
+    const indirect=L.connect(state,'lamp:g1:b','box:neutral');
+    const via=wireNote(P.fromLayout(indirect));
+    assert.equal(via.to,'lamp:g1:b');
+    assert.ok(via.note.includes(via.toLabel) && via.note.includes('N'),'接到燈具 B 的引線與接線盒 N 的後續導線要能區分');
+    const removed=L.disconnect(indirect,via.id);
+    const direct=wireNote(P.fromLayout(L.connect(removed,'ic:common','box:neutral')));
+    assert.equal(direct.to,'box:neutral');
+    assert.match(direct.note,/IC 出廠黑線，接到 N（不是火線）/);
+  },'8.16-COM');
   check('N 線、IC 黑入與原廠 COM 分開，圖/卡保存同一個 A/B 實際腳位',()=>{
     for(const color of ['white','black']){
       const r=data({...project,nColor:color}).rooms[0];

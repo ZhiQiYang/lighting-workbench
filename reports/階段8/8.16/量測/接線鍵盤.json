@@ -1,0 +1,347 @@
+{
+  "sha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "states": [
+    {
+      "key": "mobile-simulator",
+      "name": "wiring-issues-dialog",
+      "buttons": [
+        "button 關閉",
+        "button 定位",
+        "button 燈具 2，修正 B 端接到 N"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "wiring-issues"
+      }
+    },
+    {
+      "key": "mobile-simulator",
+      "name": "neutral-dialog",
+      "buttons": [
+        "button 各自接回 N每盞燈從待補的接腳直接接到接線盒 N",
+        "button 經共接點接回 N自動新增共接點，每個最多 4 盞",
+        "button #neutral-cancel 取消",
+        "button #neutral-apply 補接 1 盞"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "fill-neutral"
+      }
+    },
+    {
+      "key": "mobile-simulator",
+      "name": "switch-dialog",
+      "buttons": [
+        "button #switch-settings-close 關閉",
+        "button #switch-save 套用模擬設定"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "wiring-tools"
+      }
+    },
+    {
+      "key": "mobile-simulator",
+      "name": "confirm-dialog",
+      "buttons": [
+        "button #confirm-cancel 取消",
+        "button #confirm-ok 確認拔除接線"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "wiring-tools"
+      }
+    },
+    {
+      "key": "mobile-simulator",
+      "name": "controller-dialog",
+      "buttons": [
+        "button #controller-close 關閉",
+        "button 第 1 段藍＋黃",
+        "button 第 2 段黃",
+        "button 第 3 段白",
+        "button #controller-power 牆壁開關：開",
+        "summary 段序、原廠依據與模擬設定"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "WS-5003，第 1 段啟用，查看控制器及輸入接線"
+      }
+    },
+    {
+      "key": "mobile-simulator",
+      "name": "comparison-result-dialog",
+      "buttons": [
+        "button #comparison-result-close 關閉",
+        "button #comparison-result-locate 定位到接線圖",
+        "button #comparison-result-fix 查看與修正接線"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "燈具 2，第 1 段：未接齊，查看原因與修正"
+      }
+    },
+    {
+      "key": "mobile-simulator",
+      "name": "circuit-results-dialog",
+      "buttons": [
+        "button #back-to-circuit 返回接線圖",
+        "button 第 1 段藍＋黃",
+        "button 第 2 段黃",
+        "button 第 3 段白",
+        "button 改接 燈具 1",
+        "button 燈具 1，第 1 段：亮，查看原因與修正",
+        "button 燈具 1，第 2 段：滅，查看原因與修正",
+        "button 燈具 1，第 3 段：滅，查看原因與修正",
+        "button 改接 燈具 2",
+        "button 燈具 2，第 1 段：未接齊，查看原因與修正",
+        "button 燈具 2，第 2 段：未接齊，查看原因與修正",
+        "button 燈具 2，第 3 段：未接齊，查看原因與修正",
+        "button 改接 燈具 3",
+        "button 燈具 3，第 1 段：滅，查看原因與修正",
+        "button 燈具 3，第 2 段：滅，查看原因與修正",
+        "button 燈具 3，第 3 段：亮，查看原因與修正"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "open-comparison"
+      }
+    },
+    {
+      "key": "mobile-simulator",
+      "name": "燈具設定／手動接線與名稱負載",
+      "buttons": [
+        "button #lamp-close 關閉燈具操作",
+        "button #apply-desired-stages 只換 藍線，保留回線，套用目標",
+        "button #lamp-next 下一組",
+        "summary 直接選線、回線與自由接線",
+        "button 改接藍線，另一端維持中性線 N",
+        "button 改接黃線，另一端維持中性線 N",
+        "button 改接白線，另一端維持中性線 N",
+        "button 改接L 火線（開關前），另一端維持中性線 N",
+        "button 改接L′ 控制線（開關後），另一端維持中性線 N",
+        "button #lamp-free-wiring 在圖上自由接線",
+        "button #lamp-disconnect 設為未接線",
+        "summary 名稱與負載設定",
+        "button #lamp-remove 刪除這組",
+        "button #lamp-save 儲存名稱與負載"
+      ]
+    },
+    {
+      "key": "mobile-simulator",
+      "name": "lamp-leave-dialog",
+      "buttons": [
+        "button #lamp-leave-stay 繼續編輯",
+        "button #lamp-leave-discard 放棄欄位修改",
+        "button #lamp-leave-save 儲存後繼續"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "lamp-close"
+      }
+    },
+    {
+      "key": "mobile-simulator",
+      "name": "wire-dialog",
+      "buttons": [
+        "button #close-wire-options 返回圖面",
+        "button #connect-wire-target 接到這個端點",
+        "button 接到白線",
+        "button 接到藍線",
+        "button 接到黃線",
+        "button 接到中性線 N",
+        "button 接到L 火線（開關前）",
+        "button 接到L′ 控制線（開關後）",
+        "button #edit-junction 共接點設定"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "open-wire-options"
+      }
+    },
+    {
+      "key": "mobile-simulator",
+      "name": "junction-dialog",
+      "buttons": [
+        "button #junction-close 關閉",
+        "button #junction-remove 刪除共接點",
+        "button #junction-save 儲存名稱"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "open-wire-options"
+      }
+    },
+    {
+      "key": "desktop-simulator",
+      "name": "wiring-issues-dialog",
+      "buttons": [
+        "button 關閉",
+        "button 定位",
+        "button 燈具 2，修正 B 端接到 N"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "wiring-issues"
+      }
+    },
+    {
+      "key": "desktop-simulator",
+      "name": "neutral-dialog",
+      "buttons": [
+        "button 各自接回 N每盞燈從待補的接腳直接接到接線盒 N",
+        "button 經共接點接回 N自動新增共接點，每個最多 4 盞",
+        "button #neutral-cancel 取消",
+        "button #neutral-apply 補接 1 盞"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "fill-neutral"
+      }
+    },
+    {
+      "key": "desktop-simulator",
+      "name": "switch-dialog",
+      "buttons": [
+        "button #switch-settings-close 關閉",
+        "button #switch-save 套用模擬設定"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "wiring-tools"
+      }
+    },
+    {
+      "key": "desktop-simulator",
+      "name": "confirm-dialog",
+      "buttons": [
+        "button #confirm-cancel 取消",
+        "button #confirm-ok 確認拔除接線"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "wiring-tools"
+      }
+    },
+    {
+      "key": "desktop-simulator",
+      "name": "controller-dialog",
+      "buttons": [
+        "button #controller-close 關閉",
+        "button 第 1 段藍＋黃",
+        "button 第 2 段黃",
+        "button 第 3 段白",
+        "button #controller-power 牆壁開關：開",
+        "summary 段序、原廠依據與模擬設定"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "WS-5003，第 1 段啟用，查看控制器及接線"
+      }
+    },
+    {
+      "key": "desktop-simulator",
+      "name": "comparison-result-dialog",
+      "buttons": [
+        "button #comparison-result-close 關閉",
+        "button #comparison-result-locate 定位到接線圖",
+        "button #comparison-result-fix 查看與修正接線"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "燈具 2，第 1 段：未接齊，查看原因與修正"
+      }
+    },
+    {
+      "key": "desktop-simulator",
+      "name": "circuit-results-dialog",
+      "buttons": [
+        "button #back-to-circuit 返回接線圖",
+        "button 第 1 段藍＋黃",
+        "button 第 2 段黃",
+        "button 第 3 段白",
+        "button 改接 燈具 1",
+        "button 燈具 1，第 1 段：亮，查看原因與修正",
+        "button 燈具 1，第 2 段：滅，查看原因與修正",
+        "button 燈具 1，第 3 段：滅，查看原因與修正",
+        "button 改接 燈具 2",
+        "button 燈具 2，第 1 段：未接齊，查看原因與修正",
+        "button 燈具 2，第 2 段：未接齊，查看原因與修正",
+        "button 燈具 2，第 3 段：未接齊，查看原因與修正",
+        "button 改接 燈具 3",
+        "button 燈具 3，第 1 段：滅，查看原因與修正",
+        "button 燈具 3，第 2 段：滅，查看原因與修正",
+        "button 燈具 3，第 3 段：亮，查看原因與修正"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "open-comparison"
+      }
+    },
+    {
+      "key": "desktop-simulator",
+      "name": "燈具設定／手動接線與名稱負載",
+      "buttons": [
+        "button #lamp-close 關閉燈具操作",
+        "button #apply-desired-stages 只換 藍線，保留回線，套用目標",
+        "button #lamp-next 下一組",
+        "summary 直接選線、回線與自由接線",
+        "button 改接藍線，另一端維持中性線 N",
+        "button 改接黃線，另一端維持中性線 N",
+        "button 改接白線，另一端維持中性線 N",
+        "button 改接L 火線（開關前），另一端維持中性線 N",
+        "button 改接L′ 控制線（開關後），另一端維持中性線 N",
+        "button #lamp-free-wiring 在圖上自由接線",
+        "button #lamp-disconnect 設為未接線",
+        "summary 名稱與負載設定",
+        "button #lamp-remove 刪除這組",
+        "button #lamp-save 儲存名稱與負載"
+      ]
+    },
+    {
+      "key": "desktop-simulator",
+      "name": "lamp-leave-dialog",
+      "buttons": [
+        "button #lamp-leave-stay 繼續編輯",
+        "button #lamp-leave-discard 放棄欄位修改",
+        "button #lamp-leave-save 儲存後繼續"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "lamp-close"
+      }
+    },
+    {
+      "key": "desktop-simulator",
+      "name": "wire-dialog",
+      "buttons": [
+        "button #close-wire-options 返回圖面",
+        "button #connect-wire-target 接到這個端點",
+        "button 接到白線",
+        "button 接到藍線",
+        "button 接到黃線",
+        "button 接到中性線 N",
+        "button 接到L 火線（開關前）",
+        "button 接到L′ 控制線（開關後）",
+        "button #edit-junction 共接點設定"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "open-wire-options"
+      }
+    },
+    {
+      "key": "desktop-simulator",
+      "name": "junction-dialog",
+      "buttons": [
+        "button #junction-close 關閉",
+        "button #junction-remove 刪除共接點",
+        "button #junction-save 儲存名稱"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "open-wire-options"
+      }
+    }
+  ]
+}

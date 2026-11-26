@@ -1,0 +1,682 @@
+{
+  "beforeSha256": "A8CFAFCEF833C5CE00922326A18A526A1951B68CCBBEA82374638332CAE28CF6",
+  "appSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+  "records": [
+    {
+      "device": "mobile",
+      "case": "room",
+      "before": {
+        "notice": {
+          "left": 12,
+          "top": 235,
+          "right": 378,
+          "bottom": 297
+        },
+        "viewport": {
+          "left": 0,
+          "top": 232,
+          "right": 390,
+          "bottom": 728
+        },
+        "counts": {
+          "wall-switch": 9,
+          "ic-red": 9,
+          "live": 9,
+          "switchedLive": 9,
+          "white": 9,
+          "blue": 9,
+          "yellow": 9,
+          "neutral": 63,
+          "wire-upstreamLive": 13,
+          "wire-switchedLive": 26
+        },
+        "blocked": {
+          "wall-switch": {
+            "x": 69,
+            "y": 262,
+            "hitReceipt": true
+          },
+          "live": {
+            "x": 24,
+            "y": 276,
+            "hitReceipt": true
+          },
+          "neutral": {
+            "x": 360,
+            "y": 262,
+            "hitReceipt": true
+          },
+          "wire-upstreamLive": {
+            "x": 28,
+            "y": 280,
+            "hitReceipt": true
+          },
+          "wire-switchedLive": {
+            "x": 108,
+            "y": 280,
+            "hitReceipt": true
+          }
+        },
+        "controls": {
+          "touch-wiring-mode": true,
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "房間管理\n已切換到「臥室」\n×"
+      },
+      "after": {
+        "notice": {
+          "left": 12,
+          "top": 240,
+          "right": 378,
+          "bottom": 302
+        },
+        "viewport": {
+          "left": 0,
+          "top": 310,
+          "right": 390,
+          "bottom": 728
+        },
+        "counts": {
+          "wall-switch": 9,
+          "ic-red": 5,
+          "live": 5,
+          "switchedLive": 5,
+          "white": 5,
+          "blue": 5,
+          "yellow": 5,
+          "ic-black": 5,
+          "ic-common": 5,
+          "neutral": 25,
+          "g1-a": 9,
+          "g1-b": 9,
+          "g3-a": 9,
+          "g3-b": 9,
+          "wire-upstreamLive": 13,
+          "wire-switchedLive": 26
+        },
+        "blocked": {},
+        "controls": {
+          "touch-wiring-mode": true,
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "房間管理\n已切換到「臥室」\n×",
+        "originalSurface": {
+          "x": 0,
+          "y": 232,
+          "width": 390,
+          "height": 496
+        },
+        "restoredSurface": {
+          "x": 0,
+          "y": 232,
+          "width": 390,
+          "height": 496
+        }
+      }
+    },
+    {
+      "device": "mobile",
+      "case": "issue",
+      "before": {
+        "notice": {
+          "left": 12,
+          "top": 295,
+          "right": 378,
+          "bottom": 357
+        },
+        "viewport": {
+          "left": 0,
+          "top": 292,
+          "right": 390,
+          "bottom": 728
+        },
+        "counts": {
+          "wall-switch": 9,
+          "ic-red": 9,
+          "live": 9,
+          "switchedLive": 9,
+          "white": 9,
+          "blue": 9,
+          "yellow": 9,
+          "neutral": 54,
+          "wire-upstreamLive": 13,
+          "wire-switchedLive": 26
+        },
+        "blocked": {
+          "wall-switch": {
+            "x": 69,
+            "y": 322,
+            "hitReceipt": true
+          },
+          "live": {
+            "x": 24,
+            "y": 336,
+            "hitReceipt": true
+          },
+          "neutral": {
+            "x": 360,
+            "y": 322,
+            "hitReceipt": true
+          },
+          "wire-upstreamLive": {
+            "x": 28,
+            "y": 340,
+            "hitReceipt": true
+          },
+          "wire-switchedLive": {
+            "x": 108,
+            "y": 340,
+            "hitReceipt": true
+          }
+        },
+        "controls": {
+          "touch-wiring-mode": true,
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "房間管理\n已切換到「臥室」\n×"
+      },
+      "after": {
+        "notice": {
+          "left": 12,
+          "top": 300,
+          "right": 378,
+          "bottom": 362
+        },
+        "viewport": {
+          "left": 0,
+          "top": 370,
+          "right": 390,
+          "bottom": 728
+        },
+        "counts": {
+          "wall-switch": 9,
+          "ic-red": 5,
+          "live": 5,
+          "switchedLive": 5,
+          "white": 5,
+          "blue": 5,
+          "yellow": 5,
+          "ic-black": 5,
+          "ic-common": 5,
+          "neutral": 15,
+          "g3-a": 9,
+          "g3-b": 9,
+          "wire-upstreamLive": 13,
+          "wire-switchedLive": 26
+        },
+        "blocked": {},
+        "controls": {
+          "touch-wiring-mode": true,
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "房間管理\n已切換到「臥室」\n×",
+        "originalSurface": {
+          "x": 0,
+          "y": 232,
+          "width": 390,
+          "height": 496
+        },
+        "locatedLamp": "g2"
+      }
+    },
+    {
+      "device": "mobile",
+      "case": "edit",
+      "before": {
+        "notice": {
+          "left": 8,
+          "top": 240,
+          "right": 382,
+          "bottom": 316.390625
+        },
+        "viewport": {
+          "left": 0,
+          "top": 323,
+          "right": 390,
+          "bottom": 728
+        },
+        "counts": {
+          "wall-switch": 9,
+          "ic-red": 9,
+          "live": 9,
+          "switchedLive": 9,
+          "white": 9,
+          "blue": 9,
+          "yellow": 9,
+          "neutral": 45,
+          "wire-upstreamLive": 13,
+          "wire-switchedLive": 26
+        },
+        "blocked": {},
+        "controls": {
+          "touch-wiring-mode": true,
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "接線圖\n為 1 盞燈補接中性線 N\n1 盞燈已接到 N。按復原可整批取消。\n復原\n×"
+      },
+      "after": {
+        "notice": {
+          "left": 8,
+          "top": 240,
+          "right": 382,
+          "bottom": 316.390625
+        },
+        "viewport": {
+          "left": 0,
+          "top": 325,
+          "right": 390,
+          "bottom": 728
+        },
+        "counts": {
+          "wall-switch": 9,
+          "ic-red": 5,
+          "live": 5,
+          "switchedLive": 5,
+          "white": 5,
+          "blue": 5,
+          "yellow": 5,
+          "ic-black": 5,
+          "ic-common": 5,
+          "neutral": 25,
+          "g1-a": 9,
+          "g1-b": 9,
+          "g3-a": 9,
+          "g3-b": 9,
+          "wire-upstreamLive": 13,
+          "wire-switchedLive": 26
+        },
+        "blocked": {},
+        "controls": {
+          "touch-wiring-mode": true,
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "接線圖\n為 1 盞燈補接中性線 N\n1 盞燈已接到 N。按復原可整批取消。\n復原\n×",
+        "originalSurface": {
+          "x": 0,
+          "y": 292,
+          "width": 390,
+          "height": 436
+        }
+      }
+    },
+    {
+      "device": "desktop",
+      "case": "room",
+      "before": {
+        "notice": {
+          "left": 591,
+          "top": 104,
+          "right": 849,
+          "bottom": 166
+        },
+        "viewport": {
+          "left": 266,
+          "top": 122,
+          "right": 1246,
+          "bottom": 800
+        },
+        "counts": {
+          "wall-switch": 9,
+          "live": 9,
+          "switchedLive": 9,
+          "neutral": 18,
+          "white": 9,
+          "blue": 9,
+          "yellow": 9,
+          "wire-upstreamLive": 30,
+          "wire-switchedLive": 20
+        },
+        "blocked": {},
+        "controls": {
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "房間管理已切換到「臥室」\n×"
+      },
+      "after": {
+        "notice": {
+          "left": 591,
+          "top": 104,
+          "right": 849,
+          "bottom": 166
+        },
+        "viewport": {
+          "left": 266,
+          "top": 122,
+          "right": 1246,
+          "bottom": 800
+        },
+        "counts": {
+          "wall-switch": 9,
+          "live": 5,
+          "switchedLive": 5,
+          "ic-black": 5,
+          "ic-common": 5,
+          "neutral": 10,
+          "white": 5,
+          "blue": 5,
+          "yellow": 5,
+          "g1-a": 9,
+          "g1-b": 9,
+          "g2-a": 9,
+          "g2-b": 9,
+          "g3-a": 9,
+          "g3-b": 9,
+          "g4-a": 9,
+          "g4-b": 9,
+          "wire-upstreamLive": 30,
+          "wire-switchedLive": 20
+        },
+        "blocked": {},
+        "controls": {
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "房間管理已切換到「臥室」\n×",
+        "originalSurface": {
+          "x": 266,
+          "y": 122,
+          "width": 980,
+          "height": 678
+        },
+        "zoom110": {
+          "notice": {
+            "left": 591,
+            "top": 104,
+            "right": 849,
+            "bottom": 166
+          },
+          "viewport": {
+            "left": 217,
+            "top": 122,
+            "right": 1295,
+            "bottom": 800
+          },
+          "counts": {
+            "wall-switch": 9,
+            "live": 5,
+            "switchedLive": 5,
+            "ic-black": 5,
+            "ic-common": 5,
+            "neutral": 10,
+            "white": 5,
+            "blue": 5,
+            "yellow": 5,
+            "g1-a": 9,
+            "g1-b": 9,
+            "g2-a": 9,
+            "g2-b": 9,
+            "g3-a": 9,
+            "g3-b": 9,
+            "g4-a": 9,
+            "g4-b": 9,
+            "wire-upstreamLive": 33,
+            "wire-switchedLive": 22
+          },
+          "blocked": {},
+          "controls": {
+            "add-junction": true,
+            "fill-neutral": true,
+            "organize-wires": true,
+            "wiring-tools": true,
+            "power-toggle": true,
+            "stage-0": true,
+            "stage-1": true,
+            "stage-2": true
+          },
+          "text": "房間管理已切換到「臥室」\n×",
+          "scaleRatio": 1.0999999801950824
+        },
+        "restoredSurface": {
+          "x": 266,
+          "y": 122,
+          "width": 980,
+          "height": 678
+        }
+      }
+    },
+    {
+      "device": "desktop",
+      "case": "issue",
+      "before": {
+        "notice": {
+          "left": 591,
+          "top": 104,
+          "right": 849,
+          "bottom": 166
+        },
+        "viewport": {
+          "left": 266,
+          "top": 122,
+          "right": 1246,
+          "bottom": 800
+        },
+        "counts": {
+          "wall-switch": 9,
+          "live": 9,
+          "switchedLive": 9,
+          "neutral": 18,
+          "white": 9,
+          "blue": 9,
+          "yellow": 9,
+          "wire-upstreamLive": 30,
+          "wire-switchedLive": 20
+        },
+        "blocked": {},
+        "controls": {
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "房間管理已切換到「臥室」\n×"
+      },
+      "after": {
+        "notice": {
+          "left": 591,
+          "top": 104,
+          "right": 849,
+          "bottom": 166
+        },
+        "viewport": {
+          "left": 266,
+          "top": 122,
+          "right": 1246,
+          "bottom": 800
+        },
+        "counts": {
+          "wall-switch": 9,
+          "live": 5,
+          "switchedLive": 5,
+          "ic-black": 5,
+          "ic-common": 5,
+          "neutral": 10,
+          "white": 5,
+          "blue": 5,
+          "yellow": 5,
+          "g1-a": 9,
+          "g1-b": 9,
+          "g2-a": 9,
+          "g2-b": 9,
+          "g3-a": 9,
+          "g3-b": 9,
+          "g4-a": 9,
+          "g4-b": 9,
+          "wire-upstreamLive": 30,
+          "wire-switchedLive": 20
+        },
+        "blocked": {},
+        "controls": {
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "房間管理已切換到「臥室」\n×",
+        "originalSurface": {
+          "x": 266,
+          "y": 122,
+          "width": 980,
+          "height": 678
+        },
+        "locatedLamp": "g2"
+      }
+    },
+    {
+      "device": "desktop",
+      "case": "edit",
+      "before": {
+        "notice": {
+          "left": 548.6875,
+          "top": 122,
+          "right": 891.3125,
+          "bottom": 184
+        },
+        "viewport": {
+          "left": 266,
+          "top": 122,
+          "right": 1246,
+          "bottom": 800
+        },
+        "counts": {
+          "wall-switch": 9,
+          "live": 9,
+          "switchedLive": 9,
+          "neutral": 18,
+          "white": 9,
+          "blue": 9,
+          "yellow": 9,
+          "wire-upstreamLive": 30,
+          "wire-switchedLive": 20
+        },
+        "blocked": {},
+        "controls": {
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "接線圖為 1 盞燈補接中性線 N\n1 盞燈已接到 N。按復原可整批取消。\n復原\n×"
+      },
+      "after": {
+        "notice": {
+          "left": 548.6875,
+          "top": 122,
+          "right": 891.3125,
+          "bottom": 184
+        },
+        "viewport": {
+          "left": 266,
+          "top": 122,
+          "right": 1246,
+          "bottom": 800
+        },
+        "counts": {
+          "wall-switch": 9,
+          "live": 5,
+          "switchedLive": 5,
+          "ic-black": 5,
+          "ic-common": 5,
+          "neutral": 10,
+          "white": 5,
+          "blue": 5,
+          "yellow": 5,
+          "g1-a": 9,
+          "g1-b": 9,
+          "g2-a": 9,
+          "g2-b": 9,
+          "g3-a": 9,
+          "g3-b": 9,
+          "g4-a": 9,
+          "g4-b": 9,
+          "wire-upstreamLive": 30,
+          "wire-switchedLive": 20
+        },
+        "blocked": {},
+        "controls": {
+          "add-junction": true,
+          "fill-neutral": true,
+          "organize-wires": true,
+          "wiring-tools": true,
+          "power-toggle": true,
+          "stage-0": true,
+          "stage-1": true,
+          "stage-2": true
+        },
+        "text": "接線圖為 1 盞燈補接中性線 N\n1 盞燈已接到 N。按復原可整批取消。\n復原\n×",
+        "originalSurface": {
+          "x": 266,
+          "y": 122,
+          "width": 980,
+          "height": 678
+        }
+      }
+    }
+  ]
+}

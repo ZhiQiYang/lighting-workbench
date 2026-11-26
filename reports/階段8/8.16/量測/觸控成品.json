@@ -1,0 +1,290 @@
+{
+  "file": "D:\\lighting-workbench\\work\\stage8\\8.16\\integrated-c.html",
+  "sha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "isMobile": true,
+  "hasTouch": true,
+  "checks": [
+    {
+      "id": "A1",
+      "title": "異色燈腳滑到另一腳只捲動，重開後仍無跳線",
+      "steps": [
+        {
+          "step": "截圖",
+          "filename": "touch-A1-swiped.png"
+        },
+        {
+          "step": "跨不同現場輸出滑動並重新開啟",
+          "from": "g3",
+          "to": "g5",
+          "start": {
+            "x": 204,
+            "y": 670
+          },
+          "end": {
+            "x": 204,
+            "y": 576
+          },
+          "scrollBefore": 160,
+          "scrollAfter": 266,
+          "maximum": 266,
+          "countBefore": 14,
+          "countAfter": 14,
+          "countReopened": 14,
+          "jumperAfter": false,
+          "jumperReopened": false
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "A1-edit",
+      "title": "示範改線隔離，主案明確接線後重開並復原",
+      "steps": [
+        {
+          "step": "截圖",
+          "filename": "touch-A1-edit-demo.png"
+        },
+        {
+          "step": "示範與正式接線",
+          "demoBefore": "藍線 接到 燈具 4 A 端的線；帶電 · 110 V~",
+          "demoAfter": "白線 接到 燈具 4 A 端的線；電位未定",
+          "realBefore": "ic:white",
+          "realAfter": "ic:blue",
+          "reopened": "ic:blue",
+          "undo": "ic:white",
+          "wireCount": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "A6",
+      "title": "連續觸碰兩顆實物手柄只看資料；明確切換、重開、復原只動指定分路",
+      "steps": [
+        {
+          "step": "截圖",
+          "filename": "touch-A6-second.png"
+        },
+        {
+          "step": "依序觸碰兩顆真實手柄",
+          "before": [
+            {
+              "id": "d1",
+              "name": "總開關",
+              "on": true
+            },
+            {
+              "id": "d2",
+              "name": "客廳照明",
+              "on": true
+            },
+            {
+              "id": "d3",
+              "name": "房間照明",
+              "on": true
+            },
+            {
+              "id": "d4",
+              "name": "中性排",
+              "on": false
+            },
+            {
+              "id": "d5",
+              "name": "接地排",
+              "on": false
+            }
+          ],
+          "inspected": [
+            {
+              "id": "d2",
+              "owner": "d2",
+              "screen": {
+                "x": 104.90084075927734,
+                "y": 307.83203125
+              },
+              "selected": [
+                "d2"
+              ],
+              "title": "ON\n20A\n客廳照明 ON · 已供電\n沒有接任何 IC・0 盞",
+              "states": [
+                {
+                  "id": "d1",
+                  "name": "總開關",
+                  "on": true
+                },
+                {
+                  "id": "d2",
+                  "name": "客廳照明",
+                  "on": true
+                },
+                {
+                  "id": "d3",
+                  "name": "房間照明",
+                  "on": true
+                },
+                {
+                  "id": "d4",
+                  "name": "中性排",
+                  "on": false
+                },
+                {
+                  "id": "d5",
+                  "name": "接地排",
+                  "on": false
+                }
+              ],
+              "unchanged": true
+            },
+            {
+              "id": "d3",
+              "owner": "d3",
+              "screen": {
+                "x": 271.88462829589844,
+                "y": 307.5997772216797
+              },
+              "selected": [
+                "d3"
+              ],
+              "title": "BRANCH\nON\nIN\nOUT\n房間照明 ON · 已供電\n房間 1 的 IC 6 盞",
+              "states": [
+                {
+                  "id": "d1",
+                  "name": "總開關",
+                  "on": true
+                },
+                {
+                  "id": "d2",
+                  "name": "客廳照明",
+                  "on": true
+                },
+                {
+                  "id": "d3",
+                  "name": "房間照明",
+                  "on": true
+                },
+                {
+                  "id": "d4",
+                  "name": "中性排",
+                  "on": false
+                },
+                {
+                  "id": "d5",
+                  "name": "接地排",
+                  "on": false
+                }
+              ],
+              "unchanged": true
+            }
+          ]
+        },
+        {
+          "step": "明確關閉、重開、復原",
+          "switched": "d3",
+          "stored": [
+            {
+              "id": "d1",
+              "name": "總開關",
+              "on": true
+            },
+            {
+              "id": "d2",
+              "name": "客廳照明",
+              "on": true
+            },
+            {
+              "id": "d3",
+              "name": "房間照明",
+              "on": false
+            },
+            {
+              "id": "d4",
+              "name": "中性排",
+              "on": false
+            },
+            {
+              "id": "d5",
+              "name": "接地排",
+              "on": false
+            }
+          ],
+          "restored": [
+            {
+              "id": "d1",
+              "name": "總開關",
+              "on": true
+            },
+            {
+              "id": "d2",
+              "name": "客廳照明",
+              "on": true
+            },
+            {
+              "id": "d3",
+              "name": "房間照明",
+              "on": true
+            },
+            {
+              "id": "d4",
+              "name": "中性排",
+              "on": false
+            },
+            {
+              "id": "d5",
+              "name": "接地排",
+              "on": false
+            }
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "A9",
+      "title": "從接線圖打開施工圖，捏合、切分頁、點燈後逐層返回",
+      "steps": [
+        {
+          "step": "截圖",
+          "filename": "touch-A9-card.png"
+        },
+        {
+          "step": "截圖",
+          "filename": "touch-A9-back.png"
+        },
+        {
+          "step": "縮放和切頁籤沒有加返回層級",
+          "roomId": "r1",
+          "initial": 0.7902434593023255,
+          "pinched": 2.054732921511628,
+          "layers": [
+            "lamp",
+            "room",
+            "home",
+            "simulator"
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "A9-file",
+      "title": "離線師傅檔連按兩次返回，第一次保護、第二次回上一頁",
+      "steps": [
+        {
+          "step": "截圖",
+          "filename": "touch-A9-file-guard.png"
+        },
+        {
+          "step": "下載檔確實離線、兩次實際返回",
+          "filename": "照明施工圖.html",
+          "first": "施工圖首頁（有提示）",
+          "second": "previous page"
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

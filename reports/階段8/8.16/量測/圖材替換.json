@@ -1,0 +1,109 @@
+{
+  "app": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "assets": {
+    "controller": "2b61bda6ce88bb315b7f6225eaebba558e03ede08005bd70e083e8852b541c7f",
+    "breaker": "434877b557689c58e25f394892a17e0eb3701a0257c97c6d231abc49cb7943cd"
+  },
+  "copies": {
+    "controller": "8fe37114e6465fbeb0df6004c7a400ae093e6cea0ba25378a2e92323e3df7597",
+    "breaker": "8ea48becebedddd2660bb64214ef4a09de134de0ae5facb2a4fc1ebdd6f93a03"
+  },
+  "checks": [
+    {
+      "device": "mobile",
+      "part": "controller",
+      "visibleRasterPixels": 2420,
+      "geometry": {
+        "width": 260,
+        "height": 132,
+        "scale": 1,
+        "outputs": [
+          [
+            112,
+            0
+          ],
+          [
+            68,
+            0
+          ],
+          [
+            24,
+            0
+          ]
+        ]
+      },
+      "rocker": {
+        "size": [
+          44,
+          48
+        ],
+        "opaquePixels": 1748,
+        "roundedPixels": 0,
+        "maxChannelDelta": 0
+      }
+    },
+    {
+      "device": "mobile",
+      "part": "bh-1p20",
+      "visibleRasterPixels": 192,
+      "ports": [
+        [
+          "d2:in",
+          "translate(97.5 211.5)"
+        ],
+        [
+          "d2:out",
+          "translate(97.5 283.5)"
+        ]
+      ]
+    },
+    {
+      "device": "desktop",
+      "part": "controller",
+      "visibleRasterPixels": 2958,
+      "geometry": {
+        "width": 240,
+        "height": 150,
+        "scale": 1,
+        "outputs": [
+          [
+            160,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            110,
+            0
+          ]
+        ]
+      },
+      "rocker": {
+        "size": [
+          60,
+          56
+        ],
+        "opaquePixels": 2877,
+        "roundedPixels": 0,
+        "maxChannelDelta": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "part": "bh-1p20",
+      "visibleRasterPixels": 754,
+      "ports": [
+        [
+          "d2:in",
+          "translate(97.5 211.5)"
+        ],
+        [
+          "d2:out",
+          "translate(97.5 283.5)"
+        ]
+      ]
+    }
+  ]
+}

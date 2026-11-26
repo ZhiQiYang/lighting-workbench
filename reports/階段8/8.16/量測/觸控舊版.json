@@ -1,0 +1,210 @@
+{
+  "file": "D:\\lighting-workbench\\app\\lighting-layout-v4.29-construction.html",
+  "sha256": "dab0c8d4943ccc9238a4fed6e5db6ad3a7056dca19225d158a87825e3e1ec493",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "isMobile": true,
+  "hasTouch": true,
+  "checks": [
+    {
+      "id": "A1",
+      "title": "異色燈腳滑到另一腳只捲動，重開後仍無跳線",
+      "steps": [
+        {
+          "step": "截圖",
+          "filename": "touch-A1-swiped.png"
+        },
+        {
+          "step": "跨不同現場輸出滑動並重新開啟",
+          "from": "g3",
+          "to": "g5",
+          "start": {
+            "x": 211,
+            "y": 655.78125
+          },
+          "end": {
+            "x": 211,
+            "y": 519.78125
+          },
+          "scrollBefore": 350,
+          "scrollAfter": 350,
+          "maximum": 466,
+          "countBefore": 14,
+          "countAfter": 15,
+          "countReopened": 15,
+          "jumperAfter": true,
+          "jumperReopened": true
+        }
+      ],
+      "pass": false,
+      "error": "查看滑動造成新的跨燈跳線，重新開檔後仍然存在"
+    },
+    {
+      "id": "A1-edit",
+      "title": "示範改線隔離，主案明確接線後重開並復原",
+      "steps": [
+        {
+          "step": "截圖",
+          "filename": "touch-A1-edit-demo.png"
+        }
+      ],
+      "pass": false,
+      "error": "有示範接線，但手機沒有可明確開關的接線模式"
+    },
+    {
+      "id": "A6",
+      "title": "連續觸碰兩顆實物手柄只看資料；明確切換、重開、復原只動指定分路",
+      "steps": [
+        {
+          "step": "截圖",
+          "filename": "touch-A6-second.png"
+        },
+        {
+          "step": "依序觸碰兩顆真實手柄",
+          "before": [
+            {
+              "id": "d1",
+              "name": "總開關",
+              "on": true
+            },
+            {
+              "id": "d2",
+              "name": "客廳照明",
+              "on": true
+            },
+            {
+              "id": "d3",
+              "name": "房間照明",
+              "on": true
+            },
+            {
+              "id": "d4",
+              "name": "中性排",
+              "on": false
+            },
+            {
+              "id": "d5",
+              "name": "接地排",
+              "on": false
+            }
+          ],
+          "inspected": [
+            {
+              "id": "d2",
+              "owner": "d2",
+              "screen": {
+                "x": 101.41592788696289,
+                "y": 462.8893737792969
+              },
+              "selected": [],
+              "title": "← 盤內總覽\n放大檢視\n士林 BH 20 A · 客廳照明\n已關閉\n切到 ON\n分路負載試算\n0 A\n額定 20 A\n開關已關閉\n\n本路電流計入燈具 0 W、附加負載 0 W。\n\n附加負載（W）\n套用\n移除\n一般 · 1,100 W\n過載 · 4,400 W\n推進全盤時間\n10 秒\n1 分鐘\n10 分鐘\n快轉\n\n手把切到 ON 後可試算負載。\n\n型號與模擬依據\n名稱\n更名\n這條分路供應的燈具\n燈具 1\n房間照明\n定位\n燈具 2\n房間照明\n定位\n燈具 3\n房間照明\n定位\n燈具 4\n房間照明\n定位\n燈具 5\n房間照明\n定位\n燈具 6\n房間照明\n定位\n到房間看燈光 ↗\n端子\n進線端\n出線端\n位置\nX（mm）\nY（mm）\n套用位置\n移除元件",
+              "states": [
+                {
+                  "id": "d1",
+                  "name": "總開關",
+                  "on": true
+                },
+                {
+                  "id": "d2",
+                  "name": "客廳照明",
+                  "on": false
+                },
+                {
+                  "id": "d3",
+                  "name": "房間照明",
+                  "on": true
+                },
+                {
+                  "id": "d4",
+                  "name": "中性排",
+                  "on": false
+                },
+                {
+                  "id": "d5",
+                  "name": "接地排",
+                  "on": false
+                }
+              ],
+              "unchanged": false
+            },
+            {
+              "id": "d3",
+              "owner": "d3",
+              "screen": {
+                "x": 246.65933990478516,
+                "y": 349.50352478027344
+              },
+              "selected": [],
+              "title": "← 盤內總覽\n放大檢視\n分路斷路器\n已關閉\n切到 ON\n負載保護\n換成士林 BH 20 A\n\n沿用這條分路的接線與燈具。\n\n名稱\n更名\n這條分路供應的燈具\n燈具 1\n定位\n燈具 2\n定位\n燈具 3\n定位\n燈具 4\n定位\n燈具 5\n定位\n燈具 6\n定位\n到房間看燈光 ↗\n端子\n進線端\n出線端\n位置\nX（mm）\nY（mm）\n套用位置\n移除元件",
+              "states": [
+                {
+                  "id": "d1",
+                  "name": "總開關",
+                  "on": true
+                },
+                {
+                  "id": "d2",
+                  "name": "客廳照明",
+                  "on": false
+                },
+                {
+                  "id": "d3",
+                  "name": "房間照明",
+                  "on": false
+                },
+                {
+                  "id": "d4",
+                  "name": "中性排",
+                  "on": false
+                },
+                {
+                  "id": "d5",
+                  "name": "接地排",
+                  "on": false
+                }
+              ],
+              "unchanged": false
+            }
+          ]
+        }
+      ],
+      "pass": false,
+      "error": "只看 d2 就改寫了開關\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      id: 'd1',\n      name: '總開關',\n      on: true\n...\n      name: '客廳照明',\n+     on: false\n-     on: true\n    },\n    {\n      id: 'd3',\n      name: '房間照明',\n      on: true\n"
+    },
+    {
+      "id": "A9",
+      "title": "從接線圖打開施工圖，捏合、切分頁、點燈後逐層返回",
+      "steps": [
+        {
+          "step": "截圖",
+          "filename": "touch-A9-card.png"
+        },
+        {
+          "step": "截圖",
+          "filename": "touch-A9-back.png"
+        },
+        {
+          "step": "從舊施工圖按瀏覽器返回",
+          "left": true,
+          "href": "data:text/html,<title>previous page</title>"
+        }
+      ],
+      "pass": false,
+      "error": "在舊施工圖裡返回一次即離開工作台\n\ntrue !== false\n"
+    },
+    {
+      "id": "A9-file",
+      "title": "離線師傅檔連按兩次返回，第一次保護、第二次回上一頁",
+      "steps": [
+        {
+          "step": "截圖",
+          "filename": "touch-A9-file-file-menu.png"
+        }
+      ],
+      "pass": false,
+      "error": "檔案選單沒有可用的師傅施工圖下載"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "sha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "states": [
+    {
+      "key": "mobile-layout",
+      "name": "減少燈具",
+      "buttons": [
+        "button #lamp-reduction-cancel 取消，保留燈具",
+        "button #lamp-reduction-apply 確認移除"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "lamp-count"
+      }
+    },
+    {
+      "key": "mobile-layout",
+      "name": "批次接線",
+      "buttons": [
+        "button #close-batch 關閉",
+        "button 全部藍",
+        "button 藍黃白循環",
+        "button 全部不接線",
+        "summary 走線選項",
+        "button 套用全部燈具"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "summary"
+      }
+    },
+    {
+      "key": "mobile-layout",
+      "name": "線路設定",
+      "buttons": [
+        "button #close-wire 關閉"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "button"
+      }
+    },
+    {
+      "key": "mobile-layout",
+      "name": "未套用房間草稿",
+      "buttons": [
+        "button #layout-dirty-stay 繼續編輯",
+        "button #layout-dirty-discard 放棄草稿",
+        "button #layout-dirty-save 套用後繼續"
+      ]
+    },
+    {
+      "key": "mobile-layout",
+      "name": "更換專案確認",
+      "buttons": [
+        "button 取消",
+        "button 確認開新專案"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "button"
+      }
+    },
+    {
+      "key": "mobile-layout",
+      "name": "匯入專案預覽",
+      "buttons": [
+        "button 關閉匯入預覽",
+        "summary 查看房間高度與門窗模型",
+        "summary 查看房間高度與門窗模型",
+        "button 取消",
+        "button 替換目前共用專案"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "button"
+      }
+    },
+    {
+      "key": "mobile-layout",
+      "name": "重新選擇專案",
+      "buttons": [
+        "button 關閉",
+        "button 開新專案一間空白的「房間 1」（6 × 4 m），還沒有燈、沒有接線。自己畫房間、排燈。開新專案 →",
+        "button 看示範專案已排好燈、接好線，可以直接按段位看燈怎麼亮。每間房只用一個分路：房間 1：6 盞燈 → 客廳照明臥室",
+        "button 匯入專案資料（JSON）"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "檔案，儲存與載入專案"
+      }
+    },
+    {
+      "key": "desktop-layout",
+      "name": "減少燈具",
+      "buttons": [
+        "button #lamp-reduction-cancel 取消，保留燈具",
+        "button #lamp-reduction-apply 確認移除"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "lamp-count"
+      }
+    },
+    {
+      "key": "desktop-layout",
+      "name": "批次接線",
+      "buttons": [
+        "button #close-batch 關閉",
+        "button 全部藍",
+        "button 藍黃白循環",
+        "button 全部不接線",
+        "summary 走線選項",
+        "button 套用全部燈具"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "batch-lamps"
+      }
+    },
+    {
+      "key": "desktop-layout",
+      "name": "線路設定",
+      "buttons": [
+        "button #close-wire 關閉"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "button"
+      }
+    },
+    {
+      "key": "desktop-layout",
+      "name": "未套用房間草稿",
+      "buttons": [
+        "button #layout-dirty-stay 繼續編輯",
+        "button #layout-dirty-discard 放棄草稿",
+        "button #layout-dirty-save 套用後繼續"
+      ]
+    },
+    {
+      "key": "desktop-layout",
+      "name": "更換專案確認",
+      "buttons": [
+        "button 取消",
+        "button 確認開新專案"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "button"
+      }
+    },
+    {
+      "key": "desktop-layout",
+      "name": "匯入專案預覽",
+      "buttons": [
+        "button 關閉匯入預覽",
+        "summary 查看房間高度與門窗模型",
+        "summary 查看房間高度與門窗模型",
+        "button 取消",
+        "button 替換目前共用專案"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "button"
+      }
+    },
+    {
+      "key": "desktop-layout",
+      "name": "重新選擇專案",
+      "buttons": [
+        "button 關閉",
+        "button 開新專案一間空白的「房間 1」（6 × 4 m），還沒有燈、沒有接線。自己畫房間、排燈。開新專案 →",
+        "button 看示範專案已排好燈、接好線，可以直接按段位看燈怎麼亮。每間房只用一個分路：房間 1：6 盞燈 → 客廳照明臥室",
+        "button 匯入專案資料（JSON）"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "檔案，儲存與載入專案"
+      }
+    }
+  ]
+}

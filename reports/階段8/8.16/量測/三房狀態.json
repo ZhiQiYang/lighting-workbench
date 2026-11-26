@@ -1,0 +1,2947 @@
+{
+  "appSha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "fixture": [
+    {
+      "name": "客廳",
+      "profile": "ws5003-c",
+      "wall": true,
+      "stage": 0,
+      "stages": 3,
+      "quantities": [
+        1,
+        2,
+        3
+      ],
+      "lit": [
+        "g1",
+        "g2"
+      ],
+      "id": "r1",
+      "branch": "d2",
+      "branchOn": true,
+      "feeds": [
+        "blue",
+        "yellow",
+        "white"
+      ]
+    },
+    {
+      "name": "臥室",
+      "profile": "ws5004",
+      "wall": false,
+      "stage": 1,
+      "stages": 4,
+      "quantities": [
+        3,
+        1,
+        2
+      ],
+      "lit": [],
+      "id": "pmwxs5726g1xcsjeo",
+      "branch": "d3",
+      "branchOn": true,
+      "feeds": [
+        "blue",
+        "yellow",
+        "white"
+      ]
+    },
+    {
+      "name": "書房",
+      "profile": "ws5003-a",
+      "wall": true,
+      "stage": 2,
+      "stages": 3,
+      "quantities": [
+        2,
+        3,
+        1
+      ],
+      "lit": [
+        "g3"
+      ],
+      "id": "pmwxs572g23p8lgyv",
+      "branch": "d14",
+      "branchOn": true,
+      "feeds": [
+        "blue",
+        "yellow",
+        "white"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "output": "mobile-D3-客廳-起始.png",
+      "mode": "mobile",
+      "phase": "客廳-起始",
+      "current": "r1",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 0,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g1",
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": false,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g3"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 1
+        }
+      ]
+    },
+    {
+      "output": "mobile-D3-臥室-起始.png",
+      "mode": "mobile",
+      "phase": "臥室-起始",
+      "current": "pmwxs5726g1xcsjeo",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 0,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g1",
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": false,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g3"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 1
+        }
+      ]
+    },
+    {
+      "output": "mobile-D3-書房-起始.png",
+      "mode": "mobile",
+      "phase": "書房-起始",
+      "current": "pmwxs572g23p8lgyv",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 0,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g1",
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": false,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g3"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 1
+        }
+      ]
+    },
+    {
+      "output": "mobile-D3-書房-白輸出.png",
+      "mode": "mobile",
+      "phase": "書房-白輸出",
+      "current": "pmwxs572g23p8lgyv",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 0,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g1",
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": false,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "mobile-D3-客廳-第二段.png",
+      "mode": "mobile",
+      "phase": "客廳-第二段",
+      "current": "r1",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": false,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "mobile-D3-臥室-開牆壁開關.png",
+      "mode": "mobile",
+      "phase": "臥室-開牆壁開關",
+      "current": "pmwxs5726g1xcsjeo",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [
+            "g3"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "mobile-D3-臥室-第四段.png",
+      "mode": "mobile",
+      "phase": "臥室-第四段",
+      "current": "pmwxs5726g1xcsjeo",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 3,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [
+            "g2",
+            "g3"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "mobile-D3-臥室-分路關閉.png",
+      "mode": "mobile",
+      "phase": "臥室-分路關閉",
+      "current": "pmwxs5726g1xcsjeo",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 3,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": false,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "mobile-D3-臥室-重開.png",
+      "mode": "mobile",
+      "phase": "臥室-重開",
+      "current": "pmwxs5726g1xcsjeo",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 3,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": false,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "mobile-D3-書房-重開.png",
+      "mode": "mobile",
+      "phase": "書房-重開",
+      "current": "pmwxs572g23p8lgyv",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 3,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": false,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "mobile-D3-客廳-重開.png",
+      "mode": "mobile",
+      "phase": "客廳-重開",
+      "current": "r1",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 3,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": false,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "desktop-D3-客廳-起始.png",
+      "mode": "desktop",
+      "phase": "客廳-起始",
+      "current": "r1",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 0,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g1",
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": false,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g3"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 1
+        }
+      ]
+    },
+    {
+      "output": "desktop-D3-臥室-起始.png",
+      "mode": "desktop",
+      "phase": "臥室-起始",
+      "current": "pmwxs5726g1xcsjeo",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 0,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g1",
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": false,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g3"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 1
+        }
+      ]
+    },
+    {
+      "output": "desktop-D3-書房-起始.png",
+      "mode": "desktop",
+      "phase": "書房-起始",
+      "current": "pmwxs572g23p8lgyv",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 0,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g1",
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": false,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g3"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 1
+        }
+      ]
+    },
+    {
+      "output": "desktop-D3-書房-白輸出.png",
+      "mode": "desktop",
+      "phase": "書房-白輸出",
+      "current": "pmwxs572g23p8lgyv",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 0,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g1",
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": false,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "desktop-D3-客廳-第二段.png",
+      "mode": "desktop",
+      "phase": "客廳-第二段",
+      "current": "r1",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": false,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "desktop-D3-臥室-開牆壁開關.png",
+      "mode": "desktop",
+      "phase": "臥室-開牆壁開關",
+      "current": "pmwxs5726g1xcsjeo",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 1,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [
+            "g3"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "desktop-D3-臥室-第四段.png",
+      "mode": "desktop",
+      "phase": "臥室-第四段",
+      "current": "pmwxs5726g1xcsjeo",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 3,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [
+            "g2",
+            "g3"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "desktop-D3-臥室-分路關閉.png",
+      "mode": "desktop",
+      "phase": "臥室-分路關閉",
+      "current": "pmwxs5726g1xcsjeo",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 3,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": false,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "desktop-D3-臥室-重開.png",
+      "mode": "desktop",
+      "phase": "臥室-重開",
+      "current": "pmwxs5726g1xcsjeo",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 3,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": false,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "desktop-D3-書房-重開.png",
+      "mode": "desktop",
+      "phase": "書房-重開",
+      "current": "pmwxs572g23p8lgyv",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 3,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": false,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    },
+    {
+      "output": "desktop-D3-客廳-重開.png",
+      "mode": "desktop",
+      "phase": "客廳-重開",
+      "current": "r1",
+      "rooms": [
+        {
+          "id": "r1",
+          "name": "客廳",
+          "profile": "ws5003-c",
+          "wall": true,
+          "stage": 1,
+          "stages": 3,
+          "quantities": [
+            1,
+            2,
+            3
+          ],
+          "lit": [
+            "g2"
+          ],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d2",
+          "branchOn": true,
+          "assigned": [
+            [
+              "r1",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d2",
+            "d2",
+            "d2"
+          ],
+          "controller": true,
+          "litQuantity": 2
+        },
+        {
+          "id": "pmwxs5726g1xcsjeo",
+          "name": "臥室",
+          "profile": "ws5004",
+          "wall": true,
+          "stage": 3,
+          "stages": 4,
+          "quantities": [
+            3,
+            1,
+            2
+          ],
+          "lit": [],
+          "feeds": [
+            "blue",
+            "yellow",
+            "white"
+          ],
+          "branch": "d3",
+          "branchOn": false,
+          "assigned": [
+            [
+              "pmwxs5726g1xcsjeo",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d3",
+            "d3",
+            "d3"
+          ],
+          "controller": false,
+          "litQuantity": 0
+        },
+        {
+          "id": "pmwxs572g23p8lgyv",
+          "name": "書房",
+          "profile": "ws5003-a",
+          "wall": true,
+          "stage": 2,
+          "stages": 3,
+          "quantities": [
+            2,
+            3,
+            1
+          ],
+          "lit": [
+            "g1",
+            "g3"
+          ],
+          "feeds": [
+            "white",
+            "yellow",
+            "white"
+          ],
+          "branch": "d14",
+          "branchOn": true,
+          "assigned": [
+            [
+              "pmwxs572g23p8lgyv",
+              [
+                "g1",
+                "g2",
+                "g3"
+              ],
+              6
+            ]
+          ],
+          "lampBranches": [
+            "d14",
+            "d14",
+            "d14"
+          ],
+          "controller": true,
+          "litQuantity": 3
+        }
+      ]
+    }
+  ]
+}

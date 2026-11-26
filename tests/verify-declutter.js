@@ -87,7 +87,7 @@ async function exerciseTools(id, frame) {
   }
 }
 
-async function run(target) {
+async function run(target, evidenceDirectory) {
   if (!target) throw Error('請指定 HTML 路徑');
   const browser = await chromium.launch();
   let passed = 0, failed = 0;
@@ -171,8 +171,14 @@ async function run(target) {
         await check(id + '4', prefix + '既有設定與編輯工具可以操作', () => exerciseTools(view.id, frame));
       } finally { await ctx.close(); }
     }
+    const {verifyWired} = require('./declutter-wired');
+    if(evidenceDirectory) require('node:fs').mkdirSync(evidenceDirectory,{recursive:true});
+    try { await verifyWired(browser,target,inspect,palette,check,evidenceDirectory); }
+    catch(error) { await check('D5-setup','從同一份有線存檔載入並完成兩尺寸量測',()=>{ throw error; }); }
   } finally { await browser.close(); }
   console.log(passed + ' 項通過，' + failed + ' 項未通過');
   process.exitCode = failed ? 1 : 0;
 }
-run(process.argv[2]).catch(error => { console.error('FAIL RUN ' + error.message); process.exitCode = 1; });
+if(require.main===module) run(process.argv[2],process.argv[3]).catch(error => { console.error('FAIL RUN ' + error.message); process.exitCode = 1; });
+
+module.exports = {inspect,palette};
