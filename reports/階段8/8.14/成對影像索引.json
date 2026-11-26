@@ -1,0 +1,1148 @@
+{
+  "appSha256": "28c4e892fdf63fa75a48d8999fc1c3f6cde39bd24ede9bee446d08f91117e99a",
+  "baselineSha256": "571d55f77777838bd79105b5f5dbc4d406c166c37ac8d691a3dfe63cb024f7df",
+  "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+  "pairs": [
+    {
+      "label": "桌面　盤內總覽",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-01-overview.png",
+      "sha256": "9bf367c95175bda249cd0eac2641346a00a992ae23ea5a781f0d831620790564",
+      "before": null
+    },
+    {
+      "label": "桌面　選取房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-02-room-branch-selected.png",
+      "sha256": "3f167547795840d5f8d7a459e3e2e1343e962f19fb77f1c687eb0444a373b813",
+      "before": null
+    },
+    {
+      "label": "桌面　房間照明撥到 OFF",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-03-room-branch-off.png",
+      "sha256": "dc2e874720b258866770c5e1546d13d08d383ef3744d40e29d9bc4f440882abf",
+      "before": null
+    },
+    {
+      "label": "桌面　復原房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-03-undo.png",
+      "sha256": "ed9f6ddd8a8a1c85d8b0f3e1542b9f1a720c70ecd7099ec6fca1aeab44c2524c",
+      "before": null
+    },
+    {
+      "label": "桌面　移除房間照明確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-04-remove-confirm.png",
+      "sha256": "1e10549e12fc36ec94b4a77daa32e2a3a862df016fe5e3f14cb833de91410671",
+      "before": null
+    },
+    {
+      "label": "桌面　確認移除房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-04-remove-result.png",
+      "sha256": "b11e49972cfb2eb69e3ee64607d87456ce35a8ad0dfb99b88986b8484842c5ce",
+      "before": null
+    },
+    {
+      "label": "桌面　從放大盤面查看客廳照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-05-zoom-detail.png",
+      "sha256": "a4152bae39f2f206d95ce1951441fa036363bf6d839a05fb14f472053b9f51bc",
+      "before": null
+    },
+    {
+      "label": "桌面　放大盤面改選客廳照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-05-zoom-other.png",
+      "sha256": "d135ad72cdae11277264c0a67ed53da2df93d0a90f8bf24af83ddc6223aec4ea",
+      "before": null
+    },
+    {
+      "label": "桌面　放大盤面選取房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-05-zoom-selected.png",
+      "sha256": "362dd8cbedcc5f5f0990e8407ea457895efaa618c6cf1910d3d52cda78a74f78",
+      "before": null
+    },
+    {
+      "label": "桌面　取消臥室 IC 指派",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-assign-detach.png",
+      "sha256": "aaea3276af2f15acca1307a5613a62cc9aa8856aa88e01cef8cae64fe1cbf547",
+      "before": null
+    },
+    {
+      "label": "桌面　打開整顆 IC 指派",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-assign-open.png",
+      "sha256": "cefd069fab1036db51db6eeecffd770dcc7a02d92f4346309f7b5fa8039de0aa",
+      "before": null
+    },
+    {
+      "label": "桌面　接上臥室 IC，共 12 盞",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-assign-second-ic.png",
+      "sha256": "b82b314fedd2172b15b49d72d0620e45436591e2301e138121f899082f4c61ed",
+      "before": null
+    },
+    {
+      "label": "桌面　將房間 1 改接客廳分路",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-assign-transfer.png",
+      "sha256": "2c216c4b1228943f4d5ed44e4087e593fa656a3aa2ed52a4bca7b491b23ae237",
+      "before": null
+    },
+    {
+      "label": "桌面　復原臥室 IC 指派",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-assign-undo.png",
+      "sha256": "0e0bd5ecd45d0043a54e21e3ecc7019be8ab3092d8cbdfcc42d61682385ef6e1",
+      "before": null
+    },
+    {
+      "label": "桌面　明確關閉總開關",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d1-off.png",
+      "sha256": "c66f1f93ced4c78b7c217a5e0266f05a94af67e7a82373747d1aa57dbe5eb241",
+      "before": null
+    },
+    {
+      "label": "桌面　再次合閘總開關",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d1-on.png",
+      "sha256": "9c115b807f40a114ebd6523cf49220415a0e10bbe221c3e550a5b0d6f3d23524",
+      "before": null
+    },
+    {
+      "label": "桌面　選取總開關",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d1-selected.png",
+      "sha256": "9f36532b4949e97c0597e2732ccd5a2c17be4c126b243864e0ff5a6d0b8d86fd",
+      "before": null
+    },
+    {
+      "label": "桌面　明確關閉ETEK 漏電斷路器",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d14-off.png",
+      "sha256": "580061ccd95a3084c7f5582a850477fd5b04f6c7e0405c99cff4bb3b0683b231",
+      "before": null
+    },
+    {
+      "label": "桌面　再次合閘ETEK 漏電斷路器",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d14-on.png",
+      "sha256": "468e43669b6586d8f370687899f7e3588e08bd3daeb3b3264774bbc631be8123",
+      "before": null
+    },
+    {
+      "label": "桌面　選取ETEK 漏電斷路器",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d14-selected.png",
+      "sha256": "506108ed18c8a024ba220d869bc0db8556e0bc80f4adeb818ff00f876ae0dbf6",
+      "before": null
+    },
+    {
+      "label": "桌面　明確關閉客廳照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d2-off.png",
+      "sha256": "fb88ce3156fe3a5552d4a352f7bd18eaedda18aaaabe9fbf1e9e68ad5e521029",
+      "before": null
+    },
+    {
+      "label": "桌面　再次合閘客廳照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d2-on.png",
+      "sha256": "83199337180c6f54714c9b2d9f6924f7f5744707a0824e3a4eed27bfa58e3cf7",
+      "before": null
+    },
+    {
+      "label": "桌面　選取客廳照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d2-selected.png",
+      "sha256": "466a2cb7326a6fc1acb6b3511e2c095964ad3607fe64a48ae30479ae1c243f42",
+      "before": null
+    },
+    {
+      "label": "桌面　明確關閉房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d3-off.png",
+      "sha256": "9a1ce9b35264973c2758668446834b6882ad2d105b7d07955b02db743574c584",
+      "before": null
+    },
+    {
+      "label": "桌面　再次合閘房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d3-on.png",
+      "sha256": "7a2ec0de98ff128bf130b1c838e15e2ad872df2f225a51de62c5838ec8ae35ad",
+      "before": null
+    },
+    {
+      "label": "桌面　選取房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-device-d3-selected.png",
+      "sha256": "ec6fc00b4c418633dfee3f53444c9caebe246f81927f758f2e46a81c2c3c9706",
+      "before": null
+    },
+    {
+      "label": "桌面　以 Enter 選取",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-keyboard-enter.png",
+      "sha256": "e098ceb98530323bd0923ab4391bd003417f48602c69db09add024ed20d7f9e3",
+      "before": null
+    },
+    {
+      "label": "桌面　以空白鍵選取",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-keyboard-space.png",
+      "sha256": "90661b8c9089e30105b3ed66404b3deb5aabe26f996fc9751b01314a333fa5c6",
+      "before": null
+    },
+    {
+      "label": "桌面　移除總開關確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-remove-d1.png",
+      "sha256": "c08932d7dbcca102cc94133c517690b7598b1fbf453cf1f203bb1d2fbf99c34e",
+      "before": null
+    },
+    {
+      "label": "桌面　移除ETEK 漏電斷路器確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-remove-d14.png",
+      "sha256": "dc01699567830c88126010e0d51aa845ba8294c53339ecde733dc39affc02832",
+      "before": null
+    },
+    {
+      "label": "桌面　移除客廳照明確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-remove-d2.png",
+      "sha256": "e1db2fa7d838ed7415212a05e349b41727611c2906e96740236d6ab9ad71f13d",
+      "before": null
+    },
+    {
+      "label": "桌面　移除房間照明確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-remove-d3.png",
+      "sha256": "b2c97e8d5c8a5f58426ba00696f85e67de4609d650761cae611469128731d4d4",
+      "before": null
+    },
+    {
+      "label": "桌面　移除同分路兩房 12 盞確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-remove-two-room-12-lamps.png",
+      "sha256": "5f8eb9c6e5cc200fbeef37cd02af04769112855cf46b4d40d8ea36a7bd87e180",
+      "before": null
+    },
+    {
+      "label": "桌面　總開關 OFF，分路仍在 ON",
+      "kind": "目標與成品",
+      "file": "目標與成品/desktop-upstream-open-branch-handle-on.png",
+      "sha256": "6632dbda146a6eed0e56973120292c957bb726bd9854dcf811c6292ad94d4c32",
+      "before": null
+    },
+    {
+      "label": "手機　盤內總覽",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-01-overview.png",
+      "sha256": "10823ade4a89b32d4d1b46be29e36c5c5efe79c9466622ae58159b3f040a4a55",
+      "before": null
+    },
+    {
+      "label": "手機　盤內總覽整頁",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-01-overview-full.png",
+      "sha256": "47996aaf4ab2300f3f80a8b84ca401445e07b11e7a50ab0e09c79742bd8f84f5",
+      "before": null
+    },
+    {
+      "label": "手機　往下看開關清單",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-01-overview-scrolled.png",
+      "sha256": "91fafe19d71838358b7db9d734a7731819ac03b3eb4c7f10c2441b6948b14e00",
+      "before": null
+    },
+    {
+      "label": "手機　選取房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-02-room-branch-selected.png",
+      "sha256": "ca9c04fb5601d36220faffa8c281f872c996df34f38e8aa760f9dc4c89e648e4",
+      "before": null
+    },
+    {
+      "label": "手機　選取房間照明整頁",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-02-room-branch-selected-full.png",
+      "sha256": "f61e91be52d98071afeeacd4321519b6c5fe3a742a5ef61c718833e4b035a352",
+      "before": null
+    },
+    {
+      "label": "手機　房間照明撥到 OFF",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-03-room-branch-off.png",
+      "sha256": "9f2bc23823aa1b86708b4c0b995e80b132230704ae103eee3c99d761ea35beda",
+      "before": null
+    },
+    {
+      "label": "手機　復原房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-03-undo.png",
+      "sha256": "3b7f6190a333348ad07e61dd7a8b59cbb4b323d8b47d2a7493b4cf55b6f6dbee",
+      "before": null
+    },
+    {
+      "label": "手機　移除房間照明確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-04-remove-confirm.png",
+      "sha256": "59a80dc1ad88c4d355f278d8943547699185e24b5899aacdecd21933be954661",
+      "before": null
+    },
+    {
+      "label": "手機　確認移除房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-04-remove-result.png",
+      "sha256": "8e4794a7b3b1406c9dc84c0cdfb20e4f43eb49a08cbaa16f42647251563f7381",
+      "before": null
+    },
+    {
+      "label": "手機　從放大盤面查看客廳照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-05-zoom-detail.png",
+      "sha256": "912e5a05e76e8839733bd7f44215997c25bf9df13476f714d9b11015db0b1b36",
+      "before": null
+    },
+    {
+      "label": "手機　放大盤面改選客廳照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-05-zoom-other.png",
+      "sha256": "b3040fb588f28a0232fd7255d51ad0878526adb3e94ebf90b000e5101e154a32",
+      "before": null
+    },
+    {
+      "label": "手機　放大盤面選取房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-05-zoom-selected.png",
+      "sha256": "c7ad56d38585f9ebfc81b9ae3f479c318fde7ac43a144defcaecb1d56f474585",
+      "before": null
+    },
+    {
+      "label": "手機　放大盤面尚未選取",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-05-zoom-unselected.png",
+      "sha256": "76d5ef927ed33591d910e3ec2db4458b658f8ab580130cc75a368117be8194eb",
+      "before": null
+    },
+    {
+      "label": "手機　取消臥室 IC 指派",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-assign-detach.png",
+      "sha256": "08ecc2f678f696b798b97b6671f6f1ab7068376efef78d418bbd30ffcca2c333",
+      "before": null
+    },
+    {
+      "label": "手機　打開整顆 IC 指派",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-assign-open.png",
+      "sha256": "fd70218ab7b699fa62fae0f3e34c296ca5f358c8cb85ec7434d0f4ee0af673e2",
+      "before": null
+    },
+    {
+      "label": "手機　接上臥室 IC，共 12 盞",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-assign-second-ic.png",
+      "sha256": "63078ba8aaa91ae40b0b4d8bf94cb6ad75311d495006f1ac128c18cd015f2fa2",
+      "before": null
+    },
+    {
+      "label": "手機　將房間 1 改接客廳分路",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-assign-transfer.png",
+      "sha256": "424cc4402447cd4c62adde613146d2d787de39e4a2fbe785f35e4eb0b1945a2a",
+      "before": null
+    },
+    {
+      "label": "手機　復原臥室 IC 指派",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-assign-undo.png",
+      "sha256": "7e621c9c723faf53bbaebc65231a8ebfb6cd73b4e2f2eff614309812832d8863",
+      "before": null
+    },
+    {
+      "label": "手機　明確關閉總開關",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d1-off.png",
+      "sha256": "90165b7df9275028f78c669fa0e17fa6a3ef38eac97488f047ab3f74d63f1534",
+      "before": null
+    },
+    {
+      "label": "手機　再次合閘總開關",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d1-on.png",
+      "sha256": "ba0974ad4c6d8fcd36b87ced10e00ff7f4e56db7f58eac4e149d33b5cb1b5508",
+      "before": null
+    },
+    {
+      "label": "手機　選取總開關",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d1-selected.png",
+      "sha256": "5468483da1999b4af1e7aa75a2e54df23c6d3cbb9ce330e31c2ff923694b6a6d",
+      "before": null
+    },
+    {
+      "label": "手機　明確關閉ETEK 漏電斷路器",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d14-off.png",
+      "sha256": "493a3edde1db9da201f5be7e1a61d0be3b30b8bb04a9ae65f40a2d84a317caff",
+      "before": null
+    },
+    {
+      "label": "手機　再次合閘ETEK 漏電斷路器",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d14-on.png",
+      "sha256": "ac5145638386e2c8de62210cfe957c9deba60d32bf6b987501ebc1fc5e7aa0f1",
+      "before": null
+    },
+    {
+      "label": "手機　選取ETEK 漏電斷路器",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d14-selected.png",
+      "sha256": "59d3332c20c8d9502fcb8af3d5bf005a85a1a8f2d8455965cd8c74aeec275753",
+      "before": null
+    },
+    {
+      "label": "手機　明確關閉客廳照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d2-off.png",
+      "sha256": "c01c907ab6f7ba9f0a7defe228a54ac14890ce6f407d3bcb2304aef0c3d5ac34",
+      "before": null
+    },
+    {
+      "label": "手機　再次合閘客廳照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d2-on.png",
+      "sha256": "05d5643de4a878f5635d1d3b52946bea559ebbf6f2f34ea6f29750dac9de3e7c",
+      "before": null
+    },
+    {
+      "label": "手機　選取客廳照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d2-selected.png",
+      "sha256": "8dea0f48dc2adfb5dd5d14cd8403906dfc52da12941bd0bfc18f439264a3f771",
+      "before": null
+    },
+    {
+      "label": "手機　明確關閉房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d3-off.png",
+      "sha256": "084d8dee3ed9ee39a6ed565a28168960fb3636e70e4599ad11786e02c68acc4d",
+      "before": null
+    },
+    {
+      "label": "手機　再次合閘房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d3-on.png",
+      "sha256": "038685722e4a86a38de051787dbeff3250fd2ac4412ab860f5b02b01756822be",
+      "before": null
+    },
+    {
+      "label": "手機　選取房間照明",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-device-d3-selected.png",
+      "sha256": "ca9c04fb5601d36220faffa8c281f872c996df34f38e8aa760f9dc4c89e648e4",
+      "before": null
+    },
+    {
+      "label": "手機　移除總開關確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-remove-d1.png",
+      "sha256": "38fd29e17bee3205735ed736d0c85c1248de3d1b865d8500c18054ab01370bc6",
+      "before": null
+    },
+    {
+      "label": "手機　移除ETEK 漏電斷路器確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-remove-d14.png",
+      "sha256": "98d6051a2d10d6108b7137de6faa1e62ad878199ee31b02cea508fb7ba9933c7",
+      "before": null
+    },
+    {
+      "label": "手機　移除客廳照明確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-remove-d2.png",
+      "sha256": "841b15b388c8fe713860ebd85c25787abd474d92d1f25349365ecd829fa67a99",
+      "before": null
+    },
+    {
+      "label": "手機　移除房間照明確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-remove-d3.png",
+      "sha256": "4b0981c8cbc9c7d54922a2317e011f7eeb2a5fdfb467f20426f29fcb19c58abd",
+      "before": null
+    },
+    {
+      "label": "手機　移除同分路兩房 12 盞確認",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-remove-two-room-12-lamps.png",
+      "sha256": "d020067bcdfb4141b711ee793e8b883d8e9220f957b5e30012113f3970b68a97",
+      "before": null
+    },
+    {
+      "label": "手機　總開關 OFF，分路仍在 ON",
+      "kind": "目標與成品",
+      "file": "目標與成品/mobile-upstream-open-branch-handle-on.png",
+      "sha256": "93b2152ef1aa9585751f63ff39acdf1533e4a1ec17e22b96e44301d526ce68a5",
+      "before": null
+    },
+    {
+      "label": "桌面　盤內總覽",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-01-overview.png",
+      "sha256": "de353f3d71104516a29b112de3f8896fe3c8c045d6e3010ea43089516382ec79",
+      "before": null
+    },
+    {
+      "label": "桌面　選取房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-02-room-branch-selected.png",
+      "sha256": "70caddd87d609ed48362a9554125f4a23d3bf204464b51eece79e1891868ea1a",
+      "before": null
+    },
+    {
+      "label": "桌面　房間照明撥到 OFF",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-03-room-branch-off.png",
+      "sha256": "cff56e3ca0ea0bf67a5045fc8f52c9982ffa52a309d2c45c4b1996bf81cab193",
+      "before": null
+    },
+    {
+      "label": "桌面　復原房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-03-undo.png",
+      "sha256": "792e81f348ed351b05c481d89029c5bd265912058f8525b650b69bf253596add",
+      "before": null
+    },
+    {
+      "label": "桌面　移除房間照明確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-04-remove-confirm.png",
+      "sha256": "05ad8f32c0ba4073495a5a5b1a24370668a3d8d7adc255ec1be17c43cead955b",
+      "before": null
+    },
+    {
+      "label": "桌面　確認移除房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-04-remove-result.png",
+      "sha256": "e6d6ca5daaf1fa654fa896309392ab39b2fd1ae790480f08cd8c5708f6352150",
+      "before": null
+    },
+    {
+      "label": "桌面　從放大盤面查看客廳照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-05-zoom-detail.png",
+      "sha256": "456eb9356e361abd4cb7e54747f4e5433e8fdda984fc83d1d216f9fd4394d279",
+      "before": null
+    },
+    {
+      "label": "桌面　放大盤面改選客廳照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-05-zoom-other.png",
+      "sha256": "ceaa88eabf559bb02b0f6ee6a706146e308a3a42900f5a210c958c58675f7fe0",
+      "before": "原版只有一般盤面，可放大單顆元件"
+    },
+    {
+      "label": "桌面　放大盤面選取房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-05-zoom-selected.png",
+      "sha256": "6b10caa8fdf8c16d2ca2d1768e24c5a119c370796ebde8e48edac1201c27c786",
+      "before": "原版只有一般盤面，可放大單顆元件"
+    },
+    {
+      "label": "桌面　取消臥室 IC 指派",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-assign-detach.png",
+      "sha256": "2ca5b901e28504a137fa2334647443de74e3caa9805a517273787d6f60143770",
+      "before": null
+    },
+    {
+      "label": "桌面　打開整顆 IC 指派",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-assign-open.png",
+      "sha256": "8703fdd3a31da74007a8cf16fc9150cc6738ee00412012f939be477a95c17b89",
+      "before": null
+    },
+    {
+      "label": "桌面　接上臥室 IC，共 12 盞",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-assign-second-ic.png",
+      "sha256": "7cbc6249f8c9668c4ad4aa462fe1f4c7f1d6d6e1fbde07602a8a90a15e596e3a",
+      "before": null
+    },
+    {
+      "label": "桌面　將房間 1 改接客廳分路",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-assign-transfer.png",
+      "sha256": "7ffdb3db484d484f484902465f52672f463ed0132eaa4b57192e60f48ada3c34",
+      "before": null
+    },
+    {
+      "label": "桌面　復原臥室 IC 指派",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-assign-undo.png",
+      "sha256": "c122a8bb1d9febfc506bdbd1361dc912e8beb5553187796c17867efa6c1080b0",
+      "before": null
+    },
+    {
+      "label": "桌面　明確關閉總開關",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d1-off.png",
+      "sha256": "fd9aa7e94f4e151771efa759834cf09957679811042f823dfaaca94127eb43b8",
+      "before": null
+    },
+    {
+      "label": "桌面　再次合閘總開關",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d1-on.png",
+      "sha256": "ab1f26a0e57d0879b9d171edf22005924f16789fe176568df2e6666b820493f2",
+      "before": null
+    },
+    {
+      "label": "桌面　選取總開關",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d1-selected.png",
+      "sha256": "1d985a5e1d62d6878e5c9e20d03103a887f8a7c4b73e9a426cb801be38009095",
+      "before": null
+    },
+    {
+      "label": "桌面　明確關閉ETEK 漏電斷路器",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d14-off.png",
+      "sha256": "5ce0493e3ffe4c2a5c489777c59016b6ebc73a8e082c929ebe19eec1424a4977",
+      "before": null
+    },
+    {
+      "label": "桌面　再次合閘ETEK 漏電斷路器",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d14-on.png",
+      "sha256": "6dcf824d2a878e1c9ef4b8f389325129a6bdc39697269b49a74819e3602528b0",
+      "before": null
+    },
+    {
+      "label": "桌面　選取ETEK 漏電斷路器",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d14-selected.png",
+      "sha256": "6c5532570d9180c5f95fa57b098065a64469f65073868b980c752101cf42a8f4",
+      "before": null
+    },
+    {
+      "label": "桌面　明確關閉客廳照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d2-off.png",
+      "sha256": "6216b0a32417bee6f740994ed2e7c4a4302a4f66c8e838ed8e3f52d9a961b1a5",
+      "before": null
+    },
+    {
+      "label": "桌面　再次合閘客廳照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d2-on.png",
+      "sha256": "9a561dab02b074bd04966dc04b924c4a75c59b909abc45454db8580f69e26985",
+      "before": null
+    },
+    {
+      "label": "桌面　選取客廳照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d2-selected.png",
+      "sha256": "9be656272e475b914c4f5af5d31e168764fa724fcb4bcfd035a5bcd032e2b2da",
+      "before": null
+    },
+    {
+      "label": "桌面　明確關閉房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d3-off.png",
+      "sha256": "48355a8474a2a0acb00272833b5123ea59f70b6f6dfd63b3ffc8b4d3c60b630f",
+      "before": null
+    },
+    {
+      "label": "桌面　再次合閘房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d3-on.png",
+      "sha256": "225a46c77ce90a31c36aea49d7bba452a7953e393d27d981377c842fb6f80d44",
+      "before": null
+    },
+    {
+      "label": "桌面　選取房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-device-d3-selected.png",
+      "sha256": "70caddd87d609ed48362a9554125f4a23d3bf204464b51eece79e1891868ea1a",
+      "before": null
+    },
+    {
+      "label": "桌面　由房管改接後定位兩條分路",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-extra-R1-locate.png",
+      "sha256": "da38d5696394a382370fe5fd5153ef265c86e940b2834b3cb3c362c00ac261ab",
+      "before": null
+    },
+    {
+      "label": "桌面　關閉分路後的燈具布局",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-extra-branch-off-layout.png",
+      "sha256": "c4b41a2722344eecbf8019d4888e2bab9172ac2cceef6350dbeff5c7c1938b02",
+      "before": null
+    },
+    {
+      "label": "桌面　關閉分路後的接線圖",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-extra-branch-off-simulator.png",
+      "sha256": "964f1dc9aedbfaf0fdf58f00f1ee1cfaaf343a2da37a1c0fa960ae9c486af391",
+      "before": null
+    },
+    {
+      "label": "桌面　關閉分路後的房間建模",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-extra-branch-off-space.png",
+      "sha256": "2f5a5bb8754f4bbde812956875ce1d2f305d4e9ad2bf0b96345f007fcfe856d8",
+      "before": null
+    },
+    {
+      "label": "桌面　從接線圖燈具 4 連動進配電盤",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-extra-linked-lamp4.png",
+      "sha256": "131d8d082d48004853f708505df661318c7da58abcd43b19dadf3a14be109c4a",
+      "before": null
+    },
+    {
+      "label": "桌面　兩個元件的實際操作紀錄",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-extra-multiple-device-history.png",
+      "sha256": "b7a28b32e594af10e5c42444f5769b1f579fa3da7eadf60dd1556192cea70f2a",
+      "before": null
+    },
+    {
+      "label": "桌面　從多元件操作復原一筆",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-extra-multiple-device-undo.png",
+      "sha256": "fe0c68ca8d97ebe1256b7876b03a6a61dfdf7b4b8dcd4465aea61cd6a576ae39",
+      "before": null
+    },
+    {
+      "label": "桌面　以 Enter 選取",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-keyboard-enter.png",
+      "sha256": "43b343b156f3a447e5feb053641f0bfb61a7cb04c394f9c3bc8f428d35fbb441",
+      "before": null
+    },
+    {
+      "label": "桌面　以空白鍵選取",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-keyboard-space.png",
+      "sha256": "4cf949ce2161bf126d2663c5c4c0cdc15a1bad7716ed3f14ff4085a742a0457d",
+      "before": null
+    },
+    {
+      "label": "桌面　移除總開關確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-remove-d1.png",
+      "sha256": "6a98b5730f72b925f94364ad3f13cfc9c0539d978ffe735134069f6705a3b36a",
+      "before": "移除確認"
+    },
+    {
+      "label": "桌面　移除ETEK 漏電斷路器確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-remove-d14.png",
+      "sha256": "4a13d4e640f0a008e57a98b0b82533a591fa484c7ccd1de500c1ab40a7c749b4",
+      "before": "原版立即移除，無確認畫面"
+    },
+    {
+      "label": "桌面　移除客廳照明確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-remove-d2.png",
+      "sha256": "3904edd09c6aad870e08d7543a151b9ed4e56a084451c55463d7c0ce82e8ad33",
+      "before": null
+    },
+    {
+      "label": "桌面　移除房間照明確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-remove-d3.png",
+      "sha256": "9027b993069ae2959ec330815ddef18d8a0f9592a127c8a954e842aa8fb91539",
+      "before": null
+    },
+    {
+      "label": "桌面　移除同分路兩房 12 盞確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-remove-two-room-12-lamps.png",
+      "sha256": "436fcac2a01c42755571b333e7810d8609a6374bf449b597cb68952876ccc5f4",
+      "before": null
+    },
+    {
+      "label": "桌面　移除後兩房皆未指派",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-remove-two-room-result.png",
+      "sha256": "7da2edb9f3337345bd618591147d1104bac4135e43ff888482a6d4e529f18b8c",
+      "before": null
+    },
+    {
+      "label": "桌面　復原後重接兩房 12 盞",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-remove-two-room-undo.png",
+      "sha256": "4fa7af9673cf792df7d697a161cc4f679f53345379b89d0fad373aecdd512469",
+      "before": null
+    },
+    {
+      "label": "桌面　總開關 OFF，分路仍在 ON",
+      "kind": "修前與修後",
+      "file": "修前與修後/desktop-upstream-open-branch-handle-on.png",
+      "sha256": "ec0eb8723882b89bed5e405ef276d37ba1903b47c71d4f7f742fb50967c7006e",
+      "before": null
+    },
+    {
+      "label": "手機　盤內總覽",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-01-overview.png",
+      "sha256": "576b5528c59f71e7f9ad8471f25b49da6472274e6e09aeecab56f7e49e10d3f4",
+      "before": null
+    },
+    {
+      "label": "手機　盤內總覽整頁",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-01-overview-full.png",
+      "sha256": "337061cb40533fa06c3ba85cc51b718140c542ca0517152ec1f0bb144305a95d",
+      "before": null
+    },
+    {
+      "label": "手機　往下看開關清單",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-01-overview-scrolled.png",
+      "sha256": "467b13a79e1e2e835d25644316451b89a9977863e0862bb949e93b557b60b966",
+      "before": null
+    },
+    {
+      "label": "手機　選取房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-02-room-branch-selected.png",
+      "sha256": "22fb9ff61baece6534d76eccecdfdd5e0eb07069c9a0c256330a9af8611ba26d",
+      "before": null
+    },
+    {
+      "label": "手機　選取房間照明整頁",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-02-room-branch-selected-full.png",
+      "sha256": "2f31ab10157b465676da63de271032ba3699f57ddaf38c5e772c2d5767024768",
+      "before": null
+    },
+    {
+      "label": "手機　房間照明撥到 OFF",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-03-room-branch-off.png",
+      "sha256": "4d9b9474cad0252c4a0c8f61ae68d90fbaff96c5a3e84539b970c8e091a289c8",
+      "before": null
+    },
+    {
+      "label": "手機　復原房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-03-undo.png",
+      "sha256": "073e04471a5d421764040a02b772cdc517189c5b586462e66f7d8146c764a8b2",
+      "before": null
+    },
+    {
+      "label": "手機　移除房間照明確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-04-remove-confirm.png",
+      "sha256": "78485dfb37f8edca36d20a2709aff2b5bf40a38d08d2369ff975fa307a630ba7",
+      "before": null
+    },
+    {
+      "label": "手機　確認移除房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-04-remove-result.png",
+      "sha256": "873c7acc414f7232514f901e743a0885be88b676bd309341c0fd720b8d0e4a5b",
+      "before": null
+    },
+    {
+      "label": "手機　從放大盤面查看客廳照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-05-zoom-detail.png",
+      "sha256": "75656c0e92e355f52ec2f1c1578a8d0b9f299d32c2d1a980660fda09e16ad30d",
+      "before": null
+    },
+    {
+      "label": "手機　放大盤面改選客廳照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-05-zoom-other.png",
+      "sha256": "1c000f877e7cc1ec5c26695f0fe04fef44427b782cfdd50c2fa67b0f52347a86",
+      "before": null
+    },
+    {
+      "label": "手機　放大盤面選取房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-05-zoom-selected.png",
+      "sha256": "0111f80359517e36e49c00e7a923b591bac2caeeabe23b4ebe415a26061d24ef",
+      "before": null
+    },
+    {
+      "label": "手機　放大盤面尚未選取",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-05-zoom-unselected.png",
+      "sha256": "d026fc16581b29d72e901e3cdf6da3cae841f45d3680bdbb114fec7a156238cf",
+      "before": null
+    },
+    {
+      "label": "手機　取消臥室 IC 指派",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-assign-detach.png",
+      "sha256": "a3793daa992e7bb87a8decdb8747d16c30876763f08cfd460efdea6013952626",
+      "before": null
+    },
+    {
+      "label": "手機　打開整顆 IC 指派",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-assign-open.png",
+      "sha256": "5d2942b8dfcb99831fd4a41e9bb7e5e0a996dbcc0b47c251de57b1d72a314083",
+      "before": null
+    },
+    {
+      "label": "手機　接上臥室 IC，共 12 盞",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-assign-second-ic.png",
+      "sha256": "64721b7527b82cf362362568beadafa36032674569adce5e3f28649538254039",
+      "before": null
+    },
+    {
+      "label": "手機　將房間 1 改接客廳分路",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-assign-transfer.png",
+      "sha256": "39b33a3af2dded8c5238e007379b30f3016f69a1ea8b14f4b648776794c50fd8",
+      "before": null
+    },
+    {
+      "label": "手機　復原臥室 IC 指派",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-assign-undo.png",
+      "sha256": "d600de0a1446015c2d436377befe3ff00eb97859ad2f928971b28d478b2a8b80",
+      "before": null
+    },
+    {
+      "label": "手機　明確關閉總開關",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d1-off.png",
+      "sha256": "f1334fbd5edc8188a592afd10b865da0868280331f30fa2d490c7342db6762f0",
+      "before": null
+    },
+    {
+      "label": "手機　再次合閘總開關",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d1-on.png",
+      "sha256": "822357b738b269f5623eb10b074dabba25369f591f69135dea3d3c6393676255",
+      "before": null
+    },
+    {
+      "label": "手機　選取總開關",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d1-selected.png",
+      "sha256": "ce5b7fce5feffc42c7b582fc8dca87e2c3e038d127135fc6e755d7a56c9538ea",
+      "before": null
+    },
+    {
+      "label": "手機　明確關閉ETEK 漏電斷路器",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d14-off.png",
+      "sha256": "ef82510e0debe86bd997dfa632b741782d13fb74cf5ef10caa221d9bb93d9827",
+      "before": null
+    },
+    {
+      "label": "手機　再次合閘ETEK 漏電斷路器",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d14-on.png",
+      "sha256": "3d522a6f6830a3b664baa4aa00933610d25bd8ec1cce809e8c3a6d81417d221b",
+      "before": null
+    },
+    {
+      "label": "手機　選取ETEK 漏電斷路器",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d14-selected.png",
+      "sha256": "b34d7a4941c93a0b4fb78bcaccc8cd4fb1bb24ce1b4908d2a3352d6a0f31bd59",
+      "before": null
+    },
+    {
+      "label": "手機　明確關閉客廳照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d2-off.png",
+      "sha256": "65b28663152b839f3f4f59b04f692181a81764ae1d1748b8d7cbe1e3fc3ffc5b",
+      "before": null
+    },
+    {
+      "label": "手機　再次合閘客廳照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d2-on.png",
+      "sha256": "077448f924e16537ed23cc66c7944c21eef82d401da3717abe6a4f41781752cb",
+      "before": null
+    },
+    {
+      "label": "手機　選取客廳照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d2-selected.png",
+      "sha256": "72338b825b5b6c64b047109bab6baf2e8c1f3d972d803884e9ef48aeb67e1a66",
+      "before": null
+    },
+    {
+      "label": "手機　明確關閉房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d3-off.png",
+      "sha256": "858d2405c8726b3330d0a58ba263e5352c3ee9de8b6bdd7568a7d177e3fea7a2",
+      "before": null
+    },
+    {
+      "label": "手機　再次合閘房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d3-on.png",
+      "sha256": "d3d0a8060d1c9993c007d262edb61798b73d1cc65383db3c4109e52bea941567",
+      "before": null
+    },
+    {
+      "label": "手機　選取房間照明",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-device-d3-selected.png",
+      "sha256": "22fb9ff61baece6534d76eccecdfdd5e0eb07069c9a0c256330a9af8611ba26d",
+      "before": null
+    },
+    {
+      "label": "手機　定位提示仍在，按放大",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-R1-0-in.png",
+      "sha256": "fa6e2e92590be74049264915df5f48d825f7046026cc2fe8f52ca04e8f6ab83f",
+      "before": null
+    },
+    {
+      "label": "手機　定位提示仍在，按縮小",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-R1-1-out.png",
+      "sha256": "7fdbfd2937b74836bfc4b0d9f8607b69b3e9b7df20a2cf1306df2651b106fd55",
+      "before": null
+    },
+    {
+      "label": "手機　定位提示仍在，再放大",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-R1-2-in.png",
+      "sha256": "1d939564a4f0bb54df4f537366447f707c9149f6d11d4dfb2bf58e7a5288089a",
+      "before": null
+    },
+    {
+      "label": "手機　定位提示仍在，回全盤",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-R1-3-fit.png",
+      "sha256": "4e96cebe78215b2eee8bb45f6a0418b7ac7e83847e0962836a0baafb2a7602db",
+      "before": null
+    },
+    {
+      "label": "手機　由房管改接後定位兩條分路",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-R1-locate.png",
+      "sha256": "e81c74a474f87d2efcfb4718b11b3e0990ae9157d467ae3e1d7af45ad9e207dc",
+      "before": null
+    },
+    {
+      "label": "手機　保留定位提示手動放大",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-R1-zoom.png",
+      "sha256": "daded58d4a7473fa290e16cd7ef4d4d5b452d98b9f6846376f7dad5b7bea00c4",
+      "before": null
+    },
+    {
+      "label": "手機　關閉分路後的燈具布局",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-branch-off-layout.png",
+      "sha256": "af6bf2777db8ea823b0c54cbc46bd4bca1b9fa5853c93b9efeb5e403ec237025",
+      "before": null
+    },
+    {
+      "label": "手機　關閉分路後的接線圖",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-branch-off-simulator.png",
+      "sha256": "c2182da7f9cd98a0aa5c48a9418eca1bf7e45c51bef51942f90c1700f31fdd49",
+      "before": null
+    },
+    {
+      "label": "手機　關閉分路後的房間建模",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-branch-off-space.png",
+      "sha256": "9066d5af14ec9e3420484aa7ba285eb8da945adde9505bda76302af1c8f8fa50",
+      "before": null
+    },
+    {
+      "label": "手機　從接線圖燈具 4 連動進配電盤",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-linked-lamp4.png",
+      "sha256": "2e3910ee09e217c217eae70b9f9a5b3183f560c358e6587387e2263d627bd189",
+      "before": null
+    },
+    {
+      "label": "手機　兩個元件的實際操作紀錄",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-multiple-device-history.png",
+      "sha256": "8e8105207ae8ddfdc6108efe066732a6a17a5a6c0cac442556723d9cffb3bc8a",
+      "before": null
+    },
+    {
+      "label": "手機　從多元件操作復原一筆",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-extra-multiple-device-undo.png",
+      "sha256": "6638795b231b5c199aef5c339737a5f69ca8e149e1f290f2e74c1fb94d0f8239",
+      "before": null
+    },
+    {
+      "label": "手機　移除總開關確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-remove-d1.png",
+      "sha256": "365a1e4f61b66d880193562b3e902236ef314ab8ca6a38e253ef8cb7dcf3a254",
+      "before": "移除確認"
+    },
+    {
+      "label": "手機　移除ETEK 漏電斷路器確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-remove-d14.png",
+      "sha256": "505787ba0f917f65a3648a57727f535d6cb7b7fc63ebefaf0c7e85bcb193fe30",
+      "before": "原版立即移除，無確認畫面"
+    },
+    {
+      "label": "手機　移除客廳照明確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-remove-d2.png",
+      "sha256": "0351efd19c0d0ddb9ac0aa1e5a7d042656bd6464944dd8a2040eeb4a2fbb52a5",
+      "before": null
+    },
+    {
+      "label": "手機　移除房間照明確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-remove-d3.png",
+      "sha256": "97e9572b4379fd1b97cc4125e4318055b3bb30e0039ccd4fc8d3b7c301fdd7c2",
+      "before": null
+    },
+    {
+      "label": "手機　移除同分路兩房 12 盞確認",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-remove-two-room-12-lamps.png",
+      "sha256": "8b0233a6e17fa8cf35da39abba905f2c62d0297096a1d3af63f759514a076aa0",
+      "before": null
+    },
+    {
+      "label": "手機　移除後兩房皆未指派",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-remove-two-room-result.png",
+      "sha256": "9254635714ab63bcc03f38cb87477de75f4f5363738fa7925537499e3d5bb335",
+      "before": null
+    },
+    {
+      "label": "手機　復原後重接兩房 12 盞",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-remove-two-room-undo.png",
+      "sha256": "4c59932b9498acf4b41b559a82b546cc1f6d3ab6ed828b3456458d59875b7406",
+      "before": null
+    },
+    {
+      "label": "手機　總開關 OFF，分路仍在 ON",
+      "kind": "修前與修後",
+      "file": "修前與修後/mobile-upstream-open-branch-handle-on.png",
+      "sha256": "012a2c3fb3871a957f74765e251f9bb0ade52121c93a0b4b3dc24d77b5e553d3",
+      "before": null
+    }
+  ]
+}

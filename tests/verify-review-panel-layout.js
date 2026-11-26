@@ -176,6 +176,19 @@ async function exercise(page, mobile, check) {
     }
     return sizes.join('、');
   });
+  await check('確認移除後列出兩房未指派的 IC，收據可復原同一分路的十二盞', async () => {
+    await activate(panel.locator('#panel-confirm-apply'));
+    const result = mobile ? panel.locator('#panel-mobile-list') : drawer;
+    const unassigned = result.locator('.panel-unassigned:visible');
+    const receipt = panel.locator('[data-history-notice]:visible');
+    assert.match(await receipt.innerText(), /12\s*盞.*未指派/);
+    const summary = await unassigned.innerText();
+    assert.ok(summary.includes('房間 1') && summary.includes('臥室'), summary);
+    assert.equal(await board.locator('[data-part="d3"]').count(), 0);
+    await activate(receipt.locator('[data-history-action="undo"]'));
+    const assigned = await page.evaluate(() => LightingProjectHost.get().rooms.map(r => r.branchId));
+    assert.deepEqual(assigned, ['d3','d3']);
+  });
 }
 
 async function run(file) {

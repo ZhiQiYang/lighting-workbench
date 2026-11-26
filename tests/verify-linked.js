@@ -17,7 +17,7 @@ const {manager} = require('./verify-review-unassigned');
     page.setDefaultTimeout(4000);
     try {
       await seedLegacyWorkbench(page);
-      await page.goto(pathToFileURL(file).href);
+      await page.goto(pathToFileURL(file).href,{waitUntil:'domcontentloaded'});
       await page.locator('#layout-frame').contentFrame().locator('#plan [data-item="lamp:g1"]').waitFor();
       const rooms = await page.evaluate(() => {
         let layout = LayoutModel.defaultState();

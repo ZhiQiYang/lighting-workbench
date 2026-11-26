@@ -115,12 +115,34 @@ async function scenario({browser,file,mobile,out}) {
       });
     }
     await check('無操作約六秒自動收起',async()=>{
+      const simulator=page.frame({name:'simulator-frame'});
+      await simulator.evaluate(()=>{
+        const previous=document.querySelector('[data-history-notice]')?.dataset.noticeId;
+        window.redoReceiptLifetime=new Promise(resolve=>{
+          let card, start=performance.now();
+          let timer=setTimeout(()=>finish('未出現重做提示'),6500);
+          function finish(reason) {
+            observer.disconnect(); clearTimeout(timer);
+            resolve({reason,elapsed:performance.now()-start,serial:card?.dataset.noticeId,
+              focus:document.activeElement?.outerHTML?.slice(0,120),hover:card?.matches(':hover')});
+          }
+          const observer=new MutationObserver(()=>{
+            if (!card) {
+              const next=document.querySelector('[data-wiring-receipt]:has([data-history-action="redo"])');
+              if (!next || next.dataset.noticeId===previous) return;
+              clearTimeout(timer); card=next; start=performance.now();
+              timer=setTimeout(()=>finish('仍在畫面'),6500);
+            } else if (!card.isConnected) finish('已移除');
+          });
+          observer.observe(document.body,{childList:true,subtree:true});
+        });
+      });
       await act(frame.locator('#undo'));
       await note.locator('[data-history-action="redo"]').waitFor();
-      const start=Date.now();
-      await note.waitFor({state:'hidden'});
-      const elapsed=Date.now()-start;
-      assert.ok(elapsed>=5000 && elapsed<=7000,'自動收起耗時 '+elapsed+' ms');
+      const observed=await simulator.evaluate(()=>window.redoReceiptLifetime);
+      assert.equal(observed.reason,'已移除',JSON.stringify(observed));
+      assert.ok(observed.elapsed>=5000 && observed.elapsed<=7000,'自動收起耗時 '+observed.elapsed+' ms');
+      assert.equal(await note.isVisible(),false);
     });
     if(mobile) await check('更多內可連續選黑、白，兩顆按鍵都避開操作提示',async()=>{
       if(await frame.locator('#touch-wire-done').isVisible())await act(frame.locator('#touch-wire-done'));

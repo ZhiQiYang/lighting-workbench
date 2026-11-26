@@ -75,11 +75,25 @@ module.exports = async ({check}) => {
     const branch = frame().locator('[data-mobile-device="d2"]');
     if (await branch.getAttribute('aria-expanded') === 'true') await branch.tap();
     await branch.tap();
+    // The card-based panel already presents the local selection inline.
+    // Return from another view to exercise the cross-view locate and clear controls.
+    const inlineCard = await frame().locator('#panel-board-expand').count() > 0;
+    if (inlineCard) {
+      await frame().locator('#linked-selection').waitFor({state:'hidden'});
+      await go('layout');
+      await frame().locator('#plan [data-linked-highlight]').first().waitFor();
+      await go('panel');
+    }
     await noticeControls(frame(),'#panel-drawer');
+    if (inlineCard) {
+      await frame().locator('[data-linked-close]').tap();
+      await frame().locator('#linked-selection').waitFor({state:'hidden'});
+      if (await branch.getAttribute('aria-expanded') !== 'true') await branch.tap();
+    }
     await branch.tap();
     assert.equal(await branch.getAttribute('aria-expanded'), 'false');
     await frame().locator('#panel-drawer').waitFor({state:'hidden'});
-    await frame().locator('[data-linked-close]').tap();
+    if (!inlineCard) await frame().locator('[data-linked-close]').tap();
     await frame().locator('#linked-selection').waitFor({state:'hidden'});
   }, phone, true);
 
