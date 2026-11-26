@@ -31,6 +31,45 @@ async function scrollToLastLamp(page,frame){
   }finally{await finger.detach();}
 }
 
+// The SVG may exceed the visible workspace. Measure the card against its clip in CSS pixels.
+function desktopLampGeometry(lamp) {
+  const svg=lamp.ownerSVGElement, doc=lamp.ownerDocument;
+  const shell=doc.getElementById('board-shell'), outer=shell.getBoundingClientRect();
+  const drawing=svg.getBoundingClientRect();
+  let left=Math.max(0,outer.left,drawing.left),right=Math.min(innerWidth,outer.right,drawing.right);
+  let top=Math.max(0,outer.top,drawing.top),bottom=Math.min(innerHeight,outer.bottom,drawing.bottom);
+  for(let n=svg.parentElement;n && n!==shell;n=n.parentElement) {
+    const r=n.getBoundingClientRect(),style=getComputedStyle(n);
+    if(style.overflowX!=='visible'){left=Math.max(left,r.left);right=Math.min(right,r.right);}
+    if(style.overflowY!=='visible'){top=Math.max(top,r.top);bottom=Math.min(bottom,r.bottom);}
+  }
+  const card=lamp.querySelector('.lamp-card').getBoundingClientRect();
+  const centerY=card.top+card.height/2;
+  const surface=doc.elementFromPoint(card.left+card.width/2,centerY);
+  const frame=window.frameElement.getBoundingClientRect();
+  return {
+    complete:card.width>0 && card.height>0 && card.left>=left-1 && card.right<=right+1 &&
+      card.top>=top-1 && card.bottom<=bottom+1 && lamp.contains(surface),
+    below:card.top>=bottom-1, width:card.width, scale:svg.getScreenCTM().a,
+    viewBoxScale:svg.getBoundingClientRect().width/svg.viewBox.baseVal.width,
+    wheelX:frame.left+(left+right)/2,wheelY:frame.top+(top+bottom)/2,
+    delta:centerY-(top+bottom)/2
+  };
+}
+async function wheelToDesktopLamp(page,lamp) {
+  const start=await lamp.evaluate(desktopLampGeometry);
+  await page.mouse.move(start.wheelX,start.wheelY);
+  await page.mouse.wheel(0,Math.round(start.delta));
+  const deadline=Date.now()+2500;
+  let geometry;
+  do {
+    geometry=await lamp.evaluate(desktopLampGeometry);
+    if(geometry.complete)return geometry;
+    await lamp.evaluate(el=>new Promise(done=>el.ownerDocument.defaultView.requestAnimationFrame(done)));
+  } while(Date.now()<deadline);
+  throw Error('圖內滾輪未能讓指定燈卡完整可見並可點 '+JSON.stringify(geometry));
+}
+
 async function run(file) {
   file=resolve(file);
   const {LightingProject:P,LayoutModel:L}=loadProjectModels(file);
@@ -66,7 +105,12 @@ async function run(file) {
         const initial=await snap(),initialRail=await railRect();
         const lamp=frame.locator('#board [data-edit-lamp="g4"]').first();
         const selected=count===6?lamp:mobile?await scrollToLastLamp(page,frame):frame.locator('#board [data-edit-lamp]').last();
-        if(!mobile && count===24) await act(frame.locator('#circuit-fit-view'));
+        if(!mobile && count===24) {
+          const before=await selected.evaluate(desktopLampGeometry);
+          assert.ok(before.below,'24 盞的末燈應在首屏下方，以實際捲動進入');
+          const reached=await wheelToDesktopLamp(page,selected);
+          assert.ok(Math.abs(reached.scale-1)<=.01,'開啟末燈前應保留實際大小');
+        }
         await act(selected);
         await drawer.waitFor();
         await drawer.evaluate(node=>Promise.all(node.getAnimations().map(animation=>animation.finished)));
@@ -165,5 +209,5 @@ async function run(file) {
   }finally{await browser.close();}
   return reportChecks(checks);
 }
-module.exports={scrollToLastLamp};
+module.exports={scrollToLastLamp,desktopLampGeometry,wheelToDesktopLamp};
 if(require.main===module)run(process.argv[2]).then(code=>{process.exitCode=code}).catch(e=>{console.error(e);process.exitCode=1});

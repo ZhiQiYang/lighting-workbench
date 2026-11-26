@@ -37,6 +37,7 @@ const measure = (cfg) => {
       mode:e.dataset.spaceMode, label:e.innerText.trim(), pressed:e.getAttribute('aria-pressed'), filled:filled.includes(e)
     })),
     zoom: rect(q('.zoom-tools')), room: rect(q('#plan [data-room]')),
+    wiringDrawing: rect(q('#board')), wiringCamera: rect(q('.circuit-camera-controls')),
     floats: (cfg.floats || []).map(s => { const e = q(s), v = q(cfg.view); if (!e || !shown(e) || !v) return s + ' 不見了'; const r = e.getBoundingClientRect(), b = v.getBoundingClientRect(); if (r.left < b.left - 2 || r.right > b.right + 2 || r.top < b.top - 2 || r.bottom > b.bottom + 2) return s + ' 不在圖面裡'; return r.width < 44 || r.height < 44 ? s + ' ' + Math.round(r.width) + '×' + Math.round(r.height) : ''; }).filter(Boolean),
     wallChips: side ? Array.from(side.querySelectorAll('[data-wall-chip]')).filter(shown).length : 0,
     linkCard: (() => { const e = q('[data-layout-link]'); return side && e && side.contains(e) && shown(e) ? Math.round(side.getBoundingClientRect().bottom - e.getBoundingClientRect().bottom) : null; })(),
@@ -89,7 +90,20 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
         check('B4', N + '預設收起右側抽屜，圖面使用整個視窗寬度',
           !m.side && m.view && Math.abs(m.view.w - m.vw) <= 1, { 右欄: m.side, 圖面: m.view });
       } else if (!declutter || K === 'B') check(K + '4', N + '右欄 [data-side-panel]：寬 320–400、從頁首下面一路到底、在圖面右邊', m.side && m.side.w >= 320 && m.side.w <= 400 && m.header && m.side.y - m.header.b <= 28 && m.vh - m.side.b <= 28 && m.view && m.side.x >= m.view.r - 2, m.side);
-      if (K === 'B' && wiringRedesign) {
+      if (K === 'B' && reviewRedesign) {
+        // 01 lines up the legend, segment dock and camera along the same bottom edge.
+        const bottom = [m.legend, m.bar, m.wiringCamera];
+        const regions = [...bottom, m.rail, m.wiringDrawing];
+        const clear = regions.every(region => inside(region, m.view)) &&
+          regions.every((region, i) => regions.slice(i + 1).every(other => !hit(region, other)));
+        check('B5', N + '圖例、73px 段位列、縮放鍵同列且完整可見，與左工具及接線繪圖區互不遮擋',
+          clear && m.scrollY <= 1 && m.view.b <= m.vh &&
+          bottom.every(region => Math.abs(m.view.b - region.b - 14) <= 1) &&
+          m.legend.r + 12 <= m.bar.x && m.bar.r + 12 <= m.wiringCamera.x &&
+          Math.abs(m.legend.x - m.view.x - 16) <= 1 && Math.abs(m.view.r - m.wiringCamera.r - 16) <= 1 &&
+          Math.abs(m.bar.x - m.view.x - 319) <= 2 && Math.abs(m.bar.w - 669) <= 2 && Math.abs(m.bar.h - 73) <= 1,
+          { 圖例: m.legend, 段位列: m.bar, 縮放: m.wiringCamera, 左工具: m.rail, 接線繪圖: m.wiringDrawing, 工作區: m.view });
+      } else if (K === 'B' && wiringRedesign) {
         check('B5', N + '開關列居中浮在圖面底部，高 ≤ 88px、不用捲就看得到',
           inside(m.bar, m.view) && m.bar.h <= 88 && m.view.b - m.bar.b <= 20 &&
           Math.abs(m.bar.x + m.bar.w / 2 - (m.view.x + m.view.w / 2)) <= 2, m.bar);

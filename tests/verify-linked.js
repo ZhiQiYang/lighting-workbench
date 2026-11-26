@@ -113,8 +113,44 @@ const {manager} = require('./verify-review-unassigned');
       const wire=frame().locator('#plan [data-wire="'+id+'"]').first();
       await wire.focus(); await page.keyboard.press('Enter');
       await go('simulator');await highlighted('#board [data-wire-id="'+id+'"]');
+      const physical=frame().locator('#board path[data-wire-projection][data-wire-id="'+id+'"][data-linked-highlight]');
+      const painted=await physical.evaluate((trace,wireId)=>{
+        const board=trace.ownerSVGElement, source=board.querySelector('#controller [data-source="blue"] [data-port-hit]');
+        const terminal=board.querySelector('[data-group="g1"][data-terminal="a"] rect');
+        const center=node=>{const r=node.getBBox();return new DOMPoint(r.x+r.width/2,r.y+r.height/2);};
+        const hit=board.querySelector('.wire-hit[data-wire-id="'+wireId+'"]'), mid=hit.getPointAtLength(hit.getTotalLength()/2);
+        const screen=mid.matrixTransform(hit.getScreenCTM());
+        const css=getComputedStyle(trace);
+        return {source:trace.isPointInStroke(center(source)),lamp:trace.isPointInStroke(center(terminal)),
+          tap:trace.isPointInStroke(mid),stroke:css.stroke,opacity:Number(css.strokeOpacity),
+          clickable:document.elementFromPoint(screen.x,screen.y)?.closest('[data-wire]')?.getAttribute('data-wire')};
+      },id);
+      assert.deepEqual(painted,{source:true,lamp:true,tap:true,stroke:'rgb(56, 189, 248)',opacity:1,clickable:'g1:a'},
+        '高亮應從同一條實體線的 IC 腳一路延伸到燈腳，燈前支線仍可直接點選');
       await go('space');await highlighted(icon.space);
       await go('panel');await highlighted(icon.panel);
+    });
+    await check('P4.2a','點一條真正水平的跨燈跳線，選取同一實體線且圖面保持直線',async ({page,go,frame,highlighted})=>{
+      const id=await page.evaluate(()=>{
+        const room=LayoutModel.connect(LayoutModel.defaultState(),'lamp:g1:b','lamp:g2:a');
+        LightingProjectHost.replace(LightingProject.replaceLayout(LightingProjectHost.get(),room));
+        return room.wires.at(-1).id;
+      });
+      await go('simulator');
+      const target=frame().locator('#board .direct-wire-hit[data-direct-wire="'+id+'"]');
+      await target.waitFor({state:'attached'});
+      const midpoint=await target.evaluate(node=>{
+        const box=node.getBBox(),p=node.getPointAtLength(node.getTotalLength()/2).matrixTransform(node.getScreenCTM());
+        return {x:p.x,y:p.y,span:box.width,height:box.height,
+          hit:document.elementFromPoint(p.x,p.y)?.closest('[data-direct-wire]')?.getAttribute('data-direct-wire')};
+      });
+      assert.ok(midpoint.span>0);
+      assert.equal(midpoint.height,0,'真實接線需保持水平');
+      assert.equal(midpoint.hit,id);
+      const bounds=await page.locator('#simulator-frame').boundingBox();
+      await page.mouse.click(bounds.x+midpoint.x,bounds.y+midpoint.y);
+      await page.waitForFunction(id=>LightingSelection.snapshot().selection?.kind==='wire'&&LightingSelection.snapshot().selection.id===id,id);
+      await highlighted('#board [data-wire-id="'+id+'"]');
     });
     await check('P4.3','從配電盤選分路，另外三頁只標出所屬房間 IC 的燈',async ({frame,go,highlighted,page,excludeOtherRoom})=>{
       await go('panel');

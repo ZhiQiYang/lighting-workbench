@@ -3,6 +3,7 @@
 //   node verify-ui.js 路徑/輸出的單一檔案.html
 // 每一項對應 UI-FIXES.md 的編號。全部 PASS 才算完成；有 FAIL 時結束碼為 1。
 const {seedLegacyWorkbench} = require('./existing-workbench');
+const {navigate} = require('./verify-review-unassigned');
 const { chromium } = require('playwright');
 const path = require('path');
 const {pathToFileURL} = require('node:url');
@@ -33,7 +34,25 @@ const modelGeometry = () => {
   return JSON.stringify({ room, placement, lamps: lamps.map(({ id, x, y }) => [id, x, y]) });
 };
 const rectOf = sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]; };
-const powerBar = () => { const bar = document.querySelector('[data-power-bar]'), sw = document.querySelector('[data-power-switch]'); if (!bar || !sw) return null; const b = bar.getBoundingClientRect(), s = sw.getBoundingClientRect(); let fixed = false; for (let n = bar; n && n.nodeType === 1; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') fixed = true; return { fixed, barH: Math.round(b.height), swW: Math.round(s.width), swH: Math.round(s.height) }; };
+const powerBar = () => {
+  const bar=document.querySelector('[data-power-bar]'),sw=document.querySelector('[data-power-switch]');
+  if(!bar || !sw)return null;
+  const b=bar.getBoundingClientRect(),s=sw.getBoundingClientRect();
+  let fixed=false;
+  for(let n=bar;n&&n.nodeType===1;n=n.parentElement)if(getComputedStyle(n).position==='fixed')fixed=true;
+  const rocker=sw.querySelector('.switch-rocker'),pseudo=getComputedStyle(sw,'::before');
+  let rw=0,rh=0;
+  if(rocker && rocker.checkVisibility({opacityProperty:true,visibilityProperty:true})){
+    const r=rocker.getBoundingClientRect();rw=r.width;rh=r.height;
+  }else if(pseudo.content!=='none' && pseudo.content!=='normal' && pseudo.display!=='none' && pseudo.visibility==='visible' && Number(pseudo.opacity)>0){
+    rw=parseFloat(pseudo.width);rh=parseFloat(pseudo.height);
+    if(pseudo.boxSizing!=='border-box'){
+      rw+=parseFloat(pseudo.paddingLeft)+parseFloat(pseudo.paddingRight)+parseFloat(pseudo.borderLeftWidth)+parseFloat(pseudo.borderRightWidth);
+      rh+=parseFloat(pseudo.paddingTop)+parseFloat(pseudo.paddingBottom)+parseFloat(pseudo.borderTopWidth)+parseFloat(pseudo.borderBottomWidth);
+    }
+  }
+  return {fixed,barH:Math.round(b.height),swW:Math.round(s.width),swH:Math.round(s.height),rockerW:rw,rockerH:rh};
+};
 const fixedOffenders = () => Array.from(document.body.querySelectorAll('*')).filter(e => getComputedStyle(e).position === 'fixed' && e.getBoundingClientRect().height > 40 && !e.closest('dialog,.studio-nav,[aria-live],[role=status],[role=alert]')).map(e => (e.id ? '#' + e.id : '.' + String(e.className).split(' ')[0]) + ' ' + Math.round(e.getBoundingClientRect().height) + 'px');
 const pinDiameter = lampId => { let m = 0; document.querySelectorAll('#plan [data-port^="lamp:' + lampId + ':"]').forEach(g => g.querySelectorAll('circle').forEach(c => { if (c.hasAttribute('data-port-hit') || c.hasAttribute('data-picker-port-hit')) return; const s = getComputedStyle(c); for (let n = c; n && n.nodeType === 1 && n.id !== 'plan'; n = n.parentElement) { const t = getComputedStyle(n); if (t.display === 'none' || t.visibility === 'hidden' || +t.opacity === 0) return; } const fo = s.fill === 'none' ? 0 : +s.fillOpacity, so = s.stroke === 'none' ? 0 : +s.strokeOpacity; if (!fo && !so) return; m = Math.max(m, c.getBoundingClientRect().width + (so ? parseFloat(s.strokeWidth) : 0)); })); return Math.round(m * 10) / 10; };
 const accentTools = () => { const mk = v => { const d = document.createElement('i'); d.style.color = 'var(' + v + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; }; const edge = [mk('--accent'), mk('--accent-line')], tint = mk('--accent-tint'), ink = [mk('--accent'), mk('--accent-text'), mk('--accent-on')];
@@ -45,6 +64,7 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
   const version = /^lighting-layout-v(\d+)\.(\d+)/.exec(path.basename(src));
   const wiringRedesign = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 23);
   const declutter = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 25);
+  const reviewRedesign = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 30);
   const R = []; const check = (id, name, pass, detail) => R.push({ id, name, pass: !!pass, detail: detail === undefined ? '' : (typeof detail === 'string' ? detail : JSON.stringify(detail)) });
   const browser = await chromium.launch(); const errors = [];
   const open = async (vp, mobile) => { const ctx = await browser.newContext({ viewport: vp, hasTouch: mobile, isMobile: mobile }); await ctx.route('**/*', r => { const u = r.request().url(); if (/^(file|blob|data|about):/.test(u)) r.continue(); else r.abort(); });
@@ -149,8 +169,37 @@ const near = (a, b, t = 1) => a && b && a.every((v, i) => Math.abs(v - b[i]) <= 
   });
   const v = Object.values(bars);
   check('1d', '三頁的開關列都不是固定定位', v.length === 3 && v.every(b => b && !b.fixed), bars);
-  check('1e', '三頁的開關列一樣高（差 ≤ 2px）', v.length === 3 && v.every(b => b && Math.abs(b.barH - v[0].barH) <= 2), v.map(b => b && b.barH));
-  check('1f', '三頁的開關一樣大、都是直的', v.length === 3 && v.every(b => b && Math.abs(b.swW - v[0].swW) <= 2 && Math.abs(b.swH - v[0].swH) <= 2 && b.swH > b.swW), v.map(b => b && b.swW + '×' + b.swH));
+  if (reviewRedesign) {
+    const {layout,wiring,space}=bars,viewport=page.viewportSize();
+    const referenceSize=viewport.width===1440 && viewport.height===900;
+    const near=(value,expected,tolerance=1)=>Math.abs(value-expected)<=tolerance;
+    check('1e','布局與建模開關列同高，1440 桌面接線圖符合 01 的 73px 段位列',
+      layout && space && wiring && near(layout.barH,space.barH,2) && (!referenceSize || near(wiring.barH,73)),bars);
+    check('1f','布局與建模保留直向開關，1440 桌面接線可點 110×46 鍵且內有 20×28 搖板',
+      layout && space && wiring && near(layout.swW,space.swW,2) && near(layout.swH,space.swH,2) &&
+      layout.swH>layout.swW && space.swH>space.swW && (!referenceSize ||
+      (near(wiring.swW,110) && near(wiring.swH,46) && near(wiring.rockerW,20) && near(wiring.rockerH,28))),bars);
+    await safe('1g','三頁的開關實際操作同一份房間電源',async()=>{
+      const initial=await page.evaluate(()=>LightingProjectHost.get().layout.powerOn);
+      let expected=initial;
+      for(const view of ['space','layout','simulator','layout']) {
+        const pane=await navigate(page,view,button=>button.click());
+        const button=pane.locator('[data-power-switch]');
+        const stateAttr=await button.getAttribute('role')==='switch'?'aria-checked':'aria-pressed';
+        if(await button.getAttribute(stateAttr)!==String(expected))throw Error(view+' 未同步前頁電源狀態');
+        await button.click();
+        expected=!expected;
+        await page.waitForFunction(({view,stateAttr,expected})=>{
+          const control=document.getElementById(view+'-frame').contentDocument.querySelector('[data-power-switch]');
+          return LightingProjectHost.get().layout.powerOn===expected && control.getAttribute(stateAttr)===String(expected);
+        },{view,stateAttr,expected},{timeout:3000});
+      }
+      check('1g','三頁的真實開關同步房間電源，最後回復初始狀態',expected===initial);
+    });
+  } else {
+    check('1e', '三頁的開關列一樣高（差 ≤ 2px）', v.length === 3 && v.every(b => b && Math.abs(b.barH - v[0].barH) <= 2), v.map(b => b && b.barH));
+    check('1f', '三頁的開關一樣大、都是直的', v.length === 3 && v.every(b => b && Math.abs(b.swW - v[0].swW) <= 2 && Math.abs(b.swH - v[0].swH) <= 2 && b.swH > b.swW), v.map(b => b && b.swW + '×' + b.swH));
+  }
   check('14', '三頁頁首的名稱都是「天花布局工作台」', brands.length === 3 && brands.every(t => t === '天花布局工作台'), brands);
   await page.context().close();
 

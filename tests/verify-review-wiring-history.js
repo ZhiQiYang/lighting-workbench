@@ -141,6 +141,15 @@ async function wiringHistory({page,file,mobile,check,onNotice=async()=>{}}) {
     assert.equal(await page.evaluate(()=>LightingProjectHost.get().switching.windowMs),Number(oldTime)*1000);
 
     const wiresBefore=await page.evaluate(()=>LightingProjectHost.get().layout.wires);
+    if(!mobile) {
+      const board=await frame.locator('#board').boundingBox(), pin=await junction.boundingBox();
+      if(pin.y<board.y || pin.y+pin.height>board.y+board.height) {
+        // At actual size the last junction may lie below the diagram viewport.
+        const centerY=board.y+board.height/2;
+        await page.mouse.move(board.x+board.width/2,centerY);
+        await page.mouse.wheel(0,pin.y+pin.height/2-centerY);
+      }
+    }
     await use(junction);
     if(mobile) {
       assert.equal(await frame.locator('#touch-wiring-mode').getAttribute('aria-pressed'),'false');

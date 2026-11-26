@@ -6,6 +6,7 @@ const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 const verifyInteractions = require('./wiring-design-interactions');
+const {desktopLampGeometry,wheelToDesktopLamp} = require('./verify-review-wiring-drawer');
 
 const PALETTE = [
   '07111e', '0f1d2e', '182b42', '2a4365', 'f8fafc', 'a8c0d8',
@@ -15,7 +16,7 @@ const PALETTE = [
 ];
 
 // 只量畫面真的畫出的文字、外框和 SVG 圖元。透明的點擊區及 SVG 定義沒有自己的顏色。
-function inspectStyles(palette) {
+function inspectStyles({palette,reviewRedesign}) {
   const colors = new Map();
   const sizes = new Set();
   const weights = new Set();
@@ -28,6 +29,10 @@ function inspectStyles(palette) {
       const icPin = element.localName === 'circle' &&
         element.nextElementSibling?.matches('path[data-wire-role="ic-black"],path[data-wire-role="ic-common"]');
       if (icPin && ((paint === 'fill' && rgb === '1e293b') || (paint === 'stroke' && rgb === '94a3b8'))) continue;
+      // 01's desktop controller uses this 2px equipment outline in both diagram modes.
+      if (reviewRedesign && rgb==='3b5578' && paint==='stroke' &&
+          element.matches('#board #controller[data-desktop-ic] .controller-body > rect:first-child') &&
+          parseFloat(getComputedStyle(element).strokeWidth)===2) continue;
       if (!palette.includes(rgb)) colors.set(rgb, element.id || element.localName);
     }
   }
@@ -114,6 +119,8 @@ function inAllowed(values, allowed) {
 async function run(target) {
   if (!target) throw new Error('請提供 HTML 檔案路徑或本機測試 URL');
   const url = /^https?:\/\//.test(target) ? new URL(target) : pathToFileURL(resolve(target));
+  const version = /(?:^|\/)lighting-layout-v(\d+)\.(\d+)/.exec(url.pathname);
+  const reviewRedesign = !version || Number(version[1])>4 || (Number(version[1])===4 && Number(version[2])>=30);
   const browser = await chromium.launch();
   const results = [];
   const errors = [];
@@ -145,7 +152,7 @@ async function run(target) {
   }
   try {
     const desktop = await openWiring();
-    const styles = await desktop.frame.evaluate(inspectStyles, PALETTE);
+    const styles = await desktop.frame.evaluate(inspectStyles, {palette:PALETTE,reviewRedesign});
     await check('S1', '介面、圖面與線路使用定稿色票', () => {
       assert.equal(styles.colors.length, 0, styles.colors.slice(0, 12).join('、'));
     });
@@ -175,7 +182,8 @@ async function run(target) {
         }
       }
     });
-    await check('L3', '24 盞燈預設可讀，圖內可捲到最後一排，全圖可看到首尾', async () => {
+    await check('L3', reviewRedesign ? '24 盞燈實際大小，捲至末排，手動縮小後可回 100%' :
+      '24 盞燈預設可讀，圖內可捲到最後一排，全圖可看到首尾', async () => {
       const { page, frame } = desktop;
       await frame.evaluate(() => parent.LightingProjectHost.update(project => {
         project.layout = LayoutModel.resizeLampCount(project.layout, 24).state;
@@ -184,6 +192,26 @@ async function run(target) {
       const first = board.locator('[data-edit-lamp="g1"]');
       const last = board.locator('[data-edit-lamp="g24"]');
       await last.waitFor({ state: 'attached' });
+      if(reviewRedesign) {
+        const top=await first.evaluate(desktopLampGeometry), end=await last.evaluate(desktopLampGeometry);
+        const oneToOne=m=>Math.abs(m.scale-1)<=.01 && Math.abs(m.viewBoxScale-1)<=.01;
+        assert.ok(top.complete && top.width>=96 && oneToOne(top),'首盞應在實際大小下清晰且可操作 '+JSON.stringify(top));
+        assert.ok(end.below,'24 盞的末燈應在圖面可視區下方');
+        const reached=await wheelToDesktopLamp(page,last);
+        assert.ok(oneToOne(reached),'捲動後比例不變');
+        assert.equal(await frame.evaluate(()=>scrollY),0);
+        assert.equal(await page.evaluate(()=>scrollY),0);
+        await frame.getByRole('button',{name:'縮小接線圖'}).click();
+        const zoomed=await first.evaluate(desktopLampGeometry);
+        assert.ok(zoomed.scale<.99 && zoomed.scale>=.69 && Math.abs(zoomed.viewBoxScale-zoomed.scale)<=.01,
+          '手動縮小應有實際比例變化 '+JSON.stringify(zoomed));
+        const reset=frame.getByRole('button',{name:'實際大小',exact:true});
+        await reset.focus();await page.keyboard.press('Enter');
+        const restored=await first.evaluate(desktopLampGeometry);
+        assert.ok(oneToOne(restored),'實際大小鍵應回到 100% '+JSON.stringify(restored));
+        assert.equal(await frame.locator('#circuit-zoom-value').textContent(),'100%');
+        return;
+      }
       const bounds = await board.boundingBox();
       const top = await first.boundingBox();
       assert.ok(top.width >= 96 && top.y >= bounds.y && top.y + top.height <= bounds.y + bounds.height,
@@ -220,7 +248,7 @@ async function run(target) {
       assert.equal(phone.small.length, 0, phone.small.slice(0, 8).join('、'));
     });
     await mobile.context.close();
-    await verifyInteractions({ openWiring, check });
+    await verifyInteractions({ openWiring, check, reviewRedesign });
     await check('E', '接線圖操作無 JavaScript 錯誤', () => assert.equal(errors.length, 0, errors.join('、')));
   } finally {
     await browser.close();
