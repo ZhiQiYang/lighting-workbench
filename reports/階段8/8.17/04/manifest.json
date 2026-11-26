@@ -1,0 +1,812 @@
+{
+  "app": "app/lighting-layout-v4.30-review-fixes.html",
+  "appSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+  "pack": "04",
+  "states": [
+    {
+      "id": "01-home",
+      "title": "燈具布局首頁",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-01-home.png",
+      "sha256": "D8F6FC91AD37A12FB9075338C4F3B5E9F6C1F2DE336F1F50FD970F0658E14FF7",
+      "target": "work/stage8/8.17/target04/01-home-手機.png",
+      "targetSHA256": "2A21B78B933CFE2C55119F128D1B211ABB600994F8DCB26678E740ABB75C0A8C",
+      "productSHA256": "188A9A372B220685186A1B3026EEFB62BCB6A837D13D4DF8D1A9C21BAFAA6EBA",
+      "fixture": "pmwxwr44c5i5uzjgn",
+      "step": "arrange-home"
+    },
+    {
+      "id": "02-history",
+      "title": "三頁編輯後打開操作紀錄",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-02-history.png",
+      "sha256": "B20A801973C2062842C6CE1AD8D50DBB943913AF1D68B6A4587F1846775F3A05",
+      "target": "work/stage8/8.17/target04/02-history-手機.png",
+      "targetSHA256": "A5BE176C9F3E054F9C2F8BD4F1A2D4348F196173B7AD6E2BB2D3E962A0A86FE6",
+      "productSHA256": "9396B7C58D60FE0AC897046D2DC45A1C9E5BEBC92DEC258237C730505FCE682E",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-history"
+    },
+    {
+      "id": "03-rooms",
+      "title": "示範專案的房間清單",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-03-rooms.png",
+      "sha256": "8BDC860569478775BE21C47AD5EE218AF17727291FAA333E46B8B6804751AFDD",
+      "target": "work/stage8/8.17/target04/03-rooms-手機.png",
+      "targetSHA256": "5B2E7AE7EC566B32C9A947FA87214627F4662195F8BB7FA1D3CEBFC4D91EC3E1",
+      "productSHA256": "9A7CD3933BEBD48A2FF873E7326BA4FF5E18A03B18800D4435404C12694E6E95",
+      "fixture": "pmwxwpjl0lrcisldq",
+      "step": "rooms-rooms"
+    },
+    {
+      "id": "04-newroom",
+      "title": "新增房間 2 後命名",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-04-newroom.png",
+      "sha256": "768E13602EC7E522E436ABA5384ECC73C2DFE8C1FA52FF65DDF83BBBAD414119",
+      "target": "work/stage8/8.17/target04/04-newroom-手機.png",
+      "targetSHA256": "1A95455CCEB87F530175685FA595BB7FF73822DC572C6426064F5B68C420E4F3",
+      "productSHA256": "FD18DF4A5C505EA4F380F7E447BAD8BCECA56BDE76DE7BC65A8DE1A8EEE3938B",
+      "fixture": "pmwxwpjl0lrcisldq",
+      "step": "rooms-newroom"
+    },
+    {
+      "id": "05-delete",
+      "title": "刪除四盞燈的臥室前確認",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-05-delete.png",
+      "sha256": "40469C3E84B59E593D5172F64A66B1D6CC1D0F63840D907FE7B020B1FA86EBA5",
+      "target": "work/stage8/8.17/target04/05-delete-手機.png",
+      "targetSHA256": "86441E75E8BF19CFE59BE6742928891B610FF903C576D52A7BB1AFF475398F00",
+      "productSHA256": "17B1E06A7EC41B1D86668FCFE769D64EE2616F57A0D57C9693F044B03B9E91BC",
+      "fixture": "pmwxwpni8ybtea5bo",
+      "step": "rooms-delete"
+    },
+    {
+      "id": "06-deleted",
+      "title": "刪除後可復原",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-06-deleted.png",
+      "sha256": "9FEB70360BF4E1A4FBA0D297159F8D7AA7F6E31396E2D15FCB5B373C61CD2B5A",
+      "target": "work/stage8/8.17/target04/06-deleted-手機.png",
+      "targetSHA256": "EBF6C497FEE8AE623258B9EAFAD3AFD78B4BC93B040406370DFB075FABDDE36B",
+      "productSHA256": "2462A5F2434238DE7F8955920BA45B925BF3F5C4147527FBBE154CE4F76BB26D",
+      "fixture": "pmwxwpni8ybtea5bo",
+      "step": "rooms-deleted"
+    },
+    {
+      "id": "07-welcome",
+      "title": "無存檔的首次開啟畫面",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-07-welcome.png",
+      "sha256": "3B704EEF5B2480D857E231D772A793AFF328D9257C60453109EB229BCBA1A9A3",
+      "target": "work/stage8/8.17/target04/07-welcome-手機.png",
+      "targetSHA256": "21CB22FA33D30A52F08A9244812C6B431A7DB6C67FC3F0E9E6C4961DA578EFF1",
+      "productSHA256": "A5E248ABB2C2F4D0D6826239AABD16474E547C872694F3433D61DB2ACE0EE841",
+      "fixture": "pmwxwpav56b5i2dsz",
+      "step": "rooms-welcome"
+    },
+    {
+      "id": "08-more",
+      "title": "布局工具與現場設定",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-08-more.png",
+      "sha256": "8AD04F80527C397B7EDF34C4C2693E520AEAAE83780A627171EE490726F99C6E",
+      "target": "work/stage8/8.17/target04/08-more-手機.png",
+      "targetSHA256": "B85BF60E674ADFC9FEF91D1CCD9DC589DB6B84812816979C94CB874457055EB4",
+      "productSHA256": "A3E48E792D980077D1364482AF9073B273C1D7D27732402E3B1D027F660C415B",
+      "fixture": "pmwxwr44c5i5uzjgn",
+      "step": "arrange-more"
+    },
+    {
+      "id": "09-arrange",
+      "title": "同時草擬尺寸與燈位",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-09-arrange.png",
+      "sha256": "92D10935220E0FF2BC7A9F512DF94D977B086821B03CC0C02C6A7C9DE50097AD",
+      "target": "work/stage8/8.17/target04/09-arrange-手機.png",
+      "targetSHA256": "06265180507A0F582FC90CB32F62F8EAB3C006893A99FD71329A324D7006583A",
+      "productSHA256": "9D3D28AA8899A43C645FAE347BED94F5F9289B001CED980816F9F59A170763D0",
+      "fixture": "pmwxwreedejnm5oyd",
+      "step": "arrange-arrange"
+    },
+    {
+      "id": "10-applied",
+      "title": "一起套用後查看全圖",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-10-applied.png",
+      "sha256": "B49A1EA1C82F730C018D19579D48B9D4B7FED575EE1BD9D5DBED255232069275",
+      "target": "work/stage8/8.17/target04/10-applied-手機.png",
+      "targetSHA256": "3C89FA79B187AF1BA9F7680C9D3D47951C5E60EB995B9113A7D25E73CB6A5514",
+      "productSHA256": "31E4379D2E3E0F7C6DC13069A8EEF5658918EBED7797BDCCDD71E7FCC4D0DF57",
+      "fixture": "pmwxwreedejnm5oyd",
+      "step": "arrange-applied"
+    },
+    {
+      "id": "11-notice",
+      "title": "三盞燈從房間管理改分路",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-11-notice.png",
+      "sha256": "7303DD60BF6C0F293149BEE8614BF2818A06CF613DCEE5C66201BB40707197C2",
+      "target": "work/stage8/8.17/target04/11-notice-手機.png",
+      "targetSHA256": "23F870AFA1B2514D55580A9A2B739CFEAC3BFD1E6E85E2835D95493CEA2B8DF4",
+      "productSHA256": "4EA7DBB5ADC3C66C7903C0CE5F05EAE1B7E6D9E0D6311B59985A5C11C934A1EF",
+      "fixture": "pmwxwp8y378bu4nm7",
+      "step": "rooms-notice"
+    },
+    {
+      "id": "12-located",
+      "title": "定位所有變更的三盞燈",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-12-located.png",
+      "sha256": "340EB370C7CF129CB044513D25A2D88A80442A052CB18C9468B7F5863A03C815",
+      "target": "work/stage8/8.17/target04/12-located-手機.png",
+      "targetSHA256": "D603DDDB7B106ABC25CD52411A6F197A4664BEEC8009052E91350CA54E59A3D2",
+      "productSHA256": "4083114A145D10ABD722E75C22EAF5FEB56D66E3A237004A93ED533F83F8D984",
+      "fixture": "pmwxwp8y378bu4nm7",
+      "step": "rooms-located"
+    },
+    {
+      "id": "13-space",
+      "title": "房間建模工具列",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-13-space.png",
+      "sha256": "EFBAD598A4EF76218755A8ABE8ABE0C286079A64349354485A5A5FE07196BF2F",
+      "target": "work/stage8/8.17/target04/13-space-手機.png",
+      "targetSHA256": "0BFA15CA6CD9DA57634AF13E2C58C1ECAC7D24014BB89B1C925957D7311F9140",
+      "productSHA256": "B8A9D7F7763E71AF0FAEF896A9E2288A96F3C1423BF21C44618295CBB7F4AD82",
+      "fixture": "pmwxwrjtt6qilncjr",
+      "step": "arrange-space"
+    },
+    {
+      "id": "14-spacedisp",
+      "title": "建模的顯示選項",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-14-spacedisp.png",
+      "sha256": "3E2333EC918B103C33A35098815C5BE2632AF33FBC2851A17E66282F8987DC1B",
+      "target": "work/stage8/8.17/target04/14-spacedisp-手機.png",
+      "targetSHA256": "4F0691E98F62311E72C926262CB6FB83FA0F784220D2FF486B0C17F45BA95679",
+      "productSHA256": "7644796F801D2DCC88B653663AE081BE3ACBBC7A25D55D0E5E5969C0B2444249",
+      "fixture": "pmwxwrjtt6qilncjr",
+      "step": "arrange-display"
+    },
+    {
+      "id": "15-wiring",
+      "title": "接線圖頁首",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-15-wiring.png",
+      "sha256": "5F4567A2D1320CB1879DE133253A75BCA0CFEF92849A0EACE0D88102166BEFFA",
+      "target": "work/stage8/8.17/target04/15-wiring-手機.png",
+      "targetSHA256": "0F861666B99D259A647E6808F5C0DCE417ED1760B498E6B4D6D165797FC775C9",
+      "productSHA256": "AA31D5ABBF45F39C28B3BE8A5DFA2424D360FEC0A073A9C4476D3A7BD00D73E6",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-simulator"
+    },
+    {
+      "id": "16-panel",
+      "title": "配電盤頁首",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-16-panel.png",
+      "sha256": "3A9EBBDC75653AABD15AD739BE68F14D969FF4C81F5804E530021EF73D1DEF9C",
+      "target": "work/stage8/8.17/target04/16-panel-手機.png",
+      "targetSHA256": "330DE24ABB07F780A5FEA09F656C88EB0B9AE31E099550ACABFE73FECA4EB56B",
+      "productSHA256": "68CE84916D63E02A60BE4E17D3E68E4951515F00392391654C649F319566EBFE",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-panel"
+    },
+    {
+      "id": "17-file",
+      "title": "共用檔案選單",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-17-file.png",
+      "sha256": "57E4B7F81B8D60A579852E7D77E65D2AE4A500B0580A2E293241C8676C726861",
+      "target": "work/stage8/8.17/target04/17-file-手機.png",
+      "targetSHA256": "F46C9F9F03C5D707AD9B4D81B359B4EA1B0227129BE0B545CD8C6D128C637D26",
+      "productSHA256": "B1202D0B4E6FC413F4FCE8E45E20780C062D343D4759214DE0F00073DC2779B5",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-file"
+    },
+    {
+      "id": "09-keep",
+      "title": "保留房間尺寸，只排燈",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-09-keep.png",
+      "sha256": "2EDA850DF8F6679DB83053005B64FAB57DDD98378B16DE1933CAC86BDADCD10F",
+      "target": "work/stage8/8.11/qa/final/target-extra/09-keep-手機.png",
+      "targetSHA256": "50C301DF99DEBA5F4642DE35C3B5F196E609591BC0BC1CC2FF4A9523B3D8085D",
+      "productSHA256": "8A7AB8D311559B8876D21ED326A078EBE5276F7E5FA25875A74BE6952D1D18C4",
+      "fixture": "pmwxwr9p5jruyi0sg",
+      "step": "arrange-keep"
+    },
+    {
+      "id": "13-help",
+      "title": "房間建模操作說明",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-13-help.png",
+      "sha256": "48F82D752785623433AA57AB6C5822ED5A6AB4A0FD6E3EFA7D0B1ABA3E142262",
+      "target": "work/stage8/8.11/qa/final/target-extra/13-help-手機.png",
+      "targetSHA256": "F8F2D2E8E0682E6BEBC342AFAEF065B0CEDBB6622A8C4BDF4B8A33E9C584FB63",
+      "productSHA256": "684D3932E258A096B36AEDB86C11BF4E84FD5396A72A6D23177401960B15E0EA",
+      "fixture": "pmwxwrjtt6qilncjr",
+      "step": "arrange-spaceHelp"
+    },
+    {
+      "id": "07-empty",
+      "title": "首次選擇空白案後的排燈入口",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-07-empty.png",
+      "sha256": "AD09BFE22B1A7C258A5353E9F7BF6B45E1D2710B49612D6A1A2A3C0544828381",
+      "target": "work/stage8/8.10/qa/空房-手機.png",
+      "targetSHA256": "8AE5582F3D2DD16802AABE791DE58922E3CD2069C1864AA2AEE26FFBD833353F",
+      "productSHA256": "E87343355A277487D318F773EB326075D33DA62E5E3C13F59CFFA1C6DE6512BC",
+      "fixture": "pmwxwpav56b5i2dsz",
+      "step": "rooms-empty"
+    },
+    {
+      "id": "07-demo",
+      "title": "首次選擇示範後的兩房專案",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-07-demo.png",
+      "sha256": "D8F6FC91AD37A12FB9075338C4F3B5E9F6C1F2DE336F1F50FD970F0658E14FF7",
+      "target": "work/stage8/8.17/target04/01-home-手機.png",
+      "targetSHA256": "2A21B78B933CFE2C55119F128D1B211ABB600994F8DCB26678E740ABB75C0A8C",
+      "productSHA256": "188A9A372B220685186A1B3026EEFB62BCB6A837D13D4DF8D1A9C21BAFAA6EBA",
+      "fixture": "pmwxwphjlnndtx4un",
+      "step": "rooms-demoReady"
+    },
+    {
+      "id": "02-redo",
+      "title": "已復原的三筆紀錄",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-02-redo.png",
+      "sha256": "6E0DFC317975852EB5198B6BEC1EB24EC0A7946D748AD9FD1F24A329160BC424",
+      "target": "work/stage8/8.17/target04/02-history-手機.png",
+      "targetSHA256": "A5BE176C9F3E054F9C2F8BD4F1A2D4348F196173B7AD6E2BB2D3E962A0A86FE6",
+      "productSHA256": "FB9694470B5E2133BE3DEF254E5F1A9B115600A280671DF7F31FF4AC929BE478",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-redo-history"
+    },
+    {
+      "id": "02-switch-before",
+      "title": "拔線後切配電盤，復原可用",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-02-switch-before.png",
+      "sha256": "5E23DF2D01EDCD43FA92B28B26BA4FD999E275EC49F682981B34EF78F80DFF91",
+      "target": "work/stage8/8.17/target04/16-panel-手機.png",
+      "targetSHA256": "330DE24ABB07F780A5FEA09F656C88EB0B9AE31E099550ACABFE73FECA4EB56B",
+      "productSHA256": "9D24AA9611DCE7D8204FB393C850BF1CECC4B05A8392C32FC9397907F6636A75",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-switch-before"
+    },
+    {
+      "id": "02-switch-after",
+      "title": "重新整理後，復原仍可用",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-02-switch-after.png",
+      "sha256": "738D67E79C99A98C94583351F8C14E2905F51E139768A640AF81C5027BABEF6B",
+      "target": "work/stage8/8.17/target04/16-panel-手機.png",
+      "targetSHA256": "330DE24ABB07F780A5FEA09F656C88EB0B9AE31E099550ACABFE73FECA4EB56B",
+      "productSHA256": "02B2A3CA1715E94660713A9A2A5BED814893571A04FA89DD199FBFB109DEDEB0",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-switch-after"
+    },
+    {
+      "id": "02-undo-toast",
+      "title": "實際復原後的跨頁提示",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-02-undo-toast.png",
+      "sha256": "1DF8C149F4974167E504C728EF8ACFF56060AE9AEC095B891B9A52B8C768E8CF",
+      "target": "work/stage8/8.17/atlas04/target-extra/02-undo-toast-手機.png",
+      "targetSHA256": "0E38FA0DFA4AF34490D176014D92878CF70C54A51C0605A830F0FDB1DC6A4587",
+      "productSHA256": "A95161EEB1F3B7232F97D2B3793DB13B620FC055F97AF9F6CB1E726E9BA2D3F0",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-undo-toast"
+    },
+    {
+      "id": "01-home",
+      "title": "燈具布局首頁",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-01-home.png",
+      "sha256": "E14D4CBC75C185C0C752F8FBC62EF602F0C0534CEB34F9FD83BA5B7868CC1D19",
+      "target": "work/stage8/8.17/target04/01-home-桌面.png",
+      "targetSHA256": "EF76F846DE2CF84E7884C4F2A8516D5BBC087E3F31E72DF437A2AB97B4CD5C91",
+      "productSHA256": "A8796AEED3C1C2C57169738C0DDBA8356F19384F99300A31ED06E1D8628A2853",
+      "fixture": "pmwxwrs24mf0iic79",
+      "step": "arrange-home"
+    },
+    {
+      "id": "02-history",
+      "title": "三頁編輯後打開操作紀錄",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-02-history.png",
+      "sha256": "43CFE2550F18BD314FF76743C0C16F4105638B73149042266DF33A4C9EC778F7",
+      "target": "work/stage8/8.17/target04/02-history-桌面.png",
+      "targetSHA256": "1074666672316FF7CE8931FC3D8BA4C2577306AFBEF529F700050059CA2A9E76",
+      "productSHA256": "07A87146AE841A512E318942302127FDACEAE2C72A4C2AD266EE8D7632C0CAA9",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-history"
+    },
+    {
+      "id": "03-rooms",
+      "title": "示範專案的房間清單",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-03-rooms.png",
+      "sha256": "DE06C88F75D80D24072B1D8557AE92693BEE0B085B5B7971DF06788E991459CF",
+      "target": "work/stage8/8.17/target04/03-rooms-桌面.png",
+      "targetSHA256": "34353CE1DFAF0A747FBB40FB1451E5D13BA9BDC3C960DCB8D816AA7CE32758E0",
+      "productSHA256": "E90CFB8DAEFF1BF743E6B29F9A15F00AA8D90E6C5188A18A5C8A9D494A900731",
+      "fixture": "pmwxwqeqp5trz2p2g",
+      "step": "rooms-rooms"
+    },
+    {
+      "id": "04-newroom",
+      "title": "新增房間 2 後命名",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-04-newroom.png",
+      "sha256": "60993C5022F05219D0DCD55CDD2CF7DE750FAAE7FED56ED05050B9ED8371E007",
+      "target": "work/stage8/8.17/target04/04-newroom-桌面.png",
+      "targetSHA256": "1929B6FE8E737696A299DBB6E3353DA754C41E9130FE98AA5DEF4A984306608A",
+      "productSHA256": "A5B950E8EE404C4CEE7A17506F4AFB117C27C9543AC81678F5DD8506FE11E21E",
+      "fixture": "pmwxwqeqp5trz2p2g",
+      "step": "rooms-newroom"
+    },
+    {
+      "id": "05-delete",
+      "title": "刪除四盞燈的臥室前確認",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-05-delete.png",
+      "sha256": "696DD1E506D37903901E3208930591694E10267CE0CD957D0B19DDA7836237F3",
+      "target": "work/stage8/8.17/target04/05-delete-桌面.png",
+      "targetSHA256": "A4F339471046B56AB335BF3EDD96CF6E27A5B28D6384303433464115C181CEAA",
+      "productSHA256": "87E6D6FF88E24DAF948277D25A23A13F67F50BE87E24E284A4D29022233FFFEE",
+      "fixture": "pmwxwqig5tjrs0wuk",
+      "step": "rooms-delete"
+    },
+    {
+      "id": "06-deleted",
+      "title": "刪除後可復原",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-06-deleted.png",
+      "sha256": "8097EB204F59C335D8FEA759584AD0632C18F91418574374B06AA464E6B6FDED",
+      "target": "work/stage8/8.17/target04/06-deleted-桌面.png",
+      "targetSHA256": "79CBB6520C20B21C041B519F0E931B59BF1CE01D65847AD3A0C01590347283AF",
+      "productSHA256": "7869A7940270F1CD69D5F0DCB55BFB79EB754FAB84FCC9533882B330CA8B81D4",
+      "fixture": "pmwxwqig5tjrs0wuk",
+      "step": "rooms-deleted"
+    },
+    {
+      "id": "07-welcome",
+      "title": "無存檔的首次開啟畫面",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-07-welcome.png",
+      "sha256": "ABDBB58E8792C49B7529B86CCD75766C57018F1497FE0916D0218B0883F5768A",
+      "target": "work/stage8/8.17/target04/07-welcome-桌面.png",
+      "targetSHA256": "E18733005E1F6201035C9425A20A17F34BD9F323C4488928E1E112FEE4421645",
+      "productSHA256": "BBADE83D83B043E0398F4C9024538276476B7F2B6238080982CDF65BD9FCBAFD",
+      "fixture": "pmwxwq87hf9ozz2rl",
+      "step": "rooms-welcome"
+    },
+    {
+      "id": "08-more",
+      "title": "布局工具與現場設定",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-08-more.png",
+      "sha256": "404ABE9B1597B74BBFC66931E780E225973CC1F2C7155C5395430E043962DC73",
+      "target": "work/stage8/8.17/target04/08-more-桌面.png",
+      "targetSHA256": "DA8F2CCC9F5F203A7C8587687581B3B368FAA0128A5220572DB23E53151444BB",
+      "productSHA256": "EECFB4950CECA7ACAA5AE238C765E5AD8444D3330F9FF347D1701877C9C25E67",
+      "fixture": "pmwxwrs24mf0iic79",
+      "step": "arrange-more"
+    },
+    {
+      "id": "09-arrange",
+      "title": "同時草擬尺寸與燈位",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-09-arrange.png",
+      "sha256": "5DF4AE73268792AA55928B4AA04D6E04238E08D5920A4AB22EE3F8C826D1F3F0",
+      "target": "work/stage8/8.17/target04/09-arrange-桌面.png",
+      "targetSHA256": "88DE6D5EA81818250083D7C1326236701050EB2ED7689A65FF3C16529396BABD",
+      "productSHA256": "AD2C88766F6A848AC7AFCAA69B66BA47C81BBC7542919855E008B4DDFCE9A552",
+      "fixture": "pmwxwrzvet7qursb1",
+      "step": "arrange-arrange"
+    },
+    {
+      "id": "10-applied",
+      "title": "一起套用後查看全圖",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-10-applied.png",
+      "sha256": "C152DBB3E6785B860BDA53C5898D78FD18008405B7D54F792716565C71CE3270",
+      "target": "work/stage8/8.17/target04/10-applied-桌面.png",
+      "targetSHA256": "BD330179109A1FFC30319CD1FBD530D8BCCD8B9086EDC2914177AE79CCE7735B",
+      "productSHA256": "F7C6E6DFC67E50FC3233ABFC42DEEFEA8A9E721E3472D88ECFE0FD1AEAAF9A78",
+      "fixture": "pmwxwrzvet7qursb1",
+      "step": "arrange-applied"
+    },
+    {
+      "id": "11-notice",
+      "title": "三盞燈從房間管理改分路",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-11-notice.png",
+      "sha256": "5DB6A23C5090E6823FABD8759AF6CD5320FA2FB4D849B3E4B4BB55B809AE3063",
+      "target": "work/stage8/8.17/target04/11-notice-桌面.png",
+      "targetSHA256": "C3349CF4A4BC59CF46896B54A11AD5C1F3937A5289ECC33AB2AAC1202612CCF9",
+      "productSHA256": "DD2E11B509D1F26983C602940796636F96BCC86A5B202A2C6356543FFBAC83AB",
+      "fixture": "pmwxwp8y378bu4nm7",
+      "step": "rooms-notice"
+    },
+    {
+      "id": "12-located",
+      "title": "定位所有變更的三盞燈",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-12-located.png",
+      "sha256": "393A78F7761F8AD5FE8E7A5926A0CA3AA124B9EDD11647B310845D589C2EBCA4",
+      "target": "work/stage8/8.17/target04/12-located-桌面.png",
+      "targetSHA256": "863307D49C2B58F6CCB2C93224DD3030992BEA3E6764A47BF9B8151085E9641C",
+      "productSHA256": "7132017F1E47D40D054E339EA539D57E557AEB313D9BC71F19286129EA1D9F38",
+      "fixture": "pmwxwp8y378bu4nm7",
+      "step": "rooms-located"
+    },
+    {
+      "id": "13-space",
+      "title": "房間建模工具列",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-13-space.png",
+      "sha256": "13E61E865EE1005FB0AF86BAE1E99AD640D79883CBE388C4D09778D090A99F83",
+      "target": "work/stage8/8.17/target04/13-space-桌面.png",
+      "targetSHA256": "7188E5E56C567A5B811A824806B6D9D5CC6F0B8DDC2D318A7E542667966E437E",
+      "productSHA256": "5D953244EB3752207E27F23FE6D61601B34B4F048D1E70799AA8E446EC55A46F",
+      "fixture": "pmwxws5s2sci9hbs0",
+      "step": "arrange-space"
+    },
+    {
+      "id": "14-spacedisp",
+      "title": "建模的顯示選項",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-14-spacedisp.png",
+      "sha256": "B6E2574B2C6B9A86E0333DEF55A5556EB568DB64732F7B4B6354DA6D240AF503",
+      "target": "work/stage8/8.17/target04/14-spacedisp-桌面.png",
+      "targetSHA256": "A816936991C48D9BA601304D85FECCACEC626C092BFA139F3F5E959B711972EB",
+      "productSHA256": "475B087B3D5147F5845997820B9BB9253FD37C60FC04F621767F7D0D80AF7187",
+      "fixture": "pmwxws5s2sci9hbs0",
+      "step": "arrange-display"
+    },
+    {
+      "id": "15-wiring",
+      "title": "接線圖頁首",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-15-wiring.png",
+      "sha256": "46EFDC497C525B33FC7F0BFF43C8C5A8703646654BDD200761705A36F3B20E81",
+      "target": "work/stage8/8.17/target04/15-wiring-桌面.png",
+      "targetSHA256": "A0388DE14D588657E2B1946A651789B60F6DA74BC52AD24C5684CEC3D63D9508",
+      "productSHA256": "37FE26BAD1B8A5D986E57ACBE7B5CF67BAD587467B9E14F3FE43F0BDDBF1BE3B",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-simulator"
+    },
+    {
+      "id": "16-panel",
+      "title": "配電盤頁首",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-16-panel.png",
+      "sha256": "BB0370564B489348F126A9B6522F49305235C4B6DEEF65B6993D7BECF9181CF5",
+      "target": "work/stage8/8.17/target04/16-panel-桌面.png",
+      "targetSHA256": "048C6CA37445A3EC570F8226DC6D139492E097C303DEA32A740EBAE3B51B8B25",
+      "productSHA256": "2D5737B3AA02295CBC2BE5A876E4B5A9481B75BFF909324F6236797368E7266B",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-panel"
+    },
+    {
+      "id": "17-file",
+      "title": "共用檔案選單",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-17-file.png",
+      "sha256": "89FAFE3CEE9F247051B251F473FB6E1F509794077D6FB57C033B85A4025EC5C6",
+      "target": "work/stage8/8.17/target04/17-file-桌面.png",
+      "targetSHA256": "B759EBF980920389F5C03AED7E7D7F83628587B3A6266C084BEDF59DC60D3091",
+      "productSHA256": "6A493DBE78654D31C456D834D180C340135E9878C0E18C020C2324ADD7F0E521",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-file"
+    },
+    {
+      "id": "09-keep",
+      "title": "保留房間尺寸，只排燈",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-09-keep.png",
+      "sha256": "AF63E7A890589DAE5CC6F988855AE08AE742C38F5E03AADD4B59B6024CD53889",
+      "target": "work/stage8/8.11/qa/final/target-extra/09-keep-桌面.png",
+      "targetSHA256": "BB8FECC5E9C99120106FA9F66848096C3C6279758C46321EB361EE12733BDF64",
+      "productSHA256": "DD59D2527FD5D4A4DF0499557558254214778E8DE7A91A5468DF2189B68B9DEB",
+      "fixture": "pmwxwrv3jrg6svmof",
+      "step": "arrange-keep"
+    },
+    {
+      "id": "13-help",
+      "title": "房間建模操作說明",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-13-help.png",
+      "sha256": "6D90BB89B7BF03894A5761F00CC83D4856BDC3749818EF424640ABE8FB83DA71",
+      "target": "work/stage8/8.11/qa/final/target-extra/13-help-桌面.png",
+      "targetSHA256": "4BB0366B8A8AFE4A2993147CF5674425D93522871DD9443FE1B0F34C8792655A",
+      "productSHA256": "F54FD903B3CC1166E7ED1916F7249DD092D49F783AEDC0D2F7C61C5D2AE0E76C",
+      "fixture": "pmwxws5s2sci9hbs0",
+      "step": "arrange-spaceHelp"
+    },
+    {
+      "id": "07-empty",
+      "title": "首次選擇空白案後的排燈入口",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-07-empty.png",
+      "sha256": "EA8BCF790248FD29160CCD6532D3C4622C07F7175EE9887C3C83A24D786D4C00",
+      "target": "work/stage8/8.10/qa/空房-桌面.png",
+      "targetSHA256": "B59567543B08AA0C707F4A21982A3FD08C93FE398312218AFC519DAE04E6DACD",
+      "productSHA256": "AC5AAC8EB5DB563D865297F05286A25620523DAC012ACBD714B3A06D21961B52",
+      "fixture": "pmwxwq87hf9ozz2rl",
+      "step": "rooms-empty"
+    },
+    {
+      "id": "07-demo",
+      "title": "首次選擇示範後的兩房專案",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-07-demo.png",
+      "sha256": "E14D4CBC75C185C0C752F8FBC62EF602F0C0534CEB34F9FD83BA5B7868CC1D19",
+      "target": "work/stage8/8.17/target04/01-home-桌面.png",
+      "targetSHA256": "EF76F846DE2CF84E7884C4F2A8516D5BBC087E3F31E72DF437A2AB97B4CD5C91",
+      "productSHA256": "A8796AEED3C1C2C57169738C0DDBA8356F19384F99300A31ED06E1D8628A2853",
+      "fixture": "pmwxwqcw42dxhteel",
+      "step": "rooms-demoReady"
+    },
+    {
+      "id": "02-redo",
+      "title": "已復原的三筆紀錄",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-02-redo.png",
+      "sha256": "50761C917EF9748EEE3D16F8CC27602545635BD6D9BBE30DD4DD51160CA553C9",
+      "target": "work/stage8/8.17/target04/02-history-桌面.png",
+      "targetSHA256": "1074666672316FF7CE8931FC3D8BA4C2577306AFBEF529F700050059CA2A9E76",
+      "productSHA256": "95228A1403D5881162940EBD899F467096F5D7E89372BA0FD143348B7EB8D22D",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-redo-history"
+    },
+    {
+      "id": "02-switch-before",
+      "title": "拔線後切配電盤，復原可用",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-02-switch-before.png",
+      "sha256": "44E4EA0FD54A435A557058A972B88692BF2B52F853399C15C15BB43523CB3353",
+      "target": "work/stage8/8.17/target04/16-panel-桌面.png",
+      "targetSHA256": "048C6CA37445A3EC570F8226DC6D139492E097C303DEA32A740EBAE3B51B8B25",
+      "productSHA256": "E48FA5113D2A369166BC7FBA72787142FA9E980AC549B51343FAF7577D1CC5BE",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-switch-before"
+    },
+    {
+      "id": "02-switch-after",
+      "title": "重新整理後，復原仍可用",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-02-switch-after.png",
+      "sha256": "5AADAFD005D3421A3803508A0181DCE778426199FEE694AF8B9BAAC2BA849AF6",
+      "target": "work/stage8/8.17/target04/16-panel-桌面.png",
+      "targetSHA256": "048C6CA37445A3EC570F8226DC6D139492E097C303DEA32A740EBAE3B51B8B25",
+      "productSHA256": "958CDB0DC0DA4C5F97C4C0E8A0F60DC8ECEA4E59E21349442CCC8501A108275C",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-switch-after"
+    },
+    {
+      "id": "02-undo-toast",
+      "title": "實際復原後的跨頁提示",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-02-undo-toast.png",
+      "sha256": "9E74404F5F77C9C89F22B090A88714D5F7D4A72B6A574DF3A2F79D50E5561E15",
+      "target": "work/stage8/8.17/atlas04/target-extra/02-undo-toast-桌面.png",
+      "targetSHA256": "86D7EE395A5CAC5DD9B7AF5209E767917924C1F05A4CD5A299299666F587C116",
+      "productSHA256": "09C0AFAB61E697B6539A20E21203E3395152642BE527EB637EF2462C3C45EAFC",
+      "fixture": "cross-view-history-fixture",
+      "step": "header-undo-toast"
+    }
+  ],
+  "checks": [
+    "verify-header.js 真實跨頁操作",
+    "verify-review-room-journey.js 三盞與空白案操作",
+    "verify-review-arrange-journey.js 排燈與建模操作"
+  ]
+}

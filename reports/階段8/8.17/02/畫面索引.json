@@ -1,0 +1,5736 @@
+{
+  "appSha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "targetHtmlSha256": "ce3bc221239e620adef4f13e02da3351f6938e93d4ac8960a6b2bc1a0756588d",
+  "counts": {
+    "target": {
+      "mobile": 36,
+      "desktop": 34
+    },
+    "product": {
+      "mobile": 53,
+      "desktop": 46
+    }
+  },
+  "projects": {
+    "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a": {
+      "file": "專案/two-rooms.json",
+      "title": "兩房兩分路，臥室六盞未指派"
+    },
+    "b04387a8bad877edb783b68da63ddf41e6c181e2d3985038158607448e988800": {
+      "file": "專案/rcd-two-rooms.json",
+      "title": "臥室分路經漏電開關，客廳獨立供電"
+    }
+  },
+  "images": [
+    {
+      "device": "mobile",
+      "state": "01-overview",
+      "title": "盤內總覽",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "3e4037e4c2b9c67a64ce95b7317fb0f2ad88e3f496bd6c6b242620f7f4cf8a32",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "059d293b41ecee0a49e0dd7f6d79c68af0fd5165298ed15c2ce1cce27f3f46dc",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/01-overview.png",
+      "sha256": "e30ee5dc02708552cced86354e3f369b8fa35ac9458b07ab872aef9907283313"
+    },
+    {
+      "device": "mobile",
+      "state": "01-overview-full",
+      "title": "盤內總覽整頁",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "6f55c723532815b61a29e44c128df2dfc6dd12e7c1fa1c7f9d2eb1adfa70f96b",
+      "productSize": [
+        390,
+        1292
+      ],
+      "observed": {
+        "rooms": null,
+        "devices": null,
+        "cursor": null
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-01-overview-full.png",
+      "group": "目標稿與成品",
+      "targetSha256": "393bd692665fcabc346c93a0935610259b8dd0bf88318db379329f44227e31b8",
+      "targetSize": [
+        390,
+        1374
+      ],
+      "productLeft": 402,
+      "imageTop": 74,
+      "output": "手機/01-overview-full.png",
+      "sha256": "47996aaf4ab2300f3f80a8b84ca401445e07b11e7a50ab0e09c79742bd8f84f5"
+    },
+    {
+      "device": "mobile",
+      "state": "01-overview-scrolled",
+      "title": "往下看開關清單",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "80328fcc36e9b55df6998bd4935a5f91ec11cd2177ee349b2092accfb527e944",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-01-overview-scrolled.png",
+      "group": "目標稿與成品",
+      "targetSha256": "451de9e16ceb5de9c3ff4321b02529f668a42a506bb3c1a30b6cd23b31d4f307",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/01-overview-scrolled.png",
+      "sha256": "91fafe19d71838358b7db9d734a7731819ac03b3eb4c7f10c2441b6948b14e00"
+    },
+    {
+      "device": "mobile",
+      "state": "02-room-branch-selected",
+      "title": "選取房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "80aa9cf9ba05f3ce55f4281acc4958aed937c5b6cafd9c04d45f7a10db48b4b9",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-02-room-branch-selected.png",
+      "group": "目標稿與成品",
+      "targetSha256": "7225e910ac4ad26ea66bc2eaa94ecb76f6cbc662d89206822759dfbec2e8f8fa",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/02-room-branch-selected.png",
+      "sha256": "ca9c04fb5601d36220faffa8c281f872c996df34f38e8aa760f9dc4c89e648e4"
+    },
+    {
+      "device": "mobile",
+      "state": "02-room-branch-selected-full",
+      "title": "選取房間照明整頁",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "9399325477079d53b8e141087c35aeabdd27ba6f600090c4860966575678ca18",
+      "productSize": [
+        390,
+        1762
+      ],
+      "observed": {
+        "rooms": null,
+        "devices": null,
+        "cursor": null
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-02-room-branch-selected-full.png",
+      "group": "目標稿與成品",
+      "targetSha256": "edde9e473083011c8f53c8f3f1ab0e592951f3dba9e1b3d436186e3d6fb413ea",
+      "targetSize": [
+        390,
+        1816
+      ],
+      "productLeft": 402,
+      "imageTop": 74,
+      "output": "手機/02-room-branch-selected-full.png",
+      "sha256": "f61e91be52d98071afeeacd4321519b6c5fe3a742a5ef61c718833e4b035a352"
+    },
+    {
+      "device": "mobile",
+      "state": "03-room-branch-off",
+      "title": "房間照明撥到 OFF",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "bf9df4fca04600100789936b2c7d12621a25aa8b4fe44a66d30abee960ca4aa1",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-03-room-branch-off.png",
+      "group": "目標稿與成品",
+      "targetSha256": "46e5b2d6892eddab90d8316f9b39d50fd94a5f64bded099dcce149dcd7763e66",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/03-room-branch-off.png",
+      "sha256": "9f2bc23823aa1b86708b4c0b995e80b132230704ae103eee3c99d761ea35beda"
+    },
+    {
+      "device": "mobile",
+      "state": "03-undo",
+      "title": "復原房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "0f7449db0cf48bb238cf174f655629adecaf3e106fbd1b80fc022419284f47bc",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-03-undo.png",
+      "group": "目標稿與成品",
+      "targetSha256": "7225e910ac4ad26ea66bc2eaa94ecb76f6cbc662d89206822759dfbec2e8f8fa",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/03-undo.png",
+      "sha256": "3b7f6190a333348ad07e61dd7a8b59cbb4b323d8b47d2a7493b4cf55b6f6dbee"
+    },
+    {
+      "device": "mobile",
+      "state": "04-remove-confirm",
+      "title": "移除房間照明確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "854eefadc4c31e285384fd336515a5f3fd702cedfe3bdb10b067780078cd0f61",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "9fd9b346a5432cb90f308123be930b2a88ce8f5441d3790b9a01b4bfa6fa6c37",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/04-remove-confirm.png",
+      "sha256": "cf05191c15eed8baf4a6bed12f825066d91b5c52841c640acb0ce0da74963115"
+    },
+    {
+      "device": "mobile",
+      "state": "04-remove-result",
+      "title": "確認移除房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "a6b07a5c2f965d3248f55721e42ada62baa5c85ed01094ceed08b44965775def",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            null,
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-04-remove-result.png",
+      "group": "目標稿與成品",
+      "targetSha256": "f7174373c7b685b039146c0138462ff624ae288a7353c0583854d6d3b07fbcc6",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/04-remove-result.png",
+      "sha256": "8e4794a7b3b1406c9dc84c0cdfb20e4f43eb49a08cbaa16f42647251563f7381"
+    },
+    {
+      "device": "mobile",
+      "state": "05-zoom-selected",
+      "title": "放大盤面選取房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "208e1302e0b2b6c6bf4dd64f4e73576bd726ae63d8bcf7656b9dbd5931e24dde",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "9341ab46ae6b8e798ae7a62a27f15b427516556ed0107d88503576abf56f6c6e",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05-zoom-selected.png",
+      "sha256": "0be356b9fc860559d7f07e0628d28b6e817b76b318888b7c14b51e7b1597f28f"
+    },
+    {
+      "device": "mobile",
+      "state": "05-zoom-other",
+      "title": "放大盤面改選客廳照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "5c59a618152bd0ad2c74873a58735db285f344b3f38234804041f251bde4a7c4",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-05-zoom-other.png",
+      "group": "目標稿與成品",
+      "targetSha256": "67ce2c7c1df89d6d85d39cd2c42be1d93e66cf6673490ffc93c6a071b54a9307",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05-zoom-other.png",
+      "sha256": "b3040fb588f28a0232fd7255d51ad0878526adb3e94ebf90b000e5101e154a32"
+    },
+    {
+      "device": "mobile",
+      "state": "05-zoom-detail",
+      "title": "從放大盤面查看客廳照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "933b2e05dba976c6a3ff51f280306bd6749ff5e362e68719f04b9e053171fb3c",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-05-zoom-detail.png",
+      "group": "目標稿與成品",
+      "targetSha256": "51d3b391ff817423830250f1aa2b518567877068805bf20c7b2a71fe6a46e21e",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05-zoom-detail.png",
+      "sha256": "912e5a05e76e8839733bd7f44215997c25bf9df13476f714d9b11015db0b1b36"
+    },
+    {
+      "device": "mobile",
+      "state": "05-zoom-unselected",
+      "title": "放大盤面尚未選取",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "5b835bc66554ff604be61a5d8379e1f92eb506a378a61cc1645773e62e0da2db",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-05-zoom-unselected.png",
+      "group": "目標稿與成品",
+      "targetSha256": "13b81f47ef932633372d23e19b9692fe8121d57be0c7869dc065821543fae944",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05-zoom-unselected.png",
+      "sha256": "76d5ef927ed33591d910e3ec2db4458b658f8ab580130cc75a368117be8194eb"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d1-selected",
+      "title": "選取總開關",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "b8969a1ba100e10df601fe51521d0571f9fd8df21a1264fff9f4e7e21efd0cda",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d1-selected.png",
+      "group": "目標稿與成品",
+      "targetSha256": "bc13e27191acde75354d92a7b6d5bf1e408934acb765311fc9057ccc1ea5b2b3",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d1-selected.png",
+      "sha256": "5468483da1999b4af1e7aa75a2e54df23c6d3cbb9ce330e31c2ff923694b6a6d"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d1-off",
+      "title": "明確關閉總開關",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "2a85bd9b0fe0d373aafd80439f6a3300238993072e5de63cb7aa36aa0d858850",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            false,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d1-off.png",
+      "group": "目標稿與成品",
+      "targetSha256": "a90a97adbd487029b92ff44686993e0729ec465c8c8100685a7c99e18b194404",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d1-off.png",
+      "sha256": "90165b7df9275028f78c669fa0e17fa6a3ef38eac97488f047ab3f74d63f1534"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d1-on",
+      "title": "再次合閘總開關",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "1048d4ecfcff12275938f40e230364c60837f399740f85cc70b7f096fd0fde29",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d1-on.png",
+      "group": "目標稿與成品",
+      "targetSha256": "c50374176f63735959d4bfb0ab3af6e8fd123cd62bf182d8662d14fb81c42f56",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d1-on.png",
+      "sha256": "ba0974ad4c6d8fcd36b87ced10e00ff7f4e56db7f58eac4e149d33b5cb1b5508"
+    },
+    {
+      "device": "mobile",
+      "state": "remove-d1",
+      "title": "移除總開關確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "cb943c07d92c82e53c23c04a5cbd67bf11cce4b263145b046afb94a07c7851e3",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "note": "移除確認",
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-remove-d1.png",
+      "group": "目標稿與成品",
+      "targetSha256": "6c35fd7778cefb37746c7442de3385e203c5954302697ed9ad7a1288ec292e54",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/remove-d1.png",
+      "sha256": "38fd29e17bee3205735ed736d0c85c1248de3d1b865d8500c18054ab01370bc6"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d2-selected",
+      "title": "選取客廳照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "0e0950f96842419957f7e48ae40238b6ad4f3082f4fc36111349d98a9e6654b9",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d2-selected.png",
+      "group": "目標稿與成品",
+      "targetSha256": "80938ddc40bc074b419b8b72f0bc607a5e6f16e7e795cfdf815a59783324b231",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d2-selected.png",
+      "sha256": "8dea0f48dc2adfb5dd5d14cd8403906dfc52da12941bd0bfc18f439264a3f771"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d2-off",
+      "title": "明確關閉客廳照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "cd7cfbcf69be38afaf71481da6c458c6793667c88b61f8a19d8045ae9478dfa8",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            false,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d2-off.png",
+      "group": "目標稿與成品",
+      "targetSha256": "2594a45e6c65923e5a895a0384e457e3ac8c890a8413b777a99e8a5260e83f24",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d2-off.png",
+      "sha256": "c01c907ab6f7ba9f0a7defe228a54ac14890ce6f407d3bcb2304aef0c3d5ac34"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d2-on",
+      "title": "再次合閘客廳照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "1a3dd245ec9addee8bbe667168750deb6165705d591c4fddb32f7a4007848f33",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d2-on.png",
+      "group": "目標稿與成品",
+      "targetSha256": "2b68f3de7486e3096752dd9d96ec269796dc6d7e0b2c9568d9bd86ab0dbc7ff2",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d2-on.png",
+      "sha256": "05d5643de4a878f5635d1d3b52946bea559ebbf6f2f34ea6f29750dac9de3e7c"
+    },
+    {
+      "device": "mobile",
+      "state": "remove-d2",
+      "title": "移除客廳照明確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "d0bb02ab7cb99c65c95198d30df0fe24dfa6cbe12fb68dfa7495de31eb60bfb7",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "note": "移除確認",
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-remove-d2.png",
+      "group": "目標稿與成品",
+      "targetSha256": "37a398be25ba56eacef52226095ae77c26936762bd260befc07687dc2cf57b7f",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/remove-d2.png",
+      "sha256": "841b15b388c8fe713860ebd85c25787abd474d92d1f25349365ecd829fa67a99"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d3-selected",
+      "title": "選取房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "80aa9cf9ba05f3ce55f4281acc4958aed937c5b6cafd9c04d45f7a10db48b4b9",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d3-selected.png",
+      "group": "目標稿與成品",
+      "targetSha256": "7225e910ac4ad26ea66bc2eaa94ecb76f6cbc662d89206822759dfbec2e8f8fa",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d3-selected.png",
+      "sha256": "ca9c04fb5601d36220faffa8c281f872c996df34f38e8aa760f9dc4c89e648e4"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d3-off",
+      "title": "明確關閉房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "bf9df4fca04600100789936b2c7d12621a25aa8b4fe44a66d30abee960ca4aa1",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d3-off.png",
+      "group": "目標稿與成品",
+      "targetSha256": "46e5b2d6892eddab90d8316f9b39d50fd94a5f64bded099dcce149dcd7763e66",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d3-off.png",
+      "sha256": "084d8dee3ed9ee39a6ed565a28168960fb3636e70e4599ad11786e02c68acc4d"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d3-on",
+      "title": "再次合閘房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "2eee335930c293e02792d75291b6f1aaeb8f7db71cfaf3721fc737a84b5457cb",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d3-on.png",
+      "group": "目標稿與成品",
+      "targetSha256": "d3b562bcc150c8080b1de3c8d620f1b86124235840a49a7813ec5abbadd2fb09",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d3-on.png",
+      "sha256": "038685722e4a86a38de051787dbeff3250fd2ac4412ab860f5b02b01756822be"
+    },
+    {
+      "device": "mobile",
+      "state": "remove-d3",
+      "title": "移除房間照明確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "d83a930c9ad6065e1fcb93b949b4be1f3162f9c5dd9142cd855a5982a2abb9ed",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "note": "移除確認",
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-remove-d3.png",
+      "group": "目標稿與成品",
+      "targetSha256": "6377827938437bb327596f4f6505673e811bb0090eb1403090393ef18228431a",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/remove-d3.png",
+      "sha256": "4b0981c8cbc9c7d54922a2317e011f7eeb2a5fdfb467f20426f29fcb19c58abd"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d14-selected",
+      "title": "選取ETEK 漏電斷路器",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "74435269310d6332a3a68886ad0404b30286bb841d7c1656674986ee1fcaa1b2",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d14-selected.png",
+      "group": "目標稿與成品",
+      "targetSha256": "fa3a5db07ffe33445848efd7f9f1b2fe60571bf6d942a8e3b3f8c25b6b037c6a",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d14-selected.png",
+      "sha256": "59d3332c20c8d9502fcb8af3d5bf005a85a1a8f2d8455965cd8c74aeec275753"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d14-off",
+      "title": "明確關閉ETEK 漏電斷路器",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "591f4ac566b943444379aaf37391623cd5e734ebfdb6daaa7bde390ce90ac6fa",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            false,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d14-off.png",
+      "group": "目標稿與成品",
+      "targetSha256": "d83500d378ba3e4581eb9eec7ae589179f0d6ee9c98dc73c1d4c2fd434d49362",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d14-off.png",
+      "sha256": "493a3edde1db9da201f5be7e1a61d0be3b30b8bb04a9ae65f40a2d84a317caff"
+    },
+    {
+      "device": "mobile",
+      "state": "device-d14-on",
+      "title": "再次合閘ETEK 漏電斷路器",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "5fc48327d326c7b38bb4c78f42f655cd12814837ec6ab32f119850f8188368c0",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-device-d14-on.png",
+      "group": "目標稿與成品",
+      "targetSha256": "260f526d75cfd515dd97b4a7a77936d21b5a0f65d3d538f6ab7c6273ed343f17",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/device-d14-on.png",
+      "sha256": "ac5145638386e2c8de62210cfe957c9deba60d32bf6b987501ebc1fc5e7aa0f1"
+    },
+    {
+      "device": "mobile",
+      "state": "remove-d14",
+      "title": "移除ETEK 漏電斷路器確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "30dc699a3bcb272725fdbc0e9c139eb0af51d654eba779d5d99e1a65b50bc1fd",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "note": "移除確認",
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-remove-d14.png",
+      "group": "目標稿與成品",
+      "targetSha256": "2b94e10cb5d9b1351fd4c7df39f364d9900fcf7af9048a8c836e04c79aa132cf",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/remove-d14.png",
+      "sha256": "98d6051a2d10d6108b7137de6faa1e62ad878199ee31b02cea508fb7ba9933c7"
+    },
+    {
+      "device": "mobile",
+      "state": "assign-open",
+      "title": "打開整顆 IC 指派",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "4c2f3db40b2a93f809db0cf3f856994ff0d859b57fe22e15d983b7b85460d68b",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-assign-open.png",
+      "group": "目標稿與成品",
+      "targetSha256": "921bca8ecab32e89537e8c869541696c3e7497c952ebc40921f095fa0ff80eec",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/assign-open.png",
+      "sha256": "fd70218ab7b699fa62fae0f3e34c296ca5f358c8cb85ec7434d0f4ee0af673e2"
+    },
+    {
+      "device": "mobile",
+      "state": "assign-second-ic",
+      "title": "接上臥室 IC，共 12 盞",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "7f5f2f967e4eca79adbb62503794887102a854faa3e3d6c1ebcf047308c22960",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            "d3",
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-assign-second-ic.png",
+      "group": "目標稿與成品",
+      "targetSha256": "2caf89d33649cb696dfe5b92ecd93cd84143f31711694cc12c23bbc4cadc348e",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/assign-second-ic.png",
+      "sha256": "63078ba8aaa91ae40b0b4d8bf94cb6ad75311d495006f1ac128c18cd015f2fa2"
+    },
+    {
+      "device": "mobile",
+      "state": "assign-detach",
+      "title": "取消臥室 IC 指派",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "6b41d412c70ced6f27ac2756c55a5134b24bd856b50d081627a44d5f1e06cd07",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-assign-detach.png",
+      "group": "目標稿與成品",
+      "targetSha256": "a3d6ef18f7410625276870efb35fbbc4a0c29cde5806e623b793954fde7127dc",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/assign-detach.png",
+      "sha256": "08ecc2f678f696b798b97b6671f6f1ab7068376efef78d418bbd30ffcca2c333"
+    },
+    {
+      "device": "mobile",
+      "state": "assign-undo",
+      "title": "復原臥室 IC 指派",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "a9ecce4ed9b590c013aaf92f0c2448fb0ffee882a5525dd7cfdcd6edf7619e1a",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            "d3",
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "60adc1e799f1411bdf99858a71a33066495f91a1d901f51d9dee35a618cc37cc",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/assign-undo.png",
+      "sha256": "ee7a4b7c75a8d97bbe5122a3606c30bf356c47bb5196be5aa362c76a397eff06"
+    },
+    {
+      "device": "mobile",
+      "state": "assign-transfer",
+      "title": "將房間 1 改接客廳分路",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "282d42e1d289c1503188c29299549629b62513f8325b87b4cbb64dde74e0c4c6",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d2",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-assign-transfer.png",
+      "group": "目標稿與成品",
+      "targetSha256": "0f784d90fc60255df1a5ebd39f3530b41c1e3ad24d018db28e34335578d3fefd",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/assign-transfer.png",
+      "sha256": "424cc4402447cd4c62adde613146d2d787de39e4a2fbe785f35e4eb0b1945a2a"
+    },
+    {
+      "device": "mobile",
+      "state": "upstream-open-branch-handle-on",
+      "title": "總開關關閉時查看 ON 分路",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "5294e0934838819398451f06a38e2da2ba33b7687110c560700852e3f040aa5c",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            false,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/mobile-upstream-open-branch-handle-on.png",
+      "group": "目標稿與成品",
+      "targetSha256": "0e01015908f2a32c30061a47b538120ad5f84d7df7d5535728ab515dac360fb0",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/upstream-open-branch-handle-on.png",
+      "sha256": "93b2152ef1aa9585751f63ff39acdf1533e4a1ec17e22b96e44301d526ce68a5"
+    },
+    {
+      "device": "mobile",
+      "state": "remove-two-room-12-lamps",
+      "title": "移除同分路兩房 12 盞確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "dd2cea8a7b9aaa9f551740b88018562c4d26650b19fda82573cd2817da2257e4",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            "d3",
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "9e5e97ac7fb41b3243f2f191b9fbc011e59ec5f1a34631168c62fe80bb15efe4",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/remove-two-room-12-lamps.png",
+      "sha256": "5511392f3cedd36e3d5ca1661308b1a5087baee666404534132cbfaa867b5692"
+    },
+    {
+      "device": "desktop",
+      "state": "01-overview",
+      "title": "盤內總覽",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "583bd5d50946580dd3fd49e771a95f9651db7d8f0369a57ba5d6e9d1bca51dfd",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "05102d856310834bd55a1d2852c274f6bbfaa79d726bebf35e910d1a5b2f8529",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/01-overview.png",
+      "sha256": "0cf0d1447a7ad7b10f3bcd21073f199085f6cc9b1047a6718a7945da017b5b76"
+    },
+    {
+      "device": "desktop",
+      "state": "02-room-branch-selected",
+      "title": "選取房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "b2fd76da1bc9bb48be79e47f66cf85fb9ca8e689563d6f33631b2b32dac7858a",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "cab3e67ed95cdf3b36e74d8af14b89ab641e1cfce3303d72b96ffcc23800d7b4",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/02-room-branch-selected.png",
+      "sha256": "c55cc95d18c5736303fd04b97d1b043550034c0d8dbb68e9d1e566f8c4f7fbcf"
+    },
+    {
+      "device": "desktop",
+      "state": "03-room-branch-off",
+      "title": "房間照明撥到 OFF",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "481b9c4871a9b51c731598eebd6176e66604560461fc582e35c7c587c2eece4d",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "b5f8fdcb2bdac0bdba18f06f9f4b13eae13aff2fb6b106b88786d5bcc9004b40",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/03-room-branch-off.png",
+      "sha256": "07c6ef5dca62dbd59ff605376727a2efe8bc1f6e10027a0de15e3d6631fa319b"
+    },
+    {
+      "device": "desktop",
+      "state": "03-undo",
+      "title": "復原房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "ad06b0b69317f33bbea29c68f4bff78e814f31d4d9da6bacada92ee9a3044eea",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "1c6655085cd26f38a29e22916ff37e754b0dc9962367c1f8078b190c5a014d84",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/03-undo.png",
+      "sha256": "eba3197ea2cee668668ac1dea022a6f103c88ee214c372b79ee8a0d34324db90"
+    },
+    {
+      "device": "desktop",
+      "state": "04-remove-confirm",
+      "title": "移除房間照明確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "abbc8cf08a670b6281de652914c28aa199b83a78496af762d7ead0233820a608",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "14ef1df9e33a9cc92e6d29a19ed233bbd88be98a10fafa42cab0512fe734c913",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/04-remove-confirm.png",
+      "sha256": "5d7f3a84a4cbc0fd1a7a6866a61c23ef5ca063bc7d4d6aeb50e4a93ef9c4dce1"
+    },
+    {
+      "device": "desktop",
+      "state": "04-remove-result",
+      "title": "確認移除房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "bf7b4f657fbe1d463a33b010dcc3f586114d516d807c2675bcb3aa06ae162850",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            null,
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "600848a1e0d75e6b44a9e798a65acfa99da1bb5afa50209e25256d9ef8e7717e",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/04-remove-result.png",
+      "sha256": "e7842c1a7258503e2382537ea923fa114abf5bd1b5b465d5d543e8bd5f457a9b"
+    },
+    {
+      "device": "desktop",
+      "state": "05-zoom-selected",
+      "title": "放大盤面選取房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "3a2e5007b4dd1539b1e98f00f66af04f580d2551639218fc3c94c713de2340e3",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/desktop-05-zoom-selected.png",
+      "group": "目標稿與成品",
+      "targetSha256": "44fe82e62179b23483d831c32f29773b135b01783ced535d98595c787bcc8348",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/05-zoom-selected.png",
+      "sha256": "362dd8cbedcc5f5f0990e8407ea457895efaa618c6cf1910d3d52cda78a74f78"
+    },
+    {
+      "device": "desktop",
+      "state": "05-zoom-other",
+      "title": "放大盤面改選客廳照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "fd7f127de7971a4636341f99f13cca8292b3649c2159758bbcefc627cb517a90",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.14/目標與成品/desktop-05-zoom-other.png",
+      "group": "目標稿與成品",
+      "targetSha256": "0c2751febbd6c2dae81c1b7a76309c3cdcbd200a8837bd72e7e0eeb280315166",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/05-zoom-other.png",
+      "sha256": "d135ad72cdae11277264c0a67ed53da2df93d0a90f8bf24af83ddc6223aec4ea"
+    },
+    {
+      "device": "desktop",
+      "state": "05-zoom-detail",
+      "title": "從放大盤面查看客廳照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "c05a3bcd6389b377ede404fcb454cfb3a23bbd735e5f4e1557351a22f48de818",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "595fe3b4eb237d84c64183e2c70a1739c9c025fa1f2165e8c46eaaa5c4d8a65f",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/05-zoom-detail.png",
+      "sha256": "f5b3faad8a5132362cd33e02dd2e6d9edfb8e3b29f34b78a5410f1c9e3d8cf9b"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d1-selected",
+      "title": "選取總開關",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "cb4592ab055ccddb5f24fd9cd7fe34d8f5ecbce31fd98f637d197ee2782383f4",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "9c192dba82dd9a32194bc1c7a39a0716a72b29a35732634fd0d0f852c12005b1",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d1-selected.png",
+      "sha256": "eedffedad67d37b7af30fe18a0811019ddf1faad46e6fce634f13593a3cac98e"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d1-off",
+      "title": "明確關閉總開關",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "f6f4b4883efbeb9ffed1b6ed218e2dc2647b30b1f1f4d394b5a51f1ae722b749",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            false,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "c72adfd1b22db8a78535052ad2e09877dd4cce3042cd748bb8ccb436ca13db24",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d1-off.png",
+      "sha256": "6836bb90e0c083d6d2906bc087cd46735ec6077d4e5c6726a6156db85f7ce3c3"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d1-on",
+      "title": "再次合閘總開關",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "a8fbc7ed7f144ef818af341651eb61e694b9bdb776cece006cca6ce8243da0e3",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "12427354b8f18e21398cfb5f7dd95079d80d396a1a5bdf956d2ded305ea495d9",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d1-on.png",
+      "sha256": "1317c5da668cc9b021839463583c01c39023406913c5559f8b56dfe7c070954d"
+    },
+    {
+      "device": "desktop",
+      "state": "remove-d1",
+      "title": "移除總開關確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "fec1653968af4d59755a8cda26bd1180183d6f9e11054ece8d6ecf5f802c7e13",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "note": "移除確認",
+      "group": "目標稿與成品",
+      "targetSha256": "4e10c7b83a1d65fc38d2173553154a5bea91d740e6d8812a550b2d2418ecd1df",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/remove-d1.png",
+      "sha256": "b5197681bf811541d65b204600a947e37267c318192f43aa7124620f3f7c3265"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d2-selected",
+      "title": "選取客廳照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "43d317d7e1a4b0c1806f46658329695a24cc139361332e0467b9cc6e7b694c62",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "6fcbf0756f4d23b6ff5a469dfc2cbbaf853144e7933ad0ae754f6fe627c639fe",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d2-selected.png",
+      "sha256": "dafc0fea8e5b6a105affc1593d4f0b2e200c3178671a370ebf92a9c109985753"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d2-off",
+      "title": "明確關閉客廳照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "5423f99774473156deb5743992f979880f4fb338f447c5c180544dddfaf217af",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            false,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "98d25bdaa0c747ce0a85cbbd2ecba83ae07422d35ed8862e96f5cf210b094946",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d2-off.png",
+      "sha256": "3c832b92abee11550af5c83405c95595efcb9fd13f96d5459b8879dbe49d4ccb"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d2-on",
+      "title": "再次合閘客廳照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "262a6a072add8585037fcb8ed11ce9211637c781ead10289a620780fff3739c8",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "6622c1b50d8b58232fd1bdbf2340cb8f84f5aa0d3fa156061be8e726d8044a62",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d2-on.png",
+      "sha256": "6fe4541d11142984c324409ddf7dab7ae3672c3014123f9ca138c7a31aa7f80d"
+    },
+    {
+      "device": "desktop",
+      "state": "remove-d2",
+      "title": "移除客廳照明確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "99c4b5ca38d6815da281bcfde511a5c483e002f50594a9d782502e7912b10003",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "note": "移除確認",
+      "group": "目標稿與成品",
+      "targetSha256": "f7180a92f9df7eb716f45c0664abb65ff656a99691b65fa0b4e55ee5bb3bcaf0",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/remove-d2.png",
+      "sha256": "6c2f4c28feb26426773b72ad925e320feeca14d2112cc736c16fabdd88353e1f"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d3-selected",
+      "title": "選取房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "b2fd76da1bc9bb48be79e47f66cf85fb9ca8e689563d6f33631b2b32dac7858a",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "c07747c1e4e9c6857178cdb5608d28cdf8689a181bc236acf36154d9500aa772",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d3-selected.png",
+      "sha256": "d58719ca6a9f8959878833d6664b499d375649160ba0b427f523233737a53095"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d3-off",
+      "title": "明確關閉房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "481b9c4871a9b51c731598eebd6176e66604560461fc582e35c7c587c2eece4d",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "c9fcce468a6d51a1c4796b60f4c2faa98ff8372ffd29d98fc59101d7226d3c2e",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d3-off.png",
+      "sha256": "e1cfb7e9b1232c9539235b599a61137db343fc15cfbe8c9b5158cbd9f4101ea1"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d3-on",
+      "title": "再次合閘房間照明",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "575065416816f9fdb8b623c94975767e263e30eb3625516431772ba95cc1bcc0",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "b3484c4d55c3c2fb08506918bbedbccadc8a1c4fa6f3ffa3789f3eb8b227548e",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d3-on.png",
+      "sha256": "9aff330f9a2385562fcf9688d981a176788bbf0e12ec105a69dfc5406e197055"
+    },
+    {
+      "device": "desktop",
+      "state": "remove-d3",
+      "title": "移除房間照明確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "85c62d8487f48eb6135e9ba6fba5b093b4ec3774ae0a70be5f45998bc2b25952",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "note": "移除確認",
+      "group": "目標稿與成品",
+      "targetSha256": "4a22aa435467005fe84b702237341e40b4e6f45f32a62293ae4c40103f28a66e",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/remove-d3.png",
+      "sha256": "76596e7984f480317b94ff2642c13b23ad12153bfce95d3588486ed35cc20b0f"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d14-selected",
+      "title": "選取ETEK 漏電斷路器",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "c59bbb8a7610f5c37c99cfd8f69ba23b5007f952de076902eb49ed7f3c62b4f8",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "41b3c243675ef6ff58d0bd6a9ff226ad51157b5e3caacc78341c43cb4cfc65dc",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d14-selected.png",
+      "sha256": "21ad6f8bc8c60ca13b8ef65cf31c8590724baa8c0690d4d73325a6105c8b1766"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d14-off",
+      "title": "明確關閉ETEK 漏電斷路器",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "eccbfb5d724895e234781bf6837b62a3126f54511ac4a49005401f95684075b5",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            false,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "9433d9fe8ba11617be411b10a9db3915ec4d9667bfd88c9c41b50fb24a4ba3d6",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d14-off.png",
+      "sha256": "75f690fb980f6560ae21c48f366559fb77dd8ddcf4e62b770ba4c6f1b03c6262"
+    },
+    {
+      "device": "desktop",
+      "state": "device-d14-on",
+      "title": "再次合閘ETEK 漏電斷路器",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "12e6bc1058fac460ffec263c0cbb10a47b3a128520db806a815e7f92f95944b8",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "d14ab9ce69b412542d36dfa9d905fd3e98c4b07945d32f2fc3d887fbd1c1bc42",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/device-d14-on.png",
+      "sha256": "330701558c6f91b929609a857ac2abfd20e1d5fa3d762b9e46dbdfc1fc9298d2"
+    },
+    {
+      "device": "desktop",
+      "state": "remove-d14",
+      "title": "移除ETEK 漏電斷路器確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "9550c2ec5f3cb1d379b3af74503344695846f5d4f6d170951abeb2f47c4539ff",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "note": "移除確認",
+      "group": "目標稿與成品",
+      "targetSha256": "a3ad4d4386f0543c2eba7e276930917e0a25a99a176c8d7321fac934ee7e19c6",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/remove-d14.png",
+      "sha256": "03350e05dd85a48f32ac360afe185c387a07c74946cbb1cd760c2c48302789e6"
+    },
+    {
+      "device": "desktop",
+      "state": "assign-open",
+      "title": "打開整顆 IC 指派",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "14a63faf6b6b1d6d316f71aeb66dec5523b95ae1780bf909d931b2c0bbc1622d",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "532aa5c521e9e32ba9c48818dd2e17b5678f310d04f80fe26289493babff7181",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/assign-open.png",
+      "sha256": "6647a996379ffed4a580903b636f9bda30d597615eba2fe8561f97ca08d730bf"
+    },
+    {
+      "device": "desktop",
+      "state": "assign-second-ic",
+      "title": "接上臥室 IC，共 12 盞",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "06dbca37aa1b5698162ea46191ee33074a7865419d7e83e70115072f64fb3e92",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            "d3",
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "2e6ee326f1513afef164737a4687c953105850ad3a7eb1dc166f1c3148a460a8",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/assign-second-ic.png",
+      "sha256": "9b01d41ccef8898250a028c46f6f1aedbd79eed5db70cfa381ce32ea25f233bc"
+    },
+    {
+      "device": "desktop",
+      "state": "assign-detach",
+      "title": "取消臥室 IC 指派",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "5c38ca47799f3ed67fc71f00e5b6afb75954319b7a4878082f649b4c5d681359",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "06b54e0b97faa15350e2e0e69c8dfeef904a5b9bf18d2bfbe7f9e652284c6d68",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/assign-detach.png",
+      "sha256": "3e8a5faed6074c85a8112547a3417f3885883f71fc45f83745bd3f92266774c0"
+    },
+    {
+      "device": "desktop",
+      "state": "assign-undo",
+      "title": "復原臥室 IC 指派",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "f8d8e984a5339a6c67d1b3353ee5a893f61dba4d48c28f8fdaa62b280aa867d6",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            "d3",
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "33e013c02637792861a64d3b04804465f0e5fbbd53a137e86ac6d66e7fc0ec96",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/assign-undo.png",
+      "sha256": "6e751f1faa73bef6911928615565363b1611d1cda2fc8fbda676bef57f9d5a11"
+    },
+    {
+      "device": "desktop",
+      "state": "assign-transfer",
+      "title": "將房間 1 改接客廳分路",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "724356301a76898b24055185ea66c2503ba83ffcc67a6dbb8a98eee6950b3017",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d2",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "27d28e60127641713499674fb1bcf509e5a3fa85fd0c1a61c9b6f2bf11301287",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/assign-transfer.png",
+      "sha256": "1be8ebd274320e1c3a202a815949774446a349d39429d91b7053c22b9d9f71ac"
+    },
+    {
+      "device": "desktop",
+      "state": "upstream-open-branch-handle-on",
+      "title": "總開關關閉時查看 ON 分路",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "731a113513cf9ffd6b1f2e71f24f07afa97997ff3bf6fdf49c419d4e8b781211",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            false,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "967c1f9b02f1d2f58a52d2920695591d09cb29379226fb0ee085d795504315dc",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/upstream-open-branch-handle-on.png",
+      "sha256": "ff34355c31d3cb59c2cdd17d035ce0d788b77d21649834c611d7f4828a145157"
+    },
+    {
+      "device": "desktop",
+      "state": "remove-two-room-12-lamps",
+      "title": "移除同分路兩房 12 盞確認",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "f201505b1a20bd611e4e279a8041d38bf896f991470bda93803006a6fb6810bb",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            "d3",
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "245b960a6ced11450c47dc28769fc04fdb2c63816e3f210db0e895e4672e939a",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/remove-two-room-12-lamps.png",
+      "sha256": "84574f82d6befe7c86efb7cd2ea39ba34dd9df5b338aae54f6ff57fb7267cae3"
+    },
+    {
+      "device": "desktop",
+      "state": "keyboard-enter",
+      "title": "鍵盤 Enter 選取",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "b2fd76da1bc9bb48be79e47f66cf85fb9ca8e689563d6f33631b2b32dac7858a",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "3c3a410ca882536cb208dc682c3cf41716de28098ffdced1ee7dd5004d90590d",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/keyboard-enter.png",
+      "sha256": "c6c116c396adda0ffb2a2df55a2a223004dbb2666c93e58d3cc590e7dc6f2d78"
+    },
+    {
+      "device": "desktop",
+      "state": "keyboard-space",
+      "title": "鍵盤空白鍵選取",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "b2fd76da1bc9bb48be79e47f66cf85fb9ca8e689563d6f33631b2b32dac7858a",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "3c3a410ca882536cb208dc682c3cf41716de28098ffdced1ee7dd5004d90590d",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/keyboard-space.png",
+      "sha256": "ba38a0d92d37b37953d34652794a7b03b6f509ee4409adf15ec5130f03078c94"
+    },
+    {
+      "device": "mobile",
+      "state": "remove-two-room-result",
+      "title": "移除後兩房皆未指派",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "a71c83cf72e09a78ac901baf4670560f70734149e01f01f8bd3cad100c7e0754",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            null,
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/remove-two-room-result.png",
+      "sha256": "a71c83cf72e09a78ac901baf4670560f70734149e01f01f8bd3cad100c7e0754"
+    },
+    {
+      "device": "mobile",
+      "state": "remove-two-room-undo",
+      "title": "復原後重接兩房 12 盞",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "57e2bc79a78f6038771d26d86f141622392219ba9aac6e43035e5f0a73025b47",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            "d3",
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/remove-two-room-undo.png",
+      "sha256": "57e2bc79a78f6038771d26d86f141622392219ba9aac6e43035e5f0a73025b47"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-R1-locate",
+      "title": "由房管改接後定位兩條分路",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "834d935e444a545e19f713851312597b4d1b90bb6735311df081be418066607f",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d2",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-R1-locate.png",
+      "sha256": "834d935e444a545e19f713851312597b4d1b90bb6735311df081be418066607f"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-R1-zoom",
+      "title": "保留定位提示手動放大",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "7730bdf7233cd6373fff95e4d690f168ed85c8ceda5cd8112cba59d96ef0c802",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d2",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-R1-zoom.png",
+      "sha256": "7730bdf7233cd6373fff95e4d690f168ed85c8ceda5cd8112cba59d96ef0c802"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-R1-0-in",
+      "title": "定位提示仍在，按放大",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "b8dec37402979d95021ce0cb8e0565a69135f4bb080685eb9a11b1f66fbe5d04",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d2",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-R1-0-in.png",
+      "sha256": "b8dec37402979d95021ce0cb8e0565a69135f4bb080685eb9a11b1f66fbe5d04"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-R1-1-out",
+      "title": "定位提示仍在，按縮小",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "9de71fbceb8df00f50dd60e92b2583ef940d8589d3f1b31edf362b85bcd92eee",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d2",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-R1-1-out.png",
+      "sha256": "9de71fbceb8df00f50dd60e92b2583ef940d8589d3f1b31edf362b85bcd92eee"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-R1-2-in",
+      "title": "定位提示仍在，再放大",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "0b184b425da5c34f7178c863238513f9d3d819b2e69716adeb20ea5d35e9f7db",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d2",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-R1-2-in.png",
+      "sha256": "0b184b425da5c34f7178c863238513f9d3d819b2e69716adeb20ea5d35e9f7db"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-R1-3-fit",
+      "title": "定位提示仍在，回全盤",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "d0f361f1d29e202461107c97ea7b26e3db60fba5969fed34c01f5e0d2cf3a68a",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d2",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-R1-3-fit.png",
+      "sha256": "d0f361f1d29e202461107c97ea7b26e3db60fba5969fed34c01f5e0d2cf3a68a"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-multiple-device-history",
+      "title": "兩個元件的實際操作紀錄",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "46a6c47cf84aa09cc1b641c1cf35c2d22e609fbd02102c47b31349b595a86d69",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            false,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-multiple-device-history.png",
+      "sha256": "46a6c47cf84aa09cc1b641c1cf35c2d22e609fbd02102c47b31349b595a86d69"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-multiple-device-undo",
+      "title": "從多元件操作復原一筆",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "f7304d9fc509241d635fd8a48dcb1bcc38a50656407e504610f6889df5873808",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-multiple-device-undo.png",
+      "sha256": "f7304d9fc509241d635fd8a48dcb1bcc38a50656407e504610f6889df5873808"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-linked-lamp4",
+      "title": "從接線圖燈具 4 連動進配電盤",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "496ce6f239ceb37c9225c7ae2b90784669a5bd6f003e5996ab12739a25a353c3",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-linked-lamp4.png",
+      "sha256": "496ce6f239ceb37c9225c7ae2b90784669a5bd6f003e5996ab12739a25a353c3"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-branch-off-layout",
+      "title": "關閉分路後的燈具布局",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "1940a66d64fb312440a8fc1c94445e58b5eb758d45935c2c2329f752e65d47de",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-branch-off-layout.png",
+      "sha256": "1940a66d64fb312440a8fc1c94445e58b5eb758d45935c2c2329f752e65d47de"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-branch-off-simulator",
+      "title": "關閉分路後的接線圖",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "68c118b75d7188c39806298a55bfac704a750fa7226457d8ae36512a723a0ce2",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-branch-off-simulator.png",
+      "sha256": "68c118b75d7188c39806298a55bfac704a750fa7226457d8ae36512a723a0ce2"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-branch-off-space",
+      "title": "關閉分路後的房間建模",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "ce331fa14a031475066072e5813603d9941dce3f3633b00417c1cd0bf8ebca77",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-branch-off-space.png",
+      "sha256": "ce331fa14a031475066072e5813603d9941dce3f3633b00417c1cd0bf8ebca77"
+    },
+    {
+      "device": "desktop",
+      "state": "remove-two-room-result",
+      "title": "移除後兩房皆未指派",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "77a22e048b5f1b413e317783f5ccc8708c5f908070c3647895cc9673d34733b8",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            null,
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/remove-two-room-result.png",
+      "sha256": "77a22e048b5f1b413e317783f5ccc8708c5f908070c3647895cc9673d34733b8"
+    },
+    {
+      "device": "desktop",
+      "state": "remove-two-room-undo",
+      "title": "復原後重接兩房 12 盞",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "2e2f3c1704cfc9ab810a05dfa162d6de492c43737fabead645e55704b4222a88",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            "d3",
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/remove-two-room-undo.png",
+      "sha256": "2e2f3c1704cfc9ab810a05dfa162d6de492c43737fabead645e55704b4222a88"
+    },
+    {
+      "device": "desktop",
+      "state": "extra-R1-locate",
+      "title": "由房管改接後定位兩條分路",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "990d743e9390e81935a63fc339edb1e2ef067dd73c9a636d82c271fdf2980dc9",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d2",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/extra-R1-locate.png",
+      "sha256": "990d743e9390e81935a63fc339edb1e2ef067dd73c9a636d82c271fdf2980dc9"
+    },
+    {
+      "device": "desktop",
+      "state": "extra-multiple-device-history",
+      "title": "兩個元件的實際操作紀錄",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "a4bcfdda5a10a4ca7abd9800c08e618afa0fbca2c09700f6299694711004bb42",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            false,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 2
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/extra-multiple-device-history.png",
+      "sha256": "a4bcfdda5a10a4ca7abd9800c08e618afa0fbca2c09700f6299694711004bb42"
+    },
+    {
+      "device": "desktop",
+      "state": "extra-multiple-device-undo",
+      "title": "從多元件操作復原一筆",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "68c7318fcbac50eee85cfdb3565ac407afb0e741d8ff57e9a397a8a9f92164de",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/extra-multiple-device-undo.png",
+      "sha256": "68c7318fcbac50eee85cfdb3565ac407afb0e741d8ff57e9a397a8a9f92164de"
+    },
+    {
+      "device": "desktop",
+      "state": "extra-linked-lamp4",
+      "title": "從接線圖燈具 4 連動進配電盤",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "9ec0789f704f4e892f62eeb6cf8983cc29c874ef6edc8ca42ef944192bf5aeab",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            true,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/extra-linked-lamp4.png",
+      "sha256": "9ec0789f704f4e892f62eeb6cf8983cc29c874ef6edc8ca42ef944192bf5aeab"
+    },
+    {
+      "device": "desktop",
+      "state": "extra-branch-off-layout",
+      "title": "關閉分路後的燈具布局",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "d3e663c0afd9099aa817dee9dc50e2fa0d7a082608c2e7ecf94818fe9a227da2",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/extra-branch-off-layout.png",
+      "sha256": "d3e663c0afd9099aa817dee9dc50e2fa0d7a082608c2e7ecf94818fe9a227da2"
+    },
+    {
+      "device": "desktop",
+      "state": "extra-branch-off-simulator",
+      "title": "關閉分路後的接線圖",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "ab1dcf14b318d3ef009072e72e0b9532aa2c1b1e90ac59f9a07f93fbdf0d314c",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/extra-branch-off-simulator.png",
+      "sha256": "ab1dcf14b318d3ef009072e72e0b9532aa2c1b1e90ac59f9a07f93fbdf0d314c"
+    },
+    {
+      "device": "desktop",
+      "state": "extra-branch-off-space",
+      "title": "關閉分路後的房間建模",
+      "fixtureSha256": "3f32338849d9dbcc6a9c976636dfce6c1f484210de21ea54d5338d542b31136a",
+      "productSha256": "77adb81ef828ab8c0ea40bbbd2ab192f022463e63da5a5ef30261523bc24b836",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          [
+            "房間 1",
+            "d3",
+            6
+          ],
+          [
+            "臥室",
+            null,
+            6
+          ]
+        ],
+        "devices": [
+          [
+            "d1",
+            "總開關",
+            true,
+            null
+          ],
+          [
+            "d2",
+            "客廳照明",
+            true,
+            false
+          ],
+          [
+            "d3",
+            "房間照明",
+            false,
+            null
+          ],
+          [
+            "d14",
+            "漏電斷路器",
+            true,
+            null
+          ]
+        ],
+        "cursor": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/extra-branch-off-space.png",
+      "sha256": "77adb81ef828ab8c0ea40bbbd2ab192f022463e63da5a5ef30261523bc24b836"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-rcd-trip",
+      "title": "漏電斷路器跳脫、下游無電",
+      "fixtureSha256": "b04387a8bad877edb783b68da63ddf41e6c181e2d3985038158607448e988800",
+      "productSha256": "7e14624c8e5c23555ea1505bd27cee72b10c63add1c15cb30de1192863b2dd9f",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          {
+            "room": "臥室",
+            "lit": 0
+          },
+          {
+            "room": "客廳",
+            "lit": 2
+          }
+        ]
+      },
+      "note": "工作台模擬：N 極沒接入負載回路，L、N 電流不平衡而跳脫，下游不供電。",
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-rcd-trip.png",
+      "sha256": "7e14624c8e5c23555ea1505bd27cee72b10c63add1c15cb30de1192863b2dd9f"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-rcd-reset",
+      "title": "僅復歸至 OFF，旁路客廳仍亮",
+      "fixtureSha256": "b04387a8bad877edb783b68da63ddf41e6c181e2d3985038158607448e988800",
+      "productSha256": "f522eca9e0d8431a5705eac4a24527c26e48d490a04d3960cadb99175028da7c",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          {
+            "room": "臥室",
+            "lit": 0
+          },
+          {
+            "room": "客廳",
+            "lit": 2
+          }
+        ]
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-rcd-reset.png",
+      "sha256": "f522eca9e0d8431a5705eac4a24527c26e48d490a04d3960cadb99175028da7c"
+    },
+    {
+      "device": "mobile",
+      "state": "extra-rcd-trip-again",
+      "title": "N 極仍缺接，再合閘再次跳脫",
+      "fixtureSha256": "b04387a8bad877edb783b68da63ddf41e6c181e2d3985038158607448e988800",
+      "productSha256": "d006b235f1bc5611e6b8bb8ebdf239256e7b1fd3c83bff11ece7a64e9d1cebbd",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "rooms": [
+          {
+            "room": "臥室",
+            "lit": 0
+          },
+          {
+            "room": "客廳",
+            "lit": 2
+          }
+        ]
+      },
+      "note": "工作台模擬：N 極沒接入負載回路，L、N 電流不平衡而跳脫，下游不供電。",
+      "group": "其他實作情境",
+      "output": "補充/手機/extra-rcd-trip-again.png",
+      "sha256": "d006b235f1bc5611e6b8bb8ebdf239256e7b1fd3c83bff11ece7a64e9d1cebbd"
+    },
+    {
+      "device": "desktop",
+      "state": "extra-rcd-trip",
+      "title": "漏電斷路器跳脫、下游無電",
+      "fixtureSha256": "b04387a8bad877edb783b68da63ddf41e6c181e2d3985038158607448e988800",
+      "productSha256": "90f3c50972dacbfd769d40c9fee4a0a0313fdd79898aea65339cee38dbdbe0b7",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          {
+            "room": "臥室",
+            "lit": 0
+          },
+          {
+            "room": "客廳",
+            "lit": 2
+          }
+        ]
+      },
+      "note": "工作台模擬：N 極沒接入負載回路，L、N 電流不平衡而跳脫，下游不供電。",
+      "group": "其他實作情境",
+      "output": "補充/桌面/extra-rcd-trip.png",
+      "sha256": "90f3c50972dacbfd769d40c9fee4a0a0313fdd79898aea65339cee38dbdbe0b7"
+    },
+    {
+      "device": "desktop",
+      "state": "extra-rcd-reset",
+      "title": "僅復歸至 OFF，旁路客廳仍亮",
+      "fixtureSha256": "b04387a8bad877edb783b68da63ddf41e6c181e2d3985038158607448e988800",
+      "productSha256": "b8e0bfe386fbe82a9a61ff1a88c94a608ef5221335d902edc54c47f724f02084",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          {
+            "room": "臥室",
+            "lit": 0
+          },
+          {
+            "room": "客廳",
+            "lit": 2
+          }
+        ]
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/extra-rcd-reset.png",
+      "sha256": "b8e0bfe386fbe82a9a61ff1a88c94a608ef5221335d902edc54c47f724f02084"
+    },
+    {
+      "device": "desktop",
+      "state": "extra-rcd-trip-again",
+      "title": "N 極仍缺接，再合閘再次跳脫",
+      "fixtureSha256": "b04387a8bad877edb783b68da63ddf41e6c181e2d3985038158607448e988800",
+      "productSha256": "8ab180e1bdb774e7b96666b3179ae67d8f99e7066889ca922c365db433bfbc88",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "rooms": [
+          {
+            "room": "臥室",
+            "lit": 0
+          },
+          {
+            "room": "客廳",
+            "lit": 2
+          }
+        ]
+      },
+      "note": "工作台模擬：N 極沒接入負載回路，L、N 電流不平衡而跳脫，下游不供電。",
+      "group": "其他實作情境",
+      "output": "補充/桌面/extra-rcd-trip-again.png",
+      "sha256": "8ab180e1bdb774e7b96666b3179ae67d8f99e7066889ca922c365db433bfbc88"
+    }
+  ]
+}

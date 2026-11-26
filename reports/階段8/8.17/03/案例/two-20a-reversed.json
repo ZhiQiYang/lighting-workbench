@@ -1,0 +1,512 @@
+{
+  "format": "ws5003-lighting-project",
+  "schemaVersion": 7,
+  "id": "qa815-reversed",
+  "revision": 0,
+  "updatedAt": 1795588200000,
+  "resetToken": "",
+  "nColor": "white",
+  "layout": {
+    "schemaVersion": 2,
+    "profileId": "ws5003-c",
+    "room": {
+      "width": 6,
+      "depth": 4
+    },
+    "box": {
+      "x": 3,
+      "y": 0.44
+    },
+    "ic": {
+      "x": 4.92,
+      "y": 0.44
+    },
+    "nextLampNumber": 7,
+    "lamps": [
+      {
+        "id": "g1",
+        "number": 1,
+        "name": "燈具 1",
+        "x": 1,
+        "y": 1.54,
+        "watts": null,
+        "quantity": 1
+      },
+      {
+        "id": "g2",
+        "number": 2,
+        "name": "燈具 2",
+        "x": 3,
+        "y": 1.54,
+        "watts": null,
+        "quantity": 1
+      },
+      {
+        "id": "g3",
+        "number": 3,
+        "name": "燈具 3",
+        "x": 5,
+        "y": 1.54,
+        "watts": null,
+        "quantity": 1
+      },
+      {
+        "id": "g4",
+        "number": 4,
+        "name": "燈具 4",
+        "x": 1,
+        "y": 2.98,
+        "watts": null,
+        "quantity": 1
+      },
+      {
+        "id": "g5",
+        "number": 5,
+        "name": "燈具 5",
+        "x": 3,
+        "y": 2.98,
+        "watts": null,
+        "quantity": 1
+      },
+      {
+        "id": "g6",
+        "number": 6,
+        "name": "燈具 6",
+        "x": 5,
+        "y": 2.98,
+        "watts": null,
+        "quantity": 1
+      }
+    ],
+    "junctions": [],
+    "wires": [
+      {
+        "id": "w1",
+        "from": "ic:red",
+        "to": "box:control",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w2",
+        "from": "ic:common",
+        "to": "box:neutral",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w3",
+        "from": "ic:blue",
+        "to": "lamp:g1:a",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w4",
+        "from": "lamp:g1:a",
+        "to": "lamp:g4:a",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w5",
+        "from": "ic:yellow",
+        "to": "lamp:g2:a",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w6",
+        "from": "lamp:g2:a",
+        "to": "lamp:g5:a",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w7",
+        "from": "ic:white",
+        "to": "lamp:g3:a",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w8",
+        "from": "lamp:g3:a",
+        "to": "lamp:g6:a",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w9",
+        "from": "box:neutral",
+        "to": "lamp:g2:b",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w10",
+        "from": "lamp:g2:b",
+        "to": "lamp:g5:b",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w11",
+        "from": "lamp:g5:b",
+        "to": "lamp:g4:b",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w12",
+        "from": "lamp:g4:b",
+        "to": "lamp:g1:b",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w13",
+        "from": "lamp:g5:b",
+        "to": "lamp:g6:b",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w14",
+        "from": "lamp:g6:b",
+        "to": "lamp:g3:b",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      },
+      {
+        "id": "w15",
+        "from": "box:neutral",
+        "to": "ic:neutral",
+        "bends": [],
+        "color": null,
+        "routeOrigin": "manual"
+      }
+    ],
+    "powerOn": true,
+    "stageIndex": 0,
+    "layoutType": "custom",
+    "nextLampId": 7,
+    "nextWireId": 16,
+    "nextJunctionId": 1
+  },
+  "materials": {
+    "endAllowanceM": 0.15,
+    "lampDropM": 0,
+    "endpointDropsM": {}
+  },
+  "switching": {
+    "windowMs": 3000,
+    "longOff": "reset"
+  },
+  "powerCycle": null,
+  "planningDraft": null,
+  "roomModel": {
+    "version": 1,
+    "height": 2.8,
+    "wallThickness": 0.12,
+    "ceiling": {
+      "thickness": 0.15,
+      "color": "#f1f5f9"
+    },
+    "wallColor": "#e7edf5",
+    "floorColor": "#cbd5e1",
+    "referenceOutline": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 6,
+        "y": 0
+      },
+      {
+        "x": 6,
+        "y": 4
+      },
+      {
+        "x": 0,
+        "y": 4
+      }
+    ],
+    "openings": [],
+    "nextOpeningId": 1
+  },
+  "panel": {
+    "version": 2,
+    "width": 420,
+    "height": 500,
+    "devices": [
+      {
+        "id": "d1",
+        "kind": "main",
+        "name": "總開關",
+        "x": 175,
+        "y": 75,
+        "on": true
+      },
+      {
+        "id": "d2",
+        "kind": "branch",
+        "name": "客廳照明",
+        "x": 85,
+        "y": 200,
+        "on": true,
+        "model": "bh-1p20",
+        "tripped": false,
+        "extraWatts": 0,
+        "testWatts": null,
+        "elapsedSeconds": 0,
+        "tripAmps": null,
+        "tripSeconds": null
+      },
+      {
+        "id": "d3",
+        "kind": "branch",
+        "name": "房間照明",
+        "x": 285,
+        "y": 265,
+        "on": true,
+        "model": "bh-1p20",
+        "tripped": false,
+        "extraWatts": 0,
+        "testWatts": null,
+        "elapsedSeconds": 0,
+        "tripAmps": null,
+        "tripSeconds": null
+      },
+      {
+        "id": "d4",
+        "kind": "neutral",
+        "name": "中性排",
+        "x": 55,
+        "y": 380,
+        "on": false
+      },
+      {
+        "id": "d5",
+        "kind": "earth",
+        "name": "接地排",
+        "x": 255,
+        "y": 380,
+        "on": false
+      }
+    ],
+    "wires": [
+      {
+        "id": "w8",
+        "from": "supply:L",
+        "to": "d1:in"
+      },
+      {
+        "id": "w9",
+        "from": "d1:out",
+        "to": "d2:in"
+      },
+      {
+        "id": "w10",
+        "from": "d1:out",
+        "to": "d3:in"
+      },
+      {
+        "id": "w11",
+        "from": "supply:N",
+        "to": "d4:1"
+      },
+      {
+        "id": "w12",
+        "from": "supply:PE",
+        "to": "d5:1"
+      },
+      {
+        "id": "w13",
+        "from": "d4:6",
+        "to": "load:N"
+      }
+    ],
+    "rails": [
+      {
+        "id": "r6",
+        "x": 25,
+        "y": 115,
+        "length": 370
+      },
+      {
+        "id": "r7",
+        "x": 145,
+        "y": 249,
+        "length": 250
+      }
+    ],
+    "nextId": 14
+  },
+  "rooms": [
+    {
+      "id": "r1",
+      "name": "房間 1",
+      "branchId": "d2"
+    },
+    {
+      "id": "r2",
+      "name": "臥室",
+      "branchId": "d3",
+      "saved": {
+        "layout": {
+          "schemaVersion": 2,
+          "profileId": "ws5003-c",
+          "room": {
+            "width": 4,
+            "depth": 3
+          },
+          "box": {
+            "x": 2,
+            "y": 0.44
+          },
+          "ic": {
+            "x": 3.28,
+            "y": 0.44
+          },
+          "nextLampNumber": 7,
+          "lamps": [
+            {
+              "id": "g1",
+              "number": 1,
+              "name": "主燈",
+              "x": 1.2,
+              "y": 1.7,
+              "watts": null,
+              "quantity": 1
+            },
+            {
+              "id": "g2",
+              "number": 2,
+              "name": "主燈",
+              "x": 2.8,
+              "y": 1.7,
+              "watts": null,
+              "quantity": 1
+            }
+          ],
+          "junctions": [],
+          "wires": [
+            {
+              "id": "w1",
+              "from": "ic:red",
+              "to": "box:control",
+              "bends": [],
+              "color": null,
+              "routeOrigin": "manual"
+            },
+            {
+              "id": "w2",
+              "from": "ic:common",
+              "to": "box:neutral",
+              "bends": [],
+              "color": null,
+              "routeOrigin": "manual"
+            },
+            {
+              "id": "w3",
+              "from": "ic:blue",
+              "to": "lamp:g1:b",
+              "bends": [],
+              "color": null,
+              "routeOrigin": "manual"
+            },
+            {
+              "id": "w4",
+              "from": "lamp:g1:b",
+              "to": "lamp:g2:a",
+              "bends": [],
+              "color": null,
+              "routeOrigin": "manual"
+            },
+            {
+              "id": "w5",
+              "from": "box:neutral",
+              "to": "lamp:g1:a",
+              "bends": [],
+              "color": null,
+              "routeOrigin": "manual"
+            },
+            {
+              "id": "w6",
+              "from": "box:neutral",
+              "to": "ic:neutral",
+              "bends": [],
+              "color": null,
+              "routeOrigin": "manual"
+            }
+          ],
+          "powerOn": true,
+          "stageIndex": 0,
+          "layoutType": "custom",
+          "nextLampId": 7,
+          "nextWireId": 7,
+          "nextJunctionId": 1
+        },
+        "materials": {
+          "endAllowanceM": 0.15,
+          "lampDropM": 0,
+          "endpointDropsM": {}
+        },
+        "switching": {
+          "windowMs": 3000,
+          "longOff": "reset"
+        },
+        "powerCycle": null,
+        "planningDraft": null,
+        "roomModel": {
+          "version": 1,
+          "height": 2.8,
+          "wallThickness": 0.12,
+          "ceiling": {
+            "thickness": 0.15,
+            "color": "#f1f5f9"
+          },
+          "wallColor": "#e7edf5",
+          "floorColor": "#cbd5e1",
+          "referenceOutline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 4,
+              "y": 0
+            },
+            {
+              "x": 4,
+              "y": 3
+            },
+            {
+              "x": 0,
+              "y": 3
+            }
+          ],
+          "openings": [],
+          "nextOpeningId": 1
+        }
+      }
+    }
+  ],
+  "activeRoomId": "r1"
+}

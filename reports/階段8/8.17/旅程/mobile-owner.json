@@ -1,0 +1,47 @@
+{
+  "role": "owner",
+  "device": "mobile",
+  "sha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "hasTouch": true,
+  "isMobile": true,
+  "steps": [
+    {
+      "id": "A11",
+      "detail": "首次可選空白、示範或匯入。實際空白案為 6 × 4 m、零燈零線。示範的六盞與四盞分別只接客廳照明、房間照明。"
+    },
+    {
+      "id": "A5",
+      "detail": "新增房間 2 後輸入欄自動全選，已有的「臥室」無法再用。改為工作室後，頁首、房間管理與施工圖清單一致。"
+    },
+    {
+      "id": "A4",
+      "detail": "工作室先選「不改尺寸」排六盞，仍為 6 × 4 m。再對照六個現有和預計燈位，按「套用尺寸＋排燈」才改為 5 × 4 m。兩次各記一步。全圖房間佔 81%，IC 和接線盒均在牆內。"
+    },
+    {
+      "id": "A10",
+      "detail": "3D 單指旋轉，雙指縮放。按「平移」後單指平移；平面與牆面正視可直接拖曳平移。；說明展開時左轉、右轉、平移、重設視角與顯示五個控制中心均可點擊。"
+    },
+    {
+      "id": "A3",
+      "detail": "在房間 1 的接線圖拔除燈具 1 的 B 端回線 w4。切配電盤並重新載入後，頁首復原帶回原房接線圖，還原全部 14 條線；重做只移除該條線。"
+    },
+    {
+      "id": "A2",
+      "detail": "確認內容列出誤加的房間 2、零盞燈、接線、門窗及復原方式。刪除只記一步；重新載入可整房救回，再重做，三間原房的名稱、完整布局、接線及分路均與刪除前一致。"
+    }
+  ],
+  "screens": [
+    "mobile-owner-A11-first-choice.png",
+    "mobile-owner-A5-new-room.png",
+    "mobile-owner-A4-mixed-preview.png",
+    "mobile-owner-A4-fitted.png",
+    "mobile-owner-A10-space-help.png",
+    "mobile-owner-A3-wire-undo.png",
+    "mobile-owner-A2-delete-confirm.png"
+  ],
+  "passed": true
+}
