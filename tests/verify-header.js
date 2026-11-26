@@ -156,7 +156,7 @@ async function changePanel(f){
   await f.act(panel.locator('#panel-inspector #panel-toggle-selected'));
   await f.page.waitForFunction(()=>LightingProjectHost.get().panel.devices.find(d=>d.id==='d2')?.on===false);
 }
-async function toast(f,action){
+async function toast(f,action,view){
   const frame=visible(f.page),note=frame.locator('[data-history-notice]:visible');
   await note.waitFor();
   const text=await note.innerText();
@@ -165,7 +165,12 @@ async function toast(f,action){
   const button=note.locator('[data-history-action="'+action+'"]');assert.ok(await button.isVisible());
   const rect=await note.boundingBox(),tap=await button.boundingBox();
   assert.ok(rect.x>=0&&rect.x+rect.width<=(f.mobile?390:1440)+1);
-  if(f.mobile)assert.ok(Math.abs(rect.width-366)<=1&&Math.abs(rect.x-12)<=1,'手機提示應置中且兩側各 12px');
+  if(f.mobile){
+    const inset=view==='simulator'?8:12;
+    assert.ok(Math.abs(rect.width-(390-2*inset))<=1 && Math.abs(rect.x-inset)<=1 &&
+      Math.abs(390-rect.x-rect.width-inset)<=1,
+      viewTitles[view]+'頁手機提示應置中且兩側各 '+inset+'px');
+  }
   else assert.ok(rect.width<=560&&Math.abs(rect.x+rect.width/2-720)<=1,'桌面提示應置中');
   assert.ok(tap.height>=(f.mobile?44:40),'提示操作按鍵高度不符');
   const hits=await note.evaluate(async n=>{
@@ -225,8 +230,8 @@ async function workflow(f,check,save=async()=>{}){
     assert.ok(await undo.isEnabled());await save('switch-after');
     await f.act(undo);await awaitView(f,'simulator',ids[1]);
     assert.ok(await f.page.evaluate(()=>LightingProjectHost.get().layout.wires.some(w=>[w.from,w.to].includes('lamp:g1:a'))));
-    const {button}=await toast(f,'redo');await save('undo-toast');
-    await f.act(button);await toast(f,'undo');
+    const {button}=await toast(f,'redo','simulator');await save('undo-toast');
+    await f.act(button);await toast(f,'undo','simulator');
     assert.ok(await f.page.evaluate(()=>!LightingProjectHost.get().layout.wires.some(w=>[w.from,w.to].includes('lamp:g1:a'))));
   });
   await changePanel(f);await room(f,ids[0]);
@@ -301,7 +306,7 @@ async function workflow(f,check,save=async()=>{}){
     assert.ok(await undo.count()&&await undo.isEnabled(),'需要一筆可在頁首復原的編輯');
     await f.page.clock.install();
     await f.act(undo);
-    const {note,button}=await toast(f,'redo');
+    const {note,button}=await toast(f,'redo','layout');
     await button.focus();await f.page.clock.fastForward(8500);assert.ok(await note.isVisible());
     if(!f.mobile){
       await note.hover();

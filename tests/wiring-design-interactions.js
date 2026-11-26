@@ -143,7 +143,16 @@ module.exports = async function interactions({ openWiring, check }) {
       await lamp.click();
       await panel.waitFor({ state: 'visible' });
       const contents = await panel.innerText();
-      for (const pattern of [/燈具\s*4/, /缺\s*B\s*端/, /白/, /藍/, /黃/, /兩端接到哪裡/, /三段亮滅/, /燈具設定/]) assert.match(contents, pattern);
+      for (const pattern of [/燈具\s*4/, /缺\s*B\s*端/, /接法（只看/, /A 端/, /B 端/, /三段亮滅/, /燈具設定/]) assert.match(contents, pattern);
+      const colors = panel.locator('[data-inline-output]:visible');
+      assert.equal(await colors.count(), 0, '查看接法時不應出現改線選項');
+      await panel.locator('#lamp-start-rewire').click();
+      assert.equal(await colors.count(), 3);
+      for (const [output, label] of [['white','白'], ['blue','藍'], ['yellow','黃']]) {
+        assert.ok((await panel.locator('[data-inline-output="' + output + '"]:visible').innerText()).includes(label));
+      }
+      await panel.locator('#lamp-cancel-rewire').click();
+      assert.equal(await colors.count(), 0);
       await frame.waitForFunction(({ drawer, lamp4 }) => {
         const box = document.querySelector('#board-shell').getBoundingClientRect();
         const side = document.querySelector(drawer).getBoundingClientRect();

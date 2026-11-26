@@ -121,7 +121,7 @@ async function wiringHistory({page,file,mobile,check,onNotice=async()=>{}}) {
     const previous=await history();
     assert.equal(previous.entries[previous.cursor-1].roomId,ids.first);
     await page.evaluate(room=>LightingProjectHost.update(p=>LightingProject.switchRoom(p,room)),ids.second);
-    const junction=frame.locator('#board [data-junction="'+ids.junction+'"]').first();
+    const junction=frame.locator('#board .port[data-junction="'+ids.junction+'"]');
     await junction.waitFor({state:'attached'});
     const setting=await openMore();
     await use(setting.locator('#switch-settings'));
@@ -140,10 +140,20 @@ async function wiringHistory({page,file,mobile,check,onNotice=async()=>{}}) {
     await use(frame.locator('#switch-settings-close'));
     assert.equal(await page.evaluate(()=>LightingProjectHost.get().switching.windowMs),Number(oldTime)*1000);
 
+    const wiresBefore=await page.evaluate(()=>LightingProjectHost.get().layout.wires);
     await use(junction);
+    if(mobile) {
+      assert.equal(await frame.locator('#touch-wiring-mode').getAttribute('aria-pressed'),'false');
+      const more=await openMore();
+      await use(more.getByRole('button',{name:'進階',exact:true}));
+      assert.match(await more.locator('#circuit-selection-name').innerText(),/測試接點/);
+    }
     await use(frame.locator('#open-wire-options'));
     await use(frame.locator('#edit-junction'));
     const name=frame.locator('#junction-name'), newName='工具間迴路接點';
+    assert.equal(await name.inputValue(),'測試接點');
+    assert.deepEqual(await page.evaluate(()=>LightingProjectHost.get().layout.wires),wiresBefore);
+    assert.deepEqual(await history(),previous);
     await name.fill(newName);
     await frame.locator('#junction-save').focus();
     await page.keyboard.press('Control+z');
@@ -156,8 +166,11 @@ async function wiringHistory({page,file,mobile,check,onNotice=async()=>{}}) {
     assert.equal(await page.evaluate(()=>LightingProjectHost.get().activeRoomId),ids.second);
     await use(frame.locator('#junction-save'));
     assert.equal(await page.evaluate(id=>LightingProjectHost.get().layout.junctions.find(j=>j.id===id).name,ids.junction),newName);
+    if(mobile) await closeMore(frame.locator('#circuit-more-dialog[open]'));
     await use(frame.locator('#undo'));
     assert.deepEqual((await history()).cursor,previous.cursor);
+    assert.equal(await page.evaluate(id=>LightingProjectHost.get().layout.junctions.find(j=>j.id===id).name,ids.junction),'測試接點');
+    assert.deepEqual(await page.evaluate(()=>LightingProjectHost.get().layout.wires),wiresBefore);
     await use(frame.locator('#undo'));
     await page.waitForFunction(room=>LightingProjectHost.get().activeRoomId===room,ids.first);
     assert.equal(await colour(),'black');
