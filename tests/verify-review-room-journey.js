@@ -195,8 +195,8 @@ async function roomList(f){
   assert.equal(await header(f.page).locator('[data-room-name]').evaluate(n=>n.scrollWidth<=n.clientWidth),true);
   dialog=await rooms(f);const listed=await rows(dialog);assert.deepEqual(listed,roomNames(await state(f.page)));await closeRooms(f);
   await f.act(header(f.page).locator('[data-open-construction]'));
-  const sheet=f.page.frameLocator('#layout-frame').locator('#construction-sheet[open]');await sheet.waitFor();
-  assert.deepEqual(await sheet.locator('#sheet-choice option[value^="room:"]').allTextContents(),listed);
+  const sheet=f.page.locator('[data-construction-viewer][data-view=home]');await sheet.waitFor();
+  assert.deepEqual(await sheet.locator('[data-c-room] [data-c-name]').allTextContents(),listed);
 }
 async function removeRoom(f){
   await demo(f);const bed=(await state(f.page)).rooms[1],beforeCancel=await canonical(f.page);let dialog=await rooms(f);

@@ -4,6 +4,7 @@ const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
 const {reportChecks} = require('./suite-result');
+const {constructionPage} = require('./construction-page');
 
 function setRoom(color) {
   const P = LightingProject, M = LayoutModel;
@@ -23,17 +24,24 @@ async function exercise({page,mobile,check,onView=async()=>{}}) {
   await f.locator('#plan').waitFor();
   for(const color of ['white','black']) {
     await page.evaluate(setRoom,color);
-    const open=f.locator('#open-construction-sheet');
-    if (!await open.isVisible()) await use(f.locator('#file-menu > summary'));
-    await use(open);
-    const dialog=f.locator('#construction-sheet[open]'), section=dialog.locator('[data-sheet-room]').first();
+    await use(f.locator('[data-workbench-header] [data-open-construction]'));
+    const sh=constructionPage(page,use), dialog=sh.root, roomId=await page.evaluate(()=>LightingProjectHost.get().activeRoomId);
+    const section=sh.plan(roomId);
     const label=color==='white'?'白':'黑';
+    const legend=await sh.home.locator('[data-wire-legend]').innerText();
     for (const byBranch of [false,true]) {
-      if (byBranch) await dialog.locator('#sheet-choice').selectOption('branch:d2');
+      await sh.choose(byBranch?'branch':'room',byBranch?'d2':roomId);
       await check(label+'色・'+(byBranch?'分路':'房間')+'：N 實線雙軌、圓標、兩端與接線表；白輸出、COM、未接各自分明',async()=>{
+        assert.ok(legend.includes('N 線（'+label+'）'),'全案施工圖例未採用實際 N 色');
+        await sh.tab('lamps');
+        const incomplete=sh.rows(roomId,'load').and(dialog.locator('[data-load-row="g3"]'));
+        assert.match(await incomplete.innerText(),/B[^]*?(未接|還沒接)/);
+        await sh.tab('wires');
+        const table=await sh.rows(roomId,'wire').evaluateAll(rows=>Object.fromEntries(rows.map(r=>[r.dataset.wireRow,r.innerText])));
+        await sh.tab('plan');
         for (const [id,role] of [['w2','neutral'],['w3','white-output'],['w4','white-output'],['w5','neutral'],['w6','neutral'],['w8','com']]) {
           const path=section.locator('path[data-plan-wire="'+id+'"]');
-          const row=section.locator('[data-wire-row="'+id+'"]');
+          const row=table[id];
           // A perfectly horizontal SVG path has a zero-height DOMRect even
           // when its painted stroke is visible.
           assert.equal(await path.count(),1,'圖面缺少 '+id);
@@ -49,10 +57,10 @@ async function exercise({page,mobile,check,onView=async()=>{}}) {
             assert.equal(line.kind,color,id+' 未依專案 N 色畫雙線');
             assert.equal(line.outer,color==='white'?'#F8FAFC':'#A8B5C4');
             assert.equal(line.inner,color==='white'?'#07111E':'#05080D');
-            assert.ok((await row.innerText()).includes('N 線（'+label+'）'));
+            assert.ok(row.includes('N 線（'+label+'）'));
           } else {
             assert.equal(line.kind,null,role+' 混作 N');
-            assert.match(await row.innerText(),role==='com'?/IC 黑線 COM/:/白線/);
+            assert.match(row,role==='com'?/IC 黑線 COM/:/白線/);
           }
           assert.equal(line.dashed,false,'實際導線不能用缺線虛線');
         }
@@ -60,8 +68,6 @@ async function exercise({page,mobile,check,onView=async()=>{}}) {
         assert.match(await section.locator('[data-plan-lamp="g1"]').textContent(),/A白/);
         assert.match(await section.locator('[data-plan-lamp="g1"]').textContent(),/B\s*N/);
         assert.match(await section.locator('[data-plan-lamp="g3"]').textContent(),/B未接/);
-        assert.match(await section.locator('[data-load-row="g3"]').innerText(),/B.*未接/);
-        assert.ok((await section.locator('[data-wire-legend]').innerText()).includes('N 線（'+label+'）'));
         assert.equal(await section.evaluate(el=>el.scrollWidth>el.clientWidth),false);
         const geometry=await section.locator('.sheet-plan').evaluate(plan=>{
           const lamps=[...plan.querySelectorAll('[data-plan-lamp]')], wires=[...plan.querySelectorAll('path[data-plan-wire]')];
@@ -91,16 +97,19 @@ async function exercise({page,mobile,check,onView=async()=>{}}) {
         assert.ok(geometry.minText>=12,'100% 時端子字只能算到 '+geometry.minText+'px');
         assert.ok(geometry.endpoints.every(n=>n<=1),'導線未落在真端點 '+geometry.endpoints);
         if (!byBranch && color==='white') {
-          const svg=section.locator('.sheet-plan > svg'), zoom=section.locator('.sheet-zoom');
+          const svg=section.locator('.sheet-plan svg'), zoom=dialog.locator('[data-c-zoom="in"]');
           const original=await svg.boundingBox();
-          await use(zoom);
-          try{assert.ok((await svg.boundingBox()).width>=original.width*1.99,'縮放沒有放大完整線路');}
-          finally{await use(zoom);}
+          await use(zoom); await use(zoom);
+          try {
+            assert.ok((await svg.boundingBox()).width>=original.width*1.99,'縮放沒有放大完整線路');
+            const scaled=await svg.locator('[data-port-label]').first().evaluate(n=>parseFloat(getComputedStyle(n).fontSize)*n.getScreenCTM().a);
+            assert.ok(scaled>=24,'200% 端子字級 '+scaled);
+          } finally {await use(dialog.locator('[data-c-zoom="reset"]'));}
         }
       });
       await onView({color,byBranch,section,dialog});
     }
-    await use(dialog.locator('.sheet-head button'));
+    await sh.close();
   }
 }
 async function run(file){

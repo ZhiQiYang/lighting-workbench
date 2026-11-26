@@ -3,6 +3,7 @@ const {loadProjectModels} = require('./review-model');
 const {createFixture} = require('./verify-review-rcd-ui');
 const {mixedFeed} = require('./fixback-rcd');
 const {navigate,overview} = require('./verify-review-unassigned');
+const {constructionPage}=require('./construction-page');
 
 async function supply({file,open,shot}) {
   const {LightingProject:P,PanelModel:M} = loadProjectModels(file);
@@ -74,18 +75,19 @@ async function branchMembership({file,open,act,shot,mobile}) {
     const dots=await rooms.locator('[data-lamp-lit]').count();
     await navigate(page,'layout',act);
     await act(layout.locator('[data-open-construction]:visible'));
-    const dialog=layout.locator('#construction-sheet[open]');
-    const choice=dialog.locator('#sheet-choice');
-    await choice.selectOption('branch:'+room.branchId);
-    const section=dialog.locator('[data-sheet-room="'+room.id+'"]'),rows=section.locator('[data-load-row]');
+    const sheet=constructionPage(page,act);
+    await sheet.choose('branch',room.branchId);
+    const otherOutline=await sheet.plan(room.id).locator('[data-context-lamp="'+added+'"]').count();
+    await sheet.tab('lamps');
+    const rows=sheet.rows(room.id,'load');
     await rows.last().scrollIntoViewIfNeeded(); await shot(page,name+'-分路施工圖');
     const branchIds=await rows.evaluateAll(ns=>ns.map(n=>n.dataset.loadRow));
-    const otherOutline=await section.locator('[data-context-lamp="'+added+'"]').count();
-    await choice.selectOption('room:'+room.id);
-    const last=dialog.locator('[data-load-row="'+added+'"]');
+    await sheet.choose('room',room.id);
+    await sheet.tab('lamps');
+    const last=sheet.rows(room.id,'load').and(sheet.root.locator('[data-load-row="'+added+'"]'));
     await last.scrollIntoViewIfNeeded(); await shot(page,name+'-房間施工圖');
     const roomRow=await last.innerText();
-    await act(dialog.getByRole('button',{name:'關閉',exact:true}));
+    await sheet.close();
     return {panel,dots,branchIds,roomRow,intro,otherOutline};
   }
   const before=await inventory('未接');

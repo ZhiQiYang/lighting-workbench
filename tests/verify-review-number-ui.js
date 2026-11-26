@@ -1,5 +1,6 @@
 // D28. Begin with an actual v6 save and use the UI to delete the middle lamp and add another.
 const {selectRoom} = require('./existing-workbench');
+const {constructionPage} = require('./construction-page');
 const assert=require('node:assert/strict');
 const {readFile,mkdtemp,unlink,rmdir}=require('node:fs/promises');
 const {tmpdir}=require('node:os');
@@ -101,25 +102,32 @@ async function panelNumbers(detail) {
   }
 }
 async function sheetNumbers(page,activate){
-  const f=page.frameLocator('#layout-frame'),sheet=f.locator('#construction-sheet[open]');
-  if(!await f.locator('#open-construction-sheet').isVisible()) await activate(f.locator('#file-menu > summary'));
-  await activate(f.locator('#open-construction-sheet'));
+  const layout=page.frameLocator('#layout-frame'), sheet=constructionPage(page,activate);
+  await activate(layout.locator('[data-open-construction]'));
   try{
-    await f.locator('#sheet-choice').selectOption('branch:d3');
-    const room=sheet.locator('[data-sheet-room="r1"]');
-    for(const [id,number] of [['g1',1],['g3',3]]){
-      const marker=room.locator('[data-plan-lamp="'+id+'"]');
-      const row=room.locator('[data-load-row="'+id+'"]');
-      assert.equal(await marker.locator('[data-lamp-number]').allTextContents().then(t=>t.join('')),String(number));
-      assert.equal(await row.locator('[data-lamp-number]').allTextContents().then(t=>t.join('')),String(number));
+    await sheet.choose('branch','d3');
+    await sheet.tab('plan');
+    const lamps=[['r1','g1',1],['r1','g3',3],['r2','g1',1]];
+    for(const [room,id,number] of lamps){
+      const marker=sheet.plan(room).locator('[data-plan-lamp="'+id+'"] [data-lamp-number]');
+      assert.equal(await marker.isVisible(),true);
+      assert.equal(await marker.textContent(),String(number));
+    }
+    await sheet.tab('lamps');
+    for(const [room,id,number] of lamps){
+      const row=sheet.root.locator('[data-room-id="'+room+'"][data-load-row="'+id+'"]');
+      assert.equal(await row.isVisible(),true);
+      assert.equal(await row.locator('[data-lamp-number]').textContent(),String(number));
       assert.match(await row.innerText(),new RegExp(number+'.*主燈','s'));
     }
-    const wire=room.locator('[data-wire-row="w5"] td');
-    const [from,to]=[await wire.nth(1).innerText(),await wire.nth(2).innerText()];
-    assert.match(from,/1.*主燈.*A/s);assert.match(to,/3.*主燈.*A/s);
-    assert.match(await sheet.locator('[data-sheet-room="r2"] [data-load-row="g1"]').innerText(),/1.*主燈/s);
+    await sheet.tab('wires');
+    const wire=sheet.root.locator('[data-wire-row="w5"][data-room-id="r1"]');
+    assert.equal(await wire.isVisible(),true);
+    assert.match(await wire.locator('[data-c-from]').innerText(),/1.*主燈.*A/s);
+    assert.match(await wire.locator('[data-c-to]').innerText(),/3.*主燈.*A/s);
+    assert.equal(await sheet.root.locator('[data-wire-row="w5"][data-room-id="r2"]').count(),0);
   }finally{
-    await page.keyboard.press('Escape');await sheet.waitFor({state:'hidden'});
+    await sheet.close();
   }
 }
 async function download(page,activate,selector) {

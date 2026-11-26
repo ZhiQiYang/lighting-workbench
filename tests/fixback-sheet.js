@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const {loadProjectModels} = require('./review-model');
 const {legacyFixture,openMore,closeMore} = require('./verify-review-neutral-ui');
 const {navigate} = require('./verify-review-unassigned');
+const {constructionPage} = require('./construction-page');
 
 function sheetProject(file, color) {
   const {LayoutModel:M, LightingProject:P} = loadProjectModels(file);
@@ -24,19 +25,14 @@ function sheetProject(file, color) {
 function readSheet(section,{inputId,commonId}) {
   function read(id) {
     const path = section.querySelector('path[data-plan-wire="'+id+'"]');
-    const row = section.querySelector('[data-wire-row="'+id+'"]');
     const group = path?.closest('[data-neutral-wire]');
     const outline = group?.querySelector('[data-neutral-outline]'), core = group?.querySelector('[data-neutral-core]');
     return {
-      endpoints:row ? [...row.children].slice(1).map(c=>c.innerText.trim()) : [],
-      rowLabel:row && [...row.cells[0].childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim(),
-      rowBadge:row?.querySelector('[data-n-badge] text')?.textContent,
       width: Number(outline?.getAttribute('stroke-width')), coreWidth:Number(core?.getAttribute('stroke-width')),
       dual:!!core && outline===path && !!core.getAttribute('d') && core.getAttribute('d')===path.getAttribute('d'),
       length:path?.getTotalLength(), stroke:path && getComputedStyle(path).stroke, core:core && getComputedStyle(core).stroke,
       dash:path && getComputedStyle(path).strokeDasharray, kind:group?.dataset.neutralWire,
-      marker:section.querySelector('.sheet-plan [data-sheet-marker-for="'+id+'"] text')?.textContent,
-      swatch:row?.querySelector('.sheet-swatch') && getComputedStyle(row.querySelector('.sheet-swatch')).backgroundColor
+      marker:section.querySelector('.sheet-plan [data-sheet-marker-for="'+id+'"] text')?.textContent
     };
   }
   const lamp=section.querySelector('[data-plan-lamp="g1"]');
@@ -54,12 +50,28 @@ async function inputAndCommon({file,open,act,shot}) {
     const page=await open(project,'layout');
     const layout=page.frameLocator('#layout-frame');
     await act(layout.locator('[data-workbench-header] [data-open-construction]'));
-    const sheet=layout.locator('#construction-sheet[open]'), section=sheet.locator('[data-sheet-room]').first();
-    await section.waitFor();
+    const sh=constructionPage(page,act), roomId=project.activeRoomId;
+    await sh.choose('room',roomId);
+    const section=sh.plan(roomId);
+    await sh.tab('plan');
     await shot(page,color+'-plan');
-    await section.locator('[data-wire-row="'+inputId+'"]').evaluate(row=>row.scrollIntoView({block:'center',behavior:'instant'}));
+    const drawing=await section.evaluate(readSheet,{inputId,commonId});
+    await sh.tab('wires');
+    const rows=sh.rows(roomId,'wire');
+    const table=await rows.evaluateAll(elements=>Object.fromEntries(elements.map(row=>{
+      const chip=row.querySelector('[data-c-color] .chip');
+      const nIcon=chip.querySelector('.nmark');
+      const mark=nIcon?.getBoundingClientRect(), style=nIcon && getComputedStyle(nIcon);
+      return [row.dataset.wireRow,{
+        endpoints:[...row.querySelectorAll('[data-c-from],[data-c-to]')].map(c=>c.innerText.trim()),
+        rowLabel:[...chip.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim(),
+        rowBadge:nIcon?.textContent, roundBadge:Boolean(mark && Math.abs(mark.width-mark.height)<1 && mark.width>=12 && parseFloat(style.borderRadius)>0),
+        swatch:getComputedStyle(row.querySelector('.stripe')).backgroundColor
+      }];
+    })));
+    await rows.and(sh.root.locator('[data-wire-row="'+inputId+'"]')).scrollIntoViewIfNeeded();
     await shot(page,color+'-table');
-    readings.push({color,...await section.evaluate(readSheet,{inputId,commonId})});
+    readings.push({color,...drawing,input:{...drawing.input,...table[inputId]},common:{...drawing.common,...table[commonId]}});
   }
   for (const {input,common,commonLabel,commonFits,color} of readings) {
     const white=color==='white';
@@ -68,6 +80,7 @@ async function inputAndCommon({file,open,act,shot}) {
     assert.ok(common.endpoints.some(text=>/B 端/.test(text)),'應保留真正的 COM 接線對象');
     assert.equal(input.rowLabel,white?'N 線（白）':'N 線（黑）');
     assert.equal(input.rowBadge,'N','接線表應能以圓 N 標記辨識這條線');
+    assert.equal(input.roundBadge,true,'表內 N 標應是實際畫出的圓形');
     assert.equal(input.marker,'N','平面圖實際 N 進線應有圓形 N 標記');
     assert.ok(input.dual && input.length>0 && input.kind===color && input.dash==='none','N 進線須在同一路徑畫兩道實線');
     assert.deepEqual([input.width,input.coreWidth],[6.5,2.5]);

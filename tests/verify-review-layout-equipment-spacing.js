@@ -1,3 +1,4 @@
+const {constructionPage} = require('./construction-page');
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const {resolve}=require('node:path');
@@ -104,7 +105,8 @@ async function exercise(page,file,mobile){
   assert.ok(output.error<0.2,'導線末端與實際端子相差 '+output.error.toFixed(2)+' px');
   const plan=await frame.locator('#plan').evaluate(readDrawing,false);
   await act(frame.locator('[data-open-construction]:visible'));
-  const sheet=frame.locator('#construction-sheet[open]');
+  const viewer=constructionPage(page,act),sheet=viewer.root;
+    await viewer.choose('room',await page.evaluate(()=>LightingProjectHost.get().activeRoomId));
   const field=await sheet.locator('[data-sheet-room] svg').first().evaluate(readDrawing,true);
   for(const id of ['ic','box']){
     for(const view of [plan,field]){
@@ -113,7 +115,7 @@ async function exercise(page,file,mobile){
     }
   }
   assert.deepEqual(plan.wireErrors,[],'真端子、接線與設備選取範圍須同時對準');
-  await act(sheet.locator('form[method="dialog"] button'));
+  await viewer.close();
   const widthBadge=frame.locator('#plan [data-room-dimension="width"] > g > rect');
   await act(widthBadge);
   await ed.waitFor();

@@ -1,5 +1,6 @@
 // 用實際接線、跨燈跳線、同名燈具及不同分路核對施工圖。
 const {seedLegacyWorkbench} = require('./existing-workbench');
+const {constructionPage} = require('./construction-page');
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const {resolve} = require('node:path');
@@ -51,59 +52,66 @@ async function run(filename) {
     const layout=page.frameLocator('#layout-frame');
     await layout.locator('.studio-nav').waitFor();
     const initialProject=await page.evaluate(()=>window.LightingProjectHost.get());
+    const viewer=constructionPage(page,control=>control.tap());
     const open=async()=>{
-      if (await layout.locator('#construction-sheet[open]').count()) await page.keyboard.press('Escape');
-      const btn=layout.locator('#open-construction-sheet');
+      await viewer.close();
+      const btn=layout.locator('[data-open-construction]');
       assert.equal(await btn.count(),1,'缺少施工圖入口');
-      if (!await btn.isVisible()) await layout.locator('#file-menu > summary').tap();
       await btn.tap();
-      await layout.locator('#construction-sheet[open]').waitFor();
+      await viewer.home.waitFor();
     };
     await check('C1','房間圖按實際燈位和兩端顯示每條線，包含跨燈跳線與缺線提示',async()=>{
       await open();
-      assert.ok(await layout.locator('#sheet-choice option[value="branch:d2"]').count(),'新專案少了配電盤預設分路');
-      assert.match(await layout.locator('#sheet-choice option[value="branch:d2"]').innerText(),/範例/);
-      await layout.locator('#sheet-choice').selectOption('branch:d2');
-      assert.match(await layout.locator('#construction-sheet [data-sheets]').innerText(),/範例/);
+      const example=viewer.home.locator('[data-c-branch=d2]');
+      assert.ok(await example.count(),'新專案少了配電盤預設分路');
+      assert.match(await example.innerText(),/範例/);
+      await viewer.choose('branch','d2');
+      assert.match(await viewer.root.innerText(),/範例/);
       assert.equal(await page.evaluate(()=>window.LightingProjectHost.get().panel == null),true,'預覽不應建立配電盤');
       const ids=await fixture(page,initialProject);
       // Reopen to pick up the newly saved project.
-      await page.keyboard.press('Escape'); await open();
-      await layout.locator('#sheet-choice').selectOption('room:'+ids.first);
-      const room=layout.locator('[data-sheet-room="'+ids.first+'"]');
-      assert.match(await room.innerText(),/東側房/);
-      const rows=room.locator('[data-wire-row]');
-      assert.equal(await rows.count(),5);
+      await open();
+      await viewer.choose('room',ids.first);
+      const room=viewer.plan(ids.first);
+      assert.match(await viewer.root.locator('[data-c-head]').innerText(),/東側房/);
       assert.equal(await room.locator('svg path[data-plan-wire]').count(),5);
       assert.equal(await room.locator('svg [data-plan-lamp]').count(),6);
-      const jump=rows.filter({hasText:'玄關主燈'});
-      assert.ok(await jump.filter({hasText:/燈具 2.*A/}).count(),'缺少跨燈 A 端跳線');
       const coords=await room.locator('[data-plan-lamp]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('transform')));
       assert.ok(new Set(coords).size>=6,'六盞燈被畫到相同位置');
-      assert.match(await room.locator('[data-load-row="g2"]').innerText(),/未接.*B|B.*未接/);
-      await page.keyboard.press('Escape');
+      await viewer.tab('wires');
+      const rows=viewer.rows(ids.first,'wire');
+      assert.equal(await rows.count(),5);
+      const jump=rows.filter({hasText:'玄關主燈'});
+      assert.ok(await jump.filter({hasText:/燈具 2.*A 端/s}).count(),'缺少跨燈 A 端跳線');
+      await viewer.tab('lamps');
+      assert.match(await viewer.root.locator('[data-load-row="g2"]').innerText(),/B 端\s*(⚠\s*)?(未接|還沒接)/);
+      await viewer.close();
     });
     await check('C2','分路施工圖跨房間列出該分路燈具，保留經由其他燈端的真實線段',async()=>{
       const expected=await fixture(page,initialProject);
       const p=await page.evaluate(()=>window.LightingProjectHost.get());
-      await open(); await layout.locator('#sheet-choice').selectOption('branch:d3');
-      const rooms=layout.locator('[data-sheet-room]');
+      await open(); await viewer.choose('branch','d3');
+      const rooms=viewer.root.locator('[data-sheet-room]');
       assert.equal(await rooms.count(),2);
-      const east=rooms.filter({hasText:'東側房'}),west=rooms.filter({hasText:'西側房'});
-      for(const [section,loads] of [[east,expected.eastLoads],[west,expected.westLoads]]){
-        assert.deepEqual(await section.locator('[data-load-row]').evaluateAll(ns=>ns.map(n=>n.dataset.loadRow)),loads);
-        assert.deepEqual(await section.locator('[data-context-lamp]').evaluateAll(ns=>ns.map(n=>n.dataset.contextLamp)),
+      for(const [rid,loads] of [[expected.first,expected.eastLoads],[expected.second,expected.westLoads]]){
+        assert.deepEqual(await viewer.plan(rid).locator('[data-context-lamp]').evaluateAll(ns=>ns.map(n=>n.dataset.contextLamp)),
           expected.all.filter(id=>!loads.includes(id)),'房間內其他燈保留淡輪廓');
       }
-      assert.equal(await east.locator('[data-load-row=g2]').count(),1);
-      assert.equal(await west.locator('[data-load-row=g1]').count(),1);
-      assert.match(await east.locator('[data-wire-row="w4"]').innerText(),/藍線.*玄關主燈 A 端.*燈具 2 A 端/s);
-      assert.match(await west.locator('[data-wire-row="w1"]').innerText(),/黃線.*黃線輸出.*玄關主燈 A 端/s);
-      assert.equal(await rooms.locator('[data-wire-row="w1"]').count(),2,'兩間房的 w1 必須分列');
-      await layout.locator('#sheet-choice').selectOption('branch:d2');
-      assert.equal(await layout.locator('[data-sheet-room], [data-wire-row]').count(),0,'空分路重複列出另一分路的房間或線材');
+      await viewer.tab('lamps');
+      for(const [rid,loads] of [[expected.first,expected.eastLoads],[expected.second,expected.westLoads]]){
+        assert.deepEqual(await viewer.rows(rid,'load').evaluateAll(ns=>ns.map(n=>n.dataset.loadRow)),loads);
+      }
+      await viewer.tab('wires');
+      const wire=(id,w)=>viewer.root.locator('[data-room-id="'+id+'"][data-wire-row="'+w+'"]');
+      assert.match(await wire(expected.first,'w4').innerText(),/藍線.*玄關主燈\s*·\s*A 端.*燈具 2\s*·\s*A 端/s);
+      assert.match(await wire(expected.second,'w1').innerText(),/黃線.*黃線輸出.*玄關主燈\s*·\s*A 端/s);
+      assert.equal(await viewer.root.locator('[data-wire-row="w1"]').count(),2,'兩間房的 w1 必須分列');
+      await viewer.choose('branch','d2');
+      assert.equal(await viewer.root.locator('[data-sheet-room]').count(),0,'空分路重複列出另一分路的房間');
+      await viewer.tab('wires');
+      assert.equal(await viewer.root.locator('[data-wire-row]').count(),0,'空分路重複列出另一分路的線材');
       assert.equal(await page.evaluate(()=>window.LightingProjectHost.get().activeRoomId),p.activeRoomId,'預覽不應更動目前工作房間');
-      await page.keyboard.press('Escape');
+      await viewer.close();
     });
     await check('C3','390px 手機可閱讀接線表末列，長名稱不會造成整份圖面橫向溢出',async()=>{
       await fixture(page,initialProject);
@@ -119,20 +127,32 @@ async function run(filename) {
         return p;
       });
       await open();
-      await layout.locator('#sheet-choice').selectOption('room:'+p.activeRoomId);
-      const dialog=layout.locator('#construction-sheet');
-      assert.equal(await dialog.locator('[data-wire-row]').count(),42);
-      for (const control of [dialog.locator('.sheet-head button'),dialog.locator('select'),dialog.locator('.sheet-zoom')])
+      const roomCard=await viewer.home.locator('[data-c-room="'+p.activeRoomId+'"]').boundingBox();
+      assert.ok(roomCard.width>=100 && roomCard.height>=44,'手機房間選擇項目太小');
+      await viewer.choose('room',p.activeRoomId);
+      const dialog=viewer.root, zoom=dialog.locator('[data-c-zoom=in]');
+      for (const control of [dialog.locator('[data-c-head] [data-back]'),zoom,...await dialog.locator('[data-c-tab]:visible').all()])
         assert.ok((await control.boundingBox()).height >= 44,'手機控制項觸控高度不足');
-      await dialog.locator('.sheet-zoom').tap();
-      assert.equal(await dialog.locator('.sheet-zoom').getAttribute('aria-pressed'),'true');
-      await dialog.locator('[data-wire-row]').last().scrollIntoViewIfNeeded();
-      assert.ok(await dialog.locator('[data-wire-row]').last().isVisible());
+      const drawing=viewer.plan(p.activeRoomId).locator('svg').first();
+      const before=await drawing.evaluate(el=>el.getScreenCTM().a);
+      await zoom.tap();
+      assert.ok(await drawing.evaluate(el=>el.getScreenCTM().a)>before,'放大後圖面比例必須增大');
+      await viewer.tab('wires');
+      const rows=viewer.rows(p.activeRoomId,'wire');
+      assert.equal(await rows.count(),42);
+      assert.match(await rows.filter({hasText:'沿西側長廊'}).first().innerText(),/沿西側長廊逐段檢修用長名稱燈具定位測量與端點辨識測試第一組/);
+      const last=rows.last();
+      assert.equal(await last.getAttribute('data-wire-row'),'w42');
+      await last.scrollIntoViewIfNeeded();
+      assert.ok(await last.isVisible());
+      assert.ok(await last.evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return r.top>=0 && r.bottom<=innerHeight+1 && el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+      }),'末列應完整進入手機視窗且可觸控');
       const dimensions=await dialog.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,window:innerWidth,
-        input:el.querySelector('select').getBoundingClientRect().width,
-        font:parseFloat(getComputedStyle(el.querySelector('[data-wire-row] td')).fontSize)}));
-      await page.keyboard.press('Escape');
-      assert.ok(dimensions.scroll<=dimensions.width+1 && dimensions.width<=dimensions.window && dimensions.font>=14 && dimensions.input>=100,JSON.stringify(dimensions));
+        font:parseFloat(getComputedStyle(el.querySelector('[data-wire-row] [data-c-to]')).fontSize)}));
+      await viewer.close();
+      assert.ok(dimensions.scroll<=dimensions.width+1 && dimensions.width<=dimensions.window && dimensions.font>=14,JSON.stringify(dimensions));
     });
     await check('C4','同 IC 的分岔和跨燈接線完整，同名線號按分路區隔，浮接與短路診斷保留',async()=>{
       await fixture(page,initialProject);
@@ -150,16 +170,20 @@ async function run(filename) {
         return p.activeRoomId;
       });
       await open();
-      const room=layout.locator('[data-sheet-room="'+roomId+'"]');
-      assert.match(await room.locator('[data-wire-row=w5]').innerText(),/線色待查/);
-      assert.match(await room.innerText(),/短路/);
-      await layout.locator('#sheet-choice').selectOption('branch:d3');
-      assert.deepEqual(await room.locator('[data-wire-row]').evaluateAll(nodes=>nodes.map(n=>n.dataset.wireRow)),['w1','w2','w3','w4','w5']);
-      await layout.locator('#sheet-choice').selectOption('branch:d2');
-      assert.equal(await room.count(),0,'東側 IC 的接線不屬於西側分路');
-      const west=layout.locator('[data-sheet-room]').filter({hasText:'西側房'});
-      assert.deepEqual(await west.locator('[data-wire-row]').evaluateAll(nodes=>nodes.map(n=>n.dataset.wireRow)),['w1','w2']);
-      await page.keyboard.press('Escape');
+      await viewer.choose('room',roomId);
+      await viewer.tab('wires');
+      assert.match(await viewer.root.locator('[data-wire-row=w5]').innerText(),/線色待查/);
+      assert.match(await viewer.root.locator('[data-wire-row=w6]').innerText(),/短路/);
+      await viewer.choose('branch','d3');
+      await viewer.tab('wires');
+      assert.deepEqual(await viewer.rows(roomId,'wire').evaluateAll(nodes=>nodes.map(n=>n.dataset.wireRow)),['w1','w2','w3','w4','w5']);
+      await viewer.choose('branch','d2');
+      assert.equal(await viewer.plan(roomId).count(),0,'東側 IC 的接線不屬於西側分路');
+      await viewer.tab('wires');
+      assert.equal(await viewer.rows(roomId,'wire').count(),0);
+      const westId=await page.evaluate(()=>LightingProjectHost.get().rooms.find(r=>r.name==='西側房').id);
+      assert.deepEqual(await viewer.rows(westId,'wire').evaluateAll(nodes=>nodes.map(n=>n.dataset.wireRow)),['w1','w2']);
+      await viewer.close();
     });
     await check('C5','舊檔同房 IC 有兩個舊分路時，保留房間圖，待選定才把全部接線列入一份分路圖',async()=>{
       const {first,second,all,eastLoads,westLoads}=await fixture(page,initialProject);

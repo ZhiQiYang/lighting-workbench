@@ -108,7 +108,7 @@ async function selectLamp(env){
   }
   checkChrome(await chromeState(frame),initial,'切換三個段位後');
   await act(frame.locator('[data-workbench-header] [data-open-construction]'));
-  await frame.locator('#construction-sheet[open]').waitFor();
+  await page.locator('[data-construction-viewer][data-view=home]').waitFor();
 }
 
 async function deleteUndo(env){

@@ -176,8 +176,8 @@ check('8.6p8','兩分頁同時使用相同新識別碼時，晚到編輯需重�
 });
 check('8.6p9','匯入差異以燈號辨別同名燈，單改燈號也能預覽，分線點仍用原名稱', () => {
   const html = fs.readFileSync(process.argv[2],'utf8');
-  const packaged = JSON.parse(html.match(/<script id="project-modules"[^>]*>([\s\S]*?)<\/script>/)[1]);
-  vm.runInContext(packaged['shared/project-io.js'],models,{filename:'shared/project-io.js'});
+  const embedded = require('./review-model').embeddedModule;
+  vm.runInContext(embedded(html,'shared/project-io.js'),models,{filename:'shared/project-io.js'});
   const before = numberedProject();
   before.layout = L.addJunction(before.layout,{x:1,y:1},'分線點甲');
   const diff = next => Array.from(models.ProjectIO.differences(before,next),row=>[row.kind,row.text]);

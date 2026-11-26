@@ -1,3 +1,4 @@
+const {constructionPage} = require('./construction-page');
 // D25 / D29. Change only the on-site N conductor colour on an actual saved project.
 const assert=require('node:assert/strict');
 const {readFile,mkdtemp,writeFile,unlink,rmdir}=require('node:fs/promises');
@@ -151,20 +152,20 @@ async function viewChecks(page,activate,mobile,colour,check){
   });
   await navigate(page,'layout',activate);
   await check('施工圖 '+colour+' N 實線與端點接線表一致，缺少 B 的燈仍待補',async()=>{
-    const trigger=layout.locator('#open-construction-sheet');
-    if(!await trigger.isVisible()) await activate(layout.locator('#file-menu > summary'));
-    await activate(trigger);
-    const sheet=layout.locator('#construction-sheet[open]');
+    const viewer=constructionPage(page,activate),sheet=viewer.root;
+    await activate(layout.locator('[data-workbench-header] [data-open-construction]'));
+    await viewer.choose('room',await page.evaluate(()=>LightingProjectHost.get().activeRoomId));
     try{
       const room=sheet.locator('[data-sheet-room]').first();await drawn(room,colour);
       const missing=room.locator('[data-plan-lamp="g2"] [data-missing-pin="b"]');
       assert.ok(await missing.count(),'缺少 B 接腳的待補線');
       assert.notEqual(await missing.evaluate(p=>getComputedStyle(p).strokeDasharray),'none');
       assert.match(await room.locator('[data-plan-lamp="g2"] [data-port-label="b"]').textContent(),/未接/);
-      const rows=(await room.locator('[data-wire-row]').allInnerTexts()).join('\n');
+      await viewer.tab('wires');
+      const rows=(await sheet.locator('[data-wire-row]').allInnerTexts()).join('\n');
       assert.match(rows,colour==='white'?/N\s*線[（(]\s*白/:/N\s*線[（(]\s*黑/);
       assert.match(rows,/白.*輸出|輸出.*白/s);
-    }finally{await page.keyboard.press('Escape');await sheet.waitFor({state:'hidden'});}
+    }finally{await viewer.close();}
   });
 }
 async function download(page,activate,id){

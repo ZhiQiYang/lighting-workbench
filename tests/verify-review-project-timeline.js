@@ -118,8 +118,8 @@ check('8.9m9','新增再復原退還當次燈號，真刪與其他編輯已用�
 });
 check('8.9m10','大型 JSON 先緊湊輸出，超過 4 MB 時保留可重匯的最多連續紀錄與原專案',()=>{
   const html=fs.readFileSync(process.argv[2],'utf8');
-  const modules=JSON.parse(html.match(/<script id="project-modules"[^>]*>([\s\S]*?)<\/script>/)[1]);
-  vm.runInContext(modules['shared/project-io.js'],models,{filename:'shared/project-io.js'});
+  const embedded = require('./review-model').embeddedModule;
+  vm.runInContext(embedded(html,'shared/project-io.js'),models,{filename:'shared/project-io.js'});
   const io=models.ProjectIO, p=P.fromLayout(L.demoState()), room=p.rooms[0];
   assert.match(io.exportJSON(p),/^\{\n  "format"/);
   const boundary=plain(p), baseBytes=Buffer.byteLength(JSON.stringify(P.toStoredProject(boundary)));

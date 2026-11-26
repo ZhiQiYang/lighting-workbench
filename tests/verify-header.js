@@ -110,9 +110,9 @@ async function inspectFile(f,view,save){
 async function openSheet(f){
   const button=visible(f.page).locator(header+' [data-open-construction]');
   assert.ok(await button.count(),'施工圖沒有獨立入口');await f.act(button);
-  const shown=f.page.locator('iframe:visible').first().contentFrame().locator('#construction-sheet[open]');
+  const shown=f.page.locator('[data-construction-viewer][data-view=home]');
   await shown.waitFor();
-  assert.ok(await shown.locator('[data-sheet-room]').count()>0,'缺少真實專案施工內容');
+  assert.ok(await shown.locator('[data-c-room]').count()>0,'缺少真實專案施工內容');
   await f.page.keyboard.press('Escape');await shown.waitFor({state:'hidden'});
 }
 async function openHistory(f){

@@ -25,8 +25,8 @@ function fixture(L){
 function modelCheck(file){
   const c=loadProjectModels(file);
   const html=readFileSync(file,'utf8');
-  const dict=JSON.parse(html.match(/<script id="project-modules"[^>]*>([\s\S]*?)<\/script>/)[1]);
-  vm.runInContext(dict['layout/planning.js'],c);
+  const embedded = require('./review-model').embeddedModule;
+  vm.runInContext(embedded(html,'layout/planning.js'),c);
   const {layout,ids}=fixture(c.LayoutModel), Planning=c.LayoutPlanning;
   for(const nColor of ['white','black']){
     const colors=Planning.wireColors(layout,nColor);

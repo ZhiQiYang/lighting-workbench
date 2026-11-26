@@ -1,3 +1,4 @@
+const {constructionPage} = require('./construction-page');
 // D28 / B3: follow one lamp number from the plan through both ends of a wire to the load list.
 const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert=require('node:assert/strict');
@@ -44,53 +45,60 @@ async function exercise({page,mobile,check,save=async()=>{}}) {
   const frame=page.frameLocator('#layout-frame');
   await frame.locator('#plan').waitFor();
   const {west,study}=await page.evaluate(installFixture);
-  const opener=frame.locator('#open-construction-sheet');
-  if(!await opener.isVisible()) await use(frame.locator('#file-menu > summary'));
-  await use(opener);
-  const dialog=frame.locator('#construction-sheet[open]');
-  await dialog.waitFor();
-  const choice=dialog.locator('#sheet-choice');
-  const section=id=>dialog.locator('[data-sheet-room="'+id+'"]');
-  async function confirmNumbers(room,number) {
-    const mapNumbers=await room.locator('[data-plan-lamp]').evaluateAll(nodes=>nodes.map(node=>{
-      const text=node.querySelector('[data-lamp-number],.sheet-symbol').textContent;
-      return Number(text.match(/\d+/)?.[0]);
-    }));
-    assert.deepEqual(mapNumbers,[1,number],'畫布上的可見燈號與永久號碼不符');
-    for(const [id,n] of [['g1',1],['g3',number]]) {
-      const plan=room.locator('[data-plan-lamp="'+id+'"]');
-      const badge=plan.locator('[data-lamp-number]');
-      assert.ok(await badge.isVisible(),'圖面缺少 '+id+' 的可見號碼');
-      assert.equal((await badge.textContent()).trim(),String(n));
-      assert.match(await plan.locator('title').textContent(),new RegExp(n+'.*主燈'));
-      for(const locator of [room.locator('[data-legend-lamp="'+id+'"]'),room.locator('[data-load-row="'+id+'"] td').first()]) {
-        assert.ok(await locator.isVisible(),id+' 的圖例或清單沒有顯示');
-        assert.match(await locator.innerText(),new RegExp(n+'\\s*(?:號\\s*)?主燈'));
-      }
+  await use(frame.locator('[data-workbench-header] [data-open-construction]'));
+  const viewer=constructionPage(page,use), dialog=viewer.root;
+  async function confirmNumbers(roomId,number) {
+    const drawing=viewer.plan(roomId);
+    await viewer.tab('plan');
+    const numbers=await drawing.locator('[data-plan-lamp] [data-lamp-number]').allTextContents();
+    assert.deepEqual(numbers.map(Number),[1,number],'畫布上的可見燈號與永久號碼不符');
+    for (const [id,n] of [['g1',1],['g3',number]]) {
+      const lamp=drawing.locator('[data-plan-lamp="'+id+'"]');
+      assert.ok(await lamp.locator('[data-lamp-number]').isVisible());
+      assert.match(await lamp.locator('title').textContent(),new RegExp(n+'.*主燈'));
+      await use(lamp);
+      const card=dialog.locator('[data-lamp-card]');
+      await card.waitFor();
+      assert.equal(Number(await card.getAttribute('data-lamp-number')),n);
+      assert.match(await card.locator('h2').innerText(),/主燈/);
+      await use(card.getByRole('button',{name:'關閉',exact:true}).last());
+      await card.waitFor({state:'hidden'});
     }
-    assert.equal(await room.locator('[data-plan-lamp="g2"],[data-load-row="g2"],[data-legend-lamp="g2"]').count(),0);
+    assert.equal(await drawing.locator('[data-plan-lamp="g2"]').count(),0);
+    await viewer.tab('lamps');
+    const rows=viewer.rows(roomId,'load');
+    assert.deepEqual(await rows.evaluateAll(nodes=>nodes.map(n=>n.dataset.loadRow)),['g1','g3']);
+    for (const [i,n] of [1,number].entries()) {
+      assert.ok(await rows.nth(i).isVisible());
+      assert.match(await rows.nth(i).innerText(),new RegExp(n+'\\s*(?:號\\s*)?主燈'));
+    }
   }
-  async function confirmWire(room,number) {
-    const jump=room.locator('[data-wire-row="w4"] td');
-    const expected=[/1\s*(?:號\s*)?主燈\s*[・·]?\s*A\s*端/, new RegExp(number+'\\s*(?:號\\s*)?主燈\\s*[・·]?\\s*A\\s*端')];
-    const a=await jump.nth(1).innerText(), b=await jump.nth(2).innerText();
-    assert.match(a,expected[0]); assert.match(b,expected[1]); assert.notEqual(a,b);
-    const accessible=await room.locator('[data-plan-wire="w4"] title').textContent();
-    for(const match of expected) assert.match(accessible,match);
+  async function confirmWire(roomId,number) {
+    await viewer.tab('wires');
+    const jump=dialog.locator('[data-room-id="'+roomId+'"][data-wire-row="w4"]');
+    const expected=[/1\s*(?:號\s*)?主燈\s*[・·]?\s*A\s*端/,new RegExp(number+'\\s*(?:號\\s*)?主燈\\s*[・·]?\\s*A\\s*端')];
+    const a=await jump.locator('[data-c-from]').innerText(),b=await jump.locator('[data-c-to]').innerText();
+    assert.match(a,expected[0]);assert.match(b,expected[1]);assert.notEqual(a,b);
+    await use(jump);
+    const path=viewer.plan(roomId).locator('[data-plan-wire="w4"] title');
+    for (const match of expected) assert.match(await path.textContent(),match);
   }
-  await choice.selectOption('room:'+west);
-  await check('房間圖刪除二號後，圖面、圖例與燈具清單仍是同名的一號、三號',()=>confirmNumbers(section(west),3));
-  await save('plan',section(west).locator('.sheet-plan'),()=>confirmNumbers(section(west),3));
-  await check('同名跨燈 A 端跳線可分辨來源一號與目的三號，圖上導線也一致',()=>confirmWire(section(west),3));
-  await save('wire',section(west).locator('[data-wire-row="w4"]'),()=>confirmWire(section(west),3));
-  await choice.selectOption('branch:d2');
+  await viewer.choose('room',west);
+  await check('房間圖刪除二號後，平面圖、燈卡與清單仍是同名的一號、三號',()=>confirmNumbers(west,3));
+  await viewer.tab('plan');
+  await save('plan',viewer.plan(west).locator('.sheet-plan'),()=>confirmNumbers(west,3));
+  await check('同名跨燈 A 端跳線可分辨來源一號與目的三號，圖上導線也一致',()=>confirmWire(west,3));
+  await viewer.tab('wires');
+  await save('wire',dialog.locator('[data-wire-row="w4"]'),()=>confirmWire(west,3));
+  await viewer.choose('branch','d2');
   async function branch() {
     assert.equal(await dialog.locator('[data-sheet-room]').count(),2);
-    await confirmNumbers(section(west),3); await confirmWire(section(west),3);
-    await confirmNumbers(section(study),73); await confirmWire(section(study),73);
+    await confirmNumbers(west,3);await confirmWire(west,3);
+    await confirmNumbers(study,73);await confirmWire(study,73);
   }
   await check('分路內兩房重用燈具 ID，書房七十三號的圖、表和清單維持一致',branch);
-  await save('high',section(study).locator('.sheet-plan'),branch);
+  await save('high',viewer.plan(study).locator('.sheet-plan'),branch);
+
 }
 
 async function run(file){

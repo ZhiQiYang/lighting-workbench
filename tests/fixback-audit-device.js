@@ -1,3 +1,4 @@
+const {constructionPage} = require('./construction-page');
 const assert = require('node:assert/strict');
 
 async function dragCorner(page, editor, mobile) {
@@ -93,7 +94,8 @@ async function actualDevicePositions({mobile,open,act,shot}) {
     const drawing=await f.locator('#plan').evaluate(readDrawing,false);
     await shot(page,mode+'-布局');
     await act(f.locator('[data-open-construction]:visible'));
-    const sheet=f.locator('#construction-sheet[open]');
+    const viewer=constructionPage(page,act),sheet=viewer.root;
+    await viewer.choose('room',await page.evaluate(()=>LightingProjectHost.get().activeRoomId));
     const svg=sheet.locator('[data-sheet-room] svg').first();
     await svg.scrollIntoViewIfNeeded();
     const field=await svg.evaluate(readDrawing,true);
@@ -109,7 +111,7 @@ async function actualDevicePositions({mobile,open,act,shot}) {
       }
     }
     problems.push(...drawing.wireErrors.map(error=>({mode,error})));
-    await act(sheet.locator('form[method="dialog"] button'));
+    await viewer.close();
     await act(f.locator('[data-history-undo]:visible').first());
     const restored=await state();
     assert.equal(restored.cursor,before.cursor);
