@@ -138,7 +138,22 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
         await L.locator('#plan [data-item="lamp:g2"]').click(); await page.waitForTimeout(600);
         const a = await L.evaluate(() => { const side = document.querySelector('[data-side-panel]'), ins = document.querySelector('[data-inspector]'); const ok = !!(ins && side && side.contains(ins) && ins.offsetParent !== null && ins.getBoundingClientRect().height > 40); return { ok, quick: ok && Array.from(ins.querySelectorAll('button')).some(b => /藍/.test(b.textContent)) }; });
         const m2 = await L.evaluate(measure, cfg);
-        check('A10', '燈具布局 選一盞燈後，它的操作出現在右欄 [data-inspector]（含快接按鈕）', a.ok && a.quick, a);
+        if (reviewRedesign) {
+          const inspector = L.locator('[data-inspector]');
+          const edit = inspector.getByRole('button', {name:'改接線',exact:true});
+          const canEdit = await edit.isVisible();
+          let draftActions = false;
+          if (canEdit) {
+            await edit.click();
+            const cancel = inspector.getByRole('button',{name:'取消',exact:true});
+            draftActions = await inspector.getByRole('button',{name:'藍',exact:true}).isVisible()
+              && await inspector.getByRole('button',{name:'完成',exact:true}).isVisible() && await cancel.isVisible();
+            if (await cancel.isVisible()) await cancel.click();
+          }
+          check('A10','燈具布局 選燈在右欄查看，按改接線後才可選藍並確認或取消',a.ok && !a.quick && canEdit && draftActions,{...a,canEdit,draftActions});
+        } else {
+          check('A10','燈具布局 選一盞燈後，它的操作出現在右欄 [data-inspector]（含快接按鈕）',a.ok && a.quick,a);
+        }
         if (declutter) {
           check('A4', N + '預設收合右欄，選燈後在圖面右側展開 320–400px 的工具欄',
             !m.side && m.view && m.vw - m.view.r <= 28 && drawerFits(m2), { 預設: m.side, 選取: m2.side });

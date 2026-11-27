@@ -64,9 +64,9 @@ async function wiringNeutral({page,mobile,file,check,save = async()=>{}}) {
         checks.noGreen = ![...svg.querySelectorAll('[stroke],[fill]')].some(n=>[getComputedStyle(n).stroke,getComputedStyle(n).fill].includes('rgb(52, 211, 153)'));
         const titles=[...svg.querySelectorAll('#controller text')];
         const rect=label=>titles.find(n=>n.textContent===label)?.getBoundingClientRect();
-        const com=rect('COM'), black=rect('黑入'), type=titles.find(n=>/型/.test(n.textContent))?.getBoundingClientRect();
+        const com=rect(mobile?'IC 黑線（COM）':'COM'), secondLanding=rect('同一 COM'), type=titles.find(n=>/型/.test(n.textContent))?.getBoundingClientRect();
         const overlap=(a,b)=>a && b && Math.min(a.right,b.right)>Math.max(a.left,b.left) && Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top);
-        checks.pinLabels = !!com && !!black && !!type && !overlap(com,type) && !overlap(black,type);
+        checks.pinLabels = !!com && !!secondLanding && !!type && !overlap(com,type) && !overlap(secondLanding,type) && !overlap(com,secondLanding);
         return checks;
       },{color,mobile});
       assert.deepEqual(Object.entries(result).filter(([,passed])=>!passed).map(([name])=>name),[]);

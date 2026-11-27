@@ -91,6 +91,7 @@ async function checkPhoneResize(page,frame,board,lastLamp){
 async function checkInputWires(browser,file,{LayoutModel:L,LightingProject:P}){
   const scenarios=[
     {name:'空白房',key:'open',ports:[],red:'open',black:'open',common:'open'},
+    {name:'單接 COM 舊落點',key:'common-only',ports:[['box:control','ic:red'],['box:neutral','ic:common']],red:'switchedLive',black:'open',common:'neutral'},
     {name:'紅接 N，黑接火線',key:'reversed',ports:[['box:neutral','ic:red'],['box:live','ic:neutral']],red:'neutral',black:'live',common:'open'},
     {name:'黑入回 N，COM 誤接火線',key:'com-live',ports:[['box:control','ic:red'],['box:neutral','ic:neutral'],['box:live','ic:common']],red:'switchedLive',black:'neutral',common:'live'},
     {name:'燈接到開關後的 L′',key:'switched',lampCount:1,ports:[['box:control','ic:red'],['box:neutral','ic:neutral'],['box:control','lamp:g1:a'],['box:neutral','lamp:g1:b']],red:'switchedLive',black:'neutral',common:'open'}
@@ -126,8 +127,9 @@ async function checkInputWires(browser,file,{LayoutModel:L,LightingProject:P}){
           n:[...el.querySelectorAll('[data-part="neutral-input"]')].map(line=>line.getAttribute('data-input-port')).sort()};
       });
       assert.equal(got.red,s.red,s.name+' 的紅色輸入');
-      assert.equal(got.black,s.black,s.name+' 的黑入實際外接線');
-      assert.equal(got.common,s.common,s.name+' 的 COM 實際外接線');
+      // Both legacy IDs refer to the one COM lead. Preserve every external landing and show one open pin in an empty room.
+      assert.equal(got.black,s.black==='open'&&s.common!=='open'?undefined:s.black,s.name+' 的 ic:neutral 實際外接線');
+      assert.equal(got.common,s.common==='open'?undefined:s.common,s.name+' 的 ic:common 實際外接線');
       assert.deepEqual(got.n,['black','common'].filter(k=>s[k]==='neutral').map(k=>k==='black'?'ic:neutral':'ic:common').sort(),s.name+' 的 N 雙線只能接到真的回 N 的端子');
       assert.ok(s.red==='switchedLive'?Math.abs(got.gap)<.5:got.gap>=12,s.name+' 的 L′ 導線終點距 IC '+got.gap);
       if(s.lampCount){

@@ -187,9 +187,10 @@ async function verifyWired(browser,file,inspect,palette,check,out) {
       assert.equal(card.labels.b.replace(/\s/g,''),'BN',card.id);
     }
     assert.ok(image.minPinFont>=12-.1,'端名實際字級 '+image.minPinFont);
-    assert.ok(image.neutral>0 && image.labels.includes('黑入') && image.labels.includes('COM'));
-    assert.ok(image.firstScreenLabels.some(t=>t==='黑入') && image.firstScreenLabels.some(t=>t==='COM'),
-      'IC 輸入名稱必須在初始可視圖面內');
+    const comLabel=key.startsWith('mobile')?'IC 黑線（COM）':'COM';
+    assert.ok(image.neutral>0 && image.labels.includes(comLabel) && image.labels.includes('同一 COM'));
+    assert.ok(image.firstScreenLabels.includes(comLabel) && image.firstScreenLabels.includes('同一 COM'),
+      '初始可視圖面應標明兩個舊接線落點共用同一條 IC 黑線');
     assert.ok(ui.labels.length>0 && ui.colors.length>0 && image.horizontal.length>0);
     // The current desktop count control adds the mandatory group-count suffix
     // beside its number. Count the actual text first, then compare equal roles.

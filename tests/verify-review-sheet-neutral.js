@@ -39,7 +39,7 @@ async function exercise({page,mobile,check,onView=async()=>{}}) {
         await sh.tab('wires');
         const table=await sh.rows(roomId,'wire').evaluateAll(rows=>Object.fromEntries(rows.map(r=>[r.dataset.wireRow,r.innerText])));
         await sh.tab('plan');
-        for (const [id,role] of [['w2','neutral'],['w3','white-output'],['w4','white-output'],['w5','neutral'],['w6','neutral'],['w8','com']]) {
+        for (const [id,role] of [['w2','com'],['w3','white-output'],['w4','white-output'],['w5','neutral'],['w6','neutral'],['w8','com']]) {
           const path=section.locator('path[data-plan-wire="'+id+'"]');
           const row=table[id];
           // A perfectly horizontal SVG path has a zero-height DOMRect even
@@ -60,7 +60,8 @@ async function exercise({page,mobile,check,onView=async()=>{}}) {
             assert.ok(row.includes('N 線（'+label+'）'));
           } else {
             assert.equal(line.kind,null,role+' 混作 N');
-            assert.match(row,role==='com'?/IC 黑線 COM/:/白線/);
+            assert.match(row,role==='com'?/IC 黑線（COM）/:/白線/);
+            if(role==='com')assert.match(row,/已接 N/);
           }
           assert.equal(line.dashed,false,'實際導線不能用缺線虛線');
         }

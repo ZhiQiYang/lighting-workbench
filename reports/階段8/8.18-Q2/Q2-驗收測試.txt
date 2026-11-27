@@ -1,0 +1,41 @@
+PASS 8.18-V2 mobile l
+PASS 8.18-V2 mobile 8x3
+PASS 8.18-V2 mobile four
+PASS 8.18-V2 mobile legacy
+PASS 8.18-V2 desktop l
+PASS 8.18-V2 desktop 8x3
+PASS 8.18-V2 desktop four
+PASS 8.18-V2 desktop legacy
+PASS 8.18-V3 mobile demo 端點、線路與燈卡
+PASS 8.18-V3 mobile missing 端點、線路與燈卡
+PASS 8.18-V3 mobile dense 端點、線路與燈卡
+PASS 8.18-V3 desktop demo 端點、線路與燈卡
+PASS 8.18-V3 desktop missing 端點、線路與燈卡
+PASS 8.18-V3 desktop dense 端點、線路與燈卡
+PASS 8.18-V1/V4 跨房短路保護、復歸與舊黑線存檔
+PASS 8.18-V1 新跳線兩端接線資格 手機
+PASS 8.18-V1 布局真端子與終點清單 手機
+PASS 8.18-V1 舊檔短路診斷與修復 手機
+PASS 8.18-V4 同一條 IC 黑線共用端 手機
+PASS 8.18-V1 新跳線兩端接線資格 桌面
+PASS 8.18-V1 布局真端子與終點清單 桌面
+PASS 8.18-V1 舊檔短路診斷與修復 桌面
+PASS 8.18-V4 同一條 IC 黑線共用端 桌面
+PASS 8.18-V7 mobile parallel
+PASS 8.18-V7 mobile reversed
+PASS 8.18-V7 mobile single
+PASS 8.18-V5 mobile 一般放大盤面保留頁首
+PASS 8.18-V6 mobile 預覽不寫入，第一次操作建立真正預接盤
+PASS 8.18-V7 desktop parallel
+PASS 8.18-V7 desktop reversed
+PASS 8.18-V7 desktop single
+PASS 8.18-V5 desktop 一般放大盤面保留頁首
+PASS 8.18-V6 desktop 預覽不寫入，第一次操作建立真正預接盤
+PASS 8.18-V8 手機查看、試選、取消與單筆提交
+PASS 8.18-V8 桌面查看、試選、取消與單筆提交
+PASS 8.18-V9 手機 末燈單次查看與返回布局
+PASS 8.18-V9 手機 原生慣性與短點實體燈卡
+PASS 8.18-V9 手機 關閉房間立即開啟同來源歷史檔
+PASS 8.18-V9 桌面 末燈單次查看與返回布局
+PASS 8.18-V9 桌面 關閉房間立即開啟同來源歷史檔
+40 項通過，0 項未通過

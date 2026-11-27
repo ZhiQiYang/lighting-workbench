@@ -110,7 +110,12 @@ async function viewChecks(page,activate,mobile,colour,check){
     const core=board.locator('[data-neutral-wire] [data-neutral-core]').first();
     assert.equal(await outline.evaluate(p=>parseFloat(getComputedStyle(p).strokeWidth)),6.5);
     assert.equal(await core.evaluate(p=>parseFloat(getComputedStyle(p).strokeWidth)),2.5);
-    for(const [kind,expected] of [['white','rgb(248, 250, 252)'],['ic-common','rgb(100, 116, 139)']]){
+    // The v4.29 demo has one factory COM cable, w2 from box:neutral to ic:neutral.
+    const factoryLead=board.locator('[data-wire-role="ic-black"]');
+    assert.equal(await factoryLead.count(),1);
+    assert.equal(await factoryLead.getAttribute('data-destination'),'neutral');
+    assert.equal(await board.locator('[data-wire-role="ic-common"]').count(),0,'不能替空的舊落點多畫一根 COM 引線');
+    for(const [kind,expected] of [['white','rgb(248, 250, 252)'],['ic-black','rgb(100, 116, 139)']]){
       const evidence=await board.locator('[data-wire-role="'+kind+'"]').evaluateAll((nodes,expected)=>nodes.some(node=>{
         const pieces=node.matches('path,line,polyline')?[node]:[...node.querySelectorAll('path,line,polyline')];
         return pieces.some(p=>p.getTotalLength()>0&&getComputedStyle(p).stroke===expected&&

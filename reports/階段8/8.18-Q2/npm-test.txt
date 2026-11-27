@@ -1,0 +1,209 @@
+SHA256 D594BBC08123405D2AB8DAB847214BD4B4AD7AB043871B2F895BB11F0EE1D91E
+Runtime chromium-full
+
+> test
+> node tests/run-all.js
+
+測試對象：app\lighting-layout-v4.30-review-fixes.html
+
+── verify-components.js：通過
+   7 項通過，0 項未通過
+── verify-construction.js：通過
+   5 項通過，0 項未通過
+── verify-declutter.js：通過
+   15 項通過，0 項未通過
+── verify-header.js：通過
+   28 項通過，0 項未通過
+── verify-journeys.js：通過
+   6 項通過，0 項未通過
+── verify-layout.js：通過
+   版面：53 項通過，0 項未通過
+   33 項通過，0 項未通過
+── verify-linked.js：通過
+   13 項通過，0 項未通過
+── verify-rcd.js：通過
+   6 項通過，0 項未通過
+── verify-review-arrange-draft.js：通過
+   2 項通過，0 項未通過
+── verify-review-arrange-fit.js：通過
+   12 項通過，0 項未通過
+── verify-review-arrange-journey.js：通過
+   8 項通過，0 項未通過
+── verify-review-component-art.js：通過
+   4 項通過，0 項未通過
+── verify-review-construction-data.js：通過
+   10 項通過，0 項未通過
+── verify-review-construction-entry.js：通過
+   2 項通過，0 項未通過
+── verify-review-construction-export.js：通過
+   16 項通過，0 項未通過
+── verify-review-construction-navigation.js：通過
+   12 項通過，0 項未通過
+── verify-review-construction-numbers.js：通過
+   6 項通過，0 項未通過
+── verify-review-construction-plan.js：通過
+   6 項通過，0 項未通過
+── verify-review-construction-viewer.js：通過
+   2 項通過，0 項未通過
+── verify-review-empty-room-ui.js：通過
+   2 項通過，0 項未通過
+── verify-review-empty-room.js：通過
+   2 項通過，0 項未通過
+── verify-review-fixback.js：通過
+   48 項通過，0 項未通過
+── verify-review-harness.js：通過
+   4 項通過，0 項未通過
+── verify-review-house-ui.js：通過
+   30 項通過，0 項未通過
+── verify-review-house.js：通過
+   5 項通過，0 項未通過
+── verify-review-ic-model.js：通過
+   6 項通過，0 項未通過
+── verify-review-ic-presets.js：通過
+   2 項通過，0 項未通過
+── verify-review-ic-ui.js：通過
+   30 項通過，0 項未通過
+── verify-review-keyboard-dialogs.js：通過
+   6 項通過，0 項未通過
+── verify-review-keyboard-recovery.js：通過
+   6 項通過，0 項未通過
+── verify-review-keyboard.js：通過
+   8 項通過，0 項未通過
+── verify-review-lamp-identities.js：通過
+   9 項通過，0 項未通過
+── verify-review-lamp-numbers.js：通過
+   7 項通過，0 項未通過
+── verify-review-layout-equipment-cost.js：通過
+   3 項通過，0 項未通過
+── verify-review-layout-equipment-spacing.js：通過
+   2 項通過，0 項未通過
+── verify-review-layout-history.js：通過
+   3 項通過，0 項未通過
+── verify-review-layout-neutral.js：通過
+   5 項通過，0 項未通過
+── verify-review-layout-numbers.js：通過
+   14 項通過，0 項未通過
+── verify-review-layout-tools.js：通過
+   2 項通過，0 項未通過
+── verify-review-linked-changes.js：通過
+   11 項通過，0 項未通過
+── verify-review-linked-fit.js：通過
+   4 項通過，0 項未通過
+── verify-review-mobile-wiring-geometry.js：通過
+   4 項通過，0 項未通過
+── verify-review-neutral-model.js：通過
+   8 項通過，0 項未通過
+── verify-review-neutral-preview.js：通過
+   6 項通過，0 項未通過
+── verify-review-neutral-ui.js：通過
+   32 項通過，0 項未通過
+── verify-review-number-ui.js：通過
+   18 項通過，0 項未通過
+── verify-review-panel-branch-status.js：通過
+   4 項通過，0 項未通過
+── verify-review-panel-branches.js：通過
+   18 項通過，0 項未通過
+── verify-review-panel-camera.js：通過
+   16 項通過，0 項未通過
+── verify-review-panel-cards.js：通過
+   9 項通過，0 項未通過
+── verify-review-panel-entry.js：通過
+   5 項通過，0 項未通過
+── verify-review-panel-history.js：通過
+   2 項通過，0 項未通過
+── verify-review-panel-layout.js：通過
+   9 項通過，0 項未通過
+── verify-review-panel-neutral.js：通過
+   8 項通過，0 項未通過
+── verify-review-panel-selection.js：通過
+   10 項通過，0 項未通過
+── verify-review-panel-targets.js：通過
+   6 項通過，0 項未通過
+── verify-review-panel-tools.js：通過
+   13 項通過，0 項未通過
+── verify-review-project-timeline.js：通過
+   10 項通過，0 項未通過
+── verify-review-rcd-feed.js：通過
+   6 項通過，0 項未通過
+── verify-review-rcd-room.js：通過
+   6 項通過，0 項未通過
+── verify-review-rcd-ui.js：通過
+   26 項通過，0 項未通過
+── verify-review-rcd-wiring.js：通過
+   10 項通過，0 項未通過
+── verify-review-receipt-clearance.js：通過
+   6 項通過，0 項未通過
+── verify-review-room-clearance.js：通過
+   8 項通過，0 項未通過
+── verify-review-room-controls.js：通過
+   2 項通過，0 項未通過
+── verify-review-room-export.js：通過
+   5 項通過，0 項未通過
+── verify-review-room-journey.js：通過
+   14 項通過，0 項未通過
+── verify-review-room-lifecycle.js：通過
+   8 項通過，0 項未通過
+── verify-review-room-manager-ui.js：通過
+   2 項通過，0 項未通過
+── verify-review-room-notice.js：通過
+   2 項通過，0 項未通過
+── verify-review-routing-desktop.js：通過
+   14 項通過，0 項未通過
+── verify-review-save-backup.js：通過
+   3 項通過，0 項未通過
+── verify-review-save-divergence.js：通過
+   10 項通過，0 項未通過
+── verify-review-save-fork-ui.js：通過
+   18 項通過，0 項未通過
+── verify-review-save-races.js：通過
+   15 項通過，0 項未通過
+── verify-review-sheet-neutral.js：通過
+   8 項通過，0 項未通過
+── verify-review-space-tools.js：通過
+   2 項通過，0 項未通過
+── verify-review-stage8.js：通過
+   40 項通過，0 項未通過
+── verify-review-supply.js：通過
+   10 項通過，0 項未通過
+── verify-review-unassigned.js：通過
+   36 項通過，0 項未通過
+── verify-review-welcome.js：通過
+   6 項通過，0 項未通過
+── verify-review-wiring-desktop-camera.js：通過
+   15 項通過，0 項未通過
+── verify-review-wiring-desktop-count.js：通過
+   3 項通過，0 項未通過
+── verify-review-wiring-desktop-labels.js：通過
+   8 項通過，0 項未通過
+── verify-review-wiring-drawer.js：通過
+   4 項通過，0 項未通過
+── verify-review-wiring-history.js：通過
+   8 項通過，0 項未通過
+── verify-review-wiring-issues-popover.js：通過
+   4 項通過，0 項未通過
+── verify-review-wiring-mobile-shell.js：通過
+   41 項通過，0 項未通過
+── verify-review-wiring-neutral.js：通過
+   6 項通過，0 項未通過
+── verify-review-wiring-notice.js：通過
+   15 項通過，0 項未通過
+── verify-review-wiring-numbers.js：通過
+   7 項通過，0 項未通過
+── verify-review-wiring-pin-faults.js：通過
+   25 項通過，0 項未通過
+── verify-review-wiring-startup.js：通過
+   2 項通過，0 項未通過
+── verify-review-wiring-supply-text.js：通過
+   6 項通過，0 項未通過
+── verify-review-wiring-touch-mode.js：通過
+   5 項通過，0 項未通過
+── verify-rooms.js：通過
+   4 項通過，0 項未通過
+── verify-touch.js：通過
+   5 項通過，0 項未通過
+── verify-wiring-design.js：通過
+   19 項通過，0 項未通過
+── verify-wiring.js：通過
+   17 項通過，0 項未通過
+
+全部通過

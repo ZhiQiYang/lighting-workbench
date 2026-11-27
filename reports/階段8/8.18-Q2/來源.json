@@ -1,0 +1,2937 @@
+{
+  "baseline": {
+    "file": "work/stage8/8.18/Q2/baseline.html",
+    "sha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f"
+  },
+  "final": {
+    "file": "app/lighting-layout-v4.30-review-fixes.html",
+    "sha256": "d594bbc08123405d2ab8dab847214bd4b4ad7ab043871b2f895bb11f0ee1d91e"
+  },
+  "items": {
+    "V1": [
+      {
+        "device": "mobile",
+        "state": "舊檔短路診斷",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v1v4/before/mobile-V1-舊檔短路診斷.png",
+          "sha256": "68d41b735ade8938be99a5a1badd5e155ff477220b15e0acede6a7ef8ecdef8b",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/mobile-V1-舊檔短路診斷.png",
+          "sha256": "56282e5db6f60e2acb5289f80ac793b4e557fc5fed41c0e6611d450b7905012f",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V1/mobile-舊檔短路診斷.webp",
+        "publishedSha256": "fa547b0ca572f2b7f4ae0aa13e573d6db120b96adfe30ff8227923f070371b26"
+      },
+      {
+        "device": "mobile",
+        "state": "嘗試跳接",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v1v4/before/mobile-V1-嘗試跳接.png",
+          "sha256": "70ac4ecb88f0c3b405d078bfe5064b71b262e1992e36cdc80526a25154452af5",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/mobile-V1-嘗試跳接.png",
+          "sha256": "e2bc4b8fe8879b3243a2897879f32716d736f913acfc4786f02ea9eeeb8f305b",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V1/mobile-嘗試跳接.webp",
+        "publishedSha256": "9f697ac536a71768b98c231adce111f4ad6d9aa8b1e2f36b2db085d38c6e6430"
+      },
+      {
+        "device": "mobile",
+        "state": "布局拉線選燈",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v1v4/before/mobile-V1-布局拉線選燈.png",
+          "sha256": "934007553104101d3ff5e1bb1f295d7b567771545b2544364a0ac370993b4620",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/mobile-V1-布局拉線選燈.png",
+          "sha256": "0b51e4059456ff5db300f9393dea2e4535c78d401befdfe55021efd37dbf1dc9",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V1/mobile-布局拉線選燈.webp",
+        "publishedSha256": "d5923ef6bfe7f93493c39122fd6f30e076619fc05a5b9d65cf1183984b6b4c3a"
+      },
+      {
+        "device": "mobile",
+        "state": "布局終點清單",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v1v4/before/mobile-V1-布局終點清單.png",
+          "sha256": "36f36bbdcbeb2885c612f354f0f4e50c5c54f156422f47880025f8733494cd52",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/mobile-V1-布局終點清單.png",
+          "sha256": "0a1c523b559400c6653a46a066d8fa0249f5cba321dd323978c6749490fd0917",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V1/mobile-布局終點清單.webp",
+        "publishedSha256": "f907ec3cbff48ba5e36da989d559de273a84995977f0a2a03e7b99b000fb7a9a"
+      },
+      {
+        "device": "mobile",
+        "state": "選擇短路目標",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v1v4/before/mobile-V1-選擇短路目標.png",
+          "sha256": "39b5fc27e2d9be9c8d904ffafd86598d33dfbaf7f1039308a63d621bf80ee9c8",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/mobile-V1-選擇短路目標.png",
+          "sha256": "e2bc4b8fe8879b3243a2897879f32716d736f913acfc4786f02ea9eeeb8f305b",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V1/mobile-選擇短路目標.webp",
+        "publishedSha256": "a211d997b8be27e4790cbfc38a6225a3282576e3f85a51f406ea57af82a94d81"
+      },
+      {
+        "device": "mobile",
+        "state": "布局短路跳脫",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/mobile-V1-布局短路跳脫.png",
+          "sha256": "d5704ee9f3844e6f33b3312cc20db68aebd5067e19151cdd02f3a32968e2c291",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V1/mobile-after-布局短路跳脫.png",
+        "publishedSha256": "d5704ee9f3844e6f33b3312cc20db68aebd5067e19151cdd02f3a32968e2c291"
+      },
+      {
+        "device": "mobile",
+        "state": "建模短路跳脫",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/mobile-V1-建模短路跳脫.png",
+          "sha256": "f3c1629ce0ad590c1dcc3756ee51d1f0b1c93537175707747f963f6ae05429a8",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V1/mobile-after-建模短路跳脫.png",
+        "publishedSha256": "f3c1629ce0ad590c1dcc3756ee51d1f0b1c93537175707747f963f6ae05429a8"
+      },
+      {
+        "device": "mobile",
+        "state": "面盤分路跳脫",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/mobile-V1-面盤分路跳脫.png",
+          "sha256": "48ac56be176f6b06fcd46b51ea4beb099cd92749c43ee9e423b9e9dd3d3e25c1",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V1/mobile-after-面盤分路跳脫.png",
+        "publishedSha256": "48ac56be176f6b06fcd46b51ea4beb099cd92749c43ee9e423b9e9dd3d3e25c1"
+      },
+      {
+        "device": "mobile",
+        "state": "嘗試跳接",
+        "prototypeCapture": "01/shots/mobile-06-接線模式.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/mobile-V1-嘗試跳接.png",
+          "sha256": "e2bc4b8fe8879b3243a2897879f32716d736f913acfc4786f02ea9eeeb8f305b",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V1/mobile-參考1.webp",
+        "publishedSha256": "5084a0c2f6cb3e846e531e32f6c82c6fb1053aac9ceced22afc86f978d4d44c8"
+      },
+      {
+        "device": "desktop",
+        "state": "舊檔短路診斷",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v1v4/before/desktop-V1-舊檔短路診斷.png",
+          "sha256": "0633860df23795a80761b8dddd56ae6549f8dacf05eb3d5240c6b871f4b4201d",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/desktop-V1-舊檔短路診斷.png",
+          "sha256": "9c995276e641cbe132be9d32e1ff2fdc0f1ab33811bed43a3c1914abd3e9f1fe",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V1/desktop-舊檔短路診斷.webp",
+        "publishedSha256": "b976d9e3a921a357506ef9c2c3712dad422b5ba95c47407cf29597e4699a204c"
+      },
+      {
+        "device": "desktop",
+        "state": "嘗試跳接",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v1v4/before/desktop-V1-嘗試跳接.png",
+          "sha256": "2462b32e4d729d3563be91d8fec5bf07df2c354b224cd24722849a9226c24c31",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/desktop-V1-嘗試跳接.png",
+          "sha256": "9c0a2519cc268bfa981fc3019ed57d13e6895c54ee03289a6032658464e7ec8b",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V1/desktop-嘗試跳接.webp",
+        "publishedSha256": "0fbaaa2a5fb72e77d62afe915623003a4c0a266aab08e298db20d5b63a07a0ec"
+      },
+      {
+        "device": "desktop",
+        "state": "布局拉線選燈",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v1v4/before/desktop-V1-布局拉線選燈.png",
+          "sha256": "93efa87019ccb1e0b773095dfd952fcb76064150eb8af1f3ac9271f80fdf21df",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/desktop-V1-布局拉線選燈.png",
+          "sha256": "01b0873eca85df6c2cdda72ef5e5aa3ea4ebaf793255c7d52279370dbf9deee9",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V1/desktop-布局拉線選燈.webp",
+        "publishedSha256": "b60955e4ce57deaf191ed9de13fbbdf26ddccb4b4413bd60a6a76a0724fd7e3f"
+      },
+      {
+        "device": "desktop",
+        "state": "布局終點清單",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v1v4/before/desktop-V1-布局終點清單.png",
+          "sha256": "eb1a79888d688bfc72adb7428d0e43170a4b5906022a91caccc6fcfb8eda1bf4",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/desktop-V1-布局終點清單.png",
+          "sha256": "d72273ad1410d02b6addc8dd2d9ccfaec2e0e261b3fbb656e86c802e3324ddc6",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V1/desktop-布局終點清單.webp",
+        "publishedSha256": "c420c5aaaba92d614d8bac560bb0f56156448015b6f0b58a04f064539597cf96"
+      },
+      {
+        "device": "desktop",
+        "state": "布局短路跳脫",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/desktop-V1-布局短路跳脫.png",
+          "sha256": "8018fc595f77f0a485db20413f7cc7ce483368d711d6b3644e535b5ef008fa64",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V1/desktop-after-布局短路跳脫.png",
+        "publishedSha256": "8018fc595f77f0a485db20413f7cc7ce483368d711d6b3644e535b5ef008fa64"
+      },
+      {
+        "device": "desktop",
+        "state": "建模短路跳脫",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/desktop-V1-建模短路跳脫.png",
+          "sha256": "cea9ea03562f61f068abce2af778c26f04b530cb9bd84dc82c807c1acfca60ef",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V1/desktop-after-建模短路跳脫.png",
+        "publishedSha256": "cea9ea03562f61f068abce2af778c26f04b530cb9bd84dc82c807c1acfca60ef"
+      },
+      {
+        "device": "desktop",
+        "state": "面盤分路跳脫",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/desktop-V1-面盤分路跳脫.png",
+          "sha256": "95d2a8c1bc8f40bded5e5e155adcb58ab4eb36c55dad023c4012a61f61a5daf5",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V1/desktop-after-面盤分路跳脫.png",
+        "publishedSha256": "95d2a8c1bc8f40bded5e5e155adcb58ab4eb36c55dad023c4012a61f61a5daf5"
+      },
+      {
+        "device": "desktop",
+        "state": "嘗試跳接",
+        "prototypeCapture": "01/shots/desktop-06-接線模式.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/desktop-V1-嘗試跳接.png",
+          "sha256": "9c0a2519cc268bfa981fc3019ed57d13e6895c54ee03289a6032658464e7ec8b",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V1/desktop-參考1.webp",
+        "publishedSha256": "8a7c97eefdb071663b7c0738bac18a1a168dbb0f802b5a05ce3221ce7a69d98a"
+      }
+    ],
+    "V2": [
+      {
+        "device": "mobile",
+        "state": "l",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/mobile-V2-l.png",
+          "sha256": "ed6d570eb819898a6fb248956bbdfe32a87b0f1bf62472d708875926027a2c34",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-l.png",
+          "sha256": "863f696bd7d7d32ad0af5489e4d32e7bdd219fdff73f6c3efa2f54eefa26848d",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-l.webp",
+        "publishedSha256": "2edd76f6aec7d419e4228f5df1e32392d04fa6a1b3be1cb13b295d2442c916ce"
+      },
+      {
+        "device": "mobile",
+        "state": "8x3",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/mobile-V2-8x3.png",
+          "sha256": "73f0fe47826ae3a07f050eafd51783d067d8f0d0df00e2817cbdc9726436ace6",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-8x3.png",
+          "sha256": "cc790c08529a88ddc2fad42c1030feb3a5b7b2fad86a130fd25bf2d712706ca0",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-8x3.webp",
+        "publishedSha256": "64c7466a9ac98803e4957fdab43e49110a93e2bf2fcca599f4faa0aee98c48fd"
+      },
+      {
+        "device": "mobile",
+        "state": "8x3-blue",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/mobile-V2-8x3-blue.png",
+          "sha256": "b2dc77758cafecf9fa2a11b7295add7f466321b86e3b0c9b28d2f4af96a59a12",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-8x3-blue.png",
+          "sha256": "37211e0db6a93473e29f75356a843a36a8fbf8dd854045e6fa1003d69e62f221",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-8x3-blue.webp",
+        "publishedSha256": "32e9d73559c303db2b5b901c0cb1fc21798bc17f276402401caa7c6dbb0f19d5"
+      },
+      {
+        "device": "mobile",
+        "state": "8x3-sheet",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/mobile-V2-8x3-sheet.png",
+          "sha256": "677f07e6f2e7bd4d25108468a39f915cad85e3b577c3e1d506479ee78811a5c5",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-8x3-sheet.png",
+          "sha256": "6d761d552c29954648848777aa68c6be84f1995a72cb4003f1e6d1760a59ea28",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-8x3-sheet.webp",
+        "publishedSha256": "3324e1020f268ba27b3c1347bd400db4f0e89a02c65ab17e8af922edfe53d693"
+      },
+      {
+        "device": "mobile",
+        "state": "four",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/mobile-V2-four.png",
+          "sha256": "44d5b85422293db3d4940699f6685a8284a36c929a395d2cdc606a7ac34d6584",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-four.png",
+          "sha256": "9e66d6e11272e1148f660888a45864f95c406bf82631c0a264d0d63d6262fe00",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-four.webp",
+        "publishedSha256": "b5cbc399ca983689ef7a155b99a168e3f96ca0635a77ac48dba1ab5215bb96d1"
+      },
+      {
+        "device": "mobile",
+        "state": "four-blue",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/mobile-V2-four-blue.png",
+          "sha256": "776882a775ec0690dc31ab04801c7b192a56b102b20643425bc9e547914ae1c6",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-four-blue.png",
+          "sha256": "3b94fda206b80b0f8b2192e00d5761e70fd84c1ff6572bbd8b36237382bbaa3e",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-four-blue.webp",
+        "publishedSha256": "83094c371172136f1d69c19209583d935a6100790bd3b6786e23a4b62f34976a"
+      },
+      {
+        "device": "mobile",
+        "state": "four-sheet",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/mobile-V2-four-sheet.png",
+          "sha256": "ea8007572fcf39a9ab5f07d49fb3d1444d8ebca858d7d86e9224a4a436ac8df5",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-four-sheet.png",
+          "sha256": "f66aad411799ec1f071da81467d09d4371bccc0ce27d1fab40b1cea6fc717f8e",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-four-sheet.webp",
+        "publishedSha256": "305f012b35ff9ff8d533f4877dbf6d8bfe57557f5cbea25c8a9d88b10d812c02"
+      },
+      {
+        "device": "mobile",
+        "state": "l-blue",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/mobile-V2-l-blue.png",
+          "sha256": "9aa4d06a4ecda5900bfb10ac021aaf2f5fa79a5aef1317f296d3a1d882553a1d",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-l-blue.png",
+          "sha256": "b41e1758dc8443ff5e44fe0af6d76bb50fae2d338c053668b3b028a679c92fd6",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-l-blue.webp",
+        "publishedSha256": "23a8b0a11a1e8358aea2b37f0a330caf88a427986d100a57602f18911859a5a4"
+      },
+      {
+        "device": "mobile",
+        "state": "l-sheet",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/mobile-V2-l-sheet.png",
+          "sha256": "c9f576507cc1de4e036a9128f49042067e68b1f7f29fd635497cc69e0fc413d9",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-l-sheet.png",
+          "sha256": "94dbe797efbd32b9b3467e4b9a1f1bfcaacc56109d471ad3c6e169104a6f7dc6",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-l-sheet.webp",
+        "publishedSha256": "8145cac1ffddd3e6347de078fc8d378ff2a630554b2e154fa76b69a3da7fd3a2"
+      },
+      {
+        "device": "mobile",
+        "state": "original",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/mobile-V2-original.png",
+          "sha256": "188a9a372b220685186a1b3026eefb62bcb6a837d13d4df8d1a9c21bafaa6eba",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-original.png",
+          "sha256": "01e14a0a84d16a6c93435bd9e3611218b8cd21456c63106bfd7112fd8889f777",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-original.webp",
+        "publishedSha256": "bb84345c253d2d4e0afa580df4bdeb2c84d50ec7957dc1f74d6d6f8c60e362bb"
+      },
+      {
+        "device": "mobile",
+        "state": "8x3-port-picker",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-8x3-port-picker.png",
+          "sha256": "cdb18a87d20e555767c3c202fce500d7fe434816fbf3ae36645db35bc3b24027",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-after-8x3-port-picker.png",
+        "publishedSha256": "cdb18a87d20e555767c3c202fce500d7fe434816fbf3ae36645db35bc3b24027"
+      },
+      {
+        "device": "mobile",
+        "state": "8x3-preview",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-8x3-preview.png",
+          "sha256": "d9d15fc3e307f3260b0db0b6a738149939717c144e563eb237928a948a61f14c",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-after-8x3-preview.png",
+        "publishedSha256": "d9d15fc3e307f3260b0db0b6a738149939717c144e563eb237928a948a61f14c"
+      },
+      {
+        "device": "mobile",
+        "state": "legacy",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-legacy.png",
+          "sha256": "dd51c83809fa354ee23a0ffd73f4c9297cfbe34b1e82fd8e2400e0657ea680c2",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-after-legacy.png",
+        "publishedSha256": "dd51c83809fa354ee23a0ffd73f4c9297cfbe34b1e82fd8e2400e0657ea680c2"
+      },
+      {
+        "device": "mobile",
+        "state": "legacy-all-ports",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-legacy-all-ports.png",
+          "sha256": "15c2a86a5e5acde66ec94c6022c47f45f3571317495bdca43ce0e3636f1a6bf6",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-after-legacy-all-ports.png",
+        "publishedSha256": "15c2a86a5e5acde66ec94c6022c47f45f3571317495bdca43ce0e3636f1a6bf6"
+      },
+      {
+        "device": "mobile",
+        "state": "legacy-black-choices",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-legacy-black-choices.png",
+          "sha256": "3d51654c904b2ec7c3abd56b54a2ac4ba1de1f9e17fa34571975000a7f46d1c7",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-after-legacy-black-choices.png",
+        "publishedSha256": "3d51654c904b2ec7c3abd56b54a2ac4ba1de1f9e17fa34571975000a7f46d1c7"
+      },
+      {
+        "device": "mobile",
+        "state": "legacy-blue",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-legacy-blue.png",
+          "sha256": "a15a1183ef52a4fab6bfa96c4783227512ce8f189cc5efcf716bbe0477d814ac",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-after-legacy-blue.png",
+        "publishedSha256": "a15a1183ef52a4fab6bfa96c4783227512ce8f189cc5efcf716bbe0477d814ac"
+      },
+      {
+        "device": "mobile",
+        "state": "legacy-sheet",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-legacy-sheet.png",
+          "sha256": "9cccf5825eccd11fa054cd660f43b8fac5811e914835210a92f1e16009748835",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-after-legacy-sheet.png",
+        "publishedSha256": "9cccf5825eccd11fa054cd660f43b8fac5811e914835210a92f1e16009748835"
+      },
+      {
+        "device": "mobile",
+        "state": "s3-wall",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/mobile-S3.png",
+          "sha256": "863f696bd7d7d32ad0af5489e4d32e7bdd219fdff73f6c3efa2f54eefa26848d",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-after-s3-wall.png",
+        "publishedSha256": "863f696bd7d7d32ad0af5489e4d32e7bdd219fdff73f6c3efa2f54eefa26848d"
+      },
+      {
+        "device": "mobile",
+        "state": "l",
+        "prototypeCapture": "04/10-applied-手機.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/mobile-V2-l.png",
+          "sha256": "863f696bd7d7d32ad0af5489e4d32e7bdd219fdff73f6c3efa2f54eefa26848d",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V2/mobile-參考1.webp",
+        "publishedSha256": "d14b71faae55f1b7527f79cd05fdeb03eaf6b2bab557b37089ee5041899962bc"
+      },
+      {
+        "device": "desktop",
+        "state": "l",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/desktop-V2-l.png",
+          "sha256": "c46b5c6570c5d41a7c70ae2e587c3d9f25e4f476a1398c5e591c18af485a6572",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-l.png",
+          "sha256": "23a4c90863a1b379f076b5d720e8cd6e0e6e9d734a7a381e8fa6c8ab0eb85030",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-l.webp",
+        "publishedSha256": "4f8158aea7cb8a84cea0fab9c29fe1f827e8d8610b02a8b5b85e673750e30461"
+      },
+      {
+        "device": "desktop",
+        "state": "8x3",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/desktop-V2-8x3.png",
+          "sha256": "9960a97129e65b02c2afdcc002bbb41146524ff1887e3327ea7865a42682a20e",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-8x3.png",
+          "sha256": "bb0f2d571061fa7de6d988b88eb95e55c331460522260e3b80f69975967f6633",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-8x3.webp",
+        "publishedSha256": "651f7186988d8a60deb4848daa6b757d4ac86e3c6db0fd09efadc63a851fcccb"
+      },
+      {
+        "device": "desktop",
+        "state": "8x3-blue",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/desktop-V2-8x3-blue.png",
+          "sha256": "9bfade3a18e6c6b63c5e440c562aa2ef5cb917484fc85f0a7af37f56d916a7cc",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-8x3-blue.png",
+          "sha256": "637cbe1de3cce32dce2de68ec50f590590db8c85bb6ad0aadcdbd5382cc19870",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-8x3-blue.webp",
+        "publishedSha256": "72a6fbc753f013433e4e4480aae16bd841153f6ec4e23ad18fe227d169abd173"
+      },
+      {
+        "device": "desktop",
+        "state": "8x3-sheet",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/desktop-V2-8x3-sheet.png",
+          "sha256": "d40210daa1ba8da8f863c080063e432bcc4e01e1aa77acfa41a111fd3d2486a7",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-8x3-sheet.png",
+          "sha256": "c075fdeee9458f5753ee35b01874451e1d86f0bbff9614211898976cba7b351a",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-8x3-sheet.webp",
+        "publishedSha256": "59ad298c4373802da72df7bbdf3419d81e63b1a1b74b58e2774f38eb88ef5d1c"
+      },
+      {
+        "device": "desktop",
+        "state": "four",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/desktop-V2-four.png",
+          "sha256": "204dcd478bbdefb0f033c5d8b3724273a4c0e18e757b0d3c158247c22503e270",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-four.png",
+          "sha256": "fc6f3104ec1537aef7c2bde0feee81a1d840ea2816ea9aa11f7e9abf19edb542",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-four.webp",
+        "publishedSha256": "c13e404bcf332ad5c4ca27409e699d11854406e26bf0ef56153f6311c0600e51"
+      },
+      {
+        "device": "desktop",
+        "state": "four-blue",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/desktop-V2-four-blue.png",
+          "sha256": "3193cfbeb9121870637eb913fc4d2e5b8b384c2836975f41b6ace2cb6553fe6a",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-four-blue.png",
+          "sha256": "2d1dbf1d5080d20c22a044691f266b3aa046616c38b768773cf05793383457b6",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-four-blue.webp",
+        "publishedSha256": "002b9a0fdf9e54042b88f80e4d811a1252efc921f818f044ae0a45f20e56784a"
+      },
+      {
+        "device": "desktop",
+        "state": "four-sheet",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/desktop-V2-four-sheet.png",
+          "sha256": "f318e129cbc9a41a96f038438ab4155c63cffb93d736dcd1c2a6f6a14ff2afe4",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-four-sheet.png",
+          "sha256": "1628a9175c1457dbcceeea58a9453ce40959b95c7eb18d584cdd25b3ea51920d",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-four-sheet.webp",
+        "publishedSha256": "a3df76a2463e60fd59733cf45b91d2bf918ef90e897e21d24457ae0e5f6c3f56"
+      },
+      {
+        "device": "desktop",
+        "state": "l-blue",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/desktop-V2-l-blue.png",
+          "sha256": "b405173b1907af8181d4bef20541d9ec5ef68eb671efda0e5a1c77df178423e1",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-l-blue.png",
+          "sha256": "68e941e4e72e3e2854038e391f1f93539bf8dd98a902ef37d0439b4a5b358c5f",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-l-blue.webp",
+        "publishedSha256": "69ed7f6ffc5a42c8c2ab7e96ab22b65a6e2b423b96e04baaf97e3b065242ab0b"
+      },
+      {
+        "device": "desktop",
+        "state": "l-sheet",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/desktop-V2-l-sheet.png",
+          "sha256": "f6ecd61374d26c0d06c1ab7cefec78126f40b01a7d055a773583aafc33cf06f5",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-l-sheet.png",
+          "sha256": "578535e423fcc7ae033a064ec5cc71921ae01ebba7e98cfd3410595b0a8f757a",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-l-sheet.webp",
+        "publishedSha256": "6ed89ae50fc9520726b50e871984e838bf55f019729bcbadafc5e8284af24d0c"
+      },
+      {
+        "device": "desktop",
+        "state": "original",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v2/before/desktop-V2-original.png",
+          "sha256": "a8796aeed3c1c2c57169738c0ddba8356f19384f99300a31ed06e1d8628a2853",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-original.png",
+          "sha256": "90746817d70c94f5017be8bf264f9df25f9016eb2772835bf30124fa5b87b07a",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-original.webp",
+        "publishedSha256": "1bdddcc6c4cfb83b8c6f26a5e3953b27ea37c85a5ae4cc68e3f26d4129b64bbd"
+      },
+      {
+        "device": "desktop",
+        "state": "8x3-preview",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-8x3-preview.png",
+          "sha256": "5505793f4f35f135613fda8d248d2709d22888828db736c69d3abcbbe47c9218",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-after-8x3-preview.png",
+        "publishedSha256": "5505793f4f35f135613fda8d248d2709d22888828db736c69d3abcbbe47c9218"
+      },
+      {
+        "device": "desktop",
+        "state": "legacy",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-legacy.png",
+          "sha256": "9294a0d0bbf4d7fa6c7f5ee852a0cd225c1d1a06275f445584398ff7096cffc5",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-after-legacy.png",
+        "publishedSha256": "9294a0d0bbf4d7fa6c7f5ee852a0cd225c1d1a06275f445584398ff7096cffc5"
+      },
+      {
+        "device": "desktop",
+        "state": "legacy-black-choices",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-legacy-black-choices.png",
+          "sha256": "fe17104cda753614e23476f336b3a40945f5e6da45196a42bc042e2f7dabc391",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-after-legacy-black-choices.png",
+        "publishedSha256": "fe17104cda753614e23476f336b3a40945f5e6da45196a42bc042e2f7dabc391"
+      },
+      {
+        "device": "desktop",
+        "state": "legacy-blue",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-legacy-blue.png",
+          "sha256": "7652aac1c5525d3b0b91484a22fcefaf88a635c5dbb17b069fe6d63d657a6fc2",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-after-legacy-blue.png",
+        "publishedSha256": "7652aac1c5525d3b0b91484a22fcefaf88a635c5dbb17b069fe6d63d657a6fc2"
+      },
+      {
+        "device": "desktop",
+        "state": "legacy-sheet",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-legacy-sheet.png",
+          "sha256": "2cfbe1d2e4f7e1cf1ea397f79ac7ff35f6683f74688d6ae4813aa1f6e159f87a",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-after-legacy-sheet.png",
+        "publishedSha256": "2cfbe1d2e4f7e1cf1ea397f79ac7ff35f6683f74688d6ae4813aa1f6e159f87a"
+      },
+      {
+        "device": "desktop",
+        "state": "s3-wall",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/desktop-S3.png",
+          "sha256": "23a4c90863a1b379f076b5d720e8cd6e0e6e9d734a7a381e8fa6c8ab0eb85030",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-after-s3-wall.png",
+        "publishedSha256": "23a4c90863a1b379f076b5d720e8cd6e0e6e9d734a7a381e8fa6c8ab0eb85030"
+      },
+      {
+        "device": "desktop",
+        "state": "l",
+        "prototypeCapture": "04/10-applied-桌面.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v2/desktop-V2-l.png",
+          "sha256": "23a4c90863a1b379f076b5d720e8cd6e0e6e9d734a7a381e8fa6c8ab0eb85030",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V2/desktop-參考1.webp",
+        "publishedSha256": "d1d29c2f405e1926bf10f43d69f9bc83ef78a13d1cdf84a67cab38dc97713de2"
+      }
+    ],
+    "V3": [
+      {
+        "device": "mobile",
+        "state": "demo-100",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/mobile-V3-demo-100.png",
+          "sha256": "d5c1644beeb8ca1dd0f8b10df9a5988763930e23cb7504bc4093cc2fe2302e15",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/mobile-V3-demo-100.png",
+          "sha256": "8314f2270367de62cc2c225b9244cff598b106f70ed9260f9fcee81f0d2c9c92",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V3/mobile-demo-100.webp",
+        "publishedSha256": "2de49802dbd70406f79a67ee7f71a2d4f75a2542816ade08a6a8191ae36ee44c"
+      },
+      {
+        "device": "mobile",
+        "state": "demo-200",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/mobile-V3-demo-200.png",
+          "sha256": "d8b281083e4e1f18a0457f960e4f9c8b032b7c6f779202fe9815a581576cd398",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/mobile-V3-demo-200.png",
+          "sha256": "eb31cb301c8567f08d8a8a93cf70c6d3a7af76e136df342b8aefa19799a8389a",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V3/mobile-demo-200.webp",
+        "publishedSha256": "83cb69bf53a3c34adcb82e25070babec52732de68093fefb625f0912f4ed7111"
+      },
+      {
+        "device": "mobile",
+        "state": "demo-g1-card",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/mobile-V3-demo-g1-card.png",
+          "sha256": "b5a820656b8a46ca16b655868d791e24eb1391838d61b417a2cc9cf5fcefea31",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/mobile-V3-demo-g1-card.png",
+          "sha256": "45833b28b90e5ed0092f717d15cea0ad1537a0d69d8da155bc6277b506c6e059",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V3/mobile-demo-g1-card.webp",
+        "publishedSha256": "453e3775253e44e4db1e1f9d381b373754cb40de5def18b5c0981dd0c5272c68"
+      },
+      {
+        "device": "mobile",
+        "state": "dense-100",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/mobile-V3-dense-100.png",
+          "sha256": "95543ea8f7ed15efd7d4a79327e4af6cd752f41647e34e1503d5f60417818cc1",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/mobile-V3-dense-100.png",
+          "sha256": "7f9ae10d15c032c678ebf4a482823dc681375854215edc90392faf7454c26b4f",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V3/mobile-dense-100.webp",
+        "publishedSha256": "7f32986e98f7f4cf5969a353d1be2bb891920f58795edd041ff9e90a590e96cc"
+      },
+      {
+        "device": "mobile",
+        "state": "dense-200",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/mobile-V3-dense-200.png",
+          "sha256": "be6eda42acd24c42f09984ea4e561a74762141f6898db95b29e3d57766eae09e",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/mobile-V3-dense-200.png",
+          "sha256": "cd6454dc0f37a974ec1c746833b9a3ec3eceaed8c3d1e4c42dc493571f45e5c0",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V3/mobile-dense-200.webp",
+        "publishedSha256": "5393fc263cec75071970a12bb410a53f4e88de25e4364594a191ffb66c691db9"
+      },
+      {
+        "device": "mobile",
+        "state": "dense-g1-card",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/mobile-V3-dense-g1-card.png",
+          "sha256": "9772fbf32ff62d644122cbc280602c7c714917ff9b2accae72e95206e97cba73",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/mobile-V3-dense-g1-card.png",
+          "sha256": "d6d84bfb2c806263bd79f1c4bf7f69d1f9446587d64ee3a5033895a6335bc6db",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V3/mobile-dense-g1-card.webp",
+        "publishedSha256": "8ad47b97aef8e13c7dd11a6817142976a72fdc0f0cdf01a6a35de299884c5283"
+      },
+      {
+        "device": "mobile",
+        "state": "missing-100",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/mobile-V3-missing-100.png",
+          "sha256": "da4d158c19fe357c9fb0f4891a52617674f496ffa30d47fb04404e34fb4a125e",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/mobile-V3-missing-100.png",
+          "sha256": "7d3e9e549a68cb0599d50b104261271d47b159a75472f0b87bc7f4a4fe051eef",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V3/mobile-missing-100.webp",
+        "publishedSha256": "fffa6479ebc30046ce3384611279a3bd5145595d1db0b2923e083d41f32894ed"
+      },
+      {
+        "device": "mobile",
+        "state": "missing-200",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/mobile-V3-missing-200.png",
+          "sha256": "ae2817eca9f7d43c7d23275bcb25725f47322cad811d56cfcc309ff1e2287689",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/mobile-V3-missing-200.png",
+          "sha256": "3e99d6c305a62f0471e99ddb6708ddbb103f981afa4fc61de48bee0ffe1bd83e",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V3/mobile-missing-200.webp",
+        "publishedSha256": "e643cffa9c93513d44024c809efacf57e0a5d50e0bac8fd5e099b7414a4320f3"
+      },
+      {
+        "device": "mobile",
+        "state": "missing-g1-card",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/mobile-V3-missing-g1-card.png",
+          "sha256": "91b612cbc5439b583c03e05c38c3c0e411d9754246d24f693f5e108d73ae3bc9",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/mobile-V3-missing-g1-card.png",
+          "sha256": "e8af3c8173bb26f795c1f34b2592b0498792ee44c0a86f58a838138e42490c40",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V3/mobile-missing-g1-card.webp",
+        "publishedSha256": "abdea2802b4feb284e2b5589919f5cfc6d15939fd912a1f0fd5f27ea1cd687d8"
+      },
+      {
+        "device": "mobile",
+        "state": "demo-100",
+        "prototypeCapture": "03/mobile-04-room.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/mobile-V3-demo-100.png",
+          "sha256": "8314f2270367de62cc2c225b9244cff598b106f70ed9260f9fcee81f0d2c9c92",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V3/mobile-參考1.webp",
+        "publishedSha256": "efc380a6739c7ef319a3a706c5afe729ec44e635d5bfa2357a17c51d2ff8282c"
+      },
+      {
+        "device": "desktop",
+        "state": "demo-100",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/desktop-V3-demo-100.png",
+          "sha256": "c1c2737bfd013fe8ee5f23a7e67c1f1c645b143b2b6e19a0ff174122dfd855b2",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/desktop-V3-demo-100.png",
+          "sha256": "f1903003e2e8c92d1c6d016c2c4b8785207f76d1fd171754d01d519631216d08",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V3/desktop-demo-100.webp",
+        "publishedSha256": "860e070b57db4ac93f48bcb3e70e913b2c5394aab0f41c07cd973fac949423de"
+      },
+      {
+        "device": "desktop",
+        "state": "demo-200",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/desktop-V3-demo-200.png",
+          "sha256": "d5f69d67880c053f95769dde97e116c85233ae29bf19dd64044088ac54528867",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/desktop-V3-demo-200.png",
+          "sha256": "42f373163917c87a1d3aa925a5bf6bf4db25bcf4b6f6e06bcde1f9bf7e04e268",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V3/desktop-demo-200.webp",
+        "publishedSha256": "8827eea7a67213bb6c0cf4eb03075620c9390f1926c210c94251470087cfef39"
+      },
+      {
+        "device": "desktop",
+        "state": "demo-g1-card",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/desktop-V3-demo-g1-card.png",
+          "sha256": "ed73b81dce9d0df0bd022741fb529382672c9f2aef0299f342c5b95d2171c62d",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/desktop-V3-demo-g1-card.png",
+          "sha256": "992acdf2bc72c4f2c3c4321354b5b2beca1e94b7c7b23f0e3423cedee74b5c10",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V3/desktop-demo-g1-card.webp",
+        "publishedSha256": "8f510416835ed266fc6a5805f825ae5c23708d2bca8b6b3d68fcc6adadc9f01a"
+      },
+      {
+        "device": "desktop",
+        "state": "dense-100",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/desktop-V3-dense-100.png",
+          "sha256": "d3c5db0648e6e2dc90e34ccaa3d33a6856fe564344229931fe1e3b7b37f9ec44",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/desktop-V3-dense-100.png",
+          "sha256": "163c08c63094e102be69a94f03cb6fd7ae798489771559bd8805f0a94cd3f032",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V3/desktop-dense-100.webp",
+        "publishedSha256": "d6a98a888cdc8d191c48beb509cc580f2d0698ff00d559de8d75a88d9446c9cd"
+      },
+      {
+        "device": "desktop",
+        "state": "dense-200",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/desktop-V3-dense-200.png",
+          "sha256": "490ac3d75b04b29a4319f76564e67d2d15fa5940c8d00c95b1b6890df79a2805",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/desktop-V3-dense-200.png",
+          "sha256": "5991e82f32b46fac441a94dd3c04096a66e01f613af37bd3bb5b6e145dfa14bb",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V3/desktop-dense-200.webp",
+        "publishedSha256": "c149b29dad69e19d992c7a701a878194743a7a5e923a759164425e06c7be34a5"
+      },
+      {
+        "device": "desktop",
+        "state": "dense-g1-card",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/desktop-V3-dense-g1-card.png",
+          "sha256": "7af35bfdebf3b677be8a978bb5bbd907b84f2a0a712f3441d2907e55b0e8ea79",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/desktop-V3-dense-g1-card.png",
+          "sha256": "3bc2e3cde2eb5378754deae9f68f9bb834a1cc23aa9acc18579be723de979962",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V3/desktop-dense-g1-card.webp",
+        "publishedSha256": "2a49c52ba752cfd42f4a9ff6fd9f9de3c31aef3b954af8dcd037b3bbf5da6aa4"
+      },
+      {
+        "device": "desktop",
+        "state": "missing-100",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/desktop-V3-missing-100.png",
+          "sha256": "2fd6ce89e9a2374127769c9534fd0d65333d3db23d1af7e06f1f98654a1f1fc7",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/desktop-V3-missing-100.png",
+          "sha256": "760788187f7b7ee7029cdf431fe0b4983831c5f2101fde45b3a1f9974465009f",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V3/desktop-missing-100.webp",
+        "publishedSha256": "8b35098f28fbfff80476d1283bc0848a149ff358b1340e450d02aaccb5c14e8c"
+      },
+      {
+        "device": "desktop",
+        "state": "missing-200",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/desktop-V3-missing-200.png",
+          "sha256": "640a6ffc9da5bde7af1200bd739b6c70631b8c869808a584735b498c1e4a652e",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/desktop-V3-missing-200.png",
+          "sha256": "015ed4dcc5c844c891450f242aa8a7e2e78a1d49bdd404cd33ef51ef87ceccf1",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V3/desktop-missing-200.webp",
+        "publishedSha256": "ab876f20432dfbb6a413f97d6bba2ecf20e586c7341e8a0369a79c05aceb2aab"
+      },
+      {
+        "device": "desktop",
+        "state": "missing-g1-card",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v3/before/desktop-V3-missing-g1-card.png",
+          "sha256": "607d24334d9d601a91d7a08977418c0c0d209a3347d0ca12f9ea85397690ab73",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/desktop-V3-missing-g1-card.png",
+          "sha256": "4a6467045b170e2f4ac04ce1ef053629d62dc1cd24e0c435b72541a08b2d733a",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V3/desktop-missing-g1-card.webp",
+        "publishedSha256": "6f911dafb7c8f4c8db254fa034eba0064f131b17287f5245cf5161e782dc3b74"
+      },
+      {
+        "device": "desktop",
+        "state": "demo-100",
+        "prototypeCapture": "03/desktop-04-room.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v3/desktop-V3-demo-100.png",
+          "sha256": "f1903003e2e8c92d1c6d016c2c4b8785207f76d1fd171754d01d519631216d08",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V3/desktop-參考1.webp",
+        "publishedSha256": "1f8fa28366647fd476bd7b2a3d0abf0d1b5b0ca9090e4a4a29c7d723063624b2"
+      }
+    ],
+    "V4": [
+      {
+        "device": "mobile",
+        "state": "示範實接COM",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v1v4/before/mobile-V4-示範實接COM.png",
+          "sha256": "aa31d5abbf45f39c28b3be8a5dfa2424d360fec0a073a9c4476d3a7bd00d73e6",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/mobile-V4-示範實接COM.png",
+          "sha256": "69b1908e03a98058886622ff6692c139c47f6dd1c3bbe75859b1549024e866b3",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V4/mobile-示範實接COM.webp",
+        "publishedSha256": "e61bfd23febd3e078440059cb0ce2be3cfee50947ab71f42e7d5c4cdc1071fa7"
+      },
+      {
+        "device": "mobile",
+        "state": "施工圖-black-plan",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v4sheet/r8-before/mobile-R8-black-plan.png",
+          "sha256": "7bf4a852b4fa1f10f5f21448d7a6247491e23363447544830e2e7afabca677f4",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/mobile-R8-black-plan.png",
+          "sha256": "84399c218357a67d00b5382c6c2373f8e4660dd2d767e156c826187ff690cd24",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V4/mobile-施工圖-black-plan.webp",
+        "publishedSha256": "58aaf637e80260962ac1282f9e6438576eb814fdefc72fe0b7bfb30f59727ce1"
+      },
+      {
+        "device": "mobile",
+        "state": "施工圖-black-table",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v4sheet/r8-before/mobile-R8-black-table.png",
+          "sha256": "54cd561b76695712b5b29aeeb8350ab7d9f18b77b7c0e1a2712ebe400e514a76",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/mobile-R8-black-table.png",
+          "sha256": "af36b6eee918000885927e85c20ce6dd970759e4d6692356f1a13cc952d01ef9",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V4/mobile-施工圖-black-table.webp",
+        "publishedSha256": "dacd9d08c3f9cb74cc37ad52462c141a154793148a772e72c893386f50fbecc0"
+      },
+      {
+        "device": "mobile",
+        "state": "施工圖-white-plan",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v4sheet/r8-before/mobile-R8-white-plan.png",
+          "sha256": "85cb67aff39b5b160e8ab01cce694093db1f8b0d516e4140a857b72ff5d4258e",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/mobile-R8-white-plan.png",
+          "sha256": "d3cea8605cbed6d7d24f5eb39e5a37503581ac976c78cf5f00988e469858a81a",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V4/mobile-施工圖-white-plan.webp",
+        "publishedSha256": "ad18078158c45e44d134cc8e3adc38e2f5b4b518fcf1497b748f565aca67731e"
+      },
+      {
+        "device": "mobile",
+        "state": "施工圖-white-table",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v4sheet/r8-before/mobile-R8-white-table.png",
+          "sha256": "c3d4622b8d803a8d81deb88e2a9f03fdd4f7c3d222e90843361027ac0bbd72fc",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/mobile-R8-white-table.png",
+          "sha256": "020463555c0f4139a117938151e21106f8503375abe04ce5bacc75d11652b15c",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V4/mobile-施工圖-white-table.webp",
+        "publishedSha256": "55f4d448270a60d324ad7d950bcaec4a8a1b8590ab66188499245b329ada8a08"
+      },
+      {
+        "device": "mobile",
+        "state": "示範實接COM",
+        "prototypeCapture": "01/shots/mobile-01-整線檢視.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/mobile-V4-示範實接COM.png",
+          "sha256": "69b1908e03a98058886622ff6692c139c47f6dd1c3bbe75859b1549024e866b3",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V4/mobile-參考1.webp",
+        "publishedSha256": "b439eff36cc880c6ea8e1549f7a2435bb4a39a81f672c16f15b17515275ba430"
+      },
+      {
+        "device": "mobile",
+        "state": "施工圖-white-table",
+        "prototypeCapture": "03/mobile-06-table.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/mobile-R8-white-table.png",
+          "sha256": "020463555c0f4139a117938151e21106f8503375abe04ce5bacc75d11652b15c",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V4/mobile-參考2.webp",
+        "publishedSha256": "4d4c644edc54c2278cb1c3c1ef5bfff72633b008dda26ca7c9158d41e060b095"
+      },
+      {
+        "device": "desktop",
+        "state": "示範實接COM",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v1v4/before/desktop-V4-示範實接COM.png",
+          "sha256": "37fe26bad1b8a5d986e57acbe7b5cf67bad587467b9e14f3fe43f0bddbf1be3b",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/desktop-V4-示範實接COM.png",
+          "sha256": "6f0176f3e20f004884dee8ffbb36f1e1b8a6b0fcc6220a398ca4165f9ba4d106",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V4/desktop-示範實接COM.webp",
+        "publishedSha256": "21f723a7162e84bd0edad085e25cc756a07d9370007186a2a8e810f6d21972b2"
+      },
+      {
+        "device": "desktop",
+        "state": "施工圖-black-plan",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v4sheet/r8-before/desktop-R8-black-plan.png",
+          "sha256": "39f99fc99fb91d1257d702dfd6e6ed97bf51450c7693c4811bf436a338b07307",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/desktop-R8-black-plan.png",
+          "sha256": "613be6d617d820721250f6be7a9c73f4f1d3ae29a97c9f2a01880348924bf72a",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V4/desktop-施工圖-black-plan.webp",
+        "publishedSha256": "927b064271de54aaed3f1174bc03e0e87058dfe62efa62a2ce9520ce8723108c"
+      },
+      {
+        "device": "desktop",
+        "state": "施工圖-black-table",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v4sheet/r8-before/desktop-R8-black-table.png",
+          "sha256": "39f99fc99fb91d1257d702dfd6e6ed97bf51450c7693c4811bf436a338b07307",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/desktop-R8-black-table.png",
+          "sha256": "613be6d617d820721250f6be7a9c73f4f1d3ae29a97c9f2a01880348924bf72a",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V4/desktop-施工圖-black-table.webp",
+        "publishedSha256": "927b064271de54aaed3f1174bc03e0e87058dfe62efa62a2ce9520ce8723108c"
+      },
+      {
+        "device": "desktop",
+        "state": "施工圖-white-plan",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v4sheet/r8-before/desktop-R8-white-plan.png",
+          "sha256": "322f68d44e8e1725d7a763805a8f250499b2ec2b17a61043182bf98a9f1a7e6b",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/desktop-R8-white-plan.png",
+          "sha256": "e3bf28df6eb2dc94fb56c1632156932b9b554ba3f06706fe62baf6438d08d77c",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V4/desktop-施工圖-white-plan.webp",
+        "publishedSha256": "de98693226f9568e5e63fff28519a34164fd464daa0d460307fe0d3fe1a25b9a"
+      },
+      {
+        "device": "desktop",
+        "state": "施工圖-white-table",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v4sheet/r8-before/desktop-R8-white-table.png",
+          "sha256": "322f68d44e8e1725d7a763805a8f250499b2ec2b17a61043182bf98a9f1a7e6b",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/desktop-R8-white-table.png",
+          "sha256": "e3bf28df6eb2dc94fb56c1632156932b9b554ba3f06706fe62baf6438d08d77c",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V4/desktop-施工圖-white-table.webp",
+        "publishedSha256": "de98693226f9568e5e63fff28519a34164fd464daa0d460307fe0d3fe1a25b9a"
+      },
+      {
+        "device": "desktop",
+        "state": "示範實接COM",
+        "prototypeCapture": "01/shots/desktop-01-整線檢視.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v1v4/desktop-V4-示範實接COM.png",
+          "sha256": "6f0176f3e20f004884dee8ffbb36f1e1b8a6b0fcc6220a398ca4165f9ba4d106",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V4/desktop-參考1.webp",
+        "publishedSha256": "66d144c2e155ed9c848e8b24ce4cd68a6b4c720e1e7a41e2b8aed4020bd9dfa9"
+      },
+      {
+        "device": "desktop",
+        "state": "施工圖-white-table",
+        "prototypeCapture": "03/desktop-06-table.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/r8/desktop-R8-white-table.png",
+          "sha256": "e3bf28df6eb2dc94fb56c1632156932b9b554ba3f06706fe62baf6438d08d77c",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V4/desktop-參考2.webp",
+        "publishedSha256": "316e825484172a8bd18e524e22d2ebf5dfe681e4d560e11362e7d5d5b0601dc8"
+      }
+    ],
+    "V5": [
+      {
+        "device": "mobile",
+        "state": "zoom",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/mobile-V5-zoom.png",
+          "sha256": "2ca9089fabd2418be6bc287a1cc17a66e3a705e55e4211a38ee892188deae00a",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V5-zoom.png",
+          "sha256": "e2e4f6b9ebbe542f0921867b8cf93d91c2af3cad1de0aa1f78cc4b5715770a65",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V5/mobile-zoom.webp",
+        "publishedSha256": "c44fe6d54a1c5b84b1361e8cba6507fbf7b9c7525631111c48d853c855a99348"
+      },
+      {
+        "device": "mobile",
+        "state": "zoom",
+        "prototypeCapture": "02/mobile-05-zoom-selected.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V5-zoom.png",
+          "sha256": "e2e4f6b9ebbe542f0921867b8cf93d91c2af3cad1de0aa1f78cc4b5715770a65",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V5/mobile-參考1.webp",
+        "publishedSha256": "3b1193711681e5af7134c28a456956896f10e032d074ca26b4fcf406c882343d"
+      },
+      {
+        "device": "mobile",
+        "state": "zoom",
+        "prototypeCapture": "04/16-panel-手機.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V5-zoom.png",
+          "sha256": "e2e4f6b9ebbe542f0921867b8cf93d91c2af3cad1de0aa1f78cc4b5715770a65",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V5/mobile-參考2.webp",
+        "publishedSha256": "18744ce1dc199f5a47464004e51725103eb8e1dc9c78db7ff9c0b4dd2c389878"
+      },
+      {
+        "device": "desktop",
+        "state": "zoom",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/desktop-V5-zoom.png",
+          "sha256": "1dcfbb6c22ddaf0eae92d5ac58fe6be974ff6f73c984def1d765c38704f42b46",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V5-zoom.png",
+          "sha256": "3df9d25288271ccbe3fd344580c84f4198d042bb793b6527a01a4830e06d05e2",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V5/desktop-zoom.webp",
+        "publishedSha256": "c27ebf8d0e6395ca5218a6c9fbc7db8306f9614d619dba5c3353b5557a0a7a03"
+      },
+      {
+        "device": "desktop",
+        "state": "zoom",
+        "prototypeCapture": "02/desktop-05-zoom-selected.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V5-zoom.png",
+          "sha256": "3df9d25288271ccbe3fd344580c84f4198d042bb793b6527a01a4830e06d05e2",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V5/desktop-參考1.webp",
+        "publishedSha256": "76c52a924dd63983dc9c866ec1a740b7bef66e8f3f80100c8585fa1825c81a95"
+      },
+      {
+        "device": "desktop",
+        "state": "zoom",
+        "prototypeCapture": "04/16-panel-桌面.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V5-zoom.png",
+          "sha256": "3df9d25288271ccbe3fd344580c84f4198d042bb793b6527a01a4830e06d05e2",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V5/desktop-參考2.webp",
+        "publishedSha256": "1285319b071f14c2e8c731a4cac48a131c3e85381ec7e523707c458159109de7"
+      }
+    ],
+    "V6": [
+      {
+        "device": "mobile",
+        "state": "created",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/mobile-V6-created.png",
+          "sha256": "dc6cf0dc27ac618fbe74df7ce8b3a3dff0ac0ec1fae70a70ba4eeec9e8661992",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V6-created.png",
+          "sha256": "52318b2cb48d9cc02908d80a195bb0b690af06b41e146777e86b8e26a6426af1",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V6/mobile-created.webp",
+        "publishedSha256": "376dfaf1d952b13b2dd17f427e243bc6a1237848551eb3ec360d05f4796302c2"
+      },
+      {
+        "device": "mobile",
+        "state": "preview",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/mobile-V6-preview.png",
+          "sha256": "a169e077fd43a8099c660e5dc6ac1279e972543571d9b9bccf411c70edb39330",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V6-preview.png",
+          "sha256": "a169e077fd43a8099c660e5dc6ac1279e972543571d9b9bccf411c70edb39330",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V6/mobile-preview.webp",
+        "publishedSha256": "866cd18c2c49898b5bc4b083cc37a105185dbc7076a4c34ab0ac98b561ec1dbc"
+      },
+      {
+        "device": "mobile",
+        "state": "preview",
+        "prototypeCapture": "02/mobile-02-room-branch-selected.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V6-preview.png",
+          "sha256": "a169e077fd43a8099c660e5dc6ac1279e972543571d9b9bccf411c70edb39330",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V6/mobile-參考1.webp",
+        "publishedSha256": "5e73780de9319365388b8430c228c6fd421da55a8f3aa3a88eac226f97c59616"
+      },
+      {
+        "device": "desktop",
+        "state": "created",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/desktop-V6-created.png",
+          "sha256": "3bc853e070c72396a574e1dde5e6307eaacd693dd5da2d05b6f24f12cc55099d",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V6-created.png",
+          "sha256": "1dff29ba20b59b2fc19f1c620cad603e3de257c8305f1d1162a58bbdd419c094",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V6/desktop-created.webp",
+        "publishedSha256": "d2ace814de900a714d7bca11330e9327736c20f8ab655a746f2838cfd0e7e6f5"
+      },
+      {
+        "device": "desktop",
+        "state": "preview",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/desktop-V6-preview.png",
+          "sha256": "489dfd132ccfbdf6a25334cca63b5cb17827265778c80b7c27341c353c37c627",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V6-preview.png",
+          "sha256": "489dfd132ccfbdf6a25334cca63b5cb17827265778c80b7c27341c353c37c627",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V6/desktop-preview.webp",
+        "publishedSha256": "faa9409e0546ee6889c979c44da4c5c7ac4ecd9f41c1d2e6a682f37a2f901edd"
+      },
+      {
+        "device": "desktop",
+        "state": "preview",
+        "prototypeCapture": "02/desktop-02-room-branch-selected.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V6-preview.png",
+          "sha256": "489dfd132ccfbdf6a25334cca63b5cb17827265778c80b7c27341c353c37c627",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V6/desktop-參考1.webp",
+        "publishedSha256": "77e41b6262f549520e2bd171542f93556166d4f6b0ba8c27ecf6d667c6875cef"
+      }
+    ],
+    "V7": [
+      {
+        "device": "mobile",
+        "state": "parallel-device",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/mobile-V7-parallel-device.png",
+          "sha256": "c6928bbada17fa07fa75cc1c59f38cc1ecbfd79782d1d4f147b0b6f251ab2984",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V7-parallel-device.png",
+          "sha256": "952946486f4f18d64c44322e41d03611bb9cac2f9de9d05d453760165542e579",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V7/mobile-parallel-device.webp",
+        "publishedSha256": "1f8feca6bb0233a0cedd69f703ca9e0a193e377e27951ccca12cd7fd5ea99e5f"
+      },
+      {
+        "device": "mobile",
+        "state": "reversed-device",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/mobile-V7-reversed-device.png",
+          "sha256": "4da27bd4007c8221a1ac74ca8fde65b3d29d727c55cd913196568e6335885b5c",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V7-reversed-device.png",
+          "sha256": "c8a48ca4a9a7ad3da31a64dca27f1ccb13aa43961ffb5b002e762d0ae8f106f8",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V7/mobile-reversed-device.webp",
+        "publishedSha256": "467bf93c030970ceeb86c0824016ec8cafd2b41b89822fdf865fd40367042796"
+      },
+      {
+        "device": "mobile",
+        "state": "single-return",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/mobile-V7-single-return.png",
+          "sha256": "e5fbcf15984f36ded8bb295db17f8f075980362911147d50bf5fc8d8d51ab815",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V7-single-return.png",
+          "sha256": "8177e7e5596b799b463426767bdb905def71e4cc389e35e99c6dd80038c7efed",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V7/mobile-single-return.webp",
+        "publishedSha256": "99ecf45dbe15973e1eb7225c9fb9b70e98a045ef6cc6228953ab59fbf1288438"
+      },
+      {
+        "device": "mobile",
+        "state": "single-connected",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V7-single-connected.png",
+          "sha256": "89fba08502776bb1721a945ffe08921baaadef022d4e898180eaf93ee962e501",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V7/mobile-after-single-connected.png",
+        "publishedSha256": "89fba08502776bb1721a945ffe08921baaadef022d4e898180eaf93ee962e501"
+      },
+      {
+        "device": "mobile",
+        "state": "single-device",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V7-single-device.png",
+          "sha256": "e2981a9d3922e834e505c0faf45615b20317a5c012bdecb701236b5f1ba90ba4",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V7/mobile-after-single-device.png",
+        "publishedSha256": "e2981a9d3922e834e505c0faf45615b20317a5c012bdecb701236b5f1ba90ba4"
+      },
+      {
+        "device": "mobile",
+        "state": "single-off",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V7-single-off.png",
+          "sha256": "f102193952ab608bf2235323b46412679d4ec877cd78f3e891b33b12b97b26bf",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V7/mobile-after-single-off.png",
+        "publishedSha256": "f102193952ab608bf2235323b46412679d4ec877cd78f3e891b33b12b97b26bf"
+      },
+      {
+        "device": "mobile",
+        "state": "parallel-device",
+        "prototypeCapture": "02/mobile-device-d14-selected.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/mobile-V7-parallel-device.png",
+          "sha256": "952946486f4f18d64c44322e41d03611bb9cac2f9de9d05d453760165542e579",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V7/mobile-參考1.webp",
+        "publishedSha256": "9d734227c5169af5909510db53ea37bab8d28d1b7b1241949d3e77e0a13c5d0e"
+      },
+      {
+        "device": "desktop",
+        "state": "parallel-device",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/desktop-V7-parallel-device.png",
+          "sha256": "603b78f7530ffd809edfc2a34c7679d1006fd912757fa7f49d02ca2c18a0cfae",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V7-parallel-device.png",
+          "sha256": "57d161e8d68f61366c7fe5bd3a05ce6c178c7ab2604c5039df4fbf6ff9166d0c",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V7/desktop-parallel-device.webp",
+        "publishedSha256": "e2a1d9a43885c32cb240c9b4f38682e4744d73deaf71985eb4b678e94376552b"
+      },
+      {
+        "device": "desktop",
+        "state": "reversed-device",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/desktop-V7-reversed-device.png",
+          "sha256": "77b0ac4ca741fb50d255abd4c9235cc7d6f6b06bd3c42d43d90d323e5c3ef650",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V7-reversed-device.png",
+          "sha256": "67f7098a78d0af599402a6e035659cbf0fb9bba97f56fcfcd49e78ad63126acc",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V7/desktop-reversed-device.webp",
+        "publishedSha256": "d2d330a9e3842298434211a65a0999b2ecf7fad5d7b6b548edc3460689908966"
+      },
+      {
+        "device": "desktop",
+        "state": "single-return",
+        "before": {
+          "file": "work/stage8/8.18/Q2/panel/before/desktop-V7-single-return.png",
+          "sha256": "c34f94d13118fa3201f4bb871bd354f747280133481ed8820c405aa156a48bad",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V7-single-return.png",
+          "sha256": "85ae8e18e89bf0b431e035c13de791bda6d8cf500a68c423f467103fef1a5a48",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V7/desktop-single-return.webp",
+        "publishedSha256": "29eda2b46297e417980126dd9cb04c7f46108b1c372f92cbcb93db0b3dc9f07a"
+      },
+      {
+        "device": "desktop",
+        "state": "single-connected",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V7-single-connected.png",
+          "sha256": "1801c7efaa80af98df2bae2d38944562e7711ec5bad3d82f75602e8e83eccfac",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V7/desktop-after-single-connected.png",
+        "publishedSha256": "1801c7efaa80af98df2bae2d38944562e7711ec5bad3d82f75602e8e83eccfac"
+      },
+      {
+        "device": "desktop",
+        "state": "single-device",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V7-single-device.png",
+          "sha256": "79abc14397ddbad88471bab875219510ea882c6e1b43c2b43c13e553b1684deb",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V7/desktop-after-single-device.png",
+        "publishedSha256": "79abc14397ddbad88471bab875219510ea882c6e1b43c2b43c13e553b1684deb"
+      },
+      {
+        "device": "desktop",
+        "state": "single-off",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V7-single-off.png",
+          "sha256": "723e1267b11d650ed49fcc4332e63bdc9e85276de49c7e49293d2d7bcda9f74f",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V7/desktop-after-single-off.png",
+        "publishedSha256": "723e1267b11d650ed49fcc4332e63bdc9e85276de49c7e49293d2d7bcda9f74f"
+      },
+      {
+        "device": "desktop",
+        "state": "parallel-device",
+        "prototypeCapture": "02/desktop-device-d14-selected.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/panel/desktop-V7-parallel-device.png",
+          "sha256": "57d161e8d68f61366c7fe5bd3a05ce6c178c7ab2604c5039df4fbf6ff9166d0c",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V7/desktop-參考1.webp",
+        "publishedSha256": "9a56ff1b132652798614e5b1430c357e7df21c33843d64c7f7e1e2ffeb731ffb"
+      }
+    ],
+    "V8": [
+      {
+        "device": "mobile",
+        "state": "view",
+        "before": {
+          "file": "work/stage8/8.18/Q2/before/v8/mobile-V8-view.png",
+          "sha256": "e65c38d186bc03acef1e72af8f60a8637fc7cd0c26c2cfca2b52c3fa0ab22a7e",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v8/mobile-V8-view.png",
+          "sha256": "2524b0306bc5f83eaccad47158b53de0dfe1e330058d6d3b4a0f26c8f33b451d",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V8/mobile-view.webp",
+        "publishedSha256": "bff68c45e10ab5310954db01936cd42b8b04e639aa4d79c9d5a2779756703e69"
+      },
+      {
+        "device": "mobile",
+        "state": "unconfirmed",
+        "before": {
+          "file": "work/stage8/8.18/Q2/before/v8/mobile-V8-unconfirmed.png",
+          "sha256": "97e9b7700efcc9ccafba4de728dfcc35a8922529b1cecb937643af7717f33b26",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V8/mobile-before-unconfirmed.png",
+        "publishedSha256": "97e9b7700efcc9ccafba4de728dfcc35a8922529b1cecb937643af7717f33b26"
+      },
+      {
+        "device": "mobile",
+        "state": "applied",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v8/mobile-V8-applied.png",
+          "sha256": "c2d8e374d8ed0c797e609cebf118d0c3e4a2986072321cb3afca9b8d36c85696",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V8/mobile-after-applied.png",
+        "publishedSha256": "c2d8e374d8ed0c797e609cebf118d0c3e4a2986072321cb3afca9b8d36c85696"
+      },
+      {
+        "device": "mobile",
+        "state": "draft",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v8/mobile-V8-draft.png",
+          "sha256": "2cf4f36132817aad505e278e3ff3618e64563e4fbb308b66557931b1170211f0",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V8/mobile-after-draft.png",
+        "publishedSha256": "2cf4f36132817aad505e278e3ff3618e64563e4fbb308b66557931b1170211f0"
+      },
+      {
+        "device": "mobile",
+        "state": "view",
+        "prototypeCapture": "01/shots/mobile-02-查看燈具4.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v8/mobile-V8-view.png",
+          "sha256": "2524b0306bc5f83eaccad47158b53de0dfe1e330058d6d3b4a0f26c8f33b451d",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V8/mobile-參考1.webp",
+        "publishedSha256": "0a3bfe3256a5b1815304469a3be2e41d0c2c099621696d35d2882f7c5806bedf"
+      },
+      {
+        "device": "mobile",
+        "state": "draft",
+        "prototypeCapture": "01/shots/mobile-03-改接線.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v8/mobile-V8-draft.png",
+          "sha256": "2cf4f36132817aad505e278e3ff3618e64563e4fbb308b66557931b1170211f0",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V8/mobile-參考2.webp",
+        "publishedSha256": "e7c83528f157f3ec9b1fa621c7928acec1e45e853cce12c8d6807f0dec1533cf"
+      },
+      {
+        "device": "desktop",
+        "state": "view",
+        "before": {
+          "file": "work/stage8/8.18/Q2/before/v8/desktop-V8-view.png",
+          "sha256": "2d38d8756809d1391df5c323b69241fb4cd1bcd840c475cedcb45a09df24703b",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v8/desktop-V8-view.png",
+          "sha256": "9777c40b24c77d0bc913fdfb48de86071213f8f574b2fd37afc042b07a4644cb",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V8/desktop-view.webp",
+        "publishedSha256": "f4eb948441eb434d0e802fc0e1e603bb329e55dbed553d9c87dbcfbaf33d7ddd"
+      },
+      {
+        "device": "desktop",
+        "state": "unconfirmed",
+        "before": {
+          "file": "work/stage8/8.18/Q2/before/v8/desktop-V8-unconfirmed.png",
+          "sha256": "03f6730e18b0dc494ad298294542afd42b359e47e5d3512825bffc4ad0220c3f",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V8/desktop-before-unconfirmed.png",
+        "publishedSha256": "03f6730e18b0dc494ad298294542afd42b359e47e5d3512825bffc4ad0220c3f"
+      },
+      {
+        "device": "desktop",
+        "state": "applied",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v8/desktop-V8-applied.png",
+          "sha256": "fe84f79a4084642efc4a0d3ef47380ddf0d978f4c7f2db1a3569195930bedae2",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V8/desktop-after-applied.png",
+        "publishedSha256": "fe84f79a4084642efc4a0d3ef47380ddf0d978f4c7f2db1a3569195930bedae2"
+      },
+      {
+        "device": "desktop",
+        "state": "draft",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v8/desktop-V8-draft.png",
+          "sha256": "0978118d59566fb8d412c8f10fc8c218502bf842a7dab8c6363011b412ca0ed5",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V8/desktop-after-draft.png",
+        "publishedSha256": "0978118d59566fb8d412c8f10fc8c218502bf842a7dab8c6363011b412ca0ed5"
+      },
+      {
+        "device": "desktop",
+        "state": "view",
+        "prototypeCapture": "01/shots/desktop-02-查看燈具4.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v8/desktop-V8-view.png",
+          "sha256": "9777c40b24c77d0bc913fdfb48de86071213f8f574b2fd37afc042b07a4644cb",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V8/desktop-參考1.webp",
+        "publishedSha256": "15920d90ee1a88a61fe746cddc3e1b7fc69d77fc539d07cc1ae5a03608050a91"
+      },
+      {
+        "device": "desktop",
+        "state": "draft",
+        "prototypeCapture": "01/shots/desktop-03-改接線.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v8/desktop-V8-draft.png",
+          "sha256": "0978118d59566fb8d412c8f10fc8c218502bf842a7dab8c6363011b412ca0ed5",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V8/desktop-參考2.webp",
+        "publishedSha256": "e4f827318f82aa67f5a8970b0a12d95a46a85b4c4886e6c0fc01dc9078901955"
+      }
+    ],
+    "V9": [
+      {
+        "device": "mobile",
+        "state": "g6",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v9/original/v9/mobile-V9-g6.png",
+          "sha256": "2fe2327831b551212e18977458eeb1dd679ca6bceadadaf1ddf8b547754fd0d7",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v9/mobile-V9-g6.png",
+          "sha256": "2fe2327831b551212e18977458eeb1dd679ca6bceadadaf1ddf8b547754fd0d7",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V9/mobile-g6.webp",
+        "publishedSha256": "cb7bf4529efbac0a068ef00c5d2ceeedf731a3238b82ff48cfa2db10cc8a9a93"
+      },
+      {
+        "device": "mobile",
+        "state": "navigation-after",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v9/original/v9/mobile-V9-navigation-after.png",
+          "sha256": "49860d48b79ef23afe59081edc253ee057fdb469c9d3d914260dee759ca364e3",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v9/mobile-V9-navigation-after.png",
+          "sha256": "49860d48b79ef23afe59081edc253ee057fdb469c9d3d914260dee759ca364e3",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V9/mobile-navigation-after.webp",
+        "publishedSha256": "16d94fccec17f1a6b9e9b25474176441900a08cdf63fcee73ede536e6e88f0e9"
+      },
+      {
+        "device": "mobile",
+        "state": "navigation-before",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v9/original/v9/mobile-V9-navigation-before.png",
+          "sha256": "3ebc5000abb2e32500a07bf8d382b9d4db344da23a2ce6088c6013b6595f16e7",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v9/mobile-V9-navigation-before.png",
+          "sha256": "47372bd6ae13e9cb5286900fb4948afba31a8f9abf943bb6d1c120f69fafe6fa",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V9/mobile-navigation-before.webp",
+        "publishedSha256": "b182d8cec03f35f97bf440b385d80df2bff05a7be6ed57bd49d5e8dbd8b9954e"
+      },
+      {
+        "device": "mobile",
+        "state": "touch-while-stopping",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v9/original/v9/mobile-V9-touch-while-stopping.png",
+          "sha256": "2da022961de4540c81cf3d71d94206c70a9049ba504a37f683e26b949aff674a",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v9/mobile-V9-touch-while-stopping.png",
+          "sha256": "2209db311b56ecde972f4b38dde2ca25212593cb64308994b3c86de874d961b6",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V9/mobile-touch-while-stopping.webp",
+        "publishedSha256": "a31dd5886f4bf75d0e56d060fdf09f36fdfcf91be8fd379f090a851485a287a9"
+      },
+      {
+        "device": "mobile",
+        "state": "touch-while-stopping-gentle",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v9/mobile-V9-touch-while-stopping-gentle.png",
+          "sha256": "db89e6fac36c3609aa621a27b419e39d95404d6b70d03dbafe5ebb8864c064d1",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V9/mobile-after-touch-while-stopping-gentle.png",
+        "publishedSha256": "db89e6fac36c3609aa621a27b419e39d95404d6b70d03dbafe5ebb8864c064d1"
+      },
+      {
+        "device": "mobile",
+        "state": "g6",
+        "prototypeCapture": "01/shots/mobile-02-查看燈具4.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v9/mobile-V9-g6.png",
+          "sha256": "2fe2327831b551212e18977458eeb1dd679ca6bceadadaf1ddf8b547754fd0d7",
+          "pixels": [
+            390,
+            844
+          ]
+        },
+        "published": "V9/mobile-參考1.webp",
+        "publishedSha256": "563fb72f7ac3b76c5cf4ce5d8524c86783a2f719494b007fc31baab32284ef02"
+      },
+      {
+        "device": "desktop",
+        "state": "last-lamp",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v9/original/v9/desktop-V9-last-lamp.png",
+          "sha256": "3f2087383b8d78a58229b9d1707e07966abc04d4218f561f5d119caac9c346bb",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v9/desktop-V9-last-lamp.png",
+          "sha256": "c0d958cbe3c9bd6ecefe0e7495c7348fb633a6a4ce3a32456a3efa91701cc7d7",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V9/desktop-last-lamp.webp",
+        "publishedSha256": "c596ba1ed6e56b104c6d6d628722d255f162e4c089ca439baf26673c141b8119"
+      },
+      {
+        "device": "desktop",
+        "state": "navigation-after",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v9/original/v9/desktop-V9-navigation-after.png",
+          "sha256": "a6326584be38b43f05d8061cbbb1742d1feeb87045b2d84d2036c5ec022c50ce",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v9/desktop-V9-navigation-after.png",
+          "sha256": "a6326584be38b43f05d8061cbbb1742d1feeb87045b2d84d2036c5ec022c50ce",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V9/desktop-navigation-after.webp",
+        "publishedSha256": "458ce108b49515d7c753a11f4a7ba7ed905f26849ca84f589b3f61002362b865"
+      },
+      {
+        "device": "desktop",
+        "state": "navigation-before",
+        "before": {
+          "file": "work/stage8/8.18/Q2/v9/original/v9/desktop-V9-navigation-before.png",
+          "sha256": "093daf32be88b378eef3061b1e469e2508cf5ce21e2cc0f964d472c54077e951",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v9/desktop-V9-navigation-before.png",
+          "sha256": "b492fbad39c1dad20026086ef2e6b3120bfac2e005cf49d6221a1e5f0a43ce7f",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V9/desktop-navigation-before.webp",
+        "publishedSha256": "5cca303c2850b0e94309fd4c20f0e856892bc7fd4858e32c6d7cfc2ce0d63b3d"
+      },
+      {
+        "device": "desktop",
+        "state": "last-lamp",
+        "prototypeCapture": "01/shots/desktop-02-查看燈具4.png",
+        "after": {
+          "file": "work/stage8/8.18/Q2/verified-after/v9/desktop-V9-last-lamp.png",
+          "sha256": "c0d958cbe3c9bd6ecefe0e7495c7348fb633a6a4ce3a32456a3efa91701cc7d7",
+          "pixels": [
+            1440,
+            900
+          ]
+        },
+        "published": "V9/desktop-參考1.webp",
+        "publishedSha256": "87977a20763fd0238feb88d9b72a98c04e6302d543d6955129d3902b94a07dbd"
+      }
+    ]
+  },
+  "references": {
+    "01/shots/mobile-06-接線模式.png": {
+      "file": "01/shots/mobile-06-接線模式.png",
+      "viewport": "mobile",
+      "px": [
+        390,
+        844
+      ],
+      "sha256": "e166b09fb67fe8f68697f838810b215b96e3536de2028bf10fe6b246957d37db",
+      "prototype": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+      "specification": "8faf3da5503b27f7a3c056e53dbd07cdf53e7e3ce5b72a757cf83a9805f0cdf2",
+      "published": "目標稿/01/shots/mobile-06-接線模式.png"
+    },
+    "01/shots/desktop-06-接線模式.png": {
+      "file": "01/shots/desktop-06-接線模式.png",
+      "viewport": "desktop",
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "03e9cf9bff412547b79e3bcd15743075b567d3a9237b41e78c8cde41a36f4609",
+      "prototype": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+      "specification": "8faf3da5503b27f7a3c056e53dbd07cdf53e7e3ce5b72a757cf83a9805f0cdf2",
+      "published": "目標稿/01/shots/desktop-06-接線模式.png"
+    },
+    "04/10-applied-手機.png": {
+      "file": "04/10-applied-手機.png",
+      "viewport": "mobile",
+      "px": [
+        390,
+        844
+      ],
+      "sha256": "3c89fa79b187af1ba9f7680c9d3d47951c5e60eb995b9113a7d25e73cb6a5514",
+      "prototype": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+      "specification": "fd068b7b69586ef39754f0fa17df76d1c3a4b2ab1bee964af2342a33658068bf",
+      "published": "目標稿/04/10-applied-手機.png"
+    },
+    "04/10-applied-桌面.png": {
+      "file": "04/10-applied-桌面.png",
+      "viewport": "desktop",
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "bd330179109a1ffc30319cd1fbd530d8bccd8b9086edc2914177ae79cce7735b",
+      "prototype": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+      "specification": "fd068b7b69586ef39754f0fa17df76d1c3a4b2ab1bee964af2342a33658068bf",
+      "published": "目標稿/04/10-applied-桌面.png"
+    },
+    "03/mobile-04-room.png": {
+      "file": "03/mobile-04-room.png",
+      "viewport": "mobile",
+      "px": [
+        390,
+        844
+      ],
+      "sha256": "3f69efcc793c68e48bd130ea4657bede89e690956ec6d451126502a31ab9e8bb",
+      "prototype": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+      "specification": "4ed183839d4b84038abc2c09e022b65cb911e5a066f16a1de6b1e11838cae988",
+      "published": "目標稿/03/mobile-04-room.png"
+    },
+    "03/desktop-04-room.png": {
+      "file": "03/desktop-04-room.png",
+      "viewport": "desktop",
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "f703737f518757a60b4163c47bf392a91256ccb17fa6289c1a287842feb4915b",
+      "prototype": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+      "specification": "4ed183839d4b84038abc2c09e022b65cb911e5a066f16a1de6b1e11838cae988",
+      "published": "目標稿/03/desktop-04-room.png"
+    },
+    "01/shots/mobile-01-整線檢視.png": {
+      "file": "01/shots/mobile-01-整線檢視.png",
+      "viewport": "mobile",
+      "px": [
+        390,
+        844
+      ],
+      "sha256": "dc0c322d646ccc32ee8bf10d8281b491f002aeb5dc3e864839fb4a5d8dc09f63",
+      "prototype": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+      "specification": "8faf3da5503b27f7a3c056e53dbd07cdf53e7e3ce5b72a757cf83a9805f0cdf2",
+      "published": "目標稿/01/shots/mobile-01-整線檢視.png"
+    },
+    "03/mobile-06-table.png": {
+      "file": "03/mobile-06-table.png",
+      "viewport": "mobile",
+      "px": [
+        390,
+        844
+      ],
+      "sha256": "3a47f644e6405fd03abb7d36ad48dd7d614af859537a2ff35f43554a6e652633",
+      "prototype": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+      "specification": "4ed183839d4b84038abc2c09e022b65cb911e5a066f16a1de6b1e11838cae988",
+      "published": "目標稿/03/mobile-06-table.png"
+    },
+    "01/shots/desktop-01-整線檢視.png": {
+      "file": "01/shots/desktop-01-整線檢視.png",
+      "viewport": "desktop",
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "5a717af2606b8d5e225da1f931faa873a4ad8290e7ecd8b241fb2296476ad307",
+      "prototype": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+      "specification": "8faf3da5503b27f7a3c056e53dbd07cdf53e7e3ce5b72a757cf83a9805f0cdf2",
+      "published": "目標稿/01/shots/desktop-01-整線檢視.png"
+    },
+    "03/desktop-06-table.png": {
+      "file": "03/desktop-06-table.png",
+      "viewport": "desktop",
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "f703737f518757a60b4163c47bf392a91256ccb17fa6289c1a287842feb4915b",
+      "prototype": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+      "specification": "4ed183839d4b84038abc2c09e022b65cb911e5a066f16a1de6b1e11838cae988",
+      "published": "目標稿/03/desktop-06-table.png"
+    },
+    "02/mobile-05-zoom-selected.png": {
+      "file": "02/mobile-05-zoom-selected.png",
+      "viewport": "mobile",
+      "px": [
+        390,
+        844
+      ],
+      "sha256": "c021669d48ba03977c56d785bb63a70c2e16afcc44508f7bc8ab6d85eaf1638b",
+      "prototype": "ce3bc221239e620adef4f13e02da3351f6938e93d4ac8960a6b2bc1a0756588d",
+      "specification": "4056793ab98c94117d4e7f53624761cf75db5e7443743ec4a54a97e84df85563",
+      "published": "目標稿/02/mobile-05-zoom-selected.png"
+    },
+    "04/16-panel-手機.png": {
+      "file": "04/16-panel-手機.png",
+      "viewport": "mobile",
+      "px": [
+        390,
+        844
+      ],
+      "sha256": "330de24abb07f780a5fea09f656c88eb0b9ae31e099550acabfe73feca4eb56b",
+      "prototype": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+      "specification": "fd068b7b69586ef39754f0fa17df76d1c3a4b2ab1bee964af2342a33658068bf",
+      "published": "目標稿/04/16-panel-手機.png"
+    },
+    "02/desktop-05-zoom-selected.png": {
+      "file": "02/desktop-05-zoom-selected.png",
+      "viewport": "desktop",
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "44fe82e62179b23483d831c32f29773b135b01783ced535d98595c787bcc8348",
+      "prototype": "ce3bc221239e620adef4f13e02da3351f6938e93d4ac8960a6b2bc1a0756588d",
+      "specification": "4056793ab98c94117d4e7f53624761cf75db5e7443743ec4a54a97e84df85563",
+      "published": "目標稿/02/desktop-05-zoom-selected.png"
+    },
+    "04/16-panel-桌面.png": {
+      "file": "04/16-panel-桌面.png",
+      "viewport": "desktop",
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "048c6ca37445a3ec570f8226dc6d139492e097c303dea32a740ebae3b51b8b25",
+      "prototype": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+      "specification": "fd068b7b69586ef39754f0fa17df76d1c3a4b2ab1bee964af2342a33658068bf",
+      "published": "目標稿/04/16-panel-桌面.png"
+    },
+    "02/mobile-02-room-branch-selected.png": {
+      "file": "02/mobile-02-room-branch-selected.png",
+      "viewport": "mobile",
+      "px": [
+        390,
+        844
+      ],
+      "sha256": "7225e910ac4ad26ea66bc2eaa94ecb76f6cbc662d89206822759dfbec2e8f8fa",
+      "prototype": "ce3bc221239e620adef4f13e02da3351f6938e93d4ac8960a6b2bc1a0756588d",
+      "specification": "4056793ab98c94117d4e7f53624761cf75db5e7443743ec4a54a97e84df85563",
+      "published": "目標稿/02/mobile-02-room-branch-selected.png"
+    },
+    "02/desktop-02-room-branch-selected.png": {
+      "file": "02/desktop-02-room-branch-selected.png",
+      "viewport": "desktop",
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "cab3e67ed95cdf3b36e74d8af14b89ab641e1cfce3303d72b96ffcc23800d7b4",
+      "prototype": "ce3bc221239e620adef4f13e02da3351f6938e93d4ac8960a6b2bc1a0756588d",
+      "specification": "4056793ab98c94117d4e7f53624761cf75db5e7443743ec4a54a97e84df85563",
+      "published": "目標稿/02/desktop-02-room-branch-selected.png"
+    },
+    "02/mobile-device-d14-selected.png": {
+      "file": "02/mobile-device-d14-selected.png",
+      "viewport": "mobile",
+      "px": [
+        390,
+        844
+      ],
+      "sha256": "fa3a5db07ffe33445848efd7f9f1b2fe60571bf6d942a8e3b3f8c25b6b037c6a",
+      "prototype": "ce3bc221239e620adef4f13e02da3351f6938e93d4ac8960a6b2bc1a0756588d",
+      "specification": "4056793ab98c94117d4e7f53624761cf75db5e7443743ec4a54a97e84df85563",
+      "published": "目標稿/02/mobile-device-d14-selected.png"
+    },
+    "02/desktop-device-d14-selected.png": {
+      "file": "02/desktop-device-d14-selected.png",
+      "viewport": "desktop",
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "41b3c243675ef6ff58d0bd6a9ff226ad51157b5e3caacc78341c43cb4cfc65dc",
+      "prototype": "ce3bc221239e620adef4f13e02da3351f6938e93d4ac8960a6b2bc1a0756588d",
+      "specification": "4056793ab98c94117d4e7f53624761cf75db5e7443743ec4a54a97e84df85563",
+      "published": "目標稿/02/desktop-device-d14-selected.png"
+    },
+    "01/shots/mobile-02-查看燈具4.png": {
+      "file": "01/shots/mobile-02-查看燈具4.png",
+      "viewport": "mobile",
+      "px": [
+        390,
+        844
+      ],
+      "sha256": "8394aad791c4b47c97eb275e8ae166fbfc8d28c1deb8dc6d2851a30030d2e5be",
+      "prototype": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+      "specification": "8faf3da5503b27f7a3c056e53dbd07cdf53e7e3ce5b72a757cf83a9805f0cdf2",
+      "published": "目標稿/01/shots/mobile-02-查看燈具4.png"
+    },
+    "01/shots/mobile-03-改接線.png": {
+      "file": "01/shots/mobile-03-改接線.png",
+      "viewport": "mobile",
+      "px": [
+        390,
+        844
+      ],
+      "sha256": "a695562ae1c8c36e1cdd4b14de1248267676299d2d5dd29e03cc374bf8c75503",
+      "prototype": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+      "specification": "8faf3da5503b27f7a3c056e53dbd07cdf53e7e3ce5b72a757cf83a9805f0cdf2",
+      "published": "目標稿/01/shots/mobile-03-改接線.png"
+    },
+    "01/shots/desktop-02-查看燈具4.png": {
+      "file": "01/shots/desktop-02-查看燈具4.png",
+      "viewport": "desktop",
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "ed64825d16bbfa912604e001ad608555d1bc3b218ebc9c73b431b17a86ced4e3",
+      "prototype": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+      "specification": "8faf3da5503b27f7a3c056e53dbd07cdf53e7e3ce5b72a757cf83a9805f0cdf2",
+      "published": "目標稿/01/shots/desktop-02-查看燈具4.png"
+    },
+    "01/shots/desktop-03-改接線.png": {
+      "file": "01/shots/desktop-03-改接線.png",
+      "viewport": "desktop",
+      "px": [
+        1440,
+        900
+      ],
+      "sha256": "a87507b8a8336330ce6c84d08edf2ba0b5ff8c16b47c05bacb3e2e43694dd7ba",
+      "prototype": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+      "specification": "8faf3da5503b27f7a3c056e53dbd07cdf53e7e3ce5b72a757cf83a9805f0cdf2",
+      "published": "目標稿/01/shots/desktop-03-改接線.png"
+    }
+  },
+  "scrollDiagnosis": [
+    {
+      "scenario": "fling",
+      "source": {
+        "file": "work/stage8/8.18/Q2/v9/before/momentum-fling.png",
+        "sha256": "36ad573f135fdb43a936c58526c22e7d3831680d703d6e04057398d020b28e43",
+        "pixels": [
+          390,
+          844
+        ]
+      },
+      "events": "work/stage8/8.18/Q2/v9/before/momentum-fling.json",
+      "eventsSha256": "1f05974401c581de2907c8d369a837a5bf214d77f6fea768db1d32ea533c9591",
+      "published": "V9/momentum-fling.png"
+    },
+    {
+      "scenario": "scrollend",
+      "source": {
+        "file": "work/stage8/8.18/Q2/v9/before/momentum-scrollend.png",
+        "sha256": "289de3918758dec84f200cffbcf87629bbe19401406b151474c8fe271773858c",
+        "pixels": [
+          390,
+          844
+        ]
+      },
+      "events": "work/stage8/8.18/Q2/v9/before/momentum-scrollend.json",
+      "eventsSha256": "e3d7353f33230744268072c0b01b710aa0ac7430db1b59b791f160ab3fc48350",
+      "published": "V9/momentum-scrollend.png"
+    },
+    {
+      "scenario": "短點燈卡",
+      "version": "改前",
+      "events": "work/stage8/8.18/Q2/v9/original/v9/mobile-V9-touch-while-stopping.json",
+      "eventsSha256": "4b2a3e876399591233f2a2a54408fe7a4fb7cb34c7c3d5a48979f62fffa7fcaf",
+      "published": "V9/touch-old.json"
+    },
+    {
+      "scenario": "短點燈卡",
+      "version": "成品",
+      "events": "work/stage8/8.18/Q2/verified-after/v9/mobile-V9-touch-while-stopping.json",
+      "eventsSha256": "26d6c77c76a69345c99675cae9640ded946b490bd798a3d4859c31bc0ab1391c",
+      "published": "V9/touch-new.json"
+    },
+    {
+      "scenario": "短點燈卡",
+      "version": "成品，較慢的滑動",
+      "events": "work/stage8/8.18/Q2/verified-after/v9/mobile-V9-touch-while-stopping-gentle.json",
+      "eventsSha256": "df90b16b7316e095a7ae08e87fb6c8cf4582b636a58c1056c9e2a5ed821daede",
+      "published": "V9/touch-new-gentle.json"
+    },
+    {
+      "scenario": "按放同盞的可比較結果",
+      "before": {
+        "file": "work/stage8/8.18/Q2/v9/original/v9/mobile-V9-touch-while-stopping.png",
+        "sha256": "2da022961de4540c81cf3d71d94206c70a9049ba504a37f683e26b949aff674a",
+        "pixels": [
+          390,
+          844
+        ]
+      },
+      "after": {
+        "file": "work/stage8/8.18/Q2/verified-after/v9/mobile-V9-touch-while-stopping-gentle.png",
+        "sha256": "db89e6fac36c3609aa621a27b419e39d95404d6b70d03dbafe5ebb8864c064d1",
+        "pixels": [
+          390,
+          844
+        ]
+      },
+      "published": "V9/mobile-同燈短點.webp",
+      "publishedSha256": "7b745084a836befd6d7ed748049a816c92673c3fd1e4588c6e99c0aec50c35a8"
+    },
+    {
+      "scenario": "關閉與切檔",
+      "original": "work/stage8/8.18/Q2/v9/before/desktop-fast-nav.json",
+      "sha256": "c3b57246e2385ebf143116b3c922a6a5827273d5b8e13a338fab99222a0b259b",
+      "published": "V9/改前-快速導航.json"
+    },
+    {
+      "scenario": "關閉與切檔",
+      "original": "work/stage8/8.18/Q2/v9/before/desktop-fast-destination.png",
+      "sha256": "7fc7451ce2918e8d6380192d248ed18068843a9b127af21910222cc5c2ca9e83",
+      "published": "V9/改前-快速導航.png"
+    },
+    {
+      "scenario": "關閉與切檔",
+      "original": "work/stage8/8.18/Q2/verified-after/v9/desktop-V9-navigation-after.json",
+      "sha256": "3884e90979b4a2064a9e4683813f3fe6be895b02c2899b78f82983a58a830292",
+      "published": "V9/成品-快速導航.json"
+    }
+  ],
+  "wrapperLog": {
+    "file": "work/stage8/8.18/Q2/verified-after/run.log",
+    "sha256": "0c108bce09281ec76dec3884d81ced7714f7e81d37af28f2b947bf5c2d0ae954"
+  },
+  "r8Log": {
+    "file": "work/stage8/8.18/Q2/verified-after/r8/run.log",
+    "sha256": "49b8c73867a876fbcedc6597c92b2647283132162f42636e68aecc639370abf7"
+  },
+  "npm": {
+    "file": "work/stage8/8.18/Q2/npm-verified.log",
+    "sha256": "0fc343275dc93d7166497d4d25ff7e06dfeb460183052f17e6ad95b87b4fe1e9",
+    "summary": "99 支腳本、1,084 項通過"
+  }
+}

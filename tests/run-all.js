@@ -25,14 +25,17 @@ let failed = 0;
 for (const script of scripts) {
   const shots = path.join(root, 'reports', 'latest-shots', script.replace(/\.js$/, ''));
   fs.mkdirSync(shots, { recursive: true });
-  const fixbackShots = script === 'verify-review-fixback.js' && process.env.FIXBACK_SCREENSHOT_DIR;
+  const captureDir = {
+    'verify-review-fixback.js': process.env.FIXBACK_SCREENSHOT_DIR,
+    'verify-review-stage8.js': process.env.STAGE8_SCREENSHOT_DIR,
+  }[script];
   const args = [html];
   if (script === 'verify-wiring.js') args.push(shots);
-  if (fixbackShots) args.push(fixbackShots);
+  if (captureDir) args.push(captureDir);
   const result = spawnSync(process.execPath, [path.join(__dirname, script), ...args], { cwd: root, encoding: 'utf8' });
   const output = (result.stdout || '') + (result.stderr || '');
-  if (fixbackShots && fs.existsSync(fixbackShots)) {
-    fs.writeFileSync(path.join(fixbackShots, 'run.log'), output);
+  if (captureDir && fs.existsSync(captureDir)) {
+    fs.writeFileSync(path.join(captureDir, 'run.log'), output);
   }
   const summary = output.split('\n').filter(line => /項通過|^FAIL/.test(line));
   const failure = suiteFailure(result);

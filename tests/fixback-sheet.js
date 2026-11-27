@@ -6,9 +6,9 @@ const {constructionPage} = require('./construction-page');
 
 function sheetProject(file, color) {
   const {LayoutModel:M, LightingProject:P} = loadProjectModels(file);
-  let layout = M.setLampCount(M.defaultState(), 1);
+  let layout = M.setLampCount(M.defaultState(), 2);
   layout = M.sanitize({...layout, room:{width:6,depth:4}, box:{x:1,y:.55}, ic:{x:4.7,y:.7},
-    lamps:layout.lamps.map(lamp=>({...lamp,x:3.2,y:2.9}))});
+    lamps:layout.lamps.map((lamp,i)=>({...lamp,x:i?1.15:3.2,y:i?1.95:2.9}))});
   const supply = ['box:neutral','ic:neutral'], common = ['ic:common','lamp:g1:b'];
   if (color === 'black') { supply.reverse(); common.reverse(); }
   const bend = color==='white' ? [{x:1.6,y:1.7},{x:4.1,y:1.7}] : [{x:4.1,y:1.7},{x:1.6,y:1.7}];
@@ -16,13 +16,15 @@ function sheetProject(file, color) {
   layout = M.connect(layout, ...common);
   layout = M.connect(layout, 'box:control','ic:red');
   layout = M.connect(layout, 'ic:white','lamp:g1:a');
+  layout = M.connect(layout, 'box:neutral','lamp:g2:b');
   const project = P.assignRoomBranch(P.fromLayout(layout),'r1','d2');
   return {project:structuredClone(P.toStoredProject({...project,nColor:color})),
     inputId:layout.wires.find(w=>w.from===supply[0]&&w.to===supply[1]).id,
-    commonId:layout.wires.find(w=>w.from===common[0]&&w.to===common[1]).id};
+    commonId:layout.wires.find(w=>w.from===common[0]&&w.to===common[1]).id,
+    neutralId:layout.wires.find(w=>w.to==='lamp:g2:b').id};
 }
 
-function readSheet(section,{inputId,commonId}) {
+function readSheet(section,{inputId,commonId,neutralId}) {
   function read(id) {
     const path = section.querySelector('path[data-plan-wire="'+id+'"]');
     const group = path?.closest('[data-neutral-wire]');
@@ -39,14 +41,14 @@ function readSheet(section,{inputId,commonId}) {
   const commonLabel=lamp.querySelector('[data-port-label="b"]'), commonText=commonLabel.getBoundingClientRect();
   const number=lamp.querySelector('[data-lamp-number]').getBoundingClientRect();
   const terminal=lamp.querySelector('[data-sheet-pin="b"]').getBoundingClientRect();
-  return {input:read(inputId), common:read(commonId),
+  return {input:read(inputId), common:read(commonId),neutral:read(neutralId),
     commonLabel:commonLabel.textContent, commonFits:commonText.left>number.right && commonText.right<terminal.x+terminal.width/2};
 }
 
 async function inputAndCommon({file,open,act,shot}) {
   const readings=[];
   for (const color of ['white','black']) {
-    const {project,inputId,commonId}=sheetProject(file,color);
+    const {project,inputId,commonId,neutralId}=sheetProject(file,color);
     const page=await open(project,'layout');
     const layout=page.frameLocator('#layout-frame');
     await act(layout.locator('[data-workbench-header] [data-open-construction]'));
@@ -55,7 +57,7 @@ async function inputAndCommon({file,open,act,shot}) {
     const section=sh.plan(roomId);
     await sh.tab('plan');
     await shot(page,color+'-plan');
-    const drawing=await section.evaluate(readSheet,{inputId,commonId});
+    const drawing=await section.evaluate(readSheet,{inputId,commonId,neutralId});
     await sh.tab('wires');
     const rows=sh.rows(roomId,'wire');
     const table=await rows.evaluateAll(elements=>Object.fromEntries(elements.map(row=>{
@@ -66,29 +68,32 @@ async function inputAndCommon({file,open,act,shot}) {
         endpoints:[...row.querySelectorAll('[data-c-from],[data-c-to]')].map(c=>c.innerText.trim()),
         rowLabel:[...chip.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim(),
         rowBadge:nIcon?.textContent, roundBadge:Boolean(mark && Math.abs(mark.width-mark.height)<1 && mark.width>=12 && parseFloat(style.borderRadius)>0),
-        swatch:getComputedStyle(row.querySelector('.stripe')).backgroundColor
+        swatch:getComputedStyle(row.querySelector('.stripe')).backgroundColor,note:row.querySelector('.wnote')?.innerText
       }];
     })));
     await rows.and(sh.root.locator('[data-wire-row="'+inputId+'"]')).scrollIntoViewIfNeeded();
     await shot(page,color+'-table');
-    readings.push({color,...drawing,input:{...drawing.input,...table[inputId]},common:{...drawing.common,...table[commonId]}});
+    readings.push({color,...drawing,input:{...drawing.input,...table[inputId]},common:{...drawing.common,...table[commonId]},
+      neutral:{...drawing.neutral,...table[neutralId]}});
   }
-  for (const {input,common,commonLabel,commonFits,color} of readings) {
+  for (const {input,common,neutral,commonLabel,commonFits,color} of readings) {
     const white=color==='white';
-    assert.deepEqual(input.endpoints.sort(),['接線盒 · N','控制器 IC · 黑入'].sort(),'接線盒 N 的另一端應標示黑入');
-    assert.match(common.endpoints.join(' → '),/控制器 IC · COM/,'獨立的 COM 端子必須保留');
+    assert.deepEqual(input.endpoints.sort(),['接線盒 · N','IC 黑線（COM）'].sort());
+    assert.ok(common.endpoints.includes('IC 黑線（COM）'),'兩個舊鍵所連的實體導線均應保留');
     assert.ok(common.endpoints.some(text=>/B 端/.test(text)),'應保留真正的 COM 接線對象');
-    assert.equal(input.rowLabel,white?'N 線（白）':'N 線（黑）');
-    assert.equal(input.rowBadge,'N','接線表應能以圓 N 標記辨識這條線');
-    assert.equal(input.roundBadge,true,'表內 N 標應是實際畫出的圓形');
-    assert.equal(input.marker,'N','平面圖實際 N 進線應有圓形 N 標記');
-    assert.ok(input.dual && input.length>0 && input.kind===color && input.dash==='none','N 進線須在同一路徑畫兩道實線');
-    assert.deepEqual([input.width,input.coreWidth],[6.5,2.5]);
-    assert.deepEqual([input.stroke,input.core],white?['rgb(248, 250, 252)','rgb(7, 17, 30)']:['rgb(168, 181, 196)','rgb(5, 8, 13)']);
-    assert.equal(common.rowLabel,'IC 黑線 COM');
-    assert.ok(common.length>0 && !common.kind && !common.rowBadge && common.dash==='none','COM 需是獨立的單實線');
-    assert.equal(common.stroke,'rgb(100, 116, 139)');
-    assert.equal(common.swatch,common.stroke,'接線表與平面圖的 COM 應同色');
+    assert.equal(neutral.rowLabel,white?'N 線（白）':'N 線（黑）');
+    assert.equal(neutral.rowBadge,'N','接線表應能以圓 N 標記辨識這條線');
+    assert.equal(neutral.roundBadge,true,'表內 N 標應是實際畫出的圓形');
+    assert.equal(neutral.marker,'N','平面圖實際 N 導線應有圓形 N 標記');
+    assert.ok(neutral.dual && neutral.length>0 && neutral.kind===color && neutral.dash==='none','N 線須在同一路徑畫兩道實線');
+    assert.deepEqual([neutral.width,neutral.coreWidth],[6.5,2.5]);
+    assert.deepEqual([neutral.stroke,neutral.core],white?['rgb(248, 250, 252)','rgb(7, 17, 30)']:['rgb(168, 181, 196)','rgb(5, 8, 13)']);
+    for(const wire of [input,common]){
+      assert.equal(wire.rowLabel,'IC 黑線（COM）');assert.match(wire.note,/已接 N/);
+      assert.ok(wire.length>0 && !wire.kind && !wire.rowBadge && wire.dash==='none','實際接到原廠黑線的線段應能獨立追溯');
+      assert.equal(wire.stroke,'rgb(100, 116, 139)');
+      assert.equal(wire.swatch,wire.stroke,'接線表與平面圖的 COM 應同色');
+    }
     assert.equal(commonLabel,'B COM','真 COM 與燈端名稱要能分開辨識');
     assert.ok(commonFits,'COM 文字須位於燈號和接點之間，保持可讀');
   }
@@ -135,6 +140,6 @@ async function visibleVersion({open,act,shot}) {
 }
 
 module.exports = {cases:[
-  {id:'R8',title:'施工圖將黑入的 N 進線與獨立 COM 分開標示',run:inputAndCommon},
+  {id:'R8',title:'施工圖以同一個 IC 黑線（COM）名稱保留兩根既有線，並區分現場 N 支線',run:inputAndCommon},
   {id:'R13',title:'檔案選單與頁尾可辨識 v4.30，仍能讀取 v4.29 專案',run:visibleVersion}
 ]};

@@ -60,17 +60,18 @@ async function checkPhysicalLeads(browser,file,models) {
       const page=await ctx.newPage();
       await page.goto(pathToFileURL(file).href+'?view=simulator');
       const frame=page.frameLocator('#simulator-frame'),board=frame.locator('#board');
-      await board.locator('[data-wire-role="ic-black"]').waitFor({state:'attached',timeout:5000});
+      await board.locator('[data-wire-role="ic-black"],[data-wire-role="ic-common"]').first().waitFor({state:'attached',timeout:5000});
       for(const organized of [false,true]){
         const toggle=frame.locator('#tidy-circuit');
         if((await toggle.getAttribute('aria-pressed')==='true')!==organized) await toggle.click();
         const actual=await board.evaluate(svg=>{
-          const pin=role=>svg.querySelector('[data-wire-role="'+role+'"]').dataset.destination;
+          const pin=role=>svg.querySelector('[data-wire-role="'+role+'"]')?.dataset.destination ?? null;
           const caption=svg.querySelector('[data-return-caption]')?.textContent||'';
           return [pin('ic-black'),pin('ic-common'),caption,!!svg.querySelector('g[data-neutral-wire] [data-part="neutral-input"],g[data-neutral-wire][data-part="neutral-input"]')];
         });
-        const names=[black==='neutral'?'黑入':'',com==='neutral'?'COM':''].filter(Boolean);
-        assert.deepEqual(actual,[black||'open',com||'open',names.length?'IC 黑線（'+names.join('、')+'）在這裡接 N':'',!!names.length]);
+        const returnsToN=black==='neutral'||com==='neutral';
+        // D32: two legacy landing points share one factory lead. An empty room shows one open pin.
+        assert.deepEqual(actual,[black??(com?null:'open'),com,returnsToN?'IC 黑線（COM）在這裡接 N':'',returnsToN]);
       }
     }finally{await ctx.close();}
   }
@@ -99,7 +100,7 @@ async function run() {
             assert.ok(m.font>=11.98,'最小螢幕字級 '+m.font);
             if(!mobile){
               assert.deepEqual(m.chip,[240,150]);
-              for(const tag of ['黑入','COM','現場白線','中性線 N','IC 黑線（黑入、COM）在這裡接 N','第 1 段啟用'])assert.ok(m.words.includes(tag),'缺 '+tag);
+              for(const tag of ['COM','同一 COM','現場白線','中性線 N','IC 黑線（COM）在這裡接 N','第 1 段啟用'])assert.ok(m.words.includes(tag),'缺 '+tag);
               if(organized) {
                 if(wrong!=='multiple')assert.deepEqual(m.words.filter(t=>t.includes('線組')).map(t=>t.replace(/\s/g,'')),['白','藍','黃'].map(k=>k+'線組・'+count/3+'盞'));
                 for(const c of m.cards) {

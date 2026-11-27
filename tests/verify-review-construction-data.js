@@ -73,15 +73,20 @@ function run(file) {
     const removed=L.disconnect(indirect,via.id);
     const direct=wireNote(P.fromLayout(L.connect(removed,'ic:common','box:neutral')));
     assert.equal(direct.to,'box:neutral');
-    assert.match(direct.note,/IC 出廠黑線，接到 N（不是火線）/);
+    assert.match(direct.note,/IC 黑線（COM）已接 N/);
   },'8.16-COM');
-  check('N 線、IC 黑入與原廠 COM 分開，圖/卡保存同一個 A/B 實際腳位',()=>{
+  check('既有兩根導線保留各自落點，同一 IC 黑線（COM）名稱與等電位、N 支線依專案色',()=>{
     for(const color of ['white','black']){
       const r=data({...project,nColor:color}).rooms[0];
       const input=r.routes.find(w=>w.to==='ic:neutral'),common=r.routes.find(w=>w.from==='ic:common');
-      assert.equal(input.role,'neutral');assert.equal(input.label,'N 線（'+(color==='white'?'白':'黑')+'）');
-      assert.equal(input.toLabel,'控制器 IC · 黑入');assert.equal(common.role,'com');assert.equal(common.fromLabel,'控制器 IC · COM');
-      assert.equal(common.label,'IC 黑線 COM');assert.equal(r.loads[0].pins.b.role,'com');
+      const neutral=r.routes.find(w=>w.from==='box:neutral'&&w.to==='lamp:g4:b');
+      assert.equal(neutral.role,'neutral');assert.equal(neutral.label,'N 線（'+(color==='white'?'白':'黑')+'）');
+      assert.notEqual(input.id,common.id);
+      for(const wire of [input,common]){
+        assert.equal(wire.role,'com');assert.equal(wire.label,'IC 黑線（COM）');assert.match(wire.note,/已接 N/);
+      }
+      assert.equal(input.toLabel,common.fromLabel);assert.equal(common.fromLabel,'IC 黑線（COM）');
+      assert.equal(r.loads[0].pins.b.role,'com');
       assert.ok(r.symbols.some(s=>s.id==='g1'&&s.ports.some(p=>p.role==='com')));
     }
   });
@@ -115,7 +120,7 @@ function run(file) {
     layout=L.disconnect(state,state.wires.find(w=>w.to==='ic:neutral').id);
     layout=L.connect({...layout,box:{...layout.box,hasLive:true}},'box:live','ic:neutral');
     const input=data(P.replaceLayout(project,layout)).rooms[0].routes.find(r=>r.to==='ic:neutral');
-    assert.equal(input.role,'ic-input');assert.match(input.label,/黑入/);
+    assert.equal(input.role,'com');assert.equal(input.label,'IC 黑線（COM）');assert.match(input.note,/火線/);
   });
   check('已指派的空 IC 保留房間關係，同房其他燈不加入分路施工圖',()=>{
     const empty=P.addRoom(project);

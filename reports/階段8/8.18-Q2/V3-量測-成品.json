@@ -1,0 +1,1313 @@
+{
+  "sha256": "d594bbc08123405d2ab8dab847214bd4b4ad7ab043871b2f895bb11f0ee1d91e",
+  "results": [
+    {
+      "device": "mobile",
+      "kind": "demo",
+      "zoom": {
+        "100": {
+          "viewBox": 358,
+          "ratio": 1,
+          "minText": 12,
+          "maxEndpointError": 0,
+          "longest": 0.9999106760775105,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B N"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 88,
+          "rendered": 14
+        },
+        "200": {
+          "viewBox": 358,
+          "ratio": 2,
+          "minText": 24,
+          "maxEndpointError": 0,
+          "longest": 0.9999106760775105,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B N"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 176,
+          "rendered": 14
+        }
+      },
+      "clicks": [
+        {
+          "zoom": 100,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 100,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 100,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 100,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 100,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 100,
+          "id": "g6",
+          "actual": "6"
+        },
+        {
+          "zoom": 200,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 200,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 200,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 200,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 200,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 200,
+          "id": "g6",
+          "actual": "6"
+        }
+      ],
+      "errors": [],
+      "spacing": 1.5
+    },
+    {
+      "device": "mobile",
+      "kind": "missing",
+      "zoom": {
+        "100": {
+          "viewBox": 358,
+          "ratio": 1,
+          "minText": 12,
+          "maxEndpointError": 0,
+          "longest": 0.9998843661221591,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B未接"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 88,
+          "rendered": 13
+        },
+        "200": {
+          "viewBox": 358,
+          "ratio": 2,
+          "minText": 24,
+          "maxEndpointError": 0,
+          "longest": 0.9999137060613128,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B未接"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 176,
+          "rendered": 13
+        }
+      },
+      "clicks": [
+        {
+          "zoom": 100,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 100,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 100,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 100,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 100,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 100,
+          "id": "g6",
+          "actual": "6"
+        },
+        {
+          "zoom": 200,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 200,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 200,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 200,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 200,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 200,
+          "id": "g6",
+          "actual": "6"
+        }
+      ],
+      "errors": [],
+      "spacing": 1.5
+    },
+    {
+      "device": "mobile",
+      "kind": "dense",
+      "zoom": {
+        "100": {
+          "viewBox": 358,
+          "ratio": 1,
+          "minText": 12,
+          "maxEndpointError": 0.000003814697265625,
+          "longest": 0.9998368736651304,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B N"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 87.99999237060547,
+          "rendered": 14
+        },
+        "200": {
+          "viewBox": 358,
+          "ratio": 2,
+          "minText": 24,
+          "maxEndpointError": 0.00000762939453125,
+          "longest": 0.9998368736651304,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B N"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 176,
+          "rendered": 14
+        }
+      },
+      "clicks": [
+        {
+          "zoom": 100,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 100,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 100,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 100,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 100,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 100,
+          "id": "g6",
+          "actual": "6"
+        },
+        {
+          "zoom": 200,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 200,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 200,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 200,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 200,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 200,
+          "id": "g6",
+          "actual": "6"
+        }
+      ],
+      "errors": [],
+      "spacing": 0.5500000000000003
+    },
+    {
+      "device": "desktop",
+      "kind": "demo",
+      "zoom": {
+        "100": {
+          "viewBox": 358,
+          "ratio": 1.9664392605633803,
+          "minText": 23.597271126760564,
+          "maxEndpointError": 0.00003411968959808029,
+          "longest": 0.9999854933376043,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B N"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 173.0466766357422,
+          "rendered": 14
+        },
+        "200": {
+          "viewBox": 358,
+          "ratio": 3.9329335387323945,
+          "minText": 47.195202464788736,
+          "maxEndpointError": 0.00006823937919616058,
+          "longest": 0.9999994822790925,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B N"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 346.09814453125,
+          "rendered": 14
+        }
+      },
+      "clicks": [
+        {
+          "zoom": 100,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 100,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 100,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 100,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 100,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 100,
+          "id": "g6",
+          "actual": "6"
+        },
+        {
+          "zoom": 200,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 200,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 200,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 200,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 200,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 200,
+          "id": "g6",
+          "actual": "6"
+        }
+      ],
+      "errors": [],
+      "spacing": 1.5
+    },
+    {
+      "device": "desktop",
+      "kind": "missing",
+      "zoom": {
+        "100": {
+          "viewBox": 358,
+          "ratio": 1.9664392605633803,
+          "minText": 23.597271126760564,
+          "maxEndpointError": 0.00003411968959808029,
+          "longest": 0.9999374251217719,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B未接"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 173.04666137695312,
+          "rendered": 13
+        },
+        "200": {
+          "viewBox": 358,
+          "ratio": 3.9329335387323945,
+          "minText": 47.195202464788736,
+          "maxEndpointError": 0.00006823937919616058,
+          "longest": 0.9999818216627033,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B未接"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 346.09814453125,
+          "rendered": 13
+        }
+      },
+      "clicks": [
+        {
+          "zoom": 100,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 100,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 100,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 100,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 100,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 100,
+          "id": "g6",
+          "actual": "6"
+        },
+        {
+          "zoom": 200,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 200,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 200,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 200,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 200,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 200,
+          "id": "g6",
+          "actual": "6"
+        }
+      ],
+      "errors": [],
+      "spacing": 1.5
+    },
+    {
+      "device": "desktop",
+      "kind": "dense",
+      "zoom": {
+        "100": {
+          "viewBox": 358,
+          "ratio": 1.966450668896321,
+          "minText": 23.59740802675585,
+          "maxEndpointError": 0.00003411968959808029,
+          "longest": 0.9998781868268869,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B N"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 173.04766845703125,
+          "rendered": 14
+        },
+        "200": {
+          "viewBox": 358,
+          "ratio": 3.9329535953177257,
+          "minText": 47.19544314381271,
+          "maxEndpointError": 0.0001220703125,
+          "longest": 0.9999822883080783,
+          "checked": [
+            [
+              "g1",
+              "a",
+              "A藍"
+            ],
+            [
+              "g1",
+              "b",
+              "B N"
+            ],
+            [
+              "g2",
+              "a",
+              "A黃"
+            ],
+            [
+              "g2",
+              "b",
+              "B N"
+            ],
+            [
+              "g3",
+              "a",
+              "A白"
+            ],
+            [
+              "g3",
+              "b",
+              "B N"
+            ],
+            [
+              "g4",
+              "a",
+              "A藍"
+            ],
+            [
+              "g4",
+              "b",
+              "B N"
+            ],
+            [
+              "g5",
+              "a",
+              "A黃"
+            ],
+            [
+              "g5",
+              "b",
+              "B N"
+            ],
+            [
+              "g6",
+              "a",
+              "A白"
+            ],
+            [
+              "g6",
+              "b",
+              "B N"
+            ]
+          ],
+          "problems": [],
+          "wrongEnds": [],
+          "lengthErrors": [],
+          "pillWidth": 346.09991455078125,
+          "rendered": 14
+        }
+      },
+      "clicks": [
+        {
+          "zoom": 100,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 100,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 100,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 100,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 100,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 100,
+          "id": "g6",
+          "actual": "6"
+        },
+        {
+          "zoom": 200,
+          "id": "g1",
+          "actual": "1"
+        },
+        {
+          "zoom": 200,
+          "id": "g2",
+          "actual": "2"
+        },
+        {
+          "zoom": 200,
+          "id": "g3",
+          "actual": "3"
+        },
+        {
+          "zoom": 200,
+          "id": "g4",
+          "actual": "4"
+        },
+        {
+          "zoom": 200,
+          "id": "g5",
+          "actual": "5"
+        },
+        {
+          "zoom": 200,
+          "id": "g6",
+          "actual": "6"
+        }
+      ],
+      "errors": [],
+      "spacing": 0.5500000000000003
+    }
+  ]
+}

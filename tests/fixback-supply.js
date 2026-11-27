@@ -93,8 +93,10 @@ async function branchMembership({file,open,act,shot,mobile}) {
   const before=await inventory('未接');
   const lamp=layout.locator('#plan [data-item="lamp:'+added+'"]');
   await act(lamp.locator('[data-fixture="lens"]'));
+  await act(layout.locator('#direct-context').getByRole('button',{name:'改接線',exact:true}));
   const connect=layout.locator('[data-direct-source="blue"][data-direct-lamp="'+added+'"]:visible');
   await act(connect.first());
+  await act(layout.locator('#direct-context').getByRole('button',{name:'完成',exact:true}));
   await page.waitForFunction(id=>LightingProjectHost.get().layout.wires.filter(w=>[w.from,w.to].some(ref=>ref.startsWith('lamp:'+id+':'))).length===2,added);
   const close=layout.locator('#layout-drawer-close:visible');
   if(await close.count()) await act(close);

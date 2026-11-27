@@ -72,7 +72,14 @@ async function run(file, output) {
           await board.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
           const header=frame.locator('[data-workbench-header]');
           const r=await done.boundingBox();
-          assert.ok(r.height>=44 && r.y<=20 && !(await header.isVisible()),'全螢幕上緣關閉鈕：'+JSON.stringify(r));
+          const h=await header.boundingBox();
+          const hit=await done.evaluate(button=>{
+            const r=button.getBoundingClientRect();
+            return button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+          });
+          assert.ok(h && await header.isVisible() && h.y>=0 && r.height>=44 && r.width>=44 &&
+            r.y>=h.y+h.height-1 && r.y<=h.y+h.height+20 && hit,
+            '放大後共用頁首下的關閉鈕可操作：'+JSON.stringify({header:h,close:r,hit}));
           assert.ok(await frame.getByText(/點開關.*選取.*不會切換/).isVisible(),'缺少盤面點選說明');
         });
         await save('放大盤面');

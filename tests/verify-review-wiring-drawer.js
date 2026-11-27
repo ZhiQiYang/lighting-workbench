@@ -1,3 +1,4 @@
+const {swipeToRest}=require('./touch-scroll');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -18,14 +19,16 @@ async function scrollToLastLamp(page,frame){
   try{
     for(let attempt=0;attempt<25;attempt++){
       const box=await target.boundingBox();
-      if(box.y>=clip.y && box.y+box.height<=clip.y+clip.height+1)return target;
-      const x=Math.round(clip.x+clip.width*.4),from=Math.round(clip.y+clip.height*.84),travel=Math.round(clip.height*.65);
-      await finger.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:from}]});
-      for(let step=1;step<=5;step++){
-        await finger.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:from-travel*step/5}]});
+      if(box.y>=clip.y && box.y+box.height<=clip.y+clip.height+1) {
+        const hit=await target.evaluate(group=>{
+          const card=group.querySelector('.lamp-card').getBoundingClientRect();
+          return group.contains(group.ownerDocument.elementFromPoint(card.x+card.width/2,card.y+card.height/2));
+        });
+        assert.ok(hit,'捲動停止後，實際點擊位置必須命中末燈卡 '+id);
+        return target;
       }
-      await finger.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-      await scroller.evaluate(node=>new Promise(resolve=>node.ownerDocument.defaultView.requestAnimationFrame(resolve)));
+      const x=Math.round(clip.x+clip.width*.4),from=Math.round(clip.y+clip.height*.84),travel=Math.round(clip.height*.65);
+      await swipeToRest(scroller,finger,{x,from,to:from-travel,steps:5});
     }
     throw Error('手機實際滑動後，最下面的燈仍未完整進入圖面');
   }finally{await finger.detach();}

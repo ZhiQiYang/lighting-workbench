@@ -56,21 +56,33 @@ async function rasterPixels(page, bytes) {
 
 async function visibleWallSwitch(image) {
   const bounds = await image.boundingBox();
-  const screenshot = await image.screenshot();
-  const sample = await image.evaluate(async (el, screenshotUrl) => {
+  const page = image.page(), viewport = page.viewportSize();
+  const clip = {x:Math.floor(bounds.x), y:Math.floor(bounds.y),
+    right:Math.ceil(bounds.x+bounds.width), bottom:Math.ceil(bounds.y+bounds.height)};
+  assert.ok(clip.x>=0 && clip.y>=0 && clip.right<=viewport.width && clip.bottom<=viewport.height,
+    '開關本體應完整出現在可見畫面');
+  // Capture the composited viewport. An element-sized Chromium capture can
+  // rasterize the same SVG gradient differently even at identical coordinates.
+  const screenshot = await page.screenshot();
+  assert.deepEqual(await image.boundingBox(),bounds,'實拍時開關不可移動');
+  const sample = await image.evaluate(async (el, {screenshotUrl,clip,viewport}) => {
     async function decode(url) {
       const img = new Image();
       img.src = url;
       await img.decode();
       return img;
     }
-    const shot = await decode(screenshotUrl);
+    const full = await decode(screenshotUrl);
+    if (full.width!==viewport.width || full.height!==viewport.height) throw Error('截圖畫素與驗收視窗不一致');
+    const shot = {width:clip.right-clip.x, height:clip.bottom-clip.y};
     const canvas = document.createElement('canvas');
+    canvas.width = full.width;
+    canvas.height = full.height;
+    const g = canvas.getContext('2d');
+    g.drawImage(full, 0, 0);
+    const screen = g.getImageData(clip.x, clip.y, shot.width, shot.height).data;
     canvas.width = shot.width;
     canvas.height = shot.height;
-    const g = canvas.getContext('2d');
-    g.drawImage(shot, 0, 0);
-    const screen = g.getImageData(0, 0, shot.width, shot.height).data;
 
     // Let SVG apply the renderer's actual image fitting, including preserveAspectRatio.
     // The transparent perimeter shows the independently animated live wire behind it.
@@ -105,7 +117,7 @@ async function visibleWallSwitch(image) {
       if (Math.max(screen[i], screen[i + 1], screen[i + 2]) < 150) dark++;
     }
     return {href:el.href.baseVal, size:[shot.width,shot.height], mask, pixels, shaded, light, dark};
-  }, 'data:image/png;base64,' + screenshot.toString('base64'));
+  }, {screenshotUrl:'data:image/png;base64,' + screenshot.toString('base64'),clip,viewport});
   const area = sample.size[0] * sample.size[1];
   assert.ok(sample.mask.length > area * .55 && sample.light > area * .2 && sample.dark > 8,
     '螢幕須看得到開關本體、淺色搖板與深色框線');
@@ -166,17 +178,30 @@ async function exercise(browser, file, project, mobile, png, makeCopy, capture) 
   try {
     await seed(context,project);const page=await context.newPage();page.setDefaultTimeout(12000);
     await openWorkbench(page,file);
-    const layout=page.frameLocator('#layout-frame'),layoutFace=layout.locator('#plan '+art);
-    const layoutBounds=await layoutFace.evaluate(el=>{
-      const b=el.getBBox();return [el.localName,b.x,b.y,b.width,b.height];
-    });
-    assert.ok(layoutBounds[3]>0 && layoutBounds[4]>0,'布局的實體尺寸 IC 外框必須存在');
+    const layout=page.frameLocator('#layout-frame');
     const materials=layout.locator('#materials-dialog');
     if (!await layout.locator('#open-materials').isVisible()) await activate(layout.locator('#configuration > summary'));
     await activate(layout.locator('#open-materials'));
     assert.deepEqual(await materialFeatures(materials),{insulatedCable:true,crimpSleeve:true,ringHole:true,separateLevers:true});
     const materialImages=await materials.locator('figure img').evaluateAll(els=>els.map(e=>e.currentSrc));
     await activate(materials.locator('#close-materials'));
+    await materials.waitFor({state:'hidden'});
+    // The plan replaces its SVG children in the resize frame. Read the live
+    // controller after layout delivery, instead of a node from the first render.
+    const layoutBounds = await layout.locator('html[data-ready="live"] #plan-viewport').evaluate((viewport,selector) =>
+      new Promise((done,reject) => {
+        const observer=new ResizeObserver(()=>{
+          observer.disconnect();
+          requestAnimationFrame(()=>{
+            const el=viewport.querySelector('#plan '+selector);
+            if (!el) {reject(Error('布局更新後找不到 IC 機身'));return;}
+            const box=el.getBBox();
+            done([el.localName,box.x,box.y,box.width,box.height]);
+          });
+        });
+        observer.observe(viewport);
+      }), art);
+    assert.ok(layoutBounds[3]>0 && layoutBounds[4]>0,'布局的實體尺寸 IC 外框必須存在');
     const frame=await navigate(page,'simulator',activate),face=frame.locator('#board '+art);
     await face.waitFor();const originalHref=await face.getAttribute('href');
     if(png)assert.equal(originalHref,png);else assert.match(originalHref,/^data:image\/svg\+xml/);

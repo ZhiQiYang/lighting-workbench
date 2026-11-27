@@ -1,3 +1,4 @@
+const {swipeToRest}=require('./touch-scroll');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -102,12 +103,7 @@ async function verifyScrollHint(page,f) {
   try {
     const {clip}=await stats(),x=clip.left+20,bottom=clip.bottom-36,top=clip.top+32;
     for(let swipe=0;swipe<15 && (await stats()).room>1;swipe++){
-      const send=(type,y)=>session.send('Input.dispatchTouchEvent',{type,
-        touchPoints:type==='touchEnd'?[]:[{x,y,radiusX:4,radiusY:4,force:1}]});
-      await send('touchStart',bottom);
-      for(let step=1;step<=8;step++)await send('touchMove',bottom+(top-bottom)*step/8);
-      await send('touchEnd');
-      await area.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      await swipeToRest(area,session,{x,from:bottom,to:top,steps:8});
     }
   } finally {await session.detach();}
   const end=await stats();assert.ok(end.room<=1 && end.remaining===0,'原生觸控應能捲到底，'+JSON.stringify(end));

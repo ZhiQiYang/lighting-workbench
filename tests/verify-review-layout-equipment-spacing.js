@@ -41,7 +41,22 @@ async function exercise(page,file,mobile){
   await ed.waitFor({state:'hidden'});
   const kept=await state();
   assert.deepEqual(kept.layout.room,before.layout.room);
-  for(const key of ['ic','box'])assert.deepEqual(kept.layout[key],before.layout[key],'只排燈時保留 '+key+' 的安裝點');
+  assert.deepEqual(kept.layout.box,before.layout.box,'只排燈時保留接線盒的安裝點');
+  const keptPlan=frame.locator('#plan');
+  const {clearance,oldClearance}=await keptPlan.evaluate(require('./stage8-v2').measureIC,before.layout.ic);
+  if(oldClearance<0) {
+    assert.notDeepEqual(kept.layout.ic,before.layout.ic,'原機身撞到新燈位時，應調整實際IC安裝點');
+    assert.ok(clearance>=0,'移開後機身和端子須完整露出');
+  } else {
+    assert.deepEqual(kept.layout.ic,before.layout.ic,'原安裝點沒有碰撞時應保留');
+  }
+  const layoutDrawing=await keptPlan.evaluate(readDrawing,false);
+  await act(frame.locator('[data-open-construction]:visible'));
+  const planViewer=constructionPage(page,act),roomId=await page.evaluate(()=>LightingProjectHost.get().activeRoomId);
+  await planViewer.choose('room',roomId);
+  const sheetDrawing=await planViewer.plan(roomId).locator('svg').first().evaluate(readDrawing,true);
+  for(const drawing of [layoutDrawing,sheetDrawing])assert.ok(Math.hypot(drawing.centers.ic.x-kept.layout.ic.x,drawing.centers.ic.y-kept.layout.ic.y)<.025,'布局與施工圖都須對準存檔的IC位置');
+  await planViewer.close();
   assert.notDeepEqual(kept.layout.lamps,before.layout.lamps,'只排燈的對照應真的改變燈位');
   assert.equal(kept.cursor,before.cursor+1);
   await undo();
