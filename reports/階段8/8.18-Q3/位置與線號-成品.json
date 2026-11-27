@@ -1,0 +1,1182 @@
+{
+  "sha256": "947f3327ee4c301d7a7df1681d3fc0425a460018abe420e01b17ffa534f01aa3",
+  "checks": [
+    {
+      "id": "V21",
+      "device": "mobile",
+      "placement": {
+        "card": {
+          "left": 12,
+          "top": 234,
+          "right": 378,
+          "bottom": 327.1875,
+          "width": 366,
+          "height": 93.1875
+        },
+        "canvas": {
+          "left": 7,
+          "top": 226,
+          "right": 383,
+          "bottom": 721,
+          "width": 376,
+          "height": 495
+        },
+        "header": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 112,
+          "width": 390,
+          "height": 112
+        },
+        "parts": [
+          {
+            "bounds": {
+              "left": 166.52491760253906,
+              "top": 414.2626647949219,
+              "right": 223.47506713867188,
+              "bottom": 443.5516052246094,
+              "width": 56.95014953613281,
+              "height": 29.2889404296875
+            },
+            "centerCovered": false,
+            "overlap": 0
+          },
+          {
+            "bounds": {
+              "left": 254.48207092285156,
+              "top": 425.3896484375,
+              "right": 337.50970458984375,
+              "bottom": 466.0896301269531,
+              "width": 83.02763366699219,
+              "height": 40.699981689453125
+            },
+            "centerCovered": false,
+            "overlap": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "接線盒",
+            "overlap": 0
+          },
+          {
+            "text": "L′",
+            "overlap": 0
+          },
+          {
+            "text": "N",
+            "overlap": 0
+          },
+          {
+            "text": "IC",
+            "overlap": 0
+          },
+          {
+            "text": "紅",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          },
+          {
+            "text": "白",
+            "overlap": 0
+          },
+          {
+            "text": "藍",
+            "overlap": 0
+          },
+          {
+            "text": "黃",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          }
+        ]
+      },
+      "chrome": {
+        "initial": {
+          "viewport": [
+            7,
+            226,
+            376,
+            495
+          ],
+          "zoom": [
+            258,
+            663,
+            44,
+            44
+          ],
+          "hit": true,
+          "pageWidth": 390
+        },
+        "during": {
+          "viewport": [
+            7,
+            226,
+            376,
+            495
+          ],
+          "zoom": [
+            258,
+            663,
+            44,
+            44
+          ],
+          "hit": true,
+          "pageWidth": 390
+        }
+      },
+      "ok": true
+    },
+    {
+      "id": "V22",
+      "device": "mobile",
+      "placement": {
+        "card": {
+          "left": 15,
+          "top": 232,
+          "right": 375,
+          "bottom": 282,
+          "width": 360,
+          "height": 50
+        },
+        "canvas": {
+          "left": 7,
+          "top": 226,
+          "right": 383,
+          "bottom": 721,
+          "width": 376,
+          "height": 495
+        },
+        "header": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 112,
+          "width": 390,
+          "height": 112
+        },
+        "parts": [
+          {
+            "bounds": {
+              "left": 166.52491760253906,
+              "top": 457.9120178222656,
+              "right": 223.47506713867188,
+              "bottom": 487.2009582519531,
+              "width": 56.95014953613281,
+              "height": 29.2889404296875
+            },
+            "centerCovered": false,
+            "overlap": 0
+          },
+          {
+            "bounds": {
+              "left": 254.48207092285156,
+              "top": 469.03900146484375,
+              "right": 337.50970458984375,
+              "bottom": 509.7389831542969,
+              "width": 83.02763366699219,
+              "height": 40.699981689453125
+            },
+            "centerCovered": false,
+            "overlap": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "接線盒",
+            "overlap": 0
+          },
+          {
+            "text": "L′",
+            "overlap": 0
+          },
+          {
+            "text": "N",
+            "overlap": 0
+          },
+          {
+            "text": "IC",
+            "overlap": 0
+          },
+          {
+            "text": "紅",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          },
+          {
+            "text": "白",
+            "overlap": 0
+          },
+          {
+            "text": "藍",
+            "overlap": 0
+          },
+          {
+            "text": "黃",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          }
+        ]
+      },
+      "replay": {
+        "card": {
+          "left": 12,
+          "top": 290,
+          "right": 378,
+          "bottom": 385.984375,
+          "width": 366,
+          "height": 95.984375
+        },
+        "canvas": {
+          "left": 7,
+          "top": 226,
+          "right": 383,
+          "bottom": 721,
+          "width": 376,
+          "height": 495
+        },
+        "header": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 112,
+          "width": 390,
+          "height": 112
+        },
+        "parts": [
+          {
+            "bounds": {
+              "left": 166.52491760253906,
+              "top": 457.9120178222656,
+              "right": 223.47506713867188,
+              "bottom": 487.2009582519531,
+              "width": 56.95014953613281,
+              "height": 29.2889404296875
+            },
+            "centerCovered": false,
+            "overlap": 0
+          },
+          {
+            "bounds": {
+              "left": 254.48207092285156,
+              "top": 469.03900146484375,
+              "right": 337.50970458984375,
+              "bottom": 509.7389831542969,
+              "width": 83.02763366699219,
+              "height": 40.699981689453125
+            },
+            "centerCovered": false,
+            "overlap": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "接線盒",
+            "overlap": 0
+          },
+          {
+            "text": "L′",
+            "overlap": 0
+          },
+          {
+            "text": "N",
+            "overlap": 0
+          },
+          {
+            "text": "IC",
+            "overlap": 0
+          },
+          {
+            "text": "紅",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          },
+          {
+            "text": "白",
+            "overlap": 0
+          },
+          {
+            "text": "藍",
+            "overlap": 0
+          },
+          {
+            "text": "黃",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          }
+        ]
+      },
+      "zoom": {
+        "card": {
+          "left": 15,
+          "top": 232,
+          "right": 375,
+          "bottom": 282,
+          "width": 360,
+          "height": 50
+        },
+        "canvas": {
+          "left": 7,
+          "top": 226,
+          "right": 383,
+          "bottom": 721,
+          "width": 376,
+          "height": 495
+        },
+        "header": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 112,
+          "width": 390,
+          "height": 112
+        },
+        "parts": [
+          {
+            "bounds": {
+              "left": 152.28736877441406,
+              "top": 408.8680419921875,
+              "right": 237.7126007080078,
+              "bottom": 452.8014221191406,
+              "width": 85.42523193359375,
+              "height": 43.933380126953125
+            },
+            "centerCovered": false,
+            "overlap": 0
+          },
+          {
+            "bounds": {
+              "left": 284.22308349609375,
+              "top": 425.55853271484375,
+              "right": 408.7645568847656,
+              "bottom": 486.60845947265625,
+              "width": 124.54147338867188,
+              "height": 61.0499267578125
+            },
+            "centerCovered": false,
+            "overlap": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "接線盒",
+            "overlap": 0
+          },
+          {
+            "text": "L′",
+            "overlap": 0
+          },
+          {
+            "text": "N",
+            "overlap": 0
+          },
+          {
+            "text": "IC",
+            "overlap": 0
+          },
+          {
+            "text": "紅",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          },
+          {
+            "text": "白",
+            "overlap": 0
+          },
+          {
+            "text": "藍",
+            "overlap": 0
+          },
+          {
+            "text": "黃",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          }
+        ]
+      },
+      "zoomReplay": {
+        "card": {
+          "left": 12,
+          "top": 290,
+          "right": 378,
+          "bottom": 385.984375,
+          "width": 366,
+          "height": 95.984375
+        },
+        "canvas": {
+          "left": 7,
+          "top": 226,
+          "right": 383,
+          "bottom": 721,
+          "width": 376,
+          "height": 495
+        },
+        "header": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 112,
+          "width": 390,
+          "height": 112
+        },
+        "parts": [
+          {
+            "bounds": {
+              "left": 152.28736877441406,
+              "top": 408.8680419921875,
+              "right": 237.7126007080078,
+              "bottom": 452.8014221191406,
+              "width": 85.42523193359375,
+              "height": 43.933380126953125
+            },
+            "centerCovered": false,
+            "overlap": 0
+          },
+          {
+            "bounds": {
+              "left": 284.22308349609375,
+              "top": 425.55853271484375,
+              "right": 408.7645568847656,
+              "bottom": 486.60845947265625,
+              "width": 124.54147338867188,
+              "height": 61.0499267578125
+            },
+            "centerCovered": false,
+            "overlap": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "接線盒",
+            "overlap": 0
+          },
+          {
+            "text": "L′",
+            "overlap": 0
+          },
+          {
+            "text": "N",
+            "overlap": 0
+          },
+          {
+            "text": "IC",
+            "overlap": 0
+          },
+          {
+            "text": "紅",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          },
+          {
+            "text": "白",
+            "overlap": 0
+          },
+          {
+            "text": "藍",
+            "overlap": 0
+          },
+          {
+            "text": "黃",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          }
+        ]
+      },
+      "fit": {
+        "card": {
+          "left": 15,
+          "top": 232,
+          "right": 375,
+          "bottom": 282,
+          "width": 360,
+          "height": 50
+        },
+        "canvas": {
+          "left": 7,
+          "top": 226,
+          "right": 383,
+          "bottom": 721,
+          "width": 376,
+          "height": 495
+        },
+        "header": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 112,
+          "width": 390,
+          "height": 112
+        },
+        "parts": [
+          {
+            "bounds": {
+              "left": 169.6467742919922,
+              "top": 433.91412353515625,
+              "right": 220.35321044921875,
+              "bottom": 459.9919738769531,
+              "width": 50.70643615722656,
+              "height": 26.077850341796875
+            },
+            "centerCovered": false,
+            "overlap": 0
+          },
+          {
+            "bounds": {
+              "left": 243.40939331054688,
+              "top": 441.590087890625,
+              "right": 326.4371032714844,
+              "bottom": 482.2901916503906,
+              "width": 83.0277099609375,
+              "height": 40.700103759765625
+            },
+            "centerCovered": false,
+            "overlap": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "接線盒",
+            "overlap": 0
+          },
+          {
+            "text": "L′",
+            "overlap": 0
+          },
+          {
+            "text": "N",
+            "overlap": 0
+          },
+          {
+            "text": "IC",
+            "overlap": 0
+          },
+          {
+            "text": "紅",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          },
+          {
+            "text": "白",
+            "overlap": 0
+          },
+          {
+            "text": "藍",
+            "overlap": 0
+          },
+          {
+            "text": "黃",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          }
+        ]
+      },
+      "fitReplay": {
+        "card": {
+          "left": 12,
+          "top": 290,
+          "right": 378,
+          "bottom": 385.984375,
+          "width": 366,
+          "height": 95.984375
+        },
+        "canvas": {
+          "left": 7,
+          "top": 226,
+          "right": 383,
+          "bottom": 721,
+          "width": 376,
+          "height": 495
+        },
+        "header": {
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 112,
+          "width": 390,
+          "height": 112
+        },
+        "parts": [
+          {
+            "bounds": {
+              "left": 169.6467742919922,
+              "top": 433.91412353515625,
+              "right": 220.35321044921875,
+              "bottom": 459.9919738769531,
+              "width": 50.70643615722656,
+              "height": 26.077850341796875
+            },
+            "centerCovered": false,
+            "overlap": 0
+          },
+          {
+            "bounds": {
+              "left": 243.40939331054688,
+              "top": 441.590087890625,
+              "right": 326.4371032714844,
+              "bottom": 482.2901916503906,
+              "width": 83.0277099609375,
+              "height": 40.700103759765625
+            },
+            "centerCovered": false,
+            "overlap": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "接線盒",
+            "overlap": 0
+          },
+          {
+            "text": "L′",
+            "overlap": 0
+          },
+          {
+            "text": "N",
+            "overlap": 0
+          },
+          {
+            "text": "IC",
+            "overlap": 0
+          },
+          {
+            "text": "紅",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          },
+          {
+            "text": "白",
+            "overlap": 0
+          },
+          {
+            "text": "藍",
+            "overlap": 0
+          },
+          {
+            "text": "黃",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          }
+        ]
+      },
+      "toolsOverLabels": [],
+      "ok": true
+    },
+    {
+      "id": "V23",
+      "device": "mobile",
+      "full": [
+        {
+          "id": "w1",
+          "n": 1
+        },
+        {
+          "id": "w2",
+          "n": 2
+        },
+        {
+          "id": "w3",
+          "n": 3
+        },
+        {
+          "id": "w5",
+          "n": 4
+        },
+        {
+          "id": "w7",
+          "n": 5
+        },
+        {
+          "id": "w9",
+          "n": 6
+        },
+        {
+          "id": "w11",
+          "n": 7
+        },
+        {
+          "id": "w13",
+          "n": 8
+        },
+        {
+          "id": "w4",
+          "n": 9
+        },
+        {
+          "id": "w6",
+          "n": 10
+        },
+        {
+          "id": "w8",
+          "n": 11
+        },
+        {
+          "id": "w10",
+          "n": 12
+        },
+        {
+          "id": "w12",
+          "n": 13
+        },
+        {
+          "id": "w14",
+          "n": 14
+        }
+      ],
+      "filtered": [
+        {
+          "id": "w5",
+          "n": 4
+        },
+        {
+          "id": "w6",
+          "n": 10
+        }
+      ],
+      "onPlan": "只標出：第 4 條線\n×",
+      "ok": true
+    },
+    {
+      "id": "V21",
+      "device": "desktop",
+      "placement": {
+        "card": {
+          "left": 524,
+          "top": 144,
+          "right": 916,
+          "bottom": 208,
+          "width": 392,
+          "height": 64
+        },
+        "canvas": {
+          "left": 81,
+          "top": 65,
+          "right": 1431,
+          "bottom": 813,
+          "width": 1350,
+          "height": 748
+        },
+        "header": {
+          "left": 0,
+          "top": 0,
+          "right": 1440,
+          "bottom": 56,
+          "width": 1440,
+          "height": 56
+        },
+        "parts": [
+          {
+            "bounds": {
+              "left": 710.8330078125,
+              "top": 377.27099609375,
+              "right": 801.1680297851562,
+              "bottom": 423.72900390625,
+              "width": 90.33502197265625,
+              "height": 46.4580078125
+            },
+            "centerCovered": false,
+            "overlap": 0
+          },
+          {
+            "bounds": {
+              "left": 822.8189697265625,
+              "top": 381.42498779296875,
+              "right": 1009.5809326171875,
+              "bottom": 472.9750061035156,
+              "width": 186.761962890625,
+              "height": 91.55001831054688
+            },
+            "centerCovered": false,
+            "overlap": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "接線盒",
+            "overlap": 0
+          },
+          {
+            "text": "L′",
+            "overlap": 0
+          },
+          {
+            "text": "N",
+            "overlap": 0
+          },
+          {
+            "text": "IC",
+            "overlap": 0
+          },
+          {
+            "text": "紅",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          },
+          {
+            "text": "白",
+            "overlap": 0
+          },
+          {
+            "text": "藍",
+            "overlap": 0
+          },
+          {
+            "text": "黃",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          }
+        ]
+      },
+      "chrome": {
+        "initial": {
+          "viewport": [
+            81,
+            65,
+            1350,
+            748
+          ],
+          "zoom": [
+            1259,
+            763,
+            36,
+            36
+          ],
+          "hit": true,
+          "pageWidth": 1440
+        },
+        "during": {
+          "viewport": [
+            81,
+            65,
+            1350,
+            748
+          ],
+          "zoom": [
+            1259,
+            763,
+            36,
+            36
+          ],
+          "hit": true,
+          "pageWidth": 1440
+        }
+      },
+      "ok": true
+    },
+    {
+      "id": "V22",
+      "device": "desktop",
+      "placement": {
+        "card": {
+          "left": 1247,
+          "top": 700,
+          "right": 1421,
+          "bottom": 746,
+          "width": 174,
+          "height": 46
+        },
+        "canvas": {
+          "left": 81,
+          "top": 65,
+          "right": 1431,
+          "bottom": 813,
+          "width": 1350,
+          "height": 748
+        },
+        "header": {
+          "left": 0,
+          "top": 0,
+          "right": 1440,
+          "bottom": 56,
+          "width": 1440,
+          "height": 56
+        },
+        "parts": [
+          {
+            "bounds": {
+              "left": 691.927978515625,
+              "top": 237.17401123046875,
+              "right": 820.0719604492188,
+              "bottom": 303.0769958496094,
+              "width": 128.14398193359375,
+              "height": 65.90298461914062
+            },
+            "centerCovered": false,
+            "overlap": 0
+          },
+          {
+            "bounds": {
+              "left": 889.8690185546875,
+              "top": 262.2250061035156,
+              "right": 1076.6309814453125,
+              "bottom": 353.7749938964844,
+              "width": 186.761962890625,
+              "height": 91.54998779296875
+            },
+            "centerCovered": false,
+            "overlap": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "接線盒",
+            "overlap": 0
+          },
+          {
+            "text": "L′",
+            "overlap": 0
+          },
+          {
+            "text": "N",
+            "overlap": 0
+          },
+          {
+            "text": "IC",
+            "overlap": 0
+          },
+          {
+            "text": "紅",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          },
+          {
+            "text": "白",
+            "overlap": 0
+          },
+          {
+            "text": "藍",
+            "overlap": 0
+          },
+          {
+            "text": "黃",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          }
+        ]
+      },
+      "replay": {
+        "card": {
+          "left": 442.90625,
+          "top": 111,
+          "right": 997.09375,
+          "bottom": 175,
+          "width": 554.1875,
+          "height": 64
+        },
+        "canvas": {
+          "left": 81,
+          "top": 65,
+          "right": 1431,
+          "bottom": 813,
+          "width": 1350,
+          "height": 748
+        },
+        "header": {
+          "left": 0,
+          "top": 0,
+          "right": 1440,
+          "bottom": 56,
+          "width": 1440,
+          "height": 56
+        },
+        "parts": [
+          {
+            "bounds": {
+              "left": 691.927978515625,
+              "top": 237.17401123046875,
+              "right": 820.0719604492188,
+              "bottom": 303.0769958496094,
+              "width": 128.14398193359375,
+              "height": 65.90298461914062
+            },
+            "centerCovered": false,
+            "overlap": 0
+          },
+          {
+            "bounds": {
+              "left": 889.8690185546875,
+              "top": 262.2250061035156,
+              "right": 1076.6309814453125,
+              "bottom": 353.7749938964844,
+              "width": 186.761962890625,
+              "height": 91.54998779296875
+            },
+            "centerCovered": false,
+            "overlap": 0
+          }
+        ],
+        "labels": [
+          {
+            "text": "接線盒",
+            "overlap": 0
+          },
+          {
+            "text": "L′",
+            "overlap": 0
+          },
+          {
+            "text": "N",
+            "overlap": 0
+          },
+          {
+            "text": "IC",
+            "overlap": 0
+          },
+          {
+            "text": "紅",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          },
+          {
+            "text": "白",
+            "overlap": 0
+          },
+          {
+            "text": "藍",
+            "overlap": 0
+          },
+          {
+            "text": "黃",
+            "overlap": 0
+          },
+          {
+            "text": "COM",
+            "overlap": 0
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "id": "V23",
+      "device": "desktop",
+      "full": [
+        {
+          "id": "w1",
+          "n": 1
+        },
+        {
+          "id": "w2",
+          "n": 2
+        },
+        {
+          "id": "w3",
+          "n": 3
+        },
+        {
+          "id": "w5",
+          "n": 4
+        },
+        {
+          "id": "w7",
+          "n": 5
+        },
+        {
+          "id": "w9",
+          "n": 6
+        },
+        {
+          "id": "w11",
+          "n": 7
+        },
+        {
+          "id": "w13",
+          "n": 8
+        },
+        {
+          "id": "w4",
+          "n": 9
+        },
+        {
+          "id": "w6",
+          "n": 10
+        },
+        {
+          "id": "w8",
+          "n": 11
+        },
+        {
+          "id": "w10",
+          "n": 12
+        },
+        {
+          "id": "w12",
+          "n": 13
+        },
+        {
+          "id": "w14",
+          "n": 14
+        }
+      ],
+      "filtered": [
+        {
+          "id": "w5",
+          "n": 4
+        },
+        {
+          "id": "w6",
+          "n": 10
+        }
+      ],
+      "onPlan": "只標出：第 4 條線\n×",
+      "ok": true
+    }
+  ]
+}

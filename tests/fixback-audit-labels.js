@@ -23,8 +23,9 @@ async function applyPlan(open, act, scenario) {
   if (scenario === 'keep-six') await act(action('discard-size'));
   if (scenario === 'l-shape'||scenario==='slanted') {
     const acknowledge = dialog.locator('[data-ge-field="allowRemove"]');
-    if (!(await acknowledge.isVisible())) await act(action('review-removal'));
-    await act(acknowledge);
+    if (await acknowledge.isVisible()) await act(acknowledge);
+    else await act(action('review-removal'));
+    assert.ok(await acknowledge.isChecked());
   }
   await act(action('apply'));
   await dialog.waitFor({state:'hidden'});

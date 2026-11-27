@@ -2,7 +2,8 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 
-const groups = ['v2', 'v3', 'v1v4', 'panel', 'v8', 'v9'];
+const groups = ['v2', 'v3', 'v1v4', 'panel', 'v8', 'v9', 'flow-details', 'panel-details',
+  'wiring-details', 'history-details', 'layout-labels', 'sheet-details'];
 
 async function run(file, output, only) {
   assert.ok(file, '請指定要驗收的工作台 HTML 路徑');

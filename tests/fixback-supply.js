@@ -192,7 +192,7 @@ async function readableLabels({file,mobile,open,act,shot}) {
   }
 }
 
-module.exports={cases:[
+module.exports={labelCollisions,cases:[
   {id:'R4',title:'接線圖 L 母線顯示實際上游供電',run:supply},
   {id:'R5',title:'分路明細與施工圖只計入實際接上 IC 的燈具',run:branchMembership},
   {id:'R9',title:'六燈示範的端子文字與相鄰燈名、N 回線分開可讀',run:readableLabels}

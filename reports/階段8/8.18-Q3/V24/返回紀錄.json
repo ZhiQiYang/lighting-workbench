@@ -1,0 +1,344 @@
+[
+  {
+    "device": "mobile",
+    "state": "workbench-lamp",
+    "before": {
+      "rawSha256": "47d95405b13ea9d6425c11245c11afd8799a4a64b0c753dd5bc446c8775400f9",
+      "source": "work/stage8/8.18/Q3/before/mobile-V24-workbench-lamp.json",
+      "length": 6,
+      "view": "room",
+      "title": "房間 1",
+      "lamp": "燈具 2 · 房間 1",
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "bd517dae95139ea4b90604f4cdadb0ba3f50245773b751c34cfa2b2f4b50c7ce",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V24-workbench-lamp.json",
+      "length": 6,
+      "view": "room",
+      "title": "房間 1",
+      "lamp": "燈具 2 · 房間 1",
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  },
+  {
+    "device": "mobile",
+    "state": "workbench-reload",
+    "before": {
+      "rawSha256": "ad453d4a61a1fd48400025589d0f74203aaeb5a42bdc4d23e259a9c0f4779c20",
+      "source": "work/stage8/8.18/Q3/before/mobile-V24-workbench-reload.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "bd517dae95139ea4b90604f4cdadb0ba3f50245773b751c34cfa2b2f4b50c7ce",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V24-workbench-reload.json",
+      "length": 6,
+      "view": "room",
+      "title": "房間 1",
+      "lamp": "燈具 2 · 房間 1",
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  },
+  {
+    "device": "mobile",
+    "state": "workbench-back-room",
+    "before": {
+      "rawSha256": "9c714aaec8216840a2e3992b1672ffd35b4916e1d3b755e673f556cd1735d03e",
+      "source": "work/stage8/8.18/Q3/before/mobile-V24-workbench-back-room.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "402be72fbb7f156b4593440c27dab5b6e9695c224950f74f0dca83b72abc44c5",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V24-workbench-back-room.json",
+      "length": 6,
+      "view": "room",
+      "title": "房間 1",
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  },
+  {
+    "device": "mobile",
+    "state": "workbench-back-home",
+    "before": {
+      "rawSha256": "6721fbf028a33dd5094f606b1e28db8e2a30acfb18f7dcaac1d6158c3e7b75a9",
+      "source": "work/stage8/8.18/Q3/before/mobile-V24-workbench-back-home.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "bf380a234d5340618f8d3766744de2f85f4e20e8cd7dadc1cf1e27207980b3fb",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V24-workbench-back-home.json",
+      "length": 6,
+      "view": "home",
+      "title": "照明施工圖",
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  },
+  {
+    "device": "mobile",
+    "state": "workbench-back-source",
+    "before": {
+      "rawSha256": "4ec766aef288dd2a18cc81e919c774c3e7b1e08727dd0db4b1b422a9f4b46f95",
+      "source": "work/stage8/8.18/Q3/before/mobile-V24-workbench-back-source.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "0565da518289e42e2b429efaba5545302ed4f4c4648f8d119bee58e1d00f9f03",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V24-workbench-back-source.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  },
+  {
+    "device": "mobile",
+    "state": "workbench-exit",
+    "before": {
+      "rawSha256": "e354d0fcb3839e64391d61c547cc95ac546132ce792304f65275c5dbf2ab848a",
+      "source": "work/stage8/8.18/Q3/before/mobile-V24-workbench-exit.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": true
+    },
+    "after": {
+      "rawSha256": "3786b96442286a2294a5f49219929195a4992b20b3e09f0d6495f6545dda7f41",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V24-workbench-exit.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": true
+    }
+  },
+  {
+    "device": "mobile",
+    "state": "workbench-forward",
+    "after": {
+      "rawSha256": "bd517dae95139ea4b90604f4cdadb0ba3f50245773b751c34cfa2b2f4b50c7ce",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V24-workbench-forward.json",
+      "length": 6,
+      "view": "room",
+      "title": "房間 1",
+      "lamp": "燈具 2 · 房間 1",
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "workbench-lamp",
+    "before": {
+      "rawSha256": "315dd6f77d929984701859c471b2e0eb1f3dcd1150f88660ed6a1aba6131f102",
+      "source": "work/stage8/8.18/Q3/before/desktop-V24-workbench-lamp.json",
+      "length": 6,
+      "view": "room",
+      "title": "房間 1",
+      "lamp": "燈具 2 · 房間 1",
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "8c5478f5649812b2d76defdf7462f274ad044bbcfce90260a36614ce1c663916",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V24-workbench-lamp.json",
+      "length": 6,
+      "view": "room",
+      "title": "房間 1",
+      "lamp": "燈具 2 · 房間 1",
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "workbench-reload",
+    "before": {
+      "rawSha256": "ce7d9bb54ba037eb9a1ed23ef6413cceb929ba861270dced5d75dd5fea828c31",
+      "source": "work/stage8/8.18/Q3/before/desktop-V24-workbench-reload.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "8c5478f5649812b2d76defdf7462f274ad044bbcfce90260a36614ce1c663916",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V24-workbench-reload.json",
+      "length": 6,
+      "view": "room",
+      "title": "房間 1",
+      "lamp": "燈具 2 · 房間 1",
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "workbench-back-room",
+    "before": {
+      "rawSha256": "46181a768a228425668ab47ca1b5df5ae4ae502a64efeb21026461879f334ba7",
+      "source": "work/stage8/8.18/Q3/before/desktop-V24-workbench-back-room.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "373743fe9b70812165d504772f659f056f115a43ae795f6fab8002e9e2cea741",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V24-workbench-back-room.json",
+      "length": 6,
+      "view": "room",
+      "title": "房間 1",
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "workbench-back-home",
+    "before": {
+      "rawSha256": "57818109fff7627f41e2bf5a420c92a95d3c21b49dbf22d21180e2d4406a02f4",
+      "source": "work/stage8/8.18/Q3/before/desktop-V24-workbench-back-home.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "de47e9cc10dda0d692d6499a51e40a9f48e42d02559e510b2abdbb00e476b578",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V24-workbench-back-home.json",
+      "length": 6,
+      "view": "home",
+      "title": "照明施工圖",
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "workbench-back-source",
+    "before": {
+      "rawSha256": "4ec766aef288dd2a18cc81e919c774c3e7b1e08727dd0db4b1b422a9f4b46f95",
+      "source": "work/stage8/8.18/Q3/before/desktop-V24-workbench-back-source.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "0565da518289e42e2b429efaba5545302ed4f4c4648f8d119bee58e1d00f9f03",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V24-workbench-back-source.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "workbench-exit",
+    "before": {
+      "rawSha256": "e354d0fcb3839e64391d61c547cc95ac546132ce792304f65275c5dbf2ab848a",
+      "source": "work/stage8/8.18/Q3/before/desktop-V24-workbench-exit.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": true
+    },
+    "after": {
+      "rawSha256": "3786b96442286a2294a5f49219929195a4992b20b3e09f0d6495f6545dda7f41",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V24-workbench-exit.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": true
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "workbench-forward",
+    "after": {
+      "rawSha256": "8c5478f5649812b2d76defdf7462f274ad044bbcfce90260a36614ce1c663916",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V24-workbench-forward.json",
+      "length": 6,
+      "view": "room",
+      "title": "房間 1",
+      "lamp": "燈具 2 · 房間 1",
+      "toast": null,
+      "workbench": "simulator-frame",
+      "outside": false
+    }
+  }
+]

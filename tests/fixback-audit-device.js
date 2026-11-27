@@ -81,7 +81,10 @@ async function actualDevicePositions({mobile,open,act,shot}) {
     await count.fill('2');await count.press('Tab');
     await count.fill('3');await count.press('Tab');
     const review=editor.locator('[data-ge-action="review-removal"]');
-    if(await review.isVisible()) {await act(review);await act(editor.locator('[data-ge-field="allowRemove"]'));}
+    if(await review.isVisible()) {
+      await act(review);
+      assert.ok(await editor.locator('[data-ge-field="allowRemove"]').isChecked());
+    }
     await act(editor.locator('[data-ge-action="apply"]'));await editor.waitFor({state:'hidden'});
     const after=await state();
     assert.equal(after.cursor,before.cursor+1,'尺寸、設備與排燈屬於一次編輯');

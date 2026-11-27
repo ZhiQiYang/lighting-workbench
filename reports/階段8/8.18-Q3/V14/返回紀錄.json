@@ -1,0 +1,248 @@
+[
+  {
+    "device": "mobile",
+    "state": "standalone-reload",
+    "before": {
+      "rawSha256": "db28db8365f806e120fd1a061447a7c5b831a632e0a7957729bf50524b0813be",
+      "source": "work/stage8/8.18/Q3/before/mobile-V14-standalone-reload.json",
+      "length": 7,
+      "view": "home",
+      "title": "照明施工圖",
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "f65db45379e0c35d9dbc5c9b64958e44d180092b9135ecae0bf7a1ded70435df",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V14-standalone-reload.json",
+      "length": 6,
+      "view": "home",
+      "title": "照明施工圖",
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": false
+    }
+  },
+  {
+    "device": "mobile",
+    "state": "standalone-warning",
+    "before": {
+      "rawSha256": "3995827fc67e0aaec0e27853cc529653bdafa69dd7506041ca9b33fffd658f23",
+      "source": "work/stage8/8.18/Q3/before/mobile-V14-standalone-warning.json",
+      "length": 7,
+      "view": "home",
+      "title": "照明施工圖",
+      "lamp": null,
+      "toast": "再按一次「返回」會關閉施工圖",
+      "workbench": null,
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "7beb6da73811ee6ae1cba1c8245598c515655efa3730bea8152aad5e6c454344",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V14-standalone-warning.json",
+      "length": 6,
+      "view": "home",
+      "title": "照明施工圖",
+      "lamp": null,
+      "toast": "再按一次「返回」會關閉施工圖",
+      "workbench": null,
+      "outside": false
+    }
+  },
+  {
+    "device": "mobile",
+    "state": "standalone-back2",
+    "before": {
+      "rawSha256": "24a1083c64f92034f55f7a34bcdd764bb0ffb0c919d02c63f56d1675abea5ed7",
+      "source": "work/stage8/8.18/Q3/before/mobile-V14-standalone-back2.json",
+      "length": 7,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "3786b96442286a2294a5f49219929195a4992b20b3e09f0d6495f6545dda7f41",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V14-standalone-back2.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": true
+    }
+  },
+  {
+    "device": "mobile",
+    "state": "standalone-deep",
+    "after": {
+      "rawSha256": "c42ccf07b09a8e4106d24f09d10f43458bfccacacb9ac42f36bc9946bfe7ca71",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V14-standalone-deep.json",
+      "length": 8,
+      "view": "branch",
+      "title": "客廳照明",
+      "lamp": "燈具 1 · 房間 1",
+      "toast": null,
+      "workbench": null,
+      "outside": false
+    }
+  },
+  {
+    "device": "mobile",
+    "state": "standalone-deep-reload",
+    "after": {
+      "rawSha256": "c42ccf07b09a8e4106d24f09d10f43458bfccacacb9ac42f36bc9946bfe7ca71",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V14-standalone-deep-reload.json",
+      "length": 8,
+      "view": "branch",
+      "title": "客廳照明",
+      "lamp": "燈具 1 · 房間 1",
+      "toast": null,
+      "workbench": null,
+      "outside": false
+    }
+  },
+  {
+    "device": "mobile",
+    "state": "standalone-deep-exit",
+    "after": {
+      "rawSha256": "3786b96442286a2294a5f49219929195a4992b20b3e09f0d6495f6545dda7f41",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/mobile-V14-standalone-deep-exit.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": true
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "standalone-reload",
+    "before": {
+      "rawSha256": "8e85a7b0448a90cf73900c4790b052ed7ef4b5c977d5522c63a48349d744ee84",
+      "source": "work/stage8/8.18/Q3/before/desktop-V14-standalone-reload.json",
+      "length": 7,
+      "view": "home",
+      "title": "照明施工圖",
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "5d8f34419633320c54b98716a6f315829d60165f08cd37347f9278cb71d82c13",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V14-standalone-reload.json",
+      "length": 6,
+      "view": "home",
+      "title": "照明施工圖",
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": false
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "standalone-warning",
+    "before": {
+      "rawSha256": "00810bb8cd37b927e642df857db96f656a34202ee8b020917a5cee75797f7593",
+      "source": "work/stage8/8.18/Q3/before/desktop-V14-standalone-warning.json",
+      "length": 7,
+      "view": "home",
+      "title": "照明施工圖",
+      "lamp": null,
+      "toast": "再按一次「返回」會關閉施工圖",
+      "workbench": null,
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "08912ca49b7129163ee263e3276098234b8427d74f723654e1b3e9600a33ec0c",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V14-standalone-warning.json",
+      "length": 6,
+      "view": "home",
+      "title": "照明施工圖",
+      "lamp": null,
+      "toast": "再按一次「返回」會關閉施工圖",
+      "workbench": null,
+      "outside": false
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "standalone-back2",
+    "before": {
+      "rawSha256": "34e1fbae4a6399342267399cea924fca9ad65290cdc8b417d228f45315cc3f74",
+      "source": "work/stage8/8.18/Q3/before/desktop-V14-standalone-back2.json",
+      "length": 7,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": false
+    },
+    "after": {
+      "rawSha256": "3786b96442286a2294a5f49219929195a4992b20b3e09f0d6495f6545dda7f41",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V14-standalone-back2.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": true
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "standalone-deep",
+    "after": {
+      "rawSha256": "dffd7e3055aa4f59bde86933a54ac28947e3206cb7ff737b791f4dbcedde801d",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V14-standalone-deep.json",
+      "length": 8,
+      "view": "branch",
+      "title": "客廳照明",
+      "lamp": "燈具 1 · 房間 1",
+      "toast": null,
+      "workbench": null,
+      "outside": false
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "standalone-deep-reload",
+    "after": {
+      "rawSha256": "dffd7e3055aa4f59bde86933a54ac28947e3206cb7ff737b791f4dbcedde801d",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V14-standalone-deep-reload.json",
+      "length": 8,
+      "view": "branch",
+      "title": "客廳照明",
+      "lamp": "燈具 1 · 房間 1",
+      "toast": null,
+      "workbench": null,
+      "outside": false
+    }
+  },
+  {
+    "device": "desktop",
+    "state": "standalone-deep-exit",
+    "after": {
+      "rawSha256": "3786b96442286a2294a5f49219929195a4992b20b3e09f0d6495f6545dda7f41",
+      "source": "work/stage8/8.18/Q3/release-after/history-details/desktop-V14-standalone-deep-exit.json",
+      "length": 6,
+      "view": null,
+      "title": null,
+      "lamp": null,
+      "toast": null,
+      "workbench": null,
+      "outside": true
+    }
+  }
+]

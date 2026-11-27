@@ -132,7 +132,7 @@ async function verify(browser,file,models,mobile,test,out) {
       assert.match(await f.locator('#lamp-count').textContent(),/3／6 組亮.*1 組需檢查/);
       assert.ok(await f.locator('#board [data-edit-lamp="g2"]').first().evaluate(node=>node.classList.contains('lit')),'同線的正常燈在藍線已知輸出段照常點亮');
       assert.match(await drawer.innerText(),/燈具 2.*接法正確/);
-      assert.deepEqual(await drawer.locator('#lamp-drawer-stages strong').allTextContents(),Array(3).fill('不亮（接錯腳）'));
+      assert.deepEqual(await drawer.locator('#lamp-drawer-stages strong').allTextContents(),['不亮（兩端同電位）','無法判定','無法判定']);
       assert.match(await drawer.locator('#lamp-stage-uncertainty').textContent(),/第 2、3 段.*回送.*電位與亮滅無法判定/);
       const body=drawer.locator('.lamp-drawer-body');
       if(mobile) {

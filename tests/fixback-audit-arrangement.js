@@ -59,7 +59,7 @@ async function arrange({open, act, shot, mobile}) {
   await act(l.action('review-removal'));
   await l.dialog.locator('[data-ge-field="allowRemove"]').scrollIntoViewIfNeeded();
   await shot(l.page,'移除接線清單');
-  await act(l.dialog.locator('[data-ge-field="allowRemove"]'));
+  assert.ok(await l.dialog.locator('[data-ge-field="allowRemove"]').isChecked(), '確認移除應核准目前列出的燈與接線');
   const result=await step(l,'套用L型',shapeTerms,before.cursor);
   assert.equal(result.room.outline.length,6); assert.equal(result.lamps.length,5);
   assert.ok(wires.every(w=>!result.wires.some(other=>other.id===w.id)));
