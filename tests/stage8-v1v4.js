@@ -57,7 +57,7 @@ async function checkTargets({page,frame,mobile,act,shot,saved}) {
   await shot('V1-嘗試跳接');
   const actual=await page.evaluate(()=>LightingProjectHost.get().layout.wires);
   assert.ok(!offered,'N 與輸出不可標成可接的藍框');
-  assert.deepEqual(actual,saved.layout.wires,'拒絕新短路後既有接線必須保持');
+  assert.deepEqual(actual,saved.layout.wires,'確認短路之前既有接線必須保持');
 }
 async function checkLayoutTargets({page,mobile,act,tab,shot,saved}) {
   const frame=await navigate(page,'layout',tab);
@@ -92,8 +92,14 @@ async function checkLayoutTargets({page,mobile,act,tab,shot,saved}) {
   const keyboard=frame.locator('#component-dialog [data-pick-port="lamp:g2:a"]');
   const disabled=await keyboard.isDisabled();
   await shot('V1-布局終點清單');
-  assert.deepEqual({keptMode,marked,disabled},{keptMode:true,marked:null,disabled:true},
-    '點擊燈體須保留拉線，圖上與選單均不可推薦輸出。實際操作：'+visibleControls);
+  assert.deepEqual({keptMode,marked,disabled},{keptMode:true,marked:null,disabled:false},
+    'D33：燈體保留拉線，短路端點不標成建議，手動選擇可進入確認。實際操作：'+visibleControls);
+  assert.match(await keyboard.innerText(),/短路/,'清單中這個接點要有短路警示');
+  await act(keyboard);
+  const review=frame.locator('#component-dialog[open]');
+  assert.match(await review.innerText(),/通電.*跳脫/);
+  assert.ok(await review.getByRole('button',{name:'確認接線',exact:true}).isVisible());
+  assert.deepEqual(await page.evaluate(()=>LightingProjectHost.get().layout.wires),saved.layout.wires);
   await act(frame.locator('#close-component'));
   await act(frame.locator('#cancel-wire'));
   assert.equal(await frame.locator('#start-wire').getAttribute('aria-pressed'),'false');

@@ -1,0 +1,75 @@
+PASS 8.20-X1 斷開總開關只歸因於真正受其供電的分路
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.20-X1 手機 進線反接 關閉分路後讀接線圖底部
+PASS 8.20-X1 手機 進線反接 關閉總開關後讀接線圖底部
+PASS 8.20-X1 手機 正常進線 關閉分路後讀接線圖底部
+PASS 8.20-X1 手機 正常進線 關閉總開關後讀接線圖底部
+PASS 8.20-X1 手機 真正漏電跳脫仍顯示跳脫與下游斷電
+PASS 8.20-X3 手機 未帶電的 box:control 與 N 相連的跨頁提示
+PASS 8.20-X3 手機 未帶電的 ic:yellow 與 N 相連的跨頁提示
+PASS 8.20-X4 手機 box:control 接 N 跳脫後的實際 IC 文字與電源
+PASS 8.20-X4 手機 ic:red 接 N 跳脫後的實際 IC 文字與電源
+PASS 8.20-X4 手機 box:live 接 N 跳脫後的實際 IC 文字與電源
+PASS 8.20-X4 手機 lamp:g1:a 接 N 跳脫後的實際 IC 文字與電源
+PASS 8.20-X1 桌面 進線反接 關閉分路後讀接線圖底部
+PASS 8.20-X1 桌面 進線反接 關閉總開關後讀接線圖底部
+PASS 8.20-X1 桌面 正常進線 關閉分路後讀接線圖底部
+PASS 8.20-X1 桌面 正常進線 關閉總開關後讀接線圖底部
+PASS 8.20-X1 桌面 真正漏電跳脫仍顯示跳脫與下游斷電
+PASS 8.20-X3 桌面 未帶電的 box:control 與 N 相連的跨頁提示
+PASS 8.20-X3 桌面 未帶電的 ic:yellow 與 N 相連的跨頁提示
+PASS 8.20-X4 桌面 box:control 接 N 跳脫後的實際 IC 文字與電源
+PASS 8.20-X4 桌面 ic:red 接 N 跳脫後的實際 IC 文字與電源
+PASS 8.20-X4 桌面 box:live 接 N 跳脫後的實際 IC 文字與電源
+PASS 8.20-X4 桌面 lamp:g1:a 接 N 跳脫後的實際 IC 文字與電源
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.20-X2 mobile 總開關列對應實際下游，分辨跳脫與供電
+PASS 8.20-X2 mobile 盤面只有致因實線有紅色線身與短路名稱
+PASS 8.20-X2 mobile 點圖上故障線可讀兩端、施工圖線號及移除操作
+PASS 8.20-X2 mobile 分路詳情列出可移除的同一條施工圖編號
+PASS 8.20-X2 mobile 施工首頁指出房間供電分路的盤內短路，其他分路維持正常
+PASS 8.20-X2 mobile 施工圖分路可找到同一盤內線的線號及兩端
+PASS 8.20-X2 mobile 單次操作僅拔除故障線，復歸後停 OFF，合閘恢復供電
+PASS 8.20-X2 desktop 總開關列對應實際下游，分辨跳脫與供電
+PASS 8.20-X2 desktop 盤面只有致因實線有紅色線身與短路名稱
+PASS 8.20-X2 desktop 點圖上故障線可讀兩端、施工圖線號及移除操作
+PASS 8.20-X2 desktop 分路詳情列出可移除的同一條施工圖編號
+PASS 8.20-X2 desktop 施工首頁指出房間供電分路的盤內短路，其他分路維持正常
+PASS 8.20-X2 desktop 施工圖分路可找到同一盤內線的線號及兩端
+PASS 8.20-X2 desktop 單次操作僅拔除故障線，復歸後停 OFF，合閘恢復供電
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.20-X5 mobile 施工圖
+PASS 8.20-X5 desktop 施工圖
+PASS 8.20-X9 mobile 施工圖
+PASS 8.20-X9 desktop 施工圖
+PASS 8.20-X10 mobile 施工圖
+PASS 8.20-X10 desktop 施工圖
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.20-X6 mobile-X6-g2
+PASS 8.20-X6 mobile-X6-slow-tap
+PASS 8.20-X6 desktop-X6-g2
+PASS 8.20-X7 mobile-X7-lower-right
+PASS 8.20-X7 mobile-X7-upper-right
+PASS 8.20-X7 mobile-X7-lower-left
+PASS 8.20-X7 desktop-X7-lower-right
+PASS 8.20-X7 desktop-X7-upper-right
+PASS 8.20-X7 desktop-X7-lower-left
+PASS 8.20-X11 mobile-X11-8x3
+PASS 8.20-X11 desktop-X11-8x3
+PASS 8.20-X12 mobile-X12-24
+PASS 8.20-X12 desktop-X12-24
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.20-X8 手機 總開關 OFF 的盤內進線短路須確認，故障位於分路之前
+PASS 8.20-X8 手機 等電位並接及浮接分路可直接接線
+PASS 8.20-X8 手機 建議燈端排除短路，手動跨接同燈 A/B 可確認及復原
+PASS 8.20-X8 手機 layout 警告、取消、確認接線與一次復原
+PASS 8.20-X8 手機 simulator 警告、取消、確認接線與一次復原
+PASS 8.20-X8 手機 panel 警告、取消、確認接線與一次復原
+PASS 8.20-X8 桌面 總開關 OFF 的盤內進線短路須確認，故障位於分路之前
+PASS 8.20-X8 桌面 等電位並接及浮接分路可直接接線
+PASS 8.20-X8 桌面 建議燈端排除短路，手動跨接同燈 A/B 可確認及復原
+PASS 8.20-X8 桌面 layout 警告、取消、確認接線與一次復原
+PASS 8.20-X8 桌面 simulator 警告、取消、確認接線與一次復原
+PASS 8.20-X8 桌面 panel 警告、取消、確認接線與一次復原
+PASS 8.20-X8 開關 OFF 時可確認錯線，尚無短路電流
+69 項通過，0 項未通過

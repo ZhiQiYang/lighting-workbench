@@ -48,6 +48,7 @@ for (const script of scripts) {
     'verify-review-fixback.js': process.env.FIXBACK_SCREENSHOT_DIR,
     'verify-review-stage8.js': process.env.STAGE8_SCREENSHOT_DIR,
     'verify-review-stage8b.js': process.env.STAGE8B_SCREENSHOT_DIR,
+    'verify-review-stage8c.js': process.env.STAGE8C_SCREENSHOT_DIR,
   }[script];
   const args = [html];
   if (script === 'verify-wiring.js') args.push(shots);

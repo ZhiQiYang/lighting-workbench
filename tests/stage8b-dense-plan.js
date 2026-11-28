@@ -117,14 +117,32 @@ async function checkRoom(page, file, stored, count, mobile, evidence, shot) {
   const card = viewer.root.locator('[data-lamp-card]');
   evidence.opened = [];
   for (const lamp of [state.lamps[0], state.lamps[Math.floor(count/2)], state.lamps.at(-1)]) {
-    const number = svg.locator('[data-c-lamp="'+lamp.id+'"] [data-lamp-number]');
-    await number.scrollIntoViewIfNeeded();
-    const box = await number.boundingBox();
+    const group=svg.locator('[data-c-lamp="'+lamp.id+'"]');
+    const number=group.locator('[data-lamp-number]');
+    const tapSize=async()=>{
+      const box=await group.locator('[data-plan-lamp-hit]').boundingBox();
+      return box && box.width>=43.99 && box.height>=43.99;
+    };
+    // D27 / Q6 X9: keep the full-room geometry checks above. A crowded
+    // printed number becomes a direct map target only at a usable scale.
+    const plus=viewer.root.locator('[data-c-zoom=in]');
+    while(!await tapSize() && await plus.isEnabled())await act(plus);
+    let control=number;
+    if(!await tapSize()){
+      const picker=viewer.plan(state.id).locator('[data-plan-picker]');
+      if(!await picker.evaluate(el=>el.open))await act(picker.locator('summary'));
+      control=picker.locator('[data-pick-lamp="'+lamp.id+'"]');
+      const target=await control.boundingBox();
+      assert.ok(target && target.width>=43.99 && target.height>=43.99,'最大倍率仍密集時應有完整燈號選取鈕');
+    }
+    await control.scrollIntoViewIfNeeded();
+    const box = await control.boundingBox();
     if (mobile) await page.touchscreen.tap(box.x+box.width/2, box.y+box.height/2);
     else await page.mouse.click(box.x+box.width/2, box.y+box.height/2);
     await card.waitFor();
     const actual = Number(await card.getAttribute('data-lamp-number'));
-    evidence.opened.push({tapped:lamp.number, opened:actual});
+    evidence.opened.push({tapped:lamp.number, opened:actual, zoom:await viewer.root.locator('[data-zoom-value]').innerText(),
+      via:control===number?'map':'picker'});
     assert.equal(actual,lamp.number,'點平面圖燈號應開該盞燈卡');
     if (lamp.id !== state.lamps.at(-1).id) {
       await act(card.locator('.close'));
