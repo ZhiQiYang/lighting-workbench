@@ -7,6 +7,7 @@ const {loadProjectModels}=require('./review-model');
 const {navigate,manager,overview}=require('./verify-review-unassigned');
 const {open}=require('./verify-review-number-ui');
 const {reportChecks}=require('./suite-result');
+const {activateVisible}=require('./visible-control-input');
 const views=['layout','simulator','space','panel'];
 const navNames=['燈具布局','接線圖','房間建模','配電盤'];
 const viewTitles={layout:'布局',simulator:'接線',space:'房間',panel:'配電盤'};
@@ -98,14 +99,14 @@ async function inspectFile(f,view,save){
   const frame=await navigate(f.page,view,f.act),menu=frame.locator(header+' [data-workbench-file]');
   assert.equal(await menu.count(),1,'缺少共用檔案選單');
   const toggle=menu.locator(':scope > summary');
-  await f.act(toggle);
+  await activateVisible(toggle,f.mobile);
   try{
     const names=(await menu.locator('button:visible,a:visible').allInnerTexts()).map(t=>t.trim());
     assert.ok(names.some(s=>/施工圖/.test(s))&&names.some(s=>/JSON/.test(s)));
     assert.equal(await menu.locator('[data-file-history]').isVisible(),f.mobile);
     if(view==='layout')await save('file');
     return names;
-  }finally{if(await menu.evaluate(n=>n.open))await f.act(toggle);}
+  }finally{if(await menu.evaluate(n=>n.open))await activateVisible(toggle,f.mobile);}
 }
 async function openSheet(f){
   const button=visible(f.page).locator(header+' [data-open-construction]');
@@ -326,7 +327,7 @@ async function limit(f,check){
     for(let i=1;i<=55;i++){
       count=count===original?original+1:original;
       await input.fill(String(count));await input.press('Enter');
-      if(count===original)await f.act(layout.locator('#lamp-reduction-dialog[open] #lamp-reduction-apply'));
+      if(count===original)await activateVisible(layout.locator('#lamp-reduction-dialog[open] #lamp-reduction-apply'),f.mobile);
       await f.page.waitForFunction(n=>LightingProjectHost.get().layout.lamps.length===n,count)
         .catch(async e=>{throw Error('第 '+i+' 筆編輯預期 '+count+' 盞，實際 '+await f.page.evaluate(()=>LightingProjectHost.get().layout.lamps.length)+'：'+e.message);});
       if(i===1) assert.ok((await history(f.page))?.entries?.length,'真實修改未進入持久化紀錄');

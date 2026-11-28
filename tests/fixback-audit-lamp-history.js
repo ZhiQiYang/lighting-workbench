@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const {activateVisible} = require('./visible-control-input');
 
 async function snapshot(page) {
   return page.evaluate(() => {
@@ -79,7 +80,26 @@ async function lampHistory({open, act, mobile, shot}) {
   const visibleName = await name.textContent();
   await shot(page, 'add-after-undo');
 
-  await act(layout.locator('#plan [data-item="lamp:' + lamp.id + '"]'));
+  const wiringState = () => page.evaluate(() => ({
+    wires: LightingProjectHost.get().layout.wires,
+    cursor: LightingProjectHost.getHistory().cursor
+  }));
+  const originalWiring = await wiringState();
+  for (const pin of ['a', 'b']) {
+    const selector = '#plan [data-port="lamp:' + lamp.id + ':' + pin + '"]';
+    const terminal = layout.locator(selector);
+    const contact = '[data-port-hit],[data-picker-port-hit]';
+    await activateVisible(terminal, mobile, contact);
+    await layout.locator(selector + '[aria-pressed="true"]').waitFor();
+    await activateVisible(terminal, mobile, contact);
+    await layout.locator(selector + '[aria-pressed="false"]').waitFor();
+  }
+  assert.deepEqual(await wiringState(), originalWiring, '單獨選取、取消 A 和 B 端不得新增導線或操作紀錄');
+  // A name card can extend past a terminal. The group's bounding-box centre
+  // moves with its caption, while the painted lens is the fixture's actual face.
+  const fixture = layout.locator('#plan [data-item="lamp:' + lamp.id + '"]');
+  await activateVisible(fixture, mobile, '[data-fixture="lens"]');
+  assert.equal((await layout.locator('#direct-context .context-heading > strong').innerText()).trim(), lamp.name);
   await act(layout.locator('[data-direct-action="item-details"]:visible').first());
   const details = layout.locator('#component-dialog[open]');
   await act(details.locator('[data-remove-lamp-info] > summary'));

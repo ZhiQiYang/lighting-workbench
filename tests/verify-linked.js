@@ -1,53 +1,72 @@
 // 四頁的燈、實體導線、配電分路使用同一份選取及更新提示。
-const {seedLegacyWorkbench, selectRoom} = require('./existing-workbench');
+const {selectRoom} = require('./existing-workbench');
+const {loadProjectModels} = require('./review-model');
 const assert = require('node:assert/strict');
 const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
 const {manager} = require('./verify-review-unassigned');
+const {activateVisible} = require('./visible-control-input');
+
+function linkedFixture(file) {
+  const {LightingProject:P,LayoutModel:L} = loadProjectModels(file);
+  let layout = L.defaultState();
+  for (const [from,to] of [['box:neutral','ic:neutral'],['box:control','ic:red'],['ic:blue','lamp:g1:a'],['box:neutral','lamp:g1:b'],
+    ['lamp:g1:a','lamp:g3:a'],['lamp:g1:b','lamp:g3:b']]) {
+    layout = L.connect(layout,from,to);
+  }
+  let project = P.fromLayout(layout);
+  const first = project.activeRoomId;
+  project = P.assignRoomBranch(project,first,'d2');
+  project = P.addRoom(project,'次臥');
+  const second = project.activeRoomId;
+  project = P.replaceLayout(project,layout);
+  project = P.assignRoomBranch(project,second,'d3');
+  project = P.switchRoom(project,first);
+  return {rooms:{first,second},save:{key:P.STORAGE,value:P.toStoredProject(project)}};
+}
 
 (async () => {
   const file = resolve(process.argv[2]);
+  const {rooms,save} = linkedFixture(file);
   const browser = await chromium.launch();
   const results = [];
   const titles = {layout:'燈具布局', simulator:'接線圖', space:'房間建模', panel:'配電盤'};
   const icon = {layout:'#plan [data-item="lamp:g1"]', simulator:'#board [data-edit-lamp="g1"]', space:'#space-scene [data-space-lamp="g1"]', panel:'#panel-board [data-part="d2"]'};
+  const interactive = {
+    layout:'html[data-ready="live"]', simulator:'html[data-app-state="ready"]',
+    space:'html[data-ready="interactive"]', panel:'html[data-ready="interactive"]'
+  };
   async function check(id, title, run, viewport={width:1440,height:900}, touch=false) {
     const page = await browser.newPage({viewport, isMobile:touch, hasTouch:touch});
     page.setDefaultTimeout(4000);
     try {
-      await seedLegacyWorkbench(page);
-      await page.goto(pathToFileURL(file).href,{waitUntil:'domcontentloaded'});
-      await page.locator('#layout-frame').contentFrame().locator('#plan [data-item="lamp:g1"]').waitFor();
-      const rooms = await page.evaluate(() => {
-        let layout = LayoutModel.defaultState();
-        for (const [from,to] of [['box:neutral','ic:neutral'],['box:control','ic:red'],['ic:blue','lamp:g1:a'],['box:neutral','lamp:g1:b'],
-          ['lamp:g1:a','lamp:g3:a'],['lamp:g1:b','lamp:g3:b']]) {
-          layout = LayoutModel.connect(layout,from,to);
-        }
-        const P = LightingProject;
-        let p = P.fromLayout(layout);
-        const first = p.activeRoomId;
-        p = P.assignRoomBranch(p, first, 'd2');
-        p = P.addRoom(p, '次臥');
-        const second = p.activeRoomId;
-        p = P.replaceLayout(p, layout);
-        p = P.assignRoomBranch(p, second, 'd3');
-        LightingProjectHost.replace(P.switchRoom(p, first));
-        return {first, second};
-      });
+      // These cases open a saved two-room job. Load it before any editor draws.
+      await page.addInitScript(({key,value})=>{
+        if (window === parent && location.protocol === 'file:' && !localStorage.getItem(key))
+          localStorage.setItem(key,JSON.stringify(value));
+      },save);
+      await page.goto(pathToFileURL(file).href,{waitUntil:'commit'});
+      await page.locator('#layout-frame:visible').waitFor();
+      await page.locator('#layout-frame:visible').contentFrame()
+        .locator(interactive.layout+' #plan [data-item="lamp:g1"] [data-fixture-state="on"]').first().waitFor();
       let view='layout';
       const frame = () => page.frame({name:view+'-frame'});
       async function go(target) {
         const active = page.locator('iframe:visible').first();
-        if (await active.getAttribute('id') !== target+'-frame') {
-          const link = active.contentFrame().locator('.studio-nav a:visible').filter({hasText:titles[target]}).first();
-          if (touch) await link.tap();
-          else await link.click();
+        const source = (await active.getAttribute('id')).replace(/-frame$/,'');
+        if (source !== target) {
+          // A room switch installs a new srcdoc. Its static navigation is
+          // already visible before the new controller can accept a click.
+          const link = active.contentFrame().locator(interactive[source]+':not([inert]) .studio-nav a:visible')
+            .filter({hasText:titles[target]}).first();
+          await activateVisible(link,touch);
         }
+        const targetFrame=page.locator('#'+target+'-frame:visible');
+        await targetFrame.waitFor();
+        await targetFrame.contentFrame()
+          .locator(interactive[target]+':not([inert]) .studio-nav a:visible').first().waitFor();
         view=target;
-        await page.locator('#'+view+'-frame').waitFor({state:'visible'});
-        await frame().locator('.studio-nav a:visible').first().waitFor();
       }
       async function highlighted(selector) {
         const el=frame().locator(selector+'[data-linked-highlight]').first();
@@ -100,7 +119,15 @@ const {manager} = require('./verify-review-unassigned');
       }
       await run({page,frame,go,highlighted,rooms,excludeOtherRoom});
       results.push([id,title,true]);
-    } catch(e) {results.push([id,title,false,e.message.replace(/\s+/g,' ').slice(0,450)]);}
+    } catch(e) {
+      const state = await page.evaluate(()=>{
+        const frame=document.querySelector('iframe:not([hidden])');
+        const doc=frame?.contentDocument;
+        return {view:frame?.id,url:doc?.URL,ready:doc?.documentElement.dataset.ready || doc?.documentElement.dataset.appState,
+          dialog:doc?.querySelector('dialog[open]')?.id};
+      }).catch(()=>null);
+      results.push([id,title,false,e.message.replace(/\s+/g,' ')+' '+JSON.stringify(state)]);
+    }
     finally {await page.close();}
   }
   try {

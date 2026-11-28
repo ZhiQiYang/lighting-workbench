@@ -1,0 +1,26 @@
+{
+  "gestures": [
+    {
+      "gesture": "drag",
+      "active": "simulator-frame",
+      "routes": []
+    },
+    {
+      "gesture": "hold",
+      "active": "simulator-frame",
+      "routes": []
+    },
+    {
+      "gesture": "two-fingers",
+      "active": "simulator-frame",
+      "routes": []
+    },
+    {
+      "gesture": "tap",
+      "active": "layout-frame",
+      "routes": [
+        "layout"
+      ]
+    }
+  ]
+}

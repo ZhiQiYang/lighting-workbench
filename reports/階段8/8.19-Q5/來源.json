@@ -1,0 +1,4700 @@
+{
+  "version": 1,
+  "beforeApplications": [
+    {
+      "issues": [
+        "W3"
+      ],
+      "app": "work/q5/baseline.html",
+      "sha256": "947F3327EE4C301D7A7DF1681D3FC0425A460018ABE420E01B17FFA534F01AA3"
+    },
+    {
+      "issues": [
+        "W1",
+        "W2",
+        "W4",
+        "W5",
+        "W6",
+        "W7",
+        "W8",
+        "W9",
+        "W10",
+        "W11",
+        "W12",
+        "W13"
+      ],
+      "app": "work/q5/room-load/candidate.html",
+      "sha256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+    }
+  ],
+  "afterSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934",
+  "app": "app/lighting-layout-v4.30-review-fixes.html",
+  "browser": "專案內的 Chrome Headless Shell 159.0.8154.6（Playwright build 1255）",
+  "captureRoot": "work/q5/q5-release/capture",
+  "runLog": "work/q5/q5-release/capture/run.log",
+  "runSHA256": "2295C17F5AC101C3B503AE86CAFA96CD6D004E89163BD9B1F3D5156649DD4C14",
+  "npmLog": "work/q5/q5-release/npm-test.txt",
+  "npmSHA256": "6D67689F93939397E69AE14564BC539C4775C1C23C0BC9BDF99375036BA7BC24",
+  "earlyTabChecks": {
+    "before": {
+      "appSHA256": "5424C9658086FB3E52A9AEE55A64560F8963AE78F6297BFA48530F7EB71111E4",
+      "app": "work/q5/w3-paint/candidate.html",
+      "outputSource": "work/q5/linked-round2/startup-red.log",
+      "outputSHA256": "8A6004F1269818962C1BA62661D75F513E99363007478C93ADC990FC3F68BE19",
+      "file": "W3-startup-before.txt"
+    },
+    "after": {
+      "appSHA256": "8F164D617F182C074BC5036C3C58ECEE9DBE2A2EB2D35027D74FB2F188B2640A",
+      "app": "work/q5/linked-round2/candidate.html",
+      "outputSource": "work/q5/linked-round2/startup-green.log",
+      "outputSHA256": "C1011E2470B2A44BE1AA033CAFA821D8C415796C3D03C8785B2E0C3D10E3BDA3",
+      "file": "W3-startup-after.txt"
+    }
+  },
+  "legacyHistoryComparison": {
+    "canonicalSHA256": "4fafafd69826ad0ebd0931a1aad90a94c7e97ff4051495eb4e5819a0d036abf4",
+    "outputSource": "work/q5/gallery/legacy-identity.txt",
+    "outputSHA256": "D8199848C3E2CFC92A13417AE069898041B73F9673FE5E61BB28A2EC1D7D1D64",
+    "file": "W12-legacy-identity.txt"
+  },
+  "runtime": {
+    "repoExecutable": ".browsers/chromium_headless_shell-1255/chrome-headless-shell-win64/chrome-headless-shell.exe",
+    "ssdCache": true,
+    "files": 291,
+    "bytes": 300858736,
+    "exeSHA256": "B23921F57BCFF971495917B208B63DF393788525120C6CE23A79C1E3E1583114",
+    "manifestFile": "browser-runtime.csv",
+    "manifestSHA256": "A2124C5BDF40AECB30315CC8779C37700C0E63073FF9FCAF3BF94E3DBB48A725",
+    "manifestSource": "work/q5/perf/runtime-20261128-082016Z-19216/source.csv"
+  },
+  "issues": [
+    {
+      "id": "W3",
+      "title": "捲動停止後第一次點燈",
+      "beforeSHA256": "947F3327EE4C301D7A7DF1681D3FC0425A460018ABE420E01B17FFA534F01AA3",
+      "figures": [
+        {
+          "file": "W3-rest-mobile-change.webp",
+          "sha256": "ED585285F9519E29C06CD374110483EDDD44F9C5FA0199F4E6DF3E50AC40F02E",
+          "device": "mobile",
+          "scene": "rest",
+          "description": "手指放開後第一次點燈卡",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/scroll/before/mobile-W3.png",
+              "sha256": "EBBF4133710E69256568D799CD2055DFB2A68186FBE7D5F85DCDACD34F209E75",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "6C541F9122CB632256EDAC209AE76528CA10D1A4C29A24DE752D8D82CFD4AEAA",
+              "appSHA256": "947F3327EE4C301D7A7DF1681D3FC0425A460018ABE420E01B17FFA534F01AA3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/scroll/mobile-W3.png",
+              "sha256": "2D07D4C1E8938EE73F5599C9E339CE4D6028893AC1A8313A0DE82B4B48E152E8",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "8C3C24015000480E2BCD16EFC69516E4CC922A6F6B62DD73636E5765C5915898",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W3-rest-mobile-reference.webp",
+          "sha256": "92EF24C745193533C0DF1C40B26B0B218A73762F81D2EED13302675C030610BF",
+          "device": "mobile",
+          "scene": "rest",
+          "description": "手指放開後第一次點燈卡",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/01/shots/mobile-07-瀏覽手指捲動.png",
+              "sha256": "685C194D14037F58FCC83584C64EECEFEADBF7D31801B486F93FAE3548C4B22C",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "C55625847E058F8C7AA0D3E2F21CAD91403ADB0C48DE71ED3E2BB760B7C8FFF7",
+              "design": "references/design/修正稿/01-接線圖/目標稿.html",
+              "designSHA256": "C2DC6D2C22EC5B332A250D5288BDAEAC675F373DBAB72EEF59834706A2B74978"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/scroll/mobile-W3.png",
+              "sha256": "2D07D4C1E8938EE73F5599C9E339CE4D6028893AC1A8313A0DE82B4B48E152E8",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "8C3C24015000480E2BCD16EFC69516E4CC922A6F6B62DD73636E5765C5915898",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W3-rest-desktop-change.webp",
+          "sha256": "FD8D0A73C31A8AB7DC1CCB305B3F6A85F92075B655036EAAE6C64BC75254A241",
+          "device": "desktop",
+          "scene": "rest",
+          "description": "滾到末端後點燈具 24",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/scroll/before/desktop-W3.png",
+              "sha256": "3B3EB51246159EDF05E3E51C38B84EFA40AACB9F1A2046D23E85FAC2396D0407",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "E9999B5A64EA5C56CE45929B08BAF4677D936551EC913BBCB05AADD2B265B012",
+              "appSHA256": "947F3327EE4C301D7A7DF1681D3FC0425A460018ABE420E01B17FFA534F01AA3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/scroll/desktop-W3.png",
+              "sha256": "8D54D2B8C11CED2A5FA030B6AA2C716043647B0E291B9A9ED6D66FA32C474172",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "CB5DC750B7269A46352C6978BB777C2AEAC9B3AC78A6F926BE7AF54C8A852299",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W3-no-event-mobile-change.webp",
+          "sha256": "258BDCD7A0BB93870F1E845FB1DBF25792E05E2D5262A86F4222E0BD87BA81BD",
+          "device": "mobile",
+          "scene": "no-event",
+          "description": "刻意攔下 scrollend 後點燈",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/scroll/before/mobile-no-scrollend-W3.png",
+              "sha256": "10D639F8B33A25C841C22EE8819AFC3B5C652FE3C58E7FDE3477ACA50B4A9F1E",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "7F18C2177C6A248B0076D6CDF90E9962466D3BB898518D603CD74A15D1D026AE",
+              "appSHA256": "947F3327EE4C301D7A7DF1681D3FC0425A460018ABE420E01B17FFA534F01AA3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/scroll/mobile-no-scrollend-W3.png",
+              "sha256": "2D07D4C1E8938EE73F5599C9E339CE4D6028893AC1A8313A0DE82B4B48E152E8",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "8C3C24015000480E2BCD16EFC69516E4CC922A6F6B62DD73636E5765C5915898",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "W3-tab-gestures-mobile-result.png",
+          "source": "work/q5/q5-release/capture/scroll/mobile-tabs-W3.png",
+          "sha256": "E58F3AC4BF5DF1222DFC23E69D48A9C1C8EEFAFD1D21C750DFEBF121CEDA9EAF",
+          "device": "mobile",
+          "size": [
+            390,
+            844
+          ],
+          "description": "捲動後單指點頁籤，切到布局"
+        },
+        {
+          "file": "W3-tab-gestures-desktop-result.png",
+          "source": "work/q5/q5-release/capture/scroll/desktop-tabs-W3.png",
+          "sha256": "F9840FFE7EF3539B7300131F804FC0BCB732D8F1A27064BB3C2EF099A77BB8A5",
+          "device": "desktop",
+          "size": [
+            1440,
+            900
+          ],
+          "description": "滑鼠切到布局，再用鍵盤 Enter 回接線圖"
+        }
+      ],
+      "measurements": [
+        {
+          "source": "work/q5/q5-release/capture/scroll/mobile-no-scrollend-W3.json",
+          "file": "measurements/mobile-no-scrollend-W3.json",
+          "sha256": "0DD0544E45F944DA69D98238BA218CC54D52FE569C30307FB988D579E1DC8820"
+        },
+        {
+          "source": "work/q5/q5-release/capture/scroll/mobile-tabs-W3.json",
+          "file": "measurements/mobile-tabs-W3.json",
+          "sha256": "AE63DFED3EDCB390EDE054990741A4312FBFA67E6CE20458813E4740105C71C0"
+        },
+        {
+          "source": "work/q5/q5-release/capture/scroll/desktop-tabs-W3.json",
+          "file": "measurements/desktop-tabs-W3.json",
+          "sha256": "1A97819628DBC5B5B02ADA3CFFED41E007A6CB6A15F3262B4A7C6E1847902D95"
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "title": "帶電導線直連 N 時的分路保護",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W1-before-confirm-mobile-change.webp",
+          "sha256": "72627818C95F653028F0E3C4D372CEDD1B41711A5C84B9FF3708E8B297C41565",
+          "device": "mobile",
+          "scene": "before-confirm",
+          "description": "從接線盒 L′ 連到 N，查看確認前的提示",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/electric/before/mobile-W1-layout-before-confirm.png",
+              "sha256": "4FA7F8CF6B356E89CF7B465FBA94EE9BB7A6DE9BE6004A578C9D1482B646ACF5",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "46AA881A532CA18BF7908176DC2155FF85A867B7BC188B2DC31398B86B0B18AF",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/short/mobile-W1-layout-before-confirm.png",
+              "sha256": "2E83287E4E1DF7CC113D3959EEB6F1FEF40C3AB75124DFBC2B5ABD6A483B6435",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "35F176F11BBE331F99844827683AE2F53DFB4CAE094FE69600B8D49A09BF9C69",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W1-before-confirm-desktop-change.webp",
+          "sha256": "4ECCB630FE01A89E5B824A250E3FECB6DAA274CDE30A091A827CF38121C6FBF8",
+          "device": "desktop",
+          "scene": "before-confirm",
+          "description": "從接線盒 L′ 連到 N，查看確認前的提示",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/electric/before/desktop-W1-layout-before-confirm.png",
+              "sha256": "E5AA65C32BF92CE2D0FF60BD09A0DA48AA7544640BB365C6617E465442B0C965",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "605D6A6DAE6A4552C10148A882DA35770D529AAF39924CBC4ABDBA194B3C3EDD",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/short/desktop-W1-layout-before-confirm.png",
+              "sha256": "4F01D3BAFD6C9F6615F15D418B38E5B003D1DC1CFB76AE5F1754847D89FBC2FD",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "F2D5F8A2374DFC43115E1ABE2FA1A7A1F417C537685AE9F3EC91AC02911DCF21",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W1-legacy-wiring-mobile-change.webp",
+          "sha256": "C2CB8439F19A08295B6BA750BBBBB8027CAA7AED6C7532F2FCBCBDB40649004D",
+          "device": "mobile",
+          "scene": "legacy-wiring",
+          "description": "載入已經接成短路的專案後展開診斷",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/electric/before/mobile-W1-legacy-wiring.png",
+              "sha256": "2B093931A546B396351922E51986677213470808F9A44443B52E1B616DB34CBF",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "6585B9E8336C8FE658886D9C9110F18D158FAF09EBCAA5A773905947E7D7C596",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/short/mobile-W1-legacy-wiring.png",
+              "sha256": "210376EC2A014A135B4F399076414997DBA04AA6D4BFB7D2057D67C178894C7B",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "FB020ED52580386FB7A4E9F8CCA5A93382DFC14D2BA03982BB60DF05E4170E96",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W1-legacy-wiring-desktop-change.webp",
+          "sha256": "3D9444F1926E722143D2726002E06F0AD2C430125F13CCAC9D17B902AB388C5D",
+          "device": "desktop",
+          "scene": "legacy-wiring",
+          "description": "載入已經接成短路的專案後展開診斷",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/electric/before/desktop-W1-legacy-wiring.png",
+              "sha256": "6EC5C0F6B4DEAAC1489FF317C9E808C23BFD18027E78BB8686F6FFBEF4DC44D4",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "3E3A7EE51198BB43AF063F734EF5651E2DEADCF9A9BBEDDACFDD854D0BCC97D7",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/short/desktop-W1-legacy-wiring.png",
+              "sha256": "F6BADC378A3C68FB99F11BBA658E06CD079636D73077F8911B8CCD0596979B98",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "6C7FF5B38414395A24C4A435AA3189229C6E5427EE87813552BF3D2B90F7487E",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W1-legacy-panel-mobile-change.webp",
+          "sha256": "F61DE728ADD7DE87D97E90639A6E9B2922FD23510540EBDEC46E18C8CDD37C49",
+          "device": "mobile",
+          "scene": "legacy-panel",
+          "description": "在配電盤查看同一故障分路",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/electric/before/mobile-W1-legacy-panel.png",
+              "sha256": "940E8663F36B72892A2174146588E36F3AAF375212FEF5493CB45F14612DE0CA",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "BF807B579480BDD89DB3C9DD7445FB5A46234A8E5CB4F01264F95BE3E28A1DB2",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/short/mobile-W1-legacy-panel.png",
+              "sha256": "90695FC20907AD65BC372C32D5D10F858A356BF8A0E26BD42BA6BCB30101FAD2",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "19612405B11EAA7825B0C1B07D2C7485186BFD4ACB63BFB6CD9564993117DD89",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W1-legacy-panel-desktop-change.webp",
+          "sha256": "8D5810DC5B0AC60D4EB20C44088131E39D380910A76BB54F2A1EF3018ADF6D99",
+          "device": "desktop",
+          "scene": "legacy-panel",
+          "description": "在配電盤查看同一故障分路",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/electric/before/desktop-W1-legacy-panel.png",
+              "sha256": "63DA2B27F7E59CC1122024D74FE8EE2A46691FA7EA90C7D3501BCE464B8CE841",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "05C05B28CF28C0CFC347764B3D9760594E0ED4954EF7551A0B6344EC2CC7085C",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/short/desktop-W1-legacy-panel.png",
+              "sha256": "E32CADC4B6F186BDC443D6F576FE0AC4D3F5375215CC0FE35B157C90471D4E25",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "E483D18405F9DCA12A458FC80EB42257FE58A8DD6394F57FA6672255CE361613",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [],
+      "measurements": []
+    },
+    {
+      "id": "W2",
+      "title": "極性接反後關閉分路的帶電警告",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W2-panel-mobile-change.webp",
+          "sha256": "1047DF4DB958C2EF4E5A3ACEE35638BBE997661AD7634D70DE3F8E2EF9A182EE",
+          "device": "mobile",
+          "scene": "panel",
+          "description": "關閉客廳照明分路後查看盤面",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/polarity/mobile-W2-panel.png",
+              "sha256": "E3F7FEEC40477887DFD73EAE08AB9AFA15C058446BA5A42414D044D2ABEDE78B",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "654BB53071488830BA82844ED6198254B568F68A60E4EEDE7E49C9246331E068",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/polarity/mobile-W2-panel.png",
+              "sha256": "A0DC0F7AC3B1F1A8EBE54023AD44B7BD926E32A6F5D05EB4E535DFF5B5E7C968",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "3A53FE302F628B1544F17C3406305B8CC4D0C78EE727053D604079CE0C0A948B",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W2-panel-mobile-reference.webp",
+          "sha256": "12618F52068A2967F4A3AD16F38F98D1E5F01F75BF642243EC9F892E4BFD077B",
+          "device": "mobile",
+          "scene": "panel",
+          "description": "關閉客廳照明分路後查看盤面",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/02/mobile-device-d2-off.png",
+              "sha256": "ABE83D2FA75346B224088FB71C659F3DC2ED1C8AFF59247512396BEC2464C85F",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "80E6696B51D31888116FBEBF9E82D537A4ACCC3D699CBAF130B5086DFFF20C71",
+              "design": "references/design/修正稿/02-配電盤/目標稿.html",
+              "designSHA256": "CE3BC221239E620ADEF4F13E02DA3351F6938E93D4AC8960A6B2BC1A0756588D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/polarity/mobile-W2-panel.png",
+              "sha256": "A0DC0F7AC3B1F1A8EBE54023AD44B7BD926E32A6F5D05EB4E535DFF5B5E7C968",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "3A53FE302F628B1544F17C3406305B8CC4D0C78EE727053D604079CE0C0A948B",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W2-panel-desktop-change.webp",
+          "sha256": "708148A16CBE39C9E6A9B30CE578C095A6191EA5F6678F083A45C5E4611E52B7",
+          "device": "desktop",
+          "scene": "panel",
+          "description": "關閉客廳照明分路後查看盤面",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/polarity/desktop-W2-panel.png",
+              "sha256": "C83FB0FDFED851DE6B6C6A7C29014F8E83617C45E29C92460A3FECD94B879947",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "5FE967EBC15F494ADFDE3A7D9648220681835F3335B55EA4444C2B66DA1099A4",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/polarity/desktop-W2-panel.png",
+              "sha256": "0413D2555223722903FB562681D0355CB8BBE4D7EBEF39EC0070A7AF290CF43C",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "5C07131A54EE86C3CE35F3551697524E61A03F3C7F56A34F8A9E079A5E070C82",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W2-panel-desktop-reference.webp",
+          "sha256": "A0E1738E89AA66D3DE4FE23B6A2A0B86A698B85FC4ED1ECD64A4F7DE62D856CB",
+          "device": "desktop",
+          "scene": "panel",
+          "description": "關閉客廳照明分路後查看盤面",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/02/desktop-device-d2-off.png",
+              "sha256": "027035AF9341792177182A9AB89F481E2ECCB5F2C2F410A5FA650E8D6AFA6829",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "A3911B45B5207082C2E6A6143D81E95A9574DAE67DD5E5F6250D7957E9CA7B19",
+              "design": "references/design/修正稿/02-配電盤/目標稿.html",
+              "designSHA256": "CE3BC221239E620ADEF4F13E02DA3351F6938E93D4AC8960A6B2BC1A0756588D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/polarity/desktop-W2-panel.png",
+              "sha256": "0413D2555223722903FB562681D0355CB8BBE4D7EBEF39EC0070A7AF290CF43C",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "5C07131A54EE86C3CE35F3551697524E61A03F3C7F56A34F8A9E079A5E070C82",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W2-wiring-mobile-change.webp",
+          "sha256": "6D8A518CFDA3B2F9D227FEC6A16EB34074868D2D76132F3A254B814791636449",
+          "device": "mobile",
+          "scene": "wiring",
+          "description": "切到接線圖查看帶電警告",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/polarity/mobile-W2-simulator.png",
+              "sha256": "E1437783D0A45939F10A8BB732A1D3B66ACBFEB0CACC3ED4D10636ED2E096B06",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "C4116A8CA1EE9461F9B1AEAC09BC70607D1CF8F95FBA1234DA0E1EF496DE4C99",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/polarity/mobile-W2-simulator.png",
+              "sha256": "DDA6EEDB212EF54B6164EF890A3704564D2EBA89F81BC8397F12F4938D0E0DC9",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "31AA7C82F288FD1EEAC0BDFF573FAED82D1D984E232889004D80EC9607FDDDE5",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W2-wiring-desktop-change.webp",
+          "sha256": "1FE09058B2B1313B2F6AA25E1DE77E75C071A7FBA4A71AF2B8F75E8FF22B93E4",
+          "device": "desktop",
+          "scene": "wiring",
+          "description": "切到接線圖查看帶電警告",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/polarity/desktop-W2-simulator.png",
+              "sha256": "33F3B0843771308018191ADE08EF7A538F89E55B3E8DE93F90258BD1891297B7",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "7229803B325A3A5CA64886C9BEFC681A334C074D6477A667BCB4516D94E3BD2E",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/polarity/desktop-W2-simulator.png",
+              "sha256": "004C4EFEF2ED98280456B4776CD6890AB5B8E843621C08AD3047187796D1F976",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "3B9C542DA52F56154C6A9C5C7D154E944A8D6A8BD5689A71E32F71C6AA621C82",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [],
+      "measurements": [
+        {
+          "source": "work/q5/q5-release/capture/polarity/mobile-W2.json",
+          "file": "measurements/mobile-W2.json",
+          "sha256": "60617A7C69BF63CCB14FA7010B06F26FBD20D71373A4E8D907104DEC66CC8D0C"
+        }
+      ]
+    },
+    {
+      "id": "W4",
+      "title": "找出造成短路的實際線號",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W4-table-mobile-change.webp",
+          "sha256": "5996E7D712E64D0E8679F8CEC80885DA88C7D46E562978D44CF82883DFB8A5EB",
+          "device": "mobile",
+          "scene": "table",
+          "description": "在施工接線表定位致因導線",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/mobile-W4-full-table.png",
+              "sha256": "1C1C19C12FCE3013F9B379CEC01046B8E3D82CC72943570814AAB3D0C70C3936",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "EE87AF9A4AC4D25C0C273D23F14B1E54EC8EB03D0CBA7DF621ACEB232749695E",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/mobile-W4-full-table.png",
+              "sha256": "64D702C49B36A2C5F449C50CF51A6474C48DFAE81E5ECEC26D2E473047293C43",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "680029C99B28D2BEFF96F0BC194415E25D354F0B485922FDB1B83DA977F610C6",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W4-table-mobile-reference.webp",
+          "sha256": "8FB84050C49008A80F1A21490B90AF58DADCAFA48F3B3511A78DCCED9719C09C",
+          "device": "mobile",
+          "scene": "table",
+          "description": "在施工接線表定位致因導線",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/03/mobile-06-table.png",
+              "sha256": "453C6B214F0A9C0584860CB72E878F42A1CEBB973AC6A13995E74D1AF9E04D13",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "95D9E5DEE55A04BB78EE629C55152AD5DBFC1F4EE408E3B4532D6F1210AFEE30",
+              "design": "references/design/修正稿/03-施工圖/目標稿.html",
+              "designSHA256": "8682D8F350C4EBBABD639E8A30FC816E6C190218BEE9DF5A85208B17B1FC0AF0"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/mobile-W4-full-table.png",
+              "sha256": "64D702C49B36A2C5F449C50CF51A6474C48DFAE81E5ECEC26D2E473047293C43",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "680029C99B28D2BEFF96F0BC194415E25D354F0B485922FDB1B83DA977F610C6",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W4-table-desktop-change.webp",
+          "sha256": "50A1A3B59EBAE5D5F3D2D1EB21F59AC0DF965BB90D95AE3BE8EF774BBE90A6AF",
+          "device": "desktop",
+          "scene": "table",
+          "description": "在施工接線表定位致因導線",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/desktop-W4-full-table.png",
+              "sha256": "AF26020B4FFCC0AFF6766D366991BAC8CFC158561F1249EAB8031DA15003F720",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "F801ABD28AF4DA309B945BCFE2763FC5A1B10A39A3FC8A70040CE185B21F59C7",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/desktop-W4-full-table.png",
+              "sha256": "9677CA3078FA30CBF2D53CD7765DD70075EC4A7EB13B76240E26BAD2FFCB6FAC",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "524D24AC88F5E74152581E4E908E275B47F0139D9F5FD23E22A3E741A573C383",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W4-table-desktop-reference.webp",
+          "sha256": "1C43587ADAA7C0021A5C2FD9FD90DE39F8687B9FF6FF54BEC1F2C81E33BB49DA",
+          "device": "desktop",
+          "scene": "table",
+          "description": "在施工接線表定位致因導線",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/03/desktop-06-table.png",
+              "sha256": "81ABA8B1BAD0A8E37EEDBA4A3094E0AD2FF85F7E39A041B631A151524EC8BAD4",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "FFC89F7FD37A473CB55312D5FF4B863B79D8F80ECADF7401CD79B30796E068A1",
+              "design": "references/design/修正稿/03-施工圖/目標稿.html",
+              "designSHA256": "8682D8F350C4EBBABD639E8A30FC816E6C190218BEE9DF5A85208B17B1FC0AF0"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/desktop-W4-full-table.png",
+              "sha256": "9677CA3078FA30CBF2D53CD7765DD70075EC4A7EB13B76240E26BAD2FFCB6FAC",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "524D24AC88F5E74152581E4E908E275B47F0139D9F5FD23E22A3E741A573C383",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W4-only-lamp-mobile-change.webp",
+          "sha256": "9DAF4F30DDAA65CED895F4C86C3ED0B0A9BA6CFDA4B012488D563A0A6C3DCE64",
+          "device": "mobile",
+          "scene": "only-lamp",
+          "description": "只看燈具 2 的線，查看第 15 條短路標示",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/mobile-W4-only-lamp-2.png",
+              "sha256": "227509823535010323CCD8912954DB7310C4EF87527FD8BAC8FFC9DE54F03D01",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "8BAC72F6CD9B88B904FDE4C87A4F9043CD10FAB3F7A4B2CBCA486597BC407649",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/mobile-W4-only-lamp-2.png",
+              "sha256": "8D6C4C4905DD893948092FE5FE8EC2899911B526F83855A1B506D3ACA2CDCF49",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "FB6ACC7A3586B5A4B2C7FA89A8D53AAFB4A1AF50B5FA0226CABC4BFC798CDD62",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W4-only-lamp-desktop-change.webp",
+          "sha256": "29E4559D7CA9BC3D29E729999CB05D09EB1FC891958CC6BB7F64ACF08BE9F388",
+          "device": "desktop",
+          "scene": "only-lamp",
+          "description": "只看燈具 2 的線，查看第 15 條短路標示",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/desktop-W4-only-lamp-2.png",
+              "sha256": "FD2A3E3B9ADA1BA8A3F3C6C36D97DBDD2AF986F3AA362822DC94FF320A10A84E",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "BC97490B409E9582209896EF48DC32299CE03AA392F78544C28E014C8775D990",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/desktop-W4-only-lamp-2.png",
+              "sha256": "1F44C69B8930C91DDBB28F0D21EED46E1DD037DDCA1B23673D43A978453EDE94",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "D39E53F30A71685401D64D2B0D198BF1022E155FE9C9BDC7BC3D88CB95D7EA53",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W4-repair-mobile-change.webp",
+          "sha256": "B277F42867DA6A0A6A90F6CD57C32BD66C905EE80B44FB5CE3C9435A33014039",
+          "device": "mobile",
+          "scene": "repair",
+          "description": "核對接線圖的修正按鈕與線號",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/mobile-W4-repair-number.png",
+              "sha256": "0156EBC6D99E7EA0606FB29A62DF49FE8BC4859F94C7121B590F7050333DB15A",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "326DDCC16A485465A8A3EF8A972622964E0B86F0B0A20A3A36D73B6704D10983",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/mobile-W4-repair-number.png",
+              "sha256": "CCB93D026D6939BD8CC22332E98A7614D771DB3D502EA36659F2BFEB58227890",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "6E30518D89F198B44401099F0E114A6944455533C0F5076DDDCC4B786B6E7462",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W4-repair-desktop-change.webp",
+          "sha256": "4811CAAA7544A7C86BDD21B81DAF141B4EF16078F47BACE8639A4937805BB659",
+          "device": "desktop",
+          "scene": "repair",
+          "description": "核對接線圖的修正按鈕與線號",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/desktop-W4-repair-number.png",
+              "sha256": "DFC5B66C7DC3F8234F0ED7A0A9592460DC88B4B27C3D9AAEE131BE47B0C16F52",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "703ACEDAD1BEA23954472BCF769F9408A056C21A8D869C7A658731854962B138",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/desktop-W4-repair-number.png",
+              "sha256": "4805E53EB0E01613CBCF30E871380B343C5963E169F2C27D3DEFC4DCAC9DBDC4",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "D37AE541F48DFEAC118A20E1C1BF8CF7DF39C64BD2D6274DB6F71CD341DC7AA3",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [],
+      "measurements": []
+    },
+    {
+      "id": "W5",
+      "title": "24 盞施工圖的燈位與標記",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W5-plan-mobile-change.webp",
+          "sha256": "1E21D7E3E73DC11CBC1B9D4D5094A30E53AEDEC3DF47FBA6E1E756AB2408F883",
+          "device": "mobile",
+          "scene": "plan",
+          "description": "在 100% 施工平面圖查看 24 盞燈",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/dense-plan/mobile-W5-24-plan.png",
+              "sha256": "778CD73F9DB4DB7CD8C0026A38A79B8AE6BEEBF775022CB435060A0F0B7D1A5F",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "04E813AA8571702F7DEE939D9EC08C05AC86BE3763BFE8B9D24F68D8A476222D",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/dense-plan/mobile-W5-24-plan.png",
+              "sha256": "C96A9E9CDA6A4FE1FC711B232862E4E85F9F71808F7DF534EB950F60915DE74A",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "B19234AD80BB72A62334301245E2D8B67A6FE8B5DD8F4C82BEE9C178B57FAA0C",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W5-plan-mobile-reference.webp",
+          "sha256": "40D0D8948C1E54215CD08CD3CE32C2E4E2DFBC8132146F11B7153D4367BACB47",
+          "device": "mobile",
+          "scene": "plan",
+          "description": "在 100% 施工平面圖查看 24 盞燈",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/03/mobile-04-room.png",
+              "sha256": "1B39A03621C9ADBF0C89836FE0C0328FBFBBEBFA76B0872A03ACE17EFC15BFA7",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "6A14CE1F34DDB7B262116BC8DB3A96CFE3A1EC1F0375E0C99DA9DB5CC7C06C04",
+              "design": "references/design/修正稿/03-施工圖/目標稿.html",
+              "designSHA256": "8682D8F350C4EBBABD639E8A30FC816E6C190218BEE9DF5A85208B17B1FC0AF0"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/dense-plan/mobile-W5-24-plan.png",
+              "sha256": "C96A9E9CDA6A4FE1FC711B232862E4E85F9F71808F7DF534EB950F60915DE74A",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "B19234AD80BB72A62334301245E2D8B67A6FE8B5DD8F4C82BEE9C178B57FAA0C",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W5-plan-desktop-change.webp",
+          "sha256": "CCA64768CC1C25AD03B9ED50A6006A339521048ECF74BDC4103E6B689EFCC499",
+          "device": "desktop",
+          "scene": "plan",
+          "description": "在 100% 施工平面圖查看 24 盞燈",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/dense-plan/desktop-W5-24-plan.png",
+              "sha256": "BE412676B07D35278FAD5F13DA9D668D3B54AD525C6CCEB12243F9D4528EDF33",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "B9C7BE1816EC8986AEC724774333C026431A752CBC66D2BC67845BC1CB6B51DB",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/dense-plan/desktop-W5-24-plan.png",
+              "sha256": "02BF642353AEC0A34B374DA3B2065A777153402A8C559EF947B5CD1308371F0E",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "C076CB870E91B97E96D03A022E39847447B2936E0D2D47F19D59243F2B82539C",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W5-plan-desktop-reference.webp",
+          "sha256": "84BA514EF848BC7830B4C5959A1A0583285C3CF66B7E0E11D155843103BB30FB",
+          "device": "desktop",
+          "scene": "plan",
+          "description": "在 100% 施工平面圖查看 24 盞燈",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/03/desktop-04-room.png",
+              "sha256": "81ABA8B1BAD0A8E37EEDBA4A3094E0AD2FF85F7E39A041B631A151524EC8BAD4",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "FFC89F7FD37A473CB55312D5FF4B863B79D8F80ECADF7401CD79B30796E068A1",
+              "design": "references/design/修正稿/03-施工圖/目標稿.html",
+              "designSHA256": "8682D8F350C4EBBABD639E8A30FC816E6C190218BEE9DF5A85208B17B1FC0AF0"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/dense-plan/desktop-W5-24-plan.png",
+              "sha256": "02BF642353AEC0A34B374DA3B2065A777153402A8C559EF947B5CD1308371F0E",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "C076CB870E91B97E96D03A022E39847447B2936E0D2D47F19D59243F2B82539C",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W5-card-mobile-change.webp",
+          "sha256": "D50707B54744EDAE6525DDFD23371A2029AEFE558C3A272C8E4AB7BCBE54F0DF",
+          "device": "mobile",
+          "scene": "card",
+          "description": "按平面圖第 24 號查看燈卡",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/dense-plan/mobile-W5-24-card.png",
+              "sha256": "D15F0FCBE1F5F4225F23683F998512D52EF6329F8F5B79E1B5E964F2B667C0DA",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "ECB6A639335C19B5DA0A856341058B20F83569D116BF1160FA8D94CEA7D8DFA8",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/dense-plan/mobile-W5-24-card.png",
+              "sha256": "83B83103FEA4B9A9FACC78A2C3D47D722C9FD874C469DE28102D801851CA2140",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "A4BAC72D3C26F40F0D53DF2D560EB415FC9AE8D01C116CB7CA950E27FD3B5550",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W5-card-desktop-change.webp",
+          "sha256": "7E872FF0886B39E8139AA429577F754D50B846858BEF3D1C5009D5DE6839B75B",
+          "device": "desktop",
+          "scene": "card",
+          "description": "按平面圖第 24 號查看燈卡",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/dense-plan/desktop-W5-24-card.png",
+              "sha256": "D43DD5A8AAB51D32F14CED62396DB62F6C64A04EFFD0D7A7AE49049DD02213D2",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "43B73C930FB5ACE0E125EED37289E817F8A421397E8AD6D8BEADD97D6F1B436D",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/dense-plan/desktop-W5-24-card.png",
+              "sha256": "8BD722612E9FCE54CE9778380AC3F8FFAD34D1861470D6B284BC3481B409C202",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "C0CAB56459B79A01455BBCF1FA08D94370A33D73C5258427281B3D2493BF7415",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "W5-six-lamps-mobile-result.png",
+          "source": "work/q5/q5-release/capture/dense-plan/mobile-W5-6-plan.png",
+          "sha256": "2812CFB067021D3FF2F13A5B41662B16DD14763D34240EEF35786EB06B3A1E4C",
+          "device": "mobile",
+          "size": [
+            390,
+            844
+          ],
+          "description": "六燈示範仍直接列出 A／B"
+        },
+        {
+          "file": "W5-six-lamps-desktop-result.png",
+          "source": "work/q5/q5-release/capture/dense-plan/desktop-W5-6-plan.png",
+          "sha256": "6E43A6C06DA4410BA41D017AD8F2A9F06ABCA65853C4199FCD90F57645AB18C2",
+          "device": "desktop",
+          "size": [
+            1440,
+            900
+          ],
+          "description": "六燈示範仍直接列出 A／B"
+        }
+      ],
+      "measurements": [
+        {
+          "source": "work/q5/q5-release/capture/dense-plan/mobile-W5-24.json",
+          "file": "measurements/mobile-W5-24.json",
+          "sha256": "ECFD65377BE737ECF2A0094F2866BFF87067AB310443D7BAA70599BBB2690C8D"
+        }
+      ]
+    },
+    {
+      "id": "W6",
+      "title": "施工圖上的未接 IC 黑線（COM）",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W6-table-mobile-change.webp",
+          "sha256": "76432298A6B9F51208F0446A365492F85DD11B45A94DAD8F3DC6A78025BA5AE3",
+          "device": "mobile",
+          "scene": "table",
+          "description": "查看未接 COM 的施工接線表",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/mobile-W6-missing-table.png",
+              "sha256": "EF2AE94E43FF4F3F18EB017F6703834248CBC5F48D74816B9A3B280CACFBADB8",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "014F9F8AA509C7A484348F30EAF024A830D8E2DA384CEE018060AE851CAD34DD",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/mobile-W6-missing-table.png",
+              "sha256": "089181E0ACBE672E65E9116F3A7B2A8A081AC08EA015B9C999BA492A8870477C",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "F2B7E62858684E209907853D2063AC8B64F6F13553BA90DA9EAB132AC17423D6",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W6-table-mobile-reference.webp",
+          "sha256": "F5C0A4C3DDAE1BF6F047A682CD4DC4C80EBFFCBBF0F7EA00E72771B54E11802C",
+          "device": "mobile",
+          "scene": "table",
+          "description": "查看未接 COM 的施工接線表",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/03/mobile-06-table.png",
+              "sha256": "453C6B214F0A9C0584860CB72E878F42A1CEBB973AC6A13995E74D1AF9E04D13",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "95D9E5DEE55A04BB78EE629C55152AD5DBFC1F4EE408E3B4532D6F1210AFEE30",
+              "design": "references/design/修正稿/03-施工圖/目標稿.html",
+              "designSHA256": "8682D8F350C4EBBABD639E8A30FC816E6C190218BEE9DF5A85208B17B1FC0AF0"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/mobile-W6-missing-table.png",
+              "sha256": "089181E0ACBE672E65E9116F3A7B2A8A081AC08EA015B9C999BA492A8870477C",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "F2B7E62858684E209907853D2063AC8B64F6F13553BA90DA9EAB132AC17423D6",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W6-table-desktop-change.webp",
+          "sha256": "BB5D9782D1BD9E05FC5794CC9137FA1415804ED3188B96F8C3D1FA98B03DE87A",
+          "device": "desktop",
+          "scene": "table",
+          "description": "查看未接 COM 的施工接線表",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/desktop-W6-missing-table.png",
+              "sha256": "52370537E3A9884C537E41D6822F116FBF2F3DA5C15E6AE181455F90F2666E84",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "8D75C8F2F1543357B6F74DDAFE1894E2DB23141C3D6D13E44D06EE5111D7201E",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/desktop-W6-missing-table.png",
+              "sha256": "5F6690E159495C2B5B40A83D128D2696B9140D94831852367F9FA1F6DF5AF9EC",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "B3861DFD0B6003B83DD53EF15558106778E6D2F33881E9AB8390C53920BD6E87",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W6-table-desktop-reference.webp",
+          "sha256": "B8FE5FEB5906C50AFA98A34043AB8A4956B939FF96621E951E92CFDD0627B26E",
+          "device": "desktop",
+          "scene": "table",
+          "description": "查看未接 COM 的施工接線表",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/03/desktop-06-table.png",
+              "sha256": "81ABA8B1BAD0A8E37EEDBA4A3094E0AD2FF85F7E39A041B631A151524EC8BAD4",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "FFC89F7FD37A473CB55312D5FF4B863B79D8F80ECADF7401CD79B30796E068A1",
+              "design": "references/design/修正稿/03-施工圖/目標稿.html",
+              "designSHA256": "8682D8F350C4EBBABD639E8A30FC816E6C190218BEE9DF5A85208B17B1FC0AF0"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/desktop-W6-missing-table.png",
+              "sha256": "5F6690E159495C2B5B40A83D128D2696B9140D94831852367F9FA1F6DF5AF9EC",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "B3861DFD0B6003B83DD53EF15558106778E6D2F33881E9AB8390C53920BD6E87",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W6-plan-mobile-change.webp",
+          "sha256": "F955B87BD50FB2D4C5D2B8CD0C8B81D7C421A110E68961BB26F8912A2B70F4EB",
+          "device": "mobile",
+          "scene": "plan",
+          "description": "查看施工平面圖上的缺線標示",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/mobile-W6-missing-plan.png",
+              "sha256": "5B3A135F0177423CA31BDC4D65718252E09B8588D56BC8CD5C7B95453FA60766",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "C174D3EFD85FA2A993204A480D0FBA6537556A690986B9F3C37D076DA3441302",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/mobile-W6-missing-plan.png",
+              "sha256": "56C8E9D2785F85824BABDD9481F6B7924AE6BB774C93CBA5368EDCBE430582C2",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "F341F686FCBE3C3D69CAA0CE89C4734E2035221671CFA663DC850CDA167F5C08",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W6-plan-desktop-change.webp",
+          "sha256": "C59C38E6F8BEEB3E7B789C580E0A8BE5242622C484FC23DB96B9D4ACDF6A274D",
+          "device": "desktop",
+          "scene": "plan",
+          "description": "查看施工平面圖上的缺線標示",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/desktop-W6-missing-plan.png",
+              "sha256": "52370537E3A9884C537E41D6822F116FBF2F3DA5C15E6AE181455F90F2666E84",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "8D75C8F2F1543357B6F74DDAFE1894E2DB23141C3D6D13E44D06EE5111D7201E",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/desktop-W6-missing-plan.png",
+              "sha256": "C462E7471AD60B8C679D630AC709258BF2031B274A87869DBCD3DBC80F530B0B",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "C11095A9593014DCFC85C7A89977E9B6C22CB34E837599AF44FF238B84AC364D",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "W6-connected-common-mobile-result.png",
+          "source": "work/q5/q5-release/capture/fault-display/mobile-W6-ic-common-table.png",
+          "sha256": "B12AF384C13F4BE5E84E2CFCC2EE552DBBA031C82A2C75EC8E1D49BBE669B752",
+          "device": "mobile",
+          "size": [
+            390,
+            844
+          ],
+          "description": "舊檔 ic:common 端名有實線"
+        },
+        {
+          "file": "W6-connected-common-desktop-result.png",
+          "source": "work/q5/q5-release/capture/fault-display/desktop-W6-ic-common-table.png",
+          "sha256": "6E43A6C06DA4410BA41D017AD8F2A9F06ABCA65853C4199FCD90F57645AB18C2",
+          "device": "desktop",
+          "size": [
+            1440,
+            900
+          ],
+          "description": "舊檔 ic:common 端名有實線"
+        },
+        {
+          "file": "W6-connected-neutral-mobile-result.png",
+          "source": "work/q5/q5-release/capture/fault-display/mobile-W6-ic-neutral-table.png",
+          "sha256": "B12AF384C13F4BE5E84E2CFCC2EE552DBBA031C82A2C75EC8E1D49BBE669B752",
+          "device": "mobile",
+          "size": [
+            390,
+            844
+          ],
+          "description": "舊檔 ic:neutral 端名有實線"
+        },
+        {
+          "file": "W6-connected-neutral-desktop-result.png",
+          "source": "work/q5/q5-release/capture/fault-display/desktop-W6-ic-neutral-table.png",
+          "sha256": "6E43A6C06DA4410BA41D017AD8F2A9F06ABCA65853C4199FCD90F57645AB18C2",
+          "device": "desktop",
+          "size": [
+            1440,
+            900
+          ],
+          "description": "舊檔 ic:neutral 端名有實線"
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "W7",
+      "title": "復原後的燈名卡與對應燈位",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W7-layout-undo-mobile-change.webp",
+          "sha256": "6558DA8F331C769951D8AF12165B4C030111928902CE05071BEC330274FC2AA9",
+          "device": "mobile",
+          "scene": "layout-undo",
+          "description": "跨頁連續四次復原後回到布局",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/w9/before7/mobile-W7-four-undos-four-undos.png",
+              "sha256": "BD25871BCCA4421596E4DCDCAF7858AA92E4A59FBB93A103117E85AC4B5F53C3",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "3B880E3A8FC17F993BEECE99C8832D4CD2287557FD252736F6C2AD8808F73789",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W7-four-undos-four-undos.png",
+              "sha256": "26F7A946ADADCEC9BB5C4786CAE55C0BC0E0DE3026A352A6D16E623CCD2673F4",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "30690172E6B9EA93FC19EE2999CBC77BCD7074D1ED7FCC33972A76EE5319CA12",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W7-layout-undo-mobile-reference.webp",
+          "sha256": "1E71CC50F0D6E85884CF5DA5A8A7EB0B32235D498A2317AEDBDF59CA78F01E8C",
+          "device": "mobile",
+          "scene": "layout-undo",
+          "description": "跨頁連續四次復原後回到布局",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/01-home-手機.png",
+              "sha256": "67C504785640B21ACC6A2BAFF479948CD9DAA8061CF36B661129A234ABEF8489",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "F880679707B0D957714FB1CA0D52334625D12E953A57F1538A4C0C40903733C8",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W7-four-undos-four-undos.png",
+              "sha256": "26F7A946ADADCEC9BB5C4786CAE55C0BC0E0DE3026A352A6D16E623CCD2673F4",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "30690172E6B9EA93FC19EE2999CBC77BCD7074D1ED7FCC33972A76EE5319CA12",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W7-layout-undo-desktop-change.webp",
+          "sha256": "0304F5E5A1EB5221E9DF6A1CF717996DE5E854871ACD3BCC6AB053D6F339F3A0",
+          "device": "desktop",
+          "scene": "layout-undo",
+          "description": "跨頁連續四次復原後回到布局",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/w9/before7/desktop-W7-four-undos-four-undos.png",
+              "sha256": "801EBD4AD1DC7CD610561EAC59FC0ADDEB9AF2E6097FFC06827FB3FE4949C4DD",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "4A643E245700F7B374411E1FF962BB440C88876E549A6EE2D2E48EE3BC790BAC",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W7-four-undos-four-undos.png",
+              "sha256": "3E489839E575FAA13EEB011FED1659A3AC10532DE23CC849DCDA13C6461A19A6",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "E2786E67678DBBD37C3AA988FE139A74E592497035F14B825A8B950122AD8000",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W7-layout-undo-desktop-reference.webp",
+          "sha256": "C65F146F60DF810C6C08E19B38A33BB28E9FFFA58F94F117B9346EF00F12B447",
+          "device": "desktop",
+          "scene": "layout-undo",
+          "description": "跨頁連續四次復原後回到布局",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/01-home-桌面.png",
+              "sha256": "5205C6F82658003623B8E9146918E6E3D17ABB2CAF083FB70D4061D841938ABF",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "BC2FE48DB128388B124B274719EBAF073B02340A8730D94A493372F5174E7C0E",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W7-four-undos-four-undos.png",
+              "sha256": "3E489839E575FAA13EEB011FED1659A3AC10532DE23CC849DCDA13C6461A19A6",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "E2786E67678DBBD37C3AA988FE139A74E592497035F14B825A8B950122AD8000",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W7-demo-layout-mobile-change.webp",
+          "sha256": "80F48E436CB1D6A7F4B8CBC5919080D9BE1CA58086898A3C81B5C15D576C341F",
+          "device": "mobile",
+          "scene": "demo-layout",
+          "description": "首次打開六燈示範布局",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/w9/before7/mobile-W7-demo-demo.png",
+              "sha256": "9449F093AC64D2F5FB96B76BA45B1FF3ED01C41D7A451D96C940A4BAEE48EDCC",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "1CF0A0CB44F206F9A47FDB413C6CDB490106CE4D230AA76BF7674D7734A06A49",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W7-demo-demo.png",
+              "sha256": "2B8D63B16BDB40D70EC6AA8E906F701709BFCEEC02C39062A9FC9F2EE846E491",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "47FECAE29CBAAEB93B50112FC5E26B0A84C2E19C0357512E8EBBC828B216DB9E",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W7-demo-layout-mobile-reference.webp",
+          "sha256": "CD99B48550DD12BCDD4A3D3CC10D33A286AD7E6C1D40CB4AFB7D7CE4AABF5CB7",
+          "device": "mobile",
+          "scene": "demo-layout",
+          "description": "首次打開六燈示範布局",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/01-home-手機.png",
+              "sha256": "67C504785640B21ACC6A2BAFF479948CD9DAA8061CF36B661129A234ABEF8489",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "F880679707B0D957714FB1CA0D52334625D12E953A57F1538A4C0C40903733C8",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W7-demo-demo.png",
+              "sha256": "2B8D63B16BDB40D70EC6AA8E906F701709BFCEEC02C39062A9FC9F2EE846E491",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "47FECAE29CBAAEB93B50112FC5E26B0A84C2E19C0357512E8EBBC828B216DB9E",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W7-demo-layout-desktop-change.webp",
+          "sha256": "5ACED9B2D58EA958BBB7F313400364A42FAE2D1930ACCA33F3609D05650FC2C4",
+          "device": "desktop",
+          "scene": "demo-layout",
+          "description": "首次打開六燈示範布局",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/w9/before7/desktop-W7-demo-demo.png",
+              "sha256": "BD61663D61EEBFC5BAC7A12B7F5E670FEE3171B6991286A665DB639B26D16FA2",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "3638E03BD929696FCD43131C4EFD729C7D9E0CA438BC63A466271D82319B19F0",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W7-demo-demo.png",
+              "sha256": "674750711B1E6859C2A3FC0943E824049BC3E5E510404DCEAC87ED455E69799A",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "257C0C7C3408BA15EF1B84E6EE48FEB00B0462F85F07E51EEEE2761536F67D63",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W7-demo-layout-desktop-reference.webp",
+          "sha256": "43B2480EFCC3FCD12BA1096FF5029AB90E97421293B6365FD3C8CA8F5A9DE483",
+          "device": "desktop",
+          "scene": "demo-layout",
+          "description": "首次打開六燈示範布局",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/01-home-桌面.png",
+              "sha256": "5205C6F82658003623B8E9146918E6E3D17ABB2CAF083FB70D4061D841938ABF",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "BC2FE48DB128388B124B274719EBAF073B02340A8730D94A493372F5174E7C0E",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W7-demo-demo.png",
+              "sha256": "674750711B1E6859C2A3FC0943E824049BC3E5E510404DCEAC87ED455E69799A",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "257C0C7C3408BA15EF1B84E6EE48FEB00B0462F85F07E51EEEE2761536F67D63",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W7-layout-8x3-mobile-change.webp",
+          "sha256": "6A9CC760F6845ACCDF638C3F04C8238B66BC5A3F5CB5345159540D3ADCC1503D",
+          "device": "mobile",
+          "scene": "layout-8x3",
+          "description": "重排 8 × 3 公尺房間",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/w9/before7/mobile-W7-8x3-8x3.png",
+              "sha256": "53203C1A2627DC84E7C3847B37BF9C14F4A47DA514F37E7556A13CF916573A4F",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "DD2F0CCF54F47F353946203A90842A8C6816165D29AD43104860E1712D9BB6D9",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W7-8x3-8x3.png",
+              "sha256": "7904719EC46D1F301836EEFFA6C8F62EAED300943ADE6C1C780D66364E71986D",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "F27946522628DBB8FF20927C407C857E7AFEDB9E34718AD207E537A02BE6250A",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W7-layout-8x3-mobile-reference.webp",
+          "sha256": "C71473373FF6030AEF2E97FAAD65B44EF39310B11ED1792736B0CF1D637E933B",
+          "device": "mobile",
+          "scene": "layout-8x3",
+          "description": "重排 8 × 3 公尺房間",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/01-home-手機.png",
+              "sha256": "67C504785640B21ACC6A2BAFF479948CD9DAA8061CF36B661129A234ABEF8489",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "F880679707B0D957714FB1CA0D52334625D12E953A57F1538A4C0C40903733C8",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W7-8x3-8x3.png",
+              "sha256": "7904719EC46D1F301836EEFFA6C8F62EAED300943ADE6C1C780D66364E71986D",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "F27946522628DBB8FF20927C407C857E7AFEDB9E34718AD207E537A02BE6250A",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W7-layout-8x3-desktop-change.webp",
+          "sha256": "793D1ED9A643FE729B2A42788B99164379FEEACF3BA36D44881F1FADC7E09C81",
+          "device": "desktop",
+          "scene": "layout-8x3",
+          "description": "重排 8 × 3 公尺房間",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/w9/before7/desktop-W7-8x3-8x3.png",
+              "sha256": "AE426C8FD6FD1D03935C8C623C54CA850903C5F4E4AB3D6D4E320283F512A78A",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "2FBCE99818FDD8913BCD877EC8760CBEDF35614632D7111FFF82AD403D1BDE72",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W7-8x3-8x3.png",
+              "sha256": "DE5D316793B6BEAB50420D7470DB48F0EC3DD0F6E630583EB0050FF9AFE36C6A",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "60904F3DDE62E3AC8A8D69100AA2684E9DB0692CE71C0A8AFFC092E821154579",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W7-layout-8x3-desktop-reference.webp",
+          "sha256": "B2C58927266ED7C33CAF806084A75DAB3E7BC37894DC6DB8796DE39FED309A2B",
+          "device": "desktop",
+          "scene": "layout-8x3",
+          "description": "重排 8 × 3 公尺房間",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/01-home-桌面.png",
+              "sha256": "5205C6F82658003623B8E9146918E6E3D17ABB2CAF083FB70D4061D841938ABF",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "BC2FE48DB128388B124B274719EBAF073B02340A8730D94A493372F5174E7C0E",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W7-8x3-8x3.png",
+              "sha256": "DE5D316793B6BEAB50420D7470DB48F0EC3DD0F6E630583EB0050FF9AFE36C6A",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "60904F3DDE62E3AC8A8D69100AA2684E9DB0692CE71C0A8AFFC092E821154579",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "W7-compact-g2-mobile-result.png",
+          "source": "work/q5/q5-release/capture/layout/mobile-W7-8x3-compact-g2.png",
+          "sha256": "F7C686ACE38550568C15240B5E17DE0B34B454292DE44F9D82BF41D10716F120",
+          "device": "mobile",
+          "size": [
+            390,
+            844
+          ],
+          "description": "8 × 3 公尺全圖點燈具 2，燈卡顯示「A：黃輸出 · B：N · 亮」"
+        },
+        {
+          "file": "W7-compact-g3-mobile-result.png",
+          "source": "work/q5/q5-release/capture/layout/mobile-W7-8x3-compact-g3.png",
+          "sha256": "22D2587ECEB4C39BD3B82BBA657F6FFBFC6947205EC3C07AAC3A01487157A978",
+          "device": "mobile",
+          "size": [
+            390,
+            844
+          ],
+          "description": "8 × 3 公尺全圖點燈具 3，燈卡顯示「A：白輸出 · B：N · 滅」"
+        }
+      ],
+      "measurements": [
+        {
+          "source": "work/q5/q5-release/capture/layout/mobile-W7-demo.json",
+          "file": "measurements/mobile-W7-demo.json",
+          "sha256": "8A7A563DA3A23FB503988DB069FA350D2D3F90792831D2C7E047D5F658D09221"
+        },
+        {
+          "source": "work/q5/q5-release/capture/layout/mobile-W7-8x3.json",
+          "file": "measurements/mobile-W7-8x3.json",
+          "sha256": "EB093963CD04DEB659687B6EC23489B925754025711CDEBF5AE9888BB3B1206B"
+        },
+        {
+          "source": "work/q5/q5-release/capture/layout/mobile-W7-four-undos.json",
+          "file": "measurements/mobile-W7-four-undos.json",
+          "sha256": "6EC0C3F1A19CE1808F258F2B64EE4714324B3B4C8F9C473A694D6A410AF40517"
+        }
+      ]
+    },
+    {
+      "id": "W8",
+      "title": "密集排燈與斜牆的 IC 端字",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W8-layout-24-mobile-change.webp",
+          "sha256": "D4567856365CE8850350BD8418E0181E190640C4811B0087CD9D84D37A7D8BD2",
+          "device": "mobile",
+          "scene": "layout-24",
+          "description": "查看 24 盞附近的 IC 腳位",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/layout/mobile-W8-24-24.png",
+              "sha256": "DF2EE70A559847C85122DA07A61A4F3BE0B31F5343BDDD0A7D8A78214F0A86DD",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "52EA45D058FC6668A2AD0A201815DA4D15A6F1AE391669BD79EC06EBB7CE291D",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W8-24-24.png",
+              "sha256": "8C25F1840C185B7F5CA296CCE035A8ECBFC3B09E2556D39B9D8B2A6C876228B2",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "D41A108D853A530BBC64D98E81A254768B4F231A428F1E5E6C07D403AE2E1A6E",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W8-layout-24-mobile-reference.webp",
+          "sha256": "4053D7C36BBD833CB111B542969B56E187696601118FFF59DC9E4865997F9F87",
+          "device": "mobile",
+          "scene": "layout-24",
+          "description": "查看 24 盞附近的 IC 腳位",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/01-home-手機.png",
+              "sha256": "67C504785640B21ACC6A2BAFF479948CD9DAA8061CF36B661129A234ABEF8489",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "F880679707B0D957714FB1CA0D52334625D12E953A57F1538A4C0C40903733C8",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W8-24-24.png",
+              "sha256": "8C25F1840C185B7F5CA296CCE035A8ECBFC3B09E2556D39B9D8B2A6C876228B2",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "D41A108D853A530BBC64D98E81A254768B4F231A428F1E5E6C07D403AE2E1A6E",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W8-layout-24-desktop-change.webp",
+          "sha256": "C1F8968D8686D0DF068EC5E7FA5C1FF2485D80666C43317151274155830A934B",
+          "device": "desktop",
+          "scene": "layout-24",
+          "description": "查看 24 盞附近的 IC 腳位",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/layout/desktop-W8-24-24.png",
+              "sha256": "F95A439E787CF145289A82772B49276A53B67DA6FCB1D32133E70792404242E9",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "A6ACB5D7C325C9E83021241BFD51C650CEE5C01E89A4E8329519EE8BA390E636",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W8-24-24.png",
+              "sha256": "E2D5C8A14B5C06F11C6A0538800112E9F8537ACDD2BB31A96A06E1C8B8F8748D",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "6CBC55A06607A25664A88EFC81D7453035A1B7CE6AD2DDD3B0F61AD432272662",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W8-layout-24-desktop-reference.webp",
+          "sha256": "B42BA4BC42FE5E684A1992333E93A7891027FC975FADDD0F5A8D5EB24C6CF096",
+          "device": "desktop",
+          "scene": "layout-24",
+          "description": "查看 24 盞附近的 IC 腳位",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/01-home-桌面.png",
+              "sha256": "5205C6F82658003623B8E9146918E6E3D17ABB2CAF083FB70D4061D841938ABF",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "BC2FE48DB128388B124B274719EBAF073B02340A8730D94A493372F5174E7C0E",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W8-24-24.png",
+              "sha256": "E2D5C8A14B5C06F11C6A0538800112E9F8537ACDD2BB31A96A06E1C8B8F8748D",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "6CBC55A06607A25664A88EFC81D7453035A1B7CE6AD2DDD3B0F61AD432272662",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W8-layout-slant-mobile-change.webp",
+          "sha256": "B32C959329A110CDBB6DB48B7F0BF7866C79B9C8AC14BFBA762CB2ECC00ADC5F",
+          "device": "mobile",
+          "scene": "layout-slant",
+          "description": "查看斜牆房間的 IC 腳位",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/layout/mobile-W8-slant-slant.png",
+              "sha256": "20B5F107F64B18F59FB17496A76A3CDDE66F9311F864672DE7F6CB790929CF6A",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "98511DB5B0E1A6E29D1F60594798604CCF21D90C233C57CFE6EDD58840A21E55",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W8-slant-slant.png",
+              "sha256": "F632B94242E8ABFD1EA4456CB71B3C08B655E7363E73DBC079DE880DEC7834FD",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "18B8E0E8167001D7178E126442F8EB4FB1B3B3749928B537E2CEB0D287CE1F26",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W8-layout-slant-mobile-reference.webp",
+          "sha256": "05E70E89410CEE23EC23C64DF7B76B43ACDD6C8167D29CE6EFE3CBC668086045",
+          "device": "mobile",
+          "scene": "layout-slant",
+          "description": "查看斜牆房間的 IC 腳位",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/01-home-手機.png",
+              "sha256": "67C504785640B21ACC6A2BAFF479948CD9DAA8061CF36B661129A234ABEF8489",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "F880679707B0D957714FB1CA0D52334625D12E953A57F1538A4C0C40903733C8",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W8-slant-slant.png",
+              "sha256": "F632B94242E8ABFD1EA4456CB71B3C08B655E7363E73DBC079DE880DEC7834FD",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "18B8E0E8167001D7178E126442F8EB4FB1B3B3749928B537E2CEB0D287CE1F26",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W8-layout-slant-desktop-change.webp",
+          "sha256": "C1EBE548AAA7A8C42972192F064D5ABA8B199DBF159C3ABBF2DB357A669C850A",
+          "device": "desktop",
+          "scene": "layout-slant",
+          "description": "查看斜牆房間的 IC 腳位",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/layout/desktop-W8-slant-slant.png",
+              "sha256": "96BD8D17C0E69446CD1E2129ADB8E185A40EC460F6C8A4AC61D56C5C4635EDAE",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "3C6E46BF60CAEA0C53CE3D8A42B62B86505E5294AECA11834A8DD20F99D097A2",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W8-slant-slant.png",
+              "sha256": "D3D918512B04A8E470F930ADA4BA6A36960BE9FE9AD94023CA00316A73D0A3B1",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "FC79B074449FA738D2C970DF516C92CD3AE6D951C1C30992DE8A068146A6807F",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W8-layout-slant-desktop-reference.webp",
+          "sha256": "A1C341A2523E461759D2C9E8B056D19D0D2C8FF0DD3A42881E653080D6494DBC",
+          "device": "desktop",
+          "scene": "layout-slant",
+          "description": "查看斜牆房間的 IC 腳位",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/01-home-桌面.png",
+              "sha256": "5205C6F82658003623B8E9146918E6E3D17ABB2CAF083FB70D4061D841938ABF",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "BC2FE48DB128388B124B274719EBAF073B02340A8730D94A493372F5174E7C0E",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W8-slant-slant.png",
+              "sha256": "D3D918512B04A8E470F930ADA4BA6A36960BE9FE9AD94023CA00316A73D0A3B1",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "FC79B074449FA738D2C970DF516C92CD3AE6D951C1C30992DE8A068146A6807F",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [],
+      "measurements": [
+        {
+          "source": "work/q5/q5-release/capture/layout/mobile-W8-24.json",
+          "file": "measurements/mobile-W8-24.json",
+          "sha256": "E96444758C9789B066F3D6271A153F14B9F6A3AD29F0AEAE72AE901FC67730DB"
+        }
+      ]
+    },
+    {
+      "id": "W9",
+      "title": "原頁復原後的提示與設備",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W9-one-room-mobile-change.webp",
+          "sha256": "03B02CAEDF682C0ADF151708A1C2691C8FCE232756FD7863278E9E858C854FD2",
+          "device": "mobile",
+          "scene": "one-room",
+          "description": "先刪臥室，再在布局頁刪燈具 2 並復原",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/w9/before9/mobile-W9-one-room-local-undo.png",
+              "sha256": "E696923DC44D9E3A840B60EA85B35B9D6864809B26BD17725B55431116BA9B06",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "E9946700F52321CFB456951814DAE1A7A9B2A81008A98BBC37BA660847DD14F1",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W9-one-room-local-undo.png",
+              "sha256": "9118467CD75F84AE5FE80232B6FB93AAA14437BACD62A996536588E7F0EAC970",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "AA229322A2E0610533418F5758F0F8D956549E8C097BC23FBDB71D00D6648C30",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W9-one-room-mobile-reference.webp",
+          "sha256": "505A884C9702F057667641A076EFCAC21EB091DA3B24E63FBB9B590D5F050574",
+          "device": "mobile",
+          "scene": "one-room",
+          "description": "先刪臥室，再在布局頁刪燈具 2 並復原",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/12-located-手機.png",
+              "sha256": "EFFFF706F8AB86B319F47EC8D61DC3F21FFB39F6E3EF81D6353E36246C1403E8",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "2917CD6CAA0B12090D64355AE8DC55108BF7FBFCAEE986DE19C692B68AB615D6",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W9-one-room-local-undo.png",
+              "sha256": "9118467CD75F84AE5FE80232B6FB93AAA14437BACD62A996536588E7F0EAC970",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "AA229322A2E0610533418F5758F0F8D956549E8C097BC23FBDB71D00D6648C30",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W9-one-room-desktop-change.webp",
+          "sha256": "1303E5D23245C7D7068B90652CA397D29E1E0F7D36017845345E5BFF29689A28",
+          "device": "desktop",
+          "scene": "one-room",
+          "description": "先刪臥室，再在布局頁刪燈具 2 並復原",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/w9/before9/desktop-W9-one-room-local-undo.png",
+              "sha256": "39A175B4F8F5790DD8FE3009E2FE6675462A48641C4BB43BDEB4DE96F9B7A016",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "1C9B11F341DB789394F5AD184FA9B288BF831D05B1973691BFE737FFE9FC91CC",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W9-one-room-local-undo.png",
+              "sha256": "3F457E40DDE78F2FD5A7F4C4A1116112979234E1EAFFE0686846CFB23F68B4AF",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "C7CC812EB19CCDA2600DE9D4CE5CD3555041E9CCCCE27475B73BFF52AF012980",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W9-one-room-desktop-reference.webp",
+          "sha256": "136CBA7A5754C1944B55E7FA2C4C02E480F85DD8193CD41B5489C7C5DF1E33DA",
+          "device": "desktop",
+          "scene": "one-room",
+          "description": "先刪臥室，再在布局頁刪燈具 2 並復原",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/12-located-桌面.png",
+              "sha256": "52433AD06D9ED751B1FFCC259AD16E216F658C8720EC70FD2180857208FF4903",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "BA127D6F486B6BAADDED2A9B950F22A72C2ED66A699265F806726F3820B0979E",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W9-one-room-local-undo.png",
+              "sha256": "3F457E40DDE78F2FD5A7F4C4A1116112979234E1EAFFE0686846CFB23F68B4AF",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "C7CC812EB19CCDA2600DE9D4CE5CD3555041E9CCCCE27475B73BFF52AF012980",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W9-two-rooms-mobile-change.webp",
+          "sha256": "FE9E83507A3A76045EFC709B76593C3D0B04C7083DAE1EE9FA77A52E8156F1A7",
+          "device": "mobile",
+          "scene": "two-rooms",
+          "description": "保留兩房，直接在布局刪燈後按復原",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/w9/before9/mobile-W9-local-local-undo.png",
+              "sha256": "86698883E54B9F07062F533C2674812B9062A511AA73CDE5B5FD100323BD9BD2",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "4363A836096FB08AFC9D977BD45830E58D702943699D77BE1CD7F3876185C4F2",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W9-local-local-undo.png",
+              "sha256": "4170540BF749A2C83C20DDB68413820EBC992539F6F2EF7255ED456E8B852474",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "55EC9B6C1D788CB3F9CB01F6DBA05E898A066816914AD173BA09AD2F37ACA1E6",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W9-two-rooms-mobile-reference.webp",
+          "sha256": "DF1F67F63A1B36D98F7E08068CDE4D3749764DAE6241074DEB754652ED045708",
+          "device": "mobile",
+          "scene": "two-rooms",
+          "description": "保留兩房，直接在布局刪燈後按復原",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/12-located-手機.png",
+              "sha256": "EFFFF706F8AB86B319F47EC8D61DC3F21FFB39F6E3EF81D6353E36246C1403E8",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "2917CD6CAA0B12090D64355AE8DC55108BF7FBFCAEE986DE19C692B68AB615D6",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W9-local-local-undo.png",
+              "sha256": "4170540BF749A2C83C20DDB68413820EBC992539F6F2EF7255ED456E8B852474",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "55EC9B6C1D788CB3F9CB01F6DBA05E898A066816914AD173BA09AD2F37ACA1E6",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W9-two-rooms-desktop-change.webp",
+          "sha256": "704B95715BC618D5BD30B4B34D329415DEB85BE2FA431A94CB9FD6592BF0C0F3",
+          "device": "desktop",
+          "scene": "two-rooms",
+          "description": "保留兩房，直接在布局刪燈後按復原",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/w9/before9/desktop-W9-local-local-undo.png",
+              "sha256": "042953E20D693D49D93EFF054361A46F9A1F6BF8F7CBA2696BC8A3557AB123D4",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "8504E8AB484877306628F0B6E81759BC933741B67FF181FA7E2CB6E61B606BB0",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W9-local-local-undo.png",
+              "sha256": "9E97DF09D373EC3AA8B7E9E6769F3058DB510470DE041F423A58362F5C975B2A",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "8A8B781362E9CA083F3B8C7D1F1D95DA4FA3841D819195B676F0176ACBDEBEFA",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W9-two-rooms-desktop-reference.webp",
+          "sha256": "8B6A1CF802AE6BF0EC501E333F637174AA1639BA003CC751D39A43FFBF90B9D9",
+          "device": "desktop",
+          "scene": "two-rooms",
+          "description": "保留兩房，直接在布局刪燈後按復原",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/12-located-桌面.png",
+              "sha256": "52433AD06D9ED751B1FFCC259AD16E216F658C8720EC70FD2180857208FF4903",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "BA127D6F486B6BAADDED2A9B950F22A72C2ED66A699265F806726F3820B0979E",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W9-local-local-undo.png",
+              "sha256": "9E97DF09D373EC3AA8B7E9E6769F3058DB510470DE041F423A58362F5C975B2A",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "8A8B781362E9CA083F3B8C7D1F1D95DA4FA3841D819195B676F0176ACBDEBEFA",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [],
+      "measurements": [
+        {
+          "source": "work/q5/q5-release/capture/layout/mobile-W9-one-room.json",
+          "file": "measurements/mobile-W9-one-room.json",
+          "sha256": "A45F6C73FD9A18992D636A052181C984FB271BF95717B03B50FF81CC86413376"
+        }
+      ]
+    },
+    {
+      "id": "W10",
+      "title": "改接草稿的移動把手與選燈",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W10-draft-mobile-change.webp",
+          "sha256": "261ED8D77B9DCD42830B62A481A21513E525A9FED5B84A7294E51A03612060CD",
+          "device": "mobile",
+          "scene": "draft",
+          "description": "改接草稿內查看燈具 5 的位置",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/layout/mobile-W10-draft-draft.png",
+              "sha256": "0B4573D4570CE65C0111ABEC9BBFA0D34ABEE68C8701691D318C62A91BA827CE",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "3CF5A9C2D7B92064B31D32CEA1F1758EF147436F0251FE36533101F1C218B3FA",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W10-draft-draft.png",
+              "sha256": "C96B4193FB1CDA64E357200203281D08045D701C87B768D12DF3213A7021F7CA",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "183356365E471F292C3CF429F7EAF5B09D1A4B9E544B3C14508AE129CD1840FB",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W10-draft-desktop-change.webp",
+          "sha256": "3FE034514C33F5C3957BCF8B7DB037906344CB6F1CF7E24FAE35FFA4737AF7B1",
+          "device": "desktop",
+          "scene": "draft",
+          "description": "改接草稿內查看燈具 5 的位置",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/layout/desktop-W10-draft-draft.png",
+              "sha256": "5B37E95905DD86C927A400FFBB421407F233D738B3E3D5FE695FA9DACA5C468B",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "4A7387349F4952473CFFCA71D0F2B97858270507AA769F98DD76E832D3D2ECE8",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W10-draft-draft.png",
+              "sha256": "1E4EDBAEE00C3B7855BF3AFB81096C677CC405160D3FE39A53EA8F4B8AA43B2F",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "663B7C634315FE6A2D27B73CBFEF57B48CE462C9E8B620BBEBC7B78F24233C7B",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W10-select-mobile-change.webp",
+          "sha256": "E1493E39CB4B50D125EEEC745668F3C1227CEE977C4BC2584260F229B34032F3",
+          "device": "mobile",
+          "scene": "select",
+          "description": "點燈具 5 後查看選取結果",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/layout/mobile-W10-draft-select-five.png",
+              "sha256": "7CE107CEA776C9E30BFF881CB5B692A1B3BCA776785B2C682002915B9722D04F",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "37A77E26F709400C33A95B12AD7D031B82C93FAE1EA104FE018B4773A690BD85",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/mobile-W10-draft-select-five.png",
+              "sha256": "85CC2F3FD80620B16D33B747B9D98E409FDF4E3A9DAB9E4AD5CF804715E84993",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "E5038904B19D5C803C43FCC695D30FB4F47A442E153A62DF8ED1AD2C7F45783E",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W10-select-desktop-change.webp",
+          "sha256": "E8CECAED4CA4357DFE63854E3E66FE1B6DB449EE46D2F2AE1349FF03631E8B47",
+          "device": "desktop",
+          "scene": "select",
+          "description": "點燈具 5 後查看選取結果",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/layout/desktop-W10-draft-select-five.png",
+              "sha256": "69083CDE898583981C0D2C8E42DB21EB40D434F97652549EF93CD0AA74E93D99",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "7C10E2083A6AFF7D3CA85C05E1A0176668ED6467DC8B1DF07C6F2207A5020D74",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/layout/desktop-W10-draft-select-five.png",
+              "sha256": "54B3DA82E136580D584404363A49F8E9E763EEA58CAF9783372E348A899F4267",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "36CE4A062A5865A5635821EEB28043539E59EEB229F0B7C74DAF666002456E1B",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [],
+      "measurements": [
+        {
+          "source": "work/q5/q5-release/capture/layout/mobile-W10-draft.json",
+          "file": "measurements/mobile-W10-draft.json",
+          "sha256": "7471C3F0308BD32F6AA81F42AB50AEB32273304DB4C9B99EDA174E3827087BF4"
+        }
+      ]
+    },
+    {
+      "id": "W11",
+      "title": "排燈時確認或撤回 IC 安裝點",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W11-list-mobile-change.webp",
+          "sha256": "F902B803897F97BAB27BF92CC54ECC3453EF7315878852FA95D3895FE5C53AB1",
+          "device": "mobile",
+          "scene": "list",
+          "description": "確認排燈清單的 IC 座標與撤回操作",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/installation/mobile-W11-list.png",
+              "sha256": "2DA1B7E398349619CC5C5400210B9370AA05F9813972AADB649BC434A0BE457F",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "0619B5253C5A56868AE7C693429C8AF8EECCD2767EC470F27ACED450F2C608AA",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/installation/mobile-W11-list.png",
+              "sha256": "C9A44F059BB5E5C449A963966295C1FEB7D09FF11227A3EE90532970DC6E60A3",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "8193149575B02C2EF42E6494CF36FB0DCD01B634B153A131292885C09CC5D119",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W11-list-mobile-reference.webp",
+          "sha256": "B60EAB228B7799E82F1E7B30F51FAA932645AEE34D124EF55535E17E5ECF62B6",
+          "device": "mobile",
+          "scene": "list",
+          "description": "確認排燈清單的 IC 座標與撤回操作",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/09-arrange-手機.png",
+              "sha256": "AE0A97448395B72E716AA12073104B219140E23372CAFC2103B051D1BF18D4C4",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "40C5F0A94112B753918FA0379A840DB1D13ABBA15C66635E917615A475FF7E95",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/installation/mobile-W11-list.png",
+              "sha256": "C9A44F059BB5E5C449A963966295C1FEB7D09FF11227A3EE90532970DC6E60A3",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "8193149575B02C2EF42E6494CF36FB0DCD01B634B153A131292885C09CC5D119",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W11-list-desktop-change.webp",
+          "sha256": "7CA522D055C9A7D1D0EA35CC6DDFC6071610C9A9BB5254891494123FCBC411E7",
+          "device": "desktop",
+          "scene": "list",
+          "description": "確認排燈清單的 IC 座標與撤回操作",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/installation/desktop-W11-list.png",
+              "sha256": "BA574663300D92979AF3583EF3C5D851C116B2422C8F150530A3A1FEB8028F61",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "2BFC9499BCD598A1B23B5C6624F6FDCE430831922AFA7B2B65C72AD66553D0C2",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/installation/desktop-W11-list.png",
+              "sha256": "A9606361FEB9E07348CD3230FE88CD6F987D45FA760F7ADBC94A8F0BD15C10B1",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "7F470F6EBA1D0DFA6F7D1BA5555913117C5E8880A6485C6E2B70363069EDB903",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W11-list-desktop-reference.webp",
+          "sha256": "93856683FB56AB2ECAD95722A889D55AEF1DA072E60C0C4F634EBD2DF18C5957",
+          "device": "desktop",
+          "scene": "list",
+          "description": "確認排燈清單的 IC 座標與撤回操作",
+          "comparison": "reference",
+          "sources": [
+            {
+              "kind": "target",
+              "file": "work/q5/targets/04/09-arrange-桌面.png",
+              "sha256": "C72BFA09DA90594D3D604200F913A2D56B587AF1520D12B855F747A16068483C",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "0C670CACEC96F3919047F8D726EE2487E007B40802AA43C2D218AFFA43997777",
+              "design": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+              "designSHA256": "A6F6B7804CD792CC1848DAA2E3ADC041029C66B1424173780B3150C8DF751CD3"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/installation/desktop-W11-list.png",
+              "sha256": "A9606361FEB9E07348CD3230FE88CD6F987D45FA760F7ADBC94A8F0BD15C10B1",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "7F470F6EBA1D0DFA6F7D1BA5555913117C5E8880A6485C6E2B70363069EDB903",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "W11-keep-installation-mobile-result.png",
+          "source": "work/q5/q5-release/capture/installation/mobile-W11-kept.png",
+          "sha256": "90159D285286AC6B8D03A5B8C2D9BB4F862A7F1CF1A62C7E15B5D2FEB5871A2B",
+          "device": "mobile",
+          "size": [
+            390,
+            844
+          ],
+          "description": "保留舊 IC 位置與新燈位衝突時的草稿提示"
+        },
+        {
+          "file": "W11-keep-installation-desktop-result.png",
+          "source": "work/q5/q5-release/capture/installation/desktop-W11-kept.png",
+          "sha256": "BCA5E85E14A14624BF8FF1D21AF53BD353F4A44ABE10434A222038952648F833",
+          "device": "desktop",
+          "size": [
+            1440,
+            900
+          ],
+          "description": "保留舊 IC 位置與新燈位衝突時的草稿提示"
+        }
+      ],
+      "measurements": []
+    },
+    {
+      "id": "W12",
+      "title": "舊檔匯入時重新判定保護狀態",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W12-import-mobile-change.webp",
+          "sha256": "476437156DCDCEABE9713A5B783ADA7B602F43F6661911BFA8F400208E0E8B83",
+          "device": "mobile",
+          "scene": "import",
+          "description": "匯入 b4d8b22 儲存的既有專案",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/migration/mobile-W12-import.png",
+              "sha256": "F6208A31C26FD690D6021E6C8D92F8BD297708E1D1FBFFC4C935484BAEB10BAE",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "880D898250B52CE264A6FCADC873BD29484AD84D98DAD8116981AAB4311EA3A2",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/migration/mobile-W12-import.png",
+              "sha256": "FD6A7B3B4A03C264D2049954D912D7A8E53393478CAB144CE8DE77139CD937E4",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "4400703334EBEB8E50D506468E891066B23AA7E350067E55314130C474226E36",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W12-import-desktop-change.webp",
+          "sha256": "FAE7492B57F4DFF7DDA936A4E0BF67280E44498F8D35D9C25BE16F0744D5B4CA",
+          "device": "desktop",
+          "scene": "import",
+          "description": "匯入 b4d8b22 儲存的既有專案",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/migration/desktop-W12-import.png",
+              "sha256": "F86954111E38A9C1B5F64213094B1A370ED72E15E0482CBEFF983A774CCD4D72",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "4A7D681C80C38ED2B41CCB85D417AA1EB8D0D6AA8DBBA41ACCD7295958DF5EC3",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/migration/desktop-W12-import.png",
+              "sha256": "5A17734C42400034CF881ED3E63837CD5D9A7F79C414AEB99ED4C3F7C4B9C2E3",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "D26BA3B1A61707CE0570F116952F33BB255190C918D1377F8FF87AE61310B353",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [],
+      "measurements": []
+    },
+    {
+      "id": "W13",
+      "title": "四頁顯示相同的短路原因",
+      "beforeSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D",
+      "figures": [
+        {
+          "file": "W13-layout-mobile-change.webp",
+          "sha256": "2D47C2E86E4832ADC56DF9F8D6CE38187A1CC7227B9DDFA21EA9ABB435995AD4",
+          "device": "mobile",
+          "scene": "layout",
+          "description": "布局頁的故障原因",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/mobile-W13-layout.png",
+              "sha256": "697DAC1F21C1D4FB12D9FBA288270886B98F1C985043634F2367068B6EE1CC26",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "B5DEC46BED5DFB414141A5625FE97529A4741C8CC03B2C8D5B0F44E6F6541D4B",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/mobile-W13-layout.png",
+              "sha256": "8DFBFC56F1A69EF6AB4453A4A875A0DEE942C8F8A1EA1FF927DF0BF107D0B950",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "AB05A474B4CE32513012BE8C2305FDBF0DD23424C06F3FBD3012B7D55147143C",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W13-layout-desktop-change.webp",
+          "sha256": "5C7381B1364712D34C7C2DE60CB551A64633AABCA3CEBEFA0A24CF50DE659EB4",
+          "device": "desktop",
+          "scene": "layout",
+          "description": "布局頁的故障原因",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/desktop-W13-layout.png",
+              "sha256": "03F4B97FA8F575EC089F58CF32283FB6C76F6A22200EE4A69A62E8751F6870A8",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "120CC21E05E951DB4C89009271913818878EE10B355D91C30C3E0DF1F8F5B5C2",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/desktop-W13-layout.png",
+              "sha256": "76C6154D2EBBAA23B538794BCF798800567BDD93BCAD3A293AA808261CC9B52E",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "CAB3407E0C3369AB163BAE97016372F7041BC7FC0AE1F72EA5DCD3A79962CB23",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W13-wiring-mobile-change.webp",
+          "sha256": "96231C1BF4BDFB4BF671EEE11F44E835343F4F7C22964CD88487A58C35C27C7B",
+          "device": "mobile",
+          "scene": "wiring",
+          "description": "接線圖的故障原因",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/mobile-W13-simulator.png",
+              "sha256": "A662A890B3988EC5DFE02DBED70EC554E227E91753A6FD70A316533EF28A63FE",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "17CDB36A781C4095710147C71257D8C02A555A184A7481ECC33DAA2AED716C75",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/mobile-W13-simulator.png",
+              "sha256": "FBF80DE540384175AB8F6024E396E0EA270690BF7CF7AAE5975772FC2C63703C",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "9B3B61472FE217B2580EAFB537FF2B30417BB8E30270D936667D1BD1AFBBCD93",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W13-wiring-desktop-change.webp",
+          "sha256": "3F1C810453D426AB38635D755A11EE33FBC644638FCE17A6421B0B975156289D",
+          "device": "desktop",
+          "scene": "wiring",
+          "description": "接線圖的故障原因",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/desktop-W13-simulator.png",
+              "sha256": "30B48F44E76191E727F770F6067C0F1D42E187C64BC28DAB353D8B603A1B4029",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "577147F36659E19CEAC24D5FD79F5D6EA62F304BD7D1BB3733B9EA2C1648A91E",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/desktop-W13-simulator.png",
+              "sha256": "6C6BC3B1BBDB40745FDCE72A3CBD52BC7533A11573871651EE647087E485CE3D",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "B63D4D589D1410560EA9E57702B3FD065030762D81AB86913190418C9DD86770",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W13-model-mobile-change.webp",
+          "sha256": "4F3620E8184BEF8906ED5E5657E445088EB82AC0E731A99EFEFFCB4B64467B6B",
+          "device": "mobile",
+          "scene": "model",
+          "description": "房間建模的故障原因",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/mobile-W13-space.png",
+              "sha256": "22C248D83F394C75828990B40F1BB38F56E9CCF119BBE1CC03E43B99FF29E2FB",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "13C9DE75B0F59400A79AAF0B67E17ADA1EB2B3617A03F9CFCBCDC845F6405DC2",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/mobile-W13-space.png",
+              "sha256": "4FB6301AA8DF9EF1D20B8A68C905B469A12D258AAE9E4FFB650397EC28505C88",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "D32FD2550E4F135C1E896FDA1A872C90684941CA7B786094911E5FE7B59246D2",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W13-model-desktop-change.webp",
+          "sha256": "CBD5B5B29DBFD0E9EF7F4BB4CF30E55B5E866631CC9674667CC51603D5FD7866",
+          "device": "desktop",
+          "scene": "model",
+          "description": "房間建模的故障原因",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/desktop-W13-space.png",
+              "sha256": "079484D570EDB5EA0EE10773E3A08C849B53744FA9CA2DF938BDFFC3DC332A61",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "7BDB139A18ED54E8C365A5DE32DB7CA82D368C9DCD7D2FEFAA21BF39C1F1C636",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/desktop-W13-space.png",
+              "sha256": "0D64D18CF2D67B5B25F7F7F8067F2A1DBCC016208A6A7BA18AA40F6BFB6C16BB",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "302906E1E5DD5ED10EDE6B3D95674A997C4169F4FCC6B3312A128BA7E769D18F",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W13-panel-mobile-change.webp",
+          "sha256": "520E7B0B5431B63536EDFA4A839A958072457F7986277325225463A0D9CA634E",
+          "device": "mobile",
+          "scene": "panel",
+          "description": "配電盤的故障原因",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/mobile-W13-panel.png",
+              "sha256": "A8C49FC102B039D774BAF3E27D6CC844BC0B9BF84CCA4124DE1C10B57E87C5FE",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "9A437B13BCF997E7592E91E1646CE3687BB17DB0DE0620607F657B67396F5B06",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/mobile-W13-panel.png",
+              "sha256": "78697129A5A8F40AD094C0E593A6E4454A6D0960B1A7D92E11CC4C21CC835836",
+              "viewportCSS": [
+                390,
+                844
+              ],
+              "nativeSize": [
+                390,
+                844
+              ],
+              "cropXYWH": [
+                402,
+                84,
+                390,
+                844
+              ],
+              "pixelSHA256": "E3CC238265C1C47640D015EAA27AA1BB27203D282FB5AD917F88A46D192E2201",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        },
+        {
+          "file": "W13-panel-desktop-change.webp",
+          "sha256": "300CBF80F7DDF4991FC35A0E8FCD8802332835E453C5970A4F94D03E510DB053",
+          "device": "desktop",
+          "scene": "panel",
+          "description": "配電盤的故障原因",
+          "comparison": "change",
+          "sources": [
+            {
+              "kind": "before",
+              "file": "work/q5/pre-repair-screens/fault-display/desktop-W13-panel.png",
+              "sha256": "530323CC3F5401CEFEC2495DBF7F03BE331DE1C12076055B6C9278A2A289B695",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                0,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "66A27C6AA7611DB84BD2A42DE85F3532B7082D2986000505C7BBC641B17B9CE4",
+              "appSHA256": "9EB4C7C898943BB1FAA47ADCBB6A5017E85C38AEDEBB50F0F96AD484214BBE3D"
+            },
+            {
+              "kind": "after",
+              "file": "work/q5/q5-release/capture/fault-display/desktop-W13-panel.png",
+              "sha256": "5FA4B7D3A2D0B5FB9800AE246A60CD57FE04F8AC6FBEEF929C16D191A5A48AB4",
+              "viewportCSS": [
+                1440,
+                900
+              ],
+              "nativeSize": [
+                1440,
+                900
+              ],
+              "cropXYWH": [
+                1452,
+                84,
+                1440,
+                900
+              ],
+              "pixelSHA256": "D5600B9FF8602ED945AF5DF70F1E7D08FF914BDFECE7A84B90750FEB4D6D99A6",
+              "appSHA256": "92FC1C164F735A873518A419F72B49D0A35C993EE8D99963C2494ECBB1DBA934"
+            }
+          ]
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "W13-inactive-output-mobile-result.png",
+          "source": "work/q5/q5-release/capture/fault-display/mobile-W13-cold-diagnosis.png",
+          "sha256": "73EDBFFB6C846FEA7E967BD95243C8DA8363F62D2AB59F60D7C84F832F44C812",
+          "device": "mobile",
+          "size": [
+            390,
+            844
+          ],
+          "description": "相同接線在輸出未啟用時的診斷"
+        },
+        {
+          "file": "W13-inactive-output-desktop-result.png",
+          "source": "work/q5/q5-release/capture/fault-display/desktop-W13-cold-diagnosis.png",
+          "sha256": "ADF4F2D7CD3A74EE6CF899C764C16762D84EA3005D68F9DB8BE937B05E44BFC1",
+          "device": "desktop",
+          "size": [
+            1440,
+            900
+          ],
+          "description": "相同接線在輸出未啟用時的診斷"
+        }
+      ],
+      "measurements": []
+    }
+  ]
+}

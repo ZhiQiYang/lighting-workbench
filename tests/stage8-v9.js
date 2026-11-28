@@ -50,14 +50,20 @@ async function afterScrolling(ctx, file, mobile, out) {
 // touchEnd; the element captured by Pointer Events can differ from the actual hit.
 function observeDrawing() {
   const area=document.querySelector('.phone-circuit-scroll');
-  const trace=window.v9TouchTrace={scrolls:[],touches:[],clicks:[],ended:true};
+  const trace=window.v9TouchTrace={scrolls:[],touches:[],clicks:[]};
   const id=n=>n?.closest?.('[data-edit-lamp]')?.dataset.editLamp||null;
-  area.addEventListener('scroll',()=>{trace.ended=false;trace.scrolls.push({t:performance.now(),y:area.scrollTop});},{passive:true});
-  area.addEventListener('scrollend',()=>{trace.ended=true;},{passive:true});
+  const recentOffsets=[];
+  function sampleOffset() {
+    recentOffsets.push(area.scrollTop);
+    if(recentOffsets.length>6)recentOffsets.shift();
+    requestAnimationFrame(sampleOffset);
+  }
+  sampleOffset();
+  area.addEventListener('scroll',()=>{trace.scrolls.push({t:performance.now(),y:area.scrollTop});},{passive:true});
   for (const type of ['touchstart','touchend']) area.addEventListener(type,e=>{
     const point=e.changedTouches[0];
     trace.touches.push({type,id:id(e.target),hit:id(document.elementFromPoint(point.clientX,point.clientY)),
-      x:point.clientX,y:point.clientY,t:performance.now(),offset:area.scrollTop,coasting:!trace.ended,real:e.isTrusted});
+      x:point.clientX,y:point.clientY,t:performance.now(),offset:area.scrollTop,coasting:recentOffsets.some(y=>y!==area.scrollTop),real:e.isTrusted});
   },{capture:true,passive:true});
   area.addEventListener('click',e=>trace.clicks.push({id:id(e.target),real:e.isTrusted}),true);
 }

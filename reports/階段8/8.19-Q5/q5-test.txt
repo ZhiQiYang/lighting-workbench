@@ -1,0 +1,95 @@
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.19-W3 mobile 捲動後首次點擊命中燈卡 g1
+PASS 8.19-W3 mobile-no-scrollend 捲動後首次點擊命中燈卡 g1
+PASS 8.19-W3 desktop 捲動後首次點擊命中燈卡 g24
+PASS 8.19-W3 手機捲圖後滑動、長按、雙指留在本頁，單指點頁籤只切一次
+PASS 8.19-W3 桌面滑鼠點頁籤、鍵盤 Enter 返回，各切換一次
+PASS 8.19-W3 換房只重建可見頁，再開其餘頁時才載入當前房間
+PASS 8.19-W3 舊房及空白頁的 load 不會收到新房定位，最新文件只收到一次
+PASS 8.19-W3 正在卸載的舊房編輯器不重畫新房，也不能寫入另一間房
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.19-W3 手機 layout 初始化時點頁籤會在同一工作台開啟 space
+PASS 8.19-W3 桌面 panel 初始化時點頁籤會在同一工作台開啟 space
+PASS 8.19-W3 手機 simulator 初始化時點頁籤會在同一工作台開啟 layout
+PASS 8.19-W3 桌面 space 初始化時點頁籤會在同一工作台開啟 panel
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.19-W3 mobile-W3-redraw 略過重複通知，縮放與調整視窗均會重畫
+PASS 8.19-W3 desktop-W3-redraw 略過重複通知，縮放與調整視窗均會重畫
+PASS 8.19-W1 開關前 L短路只隔離其分路、存讀與復歸
+PASS 8.19-W1 開關後 L′短路只隔離其分路、存讀與復歸
+PASS 8.19-W1 接在 L′ 的 IC 紅線短路只隔離其分路、存讀與復歸
+PASS 8.19-W1 接在直接火線的燈具 A短路只隔離其分路、存讀與復歸
+PASS 8.19-W1 啟用的 IC 輸出短路只隔離其分路、存讀與復歸
+PASS 8.19-W1 盤內分路出線短路只隔離其分路、存讀與復歸
+PASS 8.19-W1 switched 僅在實際帶電時跳脫
+PASS 8.19-W1 red 僅在實際帶電時跳脫
+PASS 8.19-W1 output 僅在實際帶電時跳脫
+PASS 8.19-W1 line 僅在實際帶電時跳脫
+PASS 8.19-W1 合法電阻負載與真正的浮接端不跳脫
+PASS 8.19-W1 無回流的導體與串接兩個分線點的短路，用實際電路判定
+PASS 8.19-W1 兩條獨立分路同時短接到中性排時各自跳脫
+PASS 8.19-W1 中性排失去進線時不誤跳，接回電源 N 才隔離故障分路
+PASS 8.19-W1 斷開的 L′ 和停用輸出與 N 等電位，直供燈仍亮
+PASS 8.19-W1 並聯的兩條短路跳線各自修復，保留 N 與輸出進線
+PASS 8.19-W1 舊檔錯線比進線線號小，維持中性排與其他房間的供電
+PASS 8.19-W1 兩條錯線接在共用的下游進線時，保留供電線
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.19-W1 手機 布局接 L′ 至 N 前明示短路
+PASS 8.19-W1 手機 載入、四頁短路診斷、移除實線、復歸及合閘
+PASS 8.19-W1 桌面 布局接 L′ 至 N 前明示短路
+PASS 8.19-W1 桌面 載入、四頁短路診斷、移除實線、復歸及合閘
+PASS 8.19-W2 分路 OFF 的端子電位、鄰路與雙極分閘
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.19-W2 mobile 關閉客廳分路後四頁仍提示 N 帶電
+PASS 8.19-W2 desktop 關閉客廳分路後四頁仍提示 N 帶電
+PASS 8.19-W4 唯一錯線、其餘導線的用途、外皮和端點
+PASS 8.19-W6 施工平面圖 COM missing
+PASS 8.19-W6 施工平面圖 COM ic:neutral
+PASS 8.19-W6 施工平面圖 COM ic:common
+PASS 8.19-W13 已跳脫時布局的故障說明與配電盤同義
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.19-W4 mobile fault
+PASS 8.19-W6 mobile missing
+PASS 8.19-W6 mobile ic:common
+PASS 8.19-W6 mobile ic:neutral
+PASS 8.19-W13 mobile fault
+PASS 8.19-W13 mobile cold
+PASS 8.19-W4 desktop fault
+PASS 8.19-W6 desktop missing
+PASS 8.19-W6 desktop ic:common
+PASS 8.19-W6 desktop ic:neutral
+PASS 8.19-W13 desktop fault
+PASS 8.19-W13 desktop cold
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.19-W5 mobile-W5-24 燈位、燈號與接線表相符
+PASS 8.19-W5 mobile-W5-6 燈位、燈號與接線表相符
+PASS 8.19-W5 desktop-W5-24 燈位、燈號與接線表相符
+PASS 8.19-W5 desktop-W5-6 燈位、燈號與接線表相符
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.19-W7 mobile-W7-demo
+PASS 8.19-W7 mobile-W7-four-undos
+PASS 8.19-W7 mobile-W7-8x3
+PASS 8.19-W7 desktop-W7-demo
+PASS 8.19-W7 desktop-W7-four-undos
+PASS 8.19-W7 desktop-W7-8x3
+PASS 8.19-W8 mobile-W8-24
+PASS 8.19-W8 mobile-W8-slant
+PASS 8.19-W8 desktop-W8-24
+PASS 8.19-W8 desktop-W8-slant
+PASS 8.19-W9 mobile-W9-local
+PASS 8.19-W9 mobile-W9-one-room
+PASS 8.19-W9 desktop-W9-local
+PASS 8.19-W9 desktop-W9-one-room
+PASS 8.19-W10 mobile-W10-draft
+PASS 8.19-W10 desktop-W10-draft
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.19-W11 安裝點精度與縮放保留原座標
+PASS 8.19-W11 mobile IC 安裝點精度及撤回草稿
+PASS 8.19-W11 desktop IC 安裝點精度及撤回草稿
+PASS 8.19-W12 舊錯誤跳脫一次修復，現版真跳脫保留鎖存
+PASS 8.19-W12 舊檔游標 2 的匯入、復原、重做與再開
+PASS 8.19-W12 舊檔游標 1 的匯入、復原、重做與再開
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 8.19-W12 mobile 匯入 b4d8b22 的兩側對調檔並重新開啟
+PASS 8.19-W12 desktop 匯入 b4d8b22 的兩側對調檔並重新開啟
+84 項通過，0 項未通過

@@ -10,6 +10,7 @@ const {loadProjectModels} = require('./review-model');
 const {seed} = require('./verify-review-number-ui');
 const {navigate} = require('./verify-review-unassigned');
 const {reportChecks} = require('./suite-result');
+const {activateVisible} = require('./visible-control-input');
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const art = '[data-equipment-art="controller"]';
@@ -241,8 +242,7 @@ async function panelArt(browser,file,project,mobile,atlas,jpeg,makeCopy,capture)
   try {
     await seed(ctx,project);const page=await ctx.newPage();page.setDefaultTimeout(12000);
     await openWorkbench(page,file);
-    await act(page.frameLocator('#layout-frame').locator('.studio-nav a').filter({hasText:'配電盤'}));
-    const frame=page.frameLocator('#panel-frame');
+    const frame=await navigate(page,'panel',link=>activateVisible(link,mobile));
     const board=frame.locator('#panel-board');
     await frame.locator(mobile?'[data-mobile-device="d2"]':'#panel-board [data-part="d2"]').waitFor();
     const panelAtlas=board.locator('image[id$="material-atlas"]').first();

@@ -6,6 +6,7 @@ const {seedExisting}=require('./verify-review-room-journey');
 const {loadProjectModels}=require('./review-model');
 const {contextOptions}=require('./verify-header');
 const {reportChecks}=require('./suite-result');
+const {activateVisible}=require('./visible-control-input');
 
 function projectFor(models,wrong) {
   const {LightingProject:P,LayoutModel:L}=models;
@@ -33,7 +34,7 @@ async function inspect(browser,file,models,mobile,junction) {
     const act=el=>mobile?el.tap():el.click();
     await board.locator('[data-edit-lamp="g6"]').waitFor();
     const tidy=frame.locator('#tidy-circuit');
-    if(!mobile && (await tidy.getAttribute('aria-pressed')!=='true'))await act(tidy);
+    if(!mobile && (await tidy.getAttribute('aria-pressed')!=='true'))await activateVisible(tidy,false);
     if(junction){
       await act(frame.locator('#add-junction'));
       const receipt=frame.locator('[data-history-notice]').filter({hasText:/新增共接點/});

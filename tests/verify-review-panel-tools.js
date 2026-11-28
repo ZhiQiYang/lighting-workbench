@@ -18,22 +18,32 @@ async function disclosure(panel, key, act) {
 async function targetPoint(node, selector) {
   await node.scrollIntoViewIfNeeded();
   return node.evaluate((el, selector) => {
-    const doc = el.ownerDocument, frame = window.frameElement.getBoundingClientRect();
-    const paths = el.matches('path') ? [el] : [...el.querySelectorAll('path')];
-    const rect = el.getBoundingClientRect(), points = [{x:rect.x+rect.width/2,y:rect.y+rect.height/2}];
+    const doc = el.ownerDocument, frame = window.frameElement;
+    const bounds = frame.getBoundingClientRect(), rect = el.getBoundingClientRect();
+    const left = bounds.left + frame.clientLeft, top = bounds.top + frame.clientTop;
+    function hit(x, y) {
+      const screenX = Math.round(x + left), screenY = Math.round(y + top);
+      const surface = doc.elementFromPoint(screenX - left, screenY - top)?.closest('[data-wire],[data-rail],[data-part],[data-port],[data-toggle],[data-outlet-side]');
+      if (surface !== el || frame.ownerDocument.elementFromPoint(screenX, screenY) !== frame) return null;
+      return {x:screenX, y:screenY};
+    }
+    let point = hit(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    if (point) return point;
     for (let y = .1; y < 1; y += .1) for (let x = .1; x < 1; x += .1) {
-      points.push({x:rect.x + x * rect.width, y:rect.y + y * rect.height});
+      point = hit(rect.x + x * rect.width, rect.y + y * rect.height);
+      if (point) return point;
     }
+    // The hardware drawings contain large numbers of decorative paths. Only
+    // sample a path if the cheaper hit tests failed, stopping at the first hit.
+    const paths = el.matches('path') ? [el] : el.querySelectorAll('path');
     for (const path of paths) {
-      const length = path.getTotalLength();
+      const length = path.getTotalLength(), matrix = path.getScreenCTM();
+      if (!matrix) continue;
       for (let step = 1; step < 80 && length > 0; step++) {
-        points.push(path.getPointAtLength(length * step / 80).matrixTransform(path.getScreenCTM()));
+        const sample = path.getPointAtLength(length * step / 80).matrixTransform(matrix);
+        point = hit(sample.x, sample.y);
+        if (point) return point;
       }
-    }
-    for (const {x, y} of points) {
-      const screenX=Math.round(x+frame.x),screenY=Math.round(y+frame.y);
-      const surface = doc.elementFromPoint(screenX-frame.x,screenY-frame.y)?.closest('[data-wire],[data-rail],[data-part],[data-port],[data-toggle],[data-outlet-side]');
-      if (surface?.matches(selector)) return {x:screenX,y:screenY};
     }
     throw Error('找不到可由指標點選的 ' + selector + '，位置 ' + JSON.stringify(rect));
   }, selector);
@@ -56,14 +66,18 @@ async function run(file) {
           await seedExisting(context,P.toStoredProject(project));
           const page = await context.newPage(); page.setDefaultTimeout(3500);
           const errors = []; page.on('pageerror',error=>errors.push(error.message));
+          // The embedded panel mounts after the host parses. Start interacting
+          // when its own listeners and the saved branch drawing are ready.
           await page.goto(url.href,{waitUntil:'domcontentloaded'});
-          const f = page.frameLocator('#panel-frame'), board = f.locator('#panel-board');
-          await board.locator('[data-part="d3"]').waitFor({state:'attached'});
+          const f = page.frameLocator('#panel-frame');
+          await f.locator('html[data-ready="interactive"] #panel-board [data-part="d3"]').waitFor({state:'attached'});
+          const board = f.locator('#panel-board');
           const inspector = f.locator('#panel-inspector');
           const saved = () => page.evaluate(()=>LightingProjectHost.get().panel);
           async function branch() {
             const button = mobile ? f.locator('[data-mobile-device="d3"]') : inspector.locator('[data-select-part="d3"]');
             await act(button); await inspector.locator('[data-b2-device="d3"]').waitFor();
+            if (mobile) assert.equal(await button.getAttribute('aria-expanded'),'true');
           }
           async function aim(selector) {
             const point = await targetPoint(board.locator(selector).first(),selector);
@@ -87,7 +101,8 @@ async function run(file) {
         assert.equal((await saved()).devices.find(d=>d.id==='d3').name,'書房試驗分路');
         await act(inspector.getByRole('button',{name:'換成士林 BH 20 A'}));
         const confirm = f.locator('#panel-confirm[open]');
-        if (await confirm.isVisible()) await act(confirm.locator('#panel-confirm-apply'));
+        await act(confirm.getByRole('button',{name:'移位並安裝'}));
+        await confirm.waitFor({state:'hidden'});
         const upgraded = await saved();
         const upgradedBranch=upgraded.devices.find(d=>d.id==='d3');
         assert.equal(upgradedBranch.model,'bh-1p20'); assert.equal(upgradedBranch.name,'書房試驗分路');
@@ -112,11 +127,17 @@ async function run(file) {
         const before = await saved();
         await branch(); await disclosure(f,'more',act); await disclosure(f,'ports',act);
         await act(inspector.locator('[data-pick-port="d3:out"]'));
+        if (mobile) await f.locator('body.mobile-panel-zoom').waitFor();
         await aim('[data-port="'+rcd+':l-in"]');
         const added = (await saved()).wires.filter(w=>!before.wires.some(old=>old.id===w.id));
         assert.equal(added.length,1); const wire=added[0];
         assert.deepEqual([wire.from,wire.to].sort(),['d3:out',rcd+':l-in'].sort());
+        // Finishing the connection selects it automatically. Close that drawer
+        // first so the next assertion can only pass after a real tap on the wire.
+        await act(f.locator('#panel-drawer-close'));
+        await f.locator('#panel-drawer').waitFor({state:'hidden'});
         await aim('[data-wire="'+wire.id+'"]');
+        await inspector.getByRole('button',{name:'移除這條線'}).waitFor();
         assert.match(await inspector.innerText(),/房間照明/);
         await act(inspector.getByRole('button',{name:'移除這條線'}));
         assert.deepEqual((await saved()).wires,before.wires);
@@ -144,10 +165,14 @@ async function run(file) {
 
       await journey('未接線專案可接上示範燈具並直接到房間看燈光', async ({page,f,inspector,saved}) => {
         const before = await saved();
-        if (mobile) await act(f.getByRole('button',{name:'更多盤面工具'}));
+        if (mobile) {
+          await act(f.getByRole('button',{name:'更多盤面工具'}));
+          await f.locator('body.mobile-panel-zoom').waitFor();
+        }
         await act(inspector.getByRole('button',{name:'接上示範燈具'}));
         await act(f.locator('#panel-confirm[open] #panel-confirm-apply'));
         const layout = await page.evaluate(()=>LightingProjectHost.get().layout);
+        assert.ok(layout.lamps.length,'示範接線應保留原專案的燈具');
         for (const lamp of layout.lamps) for(const [box,pin] of [['box:control','a'],['box:neutral','b']]) {
           const terminal = 'lamp:'+lamp.id+':'+pin;
           assert.ok(layout.wires.some(w=>[w.from,w.to].includes(box)&&[w.from,w.to].includes(terminal)));
@@ -158,10 +183,20 @@ async function run(file) {
           await act(f.locator(mobile?'#panel-mobile-tools':'#panel-overview'));
         }
         await act(inspector.getByRole('link',{name:/到房間看燈光/}));
-        await page.locator('#space-frame:visible').waitFor();
-        const lights = page.frameLocator('#space-frame').locator('#space-scene [data-space-lamp][data-lamp-state]');
-        await lights.first().waitFor();
-        const shown = await lights.evaluateAll(nodes=>[...new Set(nodes.map(el=>el.dataset.spaceLamp))].sort());
+        const room = page.locator('#space-frame:visible').contentFrame();
+        const scene = room.locator('html[data-ready="interactive"] #space-scene');
+        await scene.locator('[data-space-lamp][role="button"]').first().waitFor({state:'attached'});
+        // A 3D light consists of many SVG faces. The first face can be
+        // edge-on. Check that each actual light has a painted, lit surface.
+        const shown = await scene.locator('[data-space-lamp][data-lamp-state="on"]').evaluateAll(nodes=>{
+          const ids = new Set();
+          for (const el of nodes) {
+            if (ids.has(el.dataset.spaceLamp)) continue;
+            const box = el.getBoundingClientRect();
+            if (box.width > 0 && box.height > 0) ids.add(el.dataset.spaceLamp);
+          }
+          return [...ids].sort();
+        });
         assert.deepEqual(shown,layout.lamps.map(lamp=>lamp.id).sort());
       });
 

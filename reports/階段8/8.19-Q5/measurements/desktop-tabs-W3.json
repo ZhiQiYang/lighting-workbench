@@ -1,0 +1,9 @@
+{
+  "navigation": {
+    "active": "simulator-frame",
+    "routes": [
+      "layout",
+      "simulator"
+    ]
+  }
+}

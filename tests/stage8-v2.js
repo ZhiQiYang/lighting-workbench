@@ -8,6 +8,7 @@ const {contextOptions} = require('./verify-header');
 const {constructionPage} = require('./construction-page');
 const {readDrawing} = require('./fixback-audit-device');
 const {loadProjectModels} = require('./review-model');
+const {activateVisible} = require('./visible-control-input');
 
 function measureIC(svg,oldMount) {
   const body=svg.querySelector('[data-equipment-art="controller"]');
@@ -140,11 +141,12 @@ async function workflow(page,file,mobile,kind,record,shot) {
     if(mobile)await page.touchscreen.tap(x,y);
     else await page.mouse.click(x,y);
   }
-  const active=()=>plan.locator('[data-port][aria-pressed=true]').first().getAttribute('data-port',{timeout:400}).catch(()=>null);
+  const active=()=>plan.evaluate(svg=>svg.querySelector('[data-port][aria-pressed=true]')?.dataset.port??null);
   const buttonSizes=[], initialRows=[];
   if(kind==='legacy')check(['ic:neutral','ic:common'].every(alias=>project.layout.wires.some(w=>w.from===alias||w.to===alias)),'匯入的兩條舊黑線各自存在');
   for(const pin of [...after.pins].sort((a,b)=>Number(b.id==='ic:blue')-Number(a.id==='ic:blue'))){
-    await tapPainted(plan.locator('[data-port="'+pin.id+'"] .potential-ring'));
+    const contact=plan.locator('[data-port="'+pin.id+'"]');
+    await activateVisible(contact,mobile,'.potential-ring');
     const selected=await active();
     check(selected===pin.id,'直接點 '+pin.id+' 選到 '+selected);
     if(pin.id==='ic:blue')await shot(kind+'-blue');

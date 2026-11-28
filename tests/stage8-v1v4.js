@@ -7,6 +7,7 @@ const {contextOptions} = require('./verify-header');
 const {loadProjectModels} = require('./review-model');
 const {navigate,overview} = require('./verify-review-unassigned');
 const {point} = require('./verify-review-wiring-touch-mode');
+const {activateVisible} = require('./visible-control-input');
 
 const key='ws5003-lighting-project-v7';
 const bridge={id:'w143',from:'lamp:g1:b',to:'lamp:g2:a',bends:[],color:null,routeOrigin:'manual'};
@@ -30,9 +31,10 @@ async function open(browser,file,mobile,short,output,action) {
     page.setDefaultTimeout(5500);
     await page.goto(pathToFileURL(resolve(file)).href+'?view=simulator',{waitUntil:'domcontentloaded'});
     const act=el=>mobile?el.tap():el.click();
-    const frame=await navigate(page,'simulator',act);
+    const tab=link=>activateVisible(link,mobile);
+    const frame=await navigate(page,'simulator',tab);
     async function shot(name){if(output)await page.screenshot({path:join(output,(mobile?'mobile-':'desktop-')+name+'.png'),animations:'disabled'});}
-    await action({page,frame,screen:mobile?'手機':'桌面',mobile,act,saved,shot});
+    await action({page,frame,screen:mobile?'手機':'桌面',mobile,act,tab,saved,shot});
   }finally{await context.close();}
 }
 async function checkTargets({page,frame,mobile,act,shot,saved}) {
@@ -57,8 +59,8 @@ async function checkTargets({page,frame,mobile,act,shot,saved}) {
   assert.ok(!offered,'N 與輸出不可標成可接的藍框');
   assert.deepEqual(actual,saved.layout.wires,'拒絕新短路後既有接線必須保持');
 }
-async function checkLayoutTargets({page,mobile,act,shot,saved}) {
-  const frame=await navigate(page,'layout',act);
+async function checkLayoutTargets({page,mobile,act,tab,shot,saved}) {
+  const frame=await navigate(page,'layout',tab);
   await act(frame.locator('#start-wire'));
   const plan=frame.locator('#plan');
   const from=plan.locator('[data-port="lamp:g1:b"]'), to=plan.locator('[data-port="lamp:g2:a"]');
@@ -100,7 +102,7 @@ async function checkLayoutTargets({page,mobile,act,shot,saved}) {
   assert.deepEqual(await page.evaluate(()=>LightingProjectHost.get().layout.wires),saved.layout.wires);
 }
 
-async function checkLegacy({page,frame,mobile,act,saved,shot}){
+async function checkLegacy({page,frame,mobile,act,tab,saved,shot}){
   const branch=saved.rooms.find(r=>r.id===saved.activeRoomId).branchId;
   const status=()=>page.evaluate(branch=>{
     const p=LightingProjectHost.get(),live=LightingProject.evaluateLayout(p);
@@ -120,18 +122,18 @@ async function checkLegacy({page,frame,mobile,act,saved,shot}){
   assert.match(await list.innerText(),/黃.*N.*短路/);
   await act(mobile ? frame.locator('#wiring-issues-dialog button[type=submit]') : issue);
   for(const [view,target] of [['layout','#wall-switch-hint'],['space','#space-switch-feedback']]){
-    const other=await navigate(page,view,act), warning=other.locator(target);
+    const other=await navigate(page,view,tab), warning=other.locator(target);
     assert.ok(await warning.isVisible(),view+' 需能看到斷路器的短路診斷');
     assert.match(await warning.innerText(),/短路.*跳脫|跳脫.*短路/);
     await shot('V1-'+(view==='layout'?'布局':'建模')+'短路跳脫');
   }
-  const panel=await navigate(page,'panel',act), picker=await overview(page,act);
+  const panel=await navigate(page,'panel',tab), picker=await overview(page,act,tab);
   const device=picker.locator((mobile?'[data-mobile-device="':'[data-select-part="')+branch+'"]').first();
   if(!mobile || await device.getAttribute('aria-expanded')!=='true')await act(device);
   const inspection=panel.locator('#panel-inspector');
   assert.match(await inspection.innerText(),/短路/);
   await shot('V1-面盤分路跳脫');
-  await navigate(page,'simulator',act);
+  await navigate(page,'simulator',tab);
   await act(issue);
 
   await act(list.getByRole('button',{name:/移除.*短路/}).first());

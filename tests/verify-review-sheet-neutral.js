@@ -1,6 +1,8 @@
 const {seedLegacyWorkbench} = require('./existing-workbench');
 const assert = require('node:assert/strict');
-const {resolve} = require('node:path');
+const {join,resolve} = require('node:path');
+const {mkdtemp,rm,rmdir} = require('node:fs/promises');
+const {tmpdir} = require('node:os');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
 const {reportChecks} = require('./suite-result');
@@ -19,9 +21,10 @@ function setRoom(color) {
   LightingProjectHost.replace({...p,nColor:color});
 }
 
-async function exercise({page,mobile,check,onView=async()=>{}}) {
+async function exercise({page,mobile,check,onView=async()=>{},onSavedColor}) {
   const f=page.frameLocator('#layout-frame'),use=el=>mobile?el.tap():el.click();
-  await f.locator('#plan').waitFor();
+  await f.locator('html[data-ready="live"] #plan .layout-scene').waitFor({state:'attached'});
+  await f.locator('[data-workbench-header] [data-open-construction]').waitFor();
   for(const color of ['white','black']) {
     await page.evaluate(setRoom,color);
     await use(f.locator('[data-workbench-header] [data-open-construction]'));
@@ -111,24 +114,72 @@ async function exercise({page,mobile,check,onView=async()=>{}}) {
       await onView({color,byBranch,section,dialog});
     }
     await sh.close();
+    if (onSavedColor) await check(label+'色・下載後離線重開施工圖，檢查樣式、N 雙線與接線表',
+      ()=>onSavedColor(color,roomId));
   }
 }
+
+async function savedSheet(page,browser,mobile,color,roomId,folder) {
+  const use=el=>mobile?el.tap():el.click();
+  const menu=page.frameLocator('#layout-frame').locator('[data-workbench-file]');
+  if (!await menu.evaluate(n=>n.open)) await use(menu.locator(':scope > summary'));
+  const [download]=await Promise.all([page.waitForEvent('download'),use(menu.locator('[data-download-construction]'))]);
+  assert.match(download.suggestedFilename(),/施工圖.*\.html$/i);
+  const file=join(folder,(mobile?'手機':'桌面')+'-'+color+'.html');
+  try {
+    await download.saveAs(file);
+    if (await menu.evaluate(n=>n.open)) await use(menu.locator(':scope > summary'));
+    const offline=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile,offline:true});
+    try {
+      const reopened=await offline.newPage();
+      const url=pathToFileURL(file).href;
+      await reopened.goto(url,{waitUntil:'domcontentloaded'});
+      const viewer=constructionPage(reopened,use);
+      await viewer.home.locator('[data-go-room="'+roomId+'"]').waitFor();
+      assert.equal(reopened.url(),url);
+      assert.equal(await viewer.home.getAttribute('data-standalone')!==null,true);
+      assert.equal(await reopened.evaluate(()=>navigator.onLine),false);
+      await viewer.choose('room',roomId);
+      const section=viewer.plan(roomId);
+      const stroke=section.locator('path[data-plan-wire="w5"]');
+      await stroke.waitFor({state:'attached'});
+      const rendered=await stroke.evaluate(el=>{
+        const neutral=el.closest('[data-neutral-wire]'), vp=el.closest('[data-vp]');
+        const paint=selector=>getComputedStyle(neutral.querySelector(selector)).stroke;
+        return {color:neutral.dataset.neutralWire,outer:paint('[data-neutral-outline]'),inner:paint('[data-neutral-core]'),
+          backdrop:getComputedStyle(vp).backgroundColor,box:vp.getBoundingClientRect().width,
+          length:el.getTotalLength(),markers:vp.querySelectorAll('[data-n-badge]').length};
+      });
+      assert.equal(rendered.color,color);
+      assert.equal(rendered.outer,color==='white'?'rgb(248, 250, 252)':'rgb(168, 181, 196)');
+      assert.equal(rendered.inner,color==='white'?'rgb(7, 17, 30)':'rgb(5, 8, 13)');
+      assert.equal(rendered.backdrop,'rgb(10, 22, 38)','離線平面圖應套用施工圖深色樣式');
+      assert.ok(rendered.box>0 && rendered.length>0 && rendered.markers>0,'實際繪出 N 實線與圓標');
+      await viewer.tab('wires');
+      const label=color==='white'?'白':'黑';
+      assert.ok((await viewer.root.locator('[data-wire-row="w5"]:visible').innerText()).includes('N 線（'+label+'）'));
+      assert.match(await viewer.root.locator('[data-wire-row="w8"]:visible').innerText(),/IC 黑線（COM）/);
+    } finally {await offline.close();}
+  } finally {await rm(file,{force:true});}
+}
+
 async function run(file){
   const browser=await chromium.launch(),checks=[];
+  const folder=await mkdtemp(join(tmpdir(),'workbench-sheet-neutral-'));
   try {
     for(const mobile of [true,false]){
       const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile});
       try{
         const page=await context.newPage();
         await seedLegacyWorkbench(page);
-        await page.goto(pathToFileURL(resolve(file)).href);
-        await exercise({page,mobile,check:async(title,fn)=>{
+        await page.goto(pathToFileURL(resolve(file)).href,{waitUntil:'domcontentloaded'});
+        await exercise({page,mobile,onSavedColor:(color,id)=>savedSheet(page,browser,mobile,color,id,folder),check:async(title,fn)=>{
           try{await fn();console.log('PASS',mobile?'手機':'桌面',title);checks.push(true);}
           catch(error){console.error('FAIL',mobile?'手機':'桌面',title,error.message);checks.push(false);}
         }});
       }finally{await context.close();}
     }
-  }finally{await browser.close();}
+  }finally{await browser.close();await rmdir(folder);}
   return reportChecks(checks);
 }
 module.exports={setRoom,exercise};

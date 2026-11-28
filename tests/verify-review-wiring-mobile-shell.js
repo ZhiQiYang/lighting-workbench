@@ -1,4 +1,5 @@
 const {swipeToRest}=require('./touch-scroll');
+const {activateVisible}=require('./visible-control-input');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
@@ -114,19 +115,53 @@ async function verifyScrollHint(page,f) {
 }
 
 async function verifyProjectScrollReset(page, frame, project) {
-  const {navigate} = require('./verify-review-unassigned');
   const scroller = frame.locator('.phone-circuit-scroll');
   assert.ok(await scroller.evaluate(el => el.scrollTop > el.clientHeight), '切換專案前須在長圖下方');
-  const tap = control => control.tap();
-  const layout = await navigate(page,'layout',tap);
-  const file = layout.locator('#import-json');
-  if (!await file.isVisible()) await layout.locator('#file-menu > summary').tap();
-  const replacement = {...project, id:'mobile-scroll-imported-project'};
-  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), file.tap()]);
+  const tap = control => activateVisible(control,true);
+  const layout = page.locator('#layout-frame:visible').contentFrame();
+  // The layout is created on this first visit. Its file controls are usable
+  // once the interactive editor has booted; a lamp in the static preview
+  // can be painted before the import listeners exist.
+  const menu = layout.locator('html[data-ready="live"] #file-menu');
+  const file = menu.locator('#import-json');
+  const tab = frame.locator('#open-layout');
+  // Observe the real gesture and route without providing either of them.
+  const input=await tab.evaluateHandle(link=>{
+    const touches=[],routes=[],host=window.parent,show=host.LightingProjectShow;
+    function observe(event) {
+      if(event.isTrusted && event.pointerType==='touch')touches.push(event.type);
+    }
+    link.addEventListener('pointerdown',observe);link.addEventListener('pointerup',observe);
+    host.LightingProjectShow=function(view,...args) {routes.push(view);return show.call(this,view,...args);};
+    return {touches,routes,dispose(){
+      host.LightingProjectShow=show;
+      link.removeEventListener('pointerdown',observe);link.removeEventListener('pointerup',observe);
+    }};
+  });
+  let open;
+  try {
+    await tap(tab);
+    open=await menu.evaluate(el=>el.open);
+    assert.deepEqual(await input.evaluate(({touches,routes})=>({touches,routes})),
+      {touches:['pointerdown','pointerup'],routes:['layout']},'一次實體觸控應恰好導覽一次');
+  } finally {
+    await input.evaluate(observer=>observer.dispose());
+    await input.dispose();
+  }
+  if (!open) await tap(menu.locator(':scope > summary'));
+  const replacement = structuredClone(project);
+  replacement.id = 'mobile-scroll-imported-project';
+  replacement.layout.lamps[0].name = '新案第一盞';
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), tap(file)]);
   await chooser.setFiles({name:'另一個案場.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(replacement))});
-  await layout.locator('.project-import-dialog[open] [data-import-action="confirm"]').tap();
+  const review = layout.locator('.project-import-dialog[open]');
+  await tap(review.locator('[data-import-action="confirm"]'));
+  await review.waitFor({state:'hidden'});
   await page.waitForFunction(id => window.LightingProjectHost.get().id === id, replacement.id);
-  await navigate(page,'simulator',tap);
+  await tap(layout.locator('#circuit-link'));
+  const returned = page.locator('#simulator-frame:visible').contentFrame();
+  const first = returned.locator('#board [data-edit-lamp="g1"][aria-label*="新案第一盞"]').first();
+  await first.waitFor({state:'visible'});
   await page.waitForFunction(() => {
     const area = document.getElementById('simulator-frame').contentDocument.querySelector('.phone-circuit-scroll');
     return area?.clientHeight > 0 && area.scrollHeight > area.clientHeight && area.scrollTop < 1;

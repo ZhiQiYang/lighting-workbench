@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const {activateVisible} = require('./visible-control-input');
 
 module.exports = async function panelLinks({ check }) {
   async function openBranchControls(frame, name) {
@@ -45,7 +46,9 @@ module.exports = async function panelLinks({ check }) {
     await go('panel');
     await frame().locator('#panel-board [data-part="d3"]').press('Enter');
     await openBranchControls(frame(), 'locate');
-    await frame().locator('[data-locate-room="' + rooms.second + '"][data-room-lamp="g2"]').click();
+    const crossRoom=frame().locator('[data-locate-room="' + rooms.second + '"][data-room-lamp="g2"]');
+    await crossRoom.scrollIntoViewIfNeeded();
+    await activateVisible(crossRoom,false);
     await page.locator('#layout-frame').waitFor({state:'visible'});
     assert.equal(await page.evaluate(() => LightingProjectHost.get().activeRoomId), rooms.second);
     assert.deepEqual(await assignments(), before);

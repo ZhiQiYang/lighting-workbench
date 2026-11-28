@@ -1,0 +1,6 @@
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS W3 手機 layout 初始化時點頁籤會在同一工作台開啟 space
+PASS W3 桌面 panel 初始化時點頁籤會在同一工作台開啟 space
+PASS W3 手機 simulator 初始化時點頁籤會在同一工作台開啟 layout
+PASS W3 桌面 space 初始化時點頁籤會在同一工作台開啟 panel
+4 項通過，0 項未通過

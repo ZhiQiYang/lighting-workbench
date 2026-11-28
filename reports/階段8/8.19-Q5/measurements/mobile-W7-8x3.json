@@ -1,0 +1,612 @@
+{
+  "8x3": {
+    "lamps": [
+      {
+        "id": "g1",
+        "x": 72.39118576049805,
+        "y": 452.5653991699219
+      },
+      {
+        "id": "g2",
+        "x": 188.6844024658203,
+        "y": 452.5653991699219
+      },
+      {
+        "id": "g3",
+        "x": 323.92401123046875,
+        "y": 452.5653991699219
+      },
+      {
+        "id": "g4",
+        "x": 72.39118576049805,
+        "y": 493.43475341796875
+      },
+      {
+        "id": "g5",
+        "x": 194.99999237060547,
+        "y": 493.43475341796875
+      },
+      {
+        "id": "g6",
+        "x": 317.60882568359375,
+        "y": 493.43475341796875
+      }
+    ],
+    "cards": [
+      {
+        "id": "g1",
+        "name": "燈具 1",
+        "box": {
+          "left": 37.344032287597656,
+          "top": 419.7745361328125,
+          "right": 140.67819213867188,
+          "bottom": 473.2597961425781
+        },
+        "nearest": {
+          "id": "g1",
+          "d": 17.68623979547858
+        },
+        "ownDistance": 17.68623979547858,
+        "title": {
+          "nearest": {
+            "id": "g1",
+            "d": 30.56102631101905
+          },
+          "ownDistance": 30.56102631101905
+        },
+        "details": [
+          {
+            "text": "A藍 · B N",
+            "nearest": {
+              "id": "g1",
+              "d": 41.07633403966483
+            },
+            "ownDistance": 41.07633403966483
+          }
+        ],
+        "outside": false
+      },
+      {
+        "id": "g2",
+        "name": "燈具 2",
+        "box": {
+          "left": 145.72508239746094,
+          "top": 454.151123046875,
+          "right": 177.99790954589844,
+          "bottom": 473.7403564453125
+        },
+        "nearest": {
+          "id": "g2",
+          "d": 29.137269337106304
+        },
+        "ownDistance": 29.137269337106304,
+        "title": {
+          "nearest": {
+            "id": "g2",
+            "d": 28.791458196513968
+          },
+          "ownDistance": 28.791458196513968
+        },
+        "details": [],
+        "outside": false
+      },
+      {
+        "id": "g3",
+        "name": "燈具 3",
+        "box": {
+          "left": 339.8609619140625,
+          "top": 454.8690185546875,
+          "right": 353.8609619140625,
+          "bottom": 495.7371826171875
+        },
+        "nearest": {
+          "id": "g3",
+          "d": 32.29716353405498
+        },
+        "ownDistance": 32.29716353405498,
+        "title": {
+          "nearest": {
+            "id": "g3",
+            "d": 32.29702388286431
+          },
+          "ownDistance": 32.29702388286431
+        },
+        "details": [],
+        "outside": false
+      },
+      {
+        "id": "g4",
+        "name": "燈具 4",
+        "box": {
+          "left": 96.60420227050781,
+          "top": 482.5834655761719,
+          "right": 154.72921752929688,
+          "bottom": 513.7996215820312
+        },
+        "nearest": {
+          "id": "g4",
+          "d": 53.48746138082551
+        },
+        "ownDistance": 53.48746138082551,
+        "title": {
+          "nearest": {
+            "id": "g4",
+            "d": 53.76579849906496
+          },
+          "ownDistance": 53.76579849906496
+        },
+        "details": [
+          {
+            "text": "A藍 · B N",
+            "nearest": {
+              "id": "g4",
+              "d": 54.58073441131801
+            },
+            "ownDistance": 54.58073441131801
+          }
+        ],
+        "outside": false
+      },
+      {
+        "id": "g5",
+        "name": "燈具 5",
+        "box": {
+          "left": 219.21302795410156,
+          "top": 477.17254638671875,
+          "right": 277.3380126953125,
+          "bottom": 508.388671875
+        },
+        "nearest": {
+          "id": "g5",
+          "d": 53.279543762466794
+        },
+        "ownDistance": 53.279543762466794,
+        "title": {
+          "nearest": {
+            "id": "g5",
+            "d": 53.81120099205731
+          },
+          "ownDistance": 53.81120099205731
+        },
+        "details": [
+          {
+            "text": "A黃 · B N",
+            "nearest": {
+              "id": "g5",
+              "d": 53.665025316664725
+            },
+            "ownDistance": 53.665025316664725
+          }
+        ],
+        "outside": false
+      },
+      {
+        "id": "g6",
+        "name": "燈具 6",
+        "box": {
+          "left": 284.5317687988281,
+          "top": 495.5658264160156,
+          "right": 348.79034423828125,
+          "bottom": 525.552001953125
+        },
+        "nearest": {
+          "id": "g6",
+          "d": 17.15036875261331
+        },
+        "ownDistance": 17.15036875261331,
+        "title": {
+          "nearest": {
+            "id": "g6",
+            "d": 23.50516386487436
+          },
+          "ownDistance": 23.50516386487436
+        },
+        "details": [
+          {
+            "text": "A白",
+            "nearest": {
+              "id": "g6",
+              "d": 24.65835271603466
+            },
+            "ownDistance": 24.65835271603466
+          },
+          {
+            "text": " B N",
+            "nearest": {
+              "id": "g6",
+              "d": 32.10593694694137
+            },
+            "ownDistance": 32.10593694694137
+          }
+        ],
+        "outside": false
+      }
+    ],
+    "ic": [
+      {
+        "port": "model",
+        "text": "IC",
+        "box": {
+          "left": 241.53941345214844,
+          "top": 420.65826416015625,
+          "right": 254.9713134765625,
+          "bottom": 440.65826416015625,
+          "width": 13.431900024414062,
+          "height": 20
+        }
+      },
+      {
+        "port": "ic:red",
+        "text": "紅",
+        "box": {
+          "left": 222.9302978515625,
+          "top": 422.8793029785156,
+          "right": 236.07090759277344,
+          "bottom": 441.8793029785156,
+          "width": 13.140609741210938,
+          "height": 19
+        }
+      },
+      {
+        "port": "ic:neutral",
+        "text": "COM",
+        "box": {
+          "left": 261.31915283203125,
+          "top": 422.8793029785156,
+          "right": 289.67852783203125,
+          "bottom": 441.8793029785156,
+          "width": 28.359375,
+          "height": 19
+        }
+      },
+      {
+        "port": "ic:white",
+        "text": "白",
+        "box": {
+          "left": 244.84994506835938,
+          "top": 436.7171936035156,
+          "right": 257.99053955078125,
+          "bottom": 455.7171936035156,
+          "width": 13.140594482421875,
+          "height": 19
+        }
+      },
+      {
+        "port": "ic:blue",
+        "text": "藍",
+        "box": {
+          "left": 261.944091796875,
+          "top": 436.7171936035156,
+          "right": 275.0846862792969,
+          "bottom": 455.7171936035156,
+          "width": 13.140594482421875,
+          "height": 19
+        }
+      },
+      {
+        "port": "ic:yellow",
+        "text": "黃",
+        "box": {
+          "left": 279.85198974609375,
+          "top": 436.7171936035156,
+          "right": 292.99261474609375,
+          "bottom": 455.7171936035156,
+          "width": 13.140625,
+          "height": 19
+        }
+      },
+      {
+        "port": "ic:common",
+        "text": "COM",
+        "box": {
+          "left": 217.26434326171875,
+          "top": 437.7171936035156,
+          "right": 243.2487335205078,
+          "bottom": 454.7171936035156,
+          "width": 25.984390258789062,
+          "height": 17
+        }
+      }
+    ],
+    "buttons": [
+      {
+        "name": "圖例",
+        "legend": true,
+        "box": {
+          "left": 17,
+          "top": 666,
+          "right": 71,
+          "bottom": 710,
+          "width": 54,
+          "height": 44
+        }
+      },
+      {
+        "name": "−",
+        "legend": false,
+        "box": {
+          "left": 170,
+          "top": 663,
+          "right": 214,
+          "bottom": 707,
+          "width": 44,
+          "height": 44
+        }
+      },
+      {
+        "name": "＋",
+        "legend": false,
+        "box": {
+          "left": 258,
+          "top": 663,
+          "right": 302,
+          "bottom": 707,
+          "width": 44,
+          "height": 44
+        }
+      },
+      {
+        "name": "全圖",
+        "legend": false,
+        "box": {
+          "left": 304,
+          "top": 663,
+          "right": 370,
+          "bottom": 707,
+          "width": 66,
+          "height": 44
+        }
+      }
+    ],
+    "notices": [
+      {
+        "text": "燈具布局\n已套用：房間尺寸 6 × 4 → 8 × 3 m＋6 盞燈重新排位；調整IC安裝點以避開燈具\n畫面已自動調整成全圖。\n復原\n×",
+        "box": {
+          "left": 12,
+          "top": 234,
+          "right": 378,
+          "bottom": 349.578125,
+          "width": 366,
+          "height": 115.578125
+        }
+      }
+    ],
+    "nameFaults": [],
+    "icFaults": [],
+    "noticeFaults": []
+  },
+  "drawing": {
+    "viewBox": "-39.07538348272897 -442.1174752207991 972.1507669654579 1277.2406353216388",
+    "camera": "translate(0 0) scale(1)",
+    "width": 376,
+    "height": 494,
+    "layout": {
+      "schemaVersion": 3,
+      "profileId": "ws5003-c",
+      "room": {
+        "width": 8,
+        "depth": 3
+      },
+      "box": {
+        "x": 3,
+        "y": 0.5
+      },
+      "ic": {
+        "x": 5.5,
+        "y": 0.8
+      },
+      "nextLampNumber": 7,
+      "lamps": [
+        {
+          "id": "g1",
+          "number": 1,
+          "name": "燈具 1",
+          "x": 1,
+          "y": 1,
+          "watts": null,
+          "quantity": 1
+        },
+        {
+          "id": "g2",
+          "number": 2,
+          "name": "燈具 2",
+          "x": 3.845473796791444,
+          "y": 1,
+          "watts": null,
+          "quantity": 1
+        },
+        {
+          "id": "g3",
+          "number": 3,
+          "name": "燈具 3",
+          "x": 7.154526203208556,
+          "y": 1,
+          "watts": null,
+          "quantity": 1
+        },
+        {
+          "id": "g4",
+          "number": 4,
+          "name": "燈具 4",
+          "x": 1,
+          "y": 2,
+          "watts": null,
+          "quantity": 1
+        },
+        {
+          "id": "g5",
+          "number": 5,
+          "name": "燈具 5",
+          "x": 4,
+          "y": 2,
+          "watts": null,
+          "quantity": 1
+        },
+        {
+          "id": "g6",
+          "number": 6,
+          "name": "燈具 6",
+          "x": 7,
+          "y": 2,
+          "watts": null,
+          "quantity": 1
+        }
+      ],
+      "junctions": [],
+      "wires": [
+        {
+          "id": "w1",
+          "from": "box:control",
+          "to": "ic:red",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w2",
+          "from": "box:neutral",
+          "to": "ic:neutral",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w3",
+          "from": "ic:blue",
+          "to": "lamp:g1:a",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w4",
+          "from": "box:neutral",
+          "to": "lamp:g1:b",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w5",
+          "from": "ic:yellow",
+          "to": "lamp:g2:a",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w6",
+          "from": "box:neutral",
+          "to": "lamp:g2:b",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w7",
+          "from": "ic:white",
+          "to": "lamp:g3:a",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w8",
+          "from": "box:neutral",
+          "to": "lamp:g3:b",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w9",
+          "from": "ic:blue",
+          "to": "lamp:g4:a",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w10",
+          "from": "box:neutral",
+          "to": "lamp:g4:b",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w11",
+          "from": "ic:yellow",
+          "to": "lamp:g5:a",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w12",
+          "from": "box:neutral",
+          "to": "lamp:g5:b",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w13",
+          "from": "ic:white",
+          "to": "lamp:g6:a",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        },
+        {
+          "id": "w14",
+          "from": "box:neutral",
+          "to": "lamp:g6:b",
+          "bends": [],
+          "color": null,
+          "routeOrigin": "manual"
+        }
+      ],
+      "powerOn": true,
+      "stageIndex": 0,
+      "layoutType": "custom",
+      "placement": {
+        "x": {
+          "count": 3,
+          "mode": "margins",
+          "start": 1,
+          "end": 1,
+          "spacing": 1.2,
+          "anchor": "center"
+        },
+        "y": {
+          "count": 2,
+          "mode": "margins",
+          "start": 1,
+          "end": 1,
+          "spacing": 1.5,
+          "anchor": "center"
+        },
+        "reference": "bounds",
+        "wallIndex": 0,
+        "wallClearance": 0.6,
+        "obstacleClearance": 0.05
+      },
+      "nextLampId": 7,
+      "nextWireId": 15,
+      "nextJunctionId": 1
+    }
+  },
+  "compactLampDetails": [
+    {
+      "id": "g2",
+      "text": "A：黃輸出 · B：N · 亮",
+      "exposed": true
+    },
+    {
+      "id": "g3",
+      "text": "A：白輸出 · B：N · 滅",
+      "exposed": true
+    }
+  ]
+}
