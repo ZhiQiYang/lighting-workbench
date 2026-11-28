@@ -44,7 +44,10 @@ async function main() {
     await frame.locator('#panel-library-menu > summary').click();
     if (shots) await page.screenshot({path:join(shots,'library.png')});
     await check('RC1','在元件庫裝入兩極 RCCB，正面殼體、四顆螺絲與導軌按原廠圖定位',async () => {
-      assert.equal(await choice.locator('[data-component-face="rcd"]').count(),1,'元件庫缺少 RCCB 正面');
+      const preview = choice.locator('[data-component-face="rcd"]');
+      // The opened details element paints thumbnails in its own toggle event.
+      await preview.waitFor({state:'visible'});
+      assert.equal(await preview.count(),1,'元件庫須顯示一個 RCCB 正面');
       const device = await installed();
       const actual = await frame.evaluate(d => {
         const board = document.getElementById('panel-board');

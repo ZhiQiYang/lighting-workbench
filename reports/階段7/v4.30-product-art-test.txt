@@ -1,0 +1,100 @@
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+FAIL 7.1-A mobile 布局的控制器外殼保留六個圖面端點與型號 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at D:\lighting-workbench\tests\verify-product-art.js:50:18
+    at async check (D:\lighting-workbench\tests\verify-product-art.js:30:11)
+    at async run (D:\lighting-workbench\tests\verify-product-art.js:45:9)
+FAIL 7.1-B mobile 離線顯示銅芯、環端子和三桿快接頭 AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   'copper-strands'
+- ]
+
+    at D:\lighting-workbench\tests\verify-product-art.js:69:20
+    at async check (D:\lighting-workbench\tests\verify-product-art.js:30:11)
+    at async run (D:\lighting-workbench\tests\verify-product-art.js:58:9)
+FAIL 7.1-C mobile 接線圖的翹板可操作，兩種外觀保持同一位置 AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(decodeURIComponent(before).includes('data-art-detail="rocker"'))
+
+    at D:\lighting-workbench\tests\verify-product-art.js:88:18
+    at async check (D:\lighting-workbench\tests\verify-product-art.js:30:11)
+    at async run (D:\lighting-workbench\tests\verify-product-art.js:78:9)
+FAIL 7.1-D mobile 盤面各器材的辨識部位與模型端子座標 AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'main',
++   'bh-1p20',
++   'branch',
++   'neutral',
++   'earth',
++   'terminal-block',
++   'din-rail'
++ ]
+- []
+
+    at D:\lighting-workbench\tests\verify-product-art.js:115:18
+    at async check (D:\lighting-workbench\tests\verify-product-art.js:30:11)
+    at async run (D:\lighting-workbench\tests\verify-product-art.js:97:9)
+FAIL 7.1-E mobile 漏電斷路器使用同一組四端、T 鍵外觀與操作手柄 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at D:\lighting-workbench\tests\verify-product-art.js:133:18
+    at async check (D:\lighting-workbench\tests\verify-product-art.js:30:11)
+    at async run (D:\lighting-workbench\tests\verify-product-art.js:117:9)
+FAIL 7.1-A desktop 布局的控制器外殼保留六個圖面端點與型號 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at D:\lighting-workbench\tests\verify-product-art.js:50:18
+    at async check (D:\lighting-workbench\tests\verify-product-art.js:30:11)
+    at async run (D:\lighting-workbench\tests\verify-product-art.js:45:9)
+FAIL 7.1-B desktop 離線顯示銅芯、環端子和三桿快接頭 AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   'copper-strands'
+- ]
+
+    at D:\lighting-workbench\tests\verify-product-art.js:69:20
+    at async check (D:\lighting-workbench\tests\verify-product-art.js:30:11)
+    at async run (D:\lighting-workbench\tests\verify-product-art.js:58:9)
+FAIL 7.1-C desktop 接線圖的翹板可操作，兩種外觀保持同一位置 AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(decodeURIComponent(before).includes('data-art-detail="rocker"'))
+
+    at D:\lighting-workbench\tests\verify-product-art.js:88:18
+    at async check (D:\lighting-workbench\tests\verify-product-art.js:30:11)
+    at async run (D:\lighting-workbench\tests\verify-product-art.js:78:9)
+FAIL 7.1-D desktop 盤面各器材的辨識部位與模型端子座標 AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'main',
++   'bh-1p20',
++   'branch',
++   'neutral',
++   'earth',
++   'terminal-block',
++   'din-rail'
++ ]
+- []
+
+    at D:\lighting-workbench\tests\verify-product-art.js:115:18
+    at async check (D:\lighting-workbench\tests\verify-product-art.js:30:11)
+    at async run (D:\lighting-workbench\tests\verify-product-art.js:97:9)
+FAIL 7.1-E desktop 漏電斷路器使用同一組四端、T 鍵外觀與操作手柄 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at D:\lighting-workbench\tests\verify-product-art.js:133:18
+    at async check (D:\lighting-workbench\tests\verify-product-art.js:30:11)
+    at async run (D:\lighting-workbench\tests\verify-product-art.js:117:9)
+0 項通過，10 項未通過

@@ -1,0 +1,155 @@
+{
+  "previous": "311a74ff8241dbd6b9edc3d63aeff0243e4b812bc6fd2ccaa3c57816be571996",
+  "application": "bda66a6412c0d5451b04d754f565e1d0cda930e7e0fb8ba9287d33d50683d589",
+  "testSources": "d60444ca5e615cf1d57bc9a104bf6faf775a30007784b5145aec0b66263a1516 173",
+  "browser": "Chrome Headless Shell 159.0.8154.6, Playwright build 1255",
+  "scenes": [
+    {
+      "device": "mobile",
+      "state": "layout",
+      "dimensions": [
+        390,
+        844
+      ],
+      "file": "mobile-layout.webp",
+      "sha256": "5abf08bba4f8cdc7bd47df1ac37781e032a7aae86af55d56af72319f49b7e3b9",
+      "beforeSHA256": "b8a7ba40ad48aed2dde02d3a3c205a6c12f12631f3a923a799164ced88dd14cd",
+      "afterSHA256": "df75442dfd6f3287e81c721f55536e58f56c9cb52e8d650d5034c0b052f3a63c"
+    },
+    {
+      "device": "mobile",
+      "state": "materials",
+      "dimensions": [
+        390,
+        844
+      ],
+      "file": "mobile-materials.webp",
+      "sha256": "4d9cb5a7ff166ead3f771dfd8d8de401720016d656a585d6f857f48f27cf29c6",
+      "beforeSHA256": "ae845c09c65e3cfeac89180340eb9a41dac452e569567d4fa34d8cc0091b10de",
+      "afterSHA256": "2e50328a61bcca66915da7a79533d9b8c59f3e06abf88ca8be13f820d3eb17f6"
+    },
+    {
+      "device": "mobile",
+      "state": "circuit",
+      "dimensions": [
+        390,
+        844
+      ],
+      "file": "mobile-circuit.webp",
+      "sha256": "361b970861a6de8efcc3c4630fad6f1633d3a870ba10ffce9854d6fd7778e57e",
+      "beforeSHA256": "ce6ad0dad38967921b1f790d65bf4cce447d93176cba125007e794e26f404af0",
+      "afterSHA256": "67ddafb22107e01964bd8b65e2a651a4132140d84225c63a8ea63ff8cb74a00b"
+    },
+    {
+      "device": "mobile",
+      "state": "circuit-switch",
+      "dimensions": [
+        390,
+        844
+      ],
+      "file": "mobile-circuit-switch.webp",
+      "sha256": "7a9602a1aee4d64be5aed61c42a3ad9f94b0bc81bd726605aaae36e1476f0250",
+      "beforeSHA256": "30f7de16083724cd9bda7e9159e41e6dd85c0ee33a93b2f11b851ec48b999ddc",
+      "afterSHA256": "86054451361c686093e504da9f14b83cd136a2b1f73171cae637649362382b03"
+    },
+    {
+      "device": "mobile",
+      "state": "panel",
+      "dimensions": [
+        390,
+        844
+      ],
+      "file": "mobile-panel.webp",
+      "sha256": "72a5c840f12255db4b308974eaf771f1c70196aa27b58b0350d344d752313781",
+      "beforeSHA256": "17b7700d5d65a19f6b89918b7258ac60e2bbd80b7684fe41eefb196b63a5e736",
+      "afterSHA256": "dacb94cd4a8e561a0ecd203f2e3b5ad15ce38b59a5623917ed5e6eadc2f93ada"
+    },
+    {
+      "device": "mobile",
+      "state": "panel-rcd",
+      "dimensions": [
+        390,
+        844
+      ],
+      "file": "mobile-panel-rcd.webp",
+      "sha256": "084968474d5e4f270d44a5c8a06bac6d0f85e614b433933804cd77728cedaedb",
+      "beforeSHA256": "674b4b99c546684afef9d2fda2b5b171b11c9dbe8beddde0f104fd69fd5c1575",
+      "afterSHA256": "c150e563350c67d64207785f08db7140c489bd625da8c865ab42283e8bcc2c44"
+    },
+    {
+      "device": "desktop",
+      "state": "layout",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "file": "desktop-layout.webp",
+      "sha256": "3ebdbb4da32ea427f85a1cd9d9d16f8ea1c8f566ed1eb01bc7c8f33e737d69c7",
+      "beforeSHA256": "3b77be1c7e0bcf10fc76e8fa676ed86c339b70be5b3201aca114aa331e99a788",
+      "afterSHA256": "d2b624b386c501339baa5a42f294682532f64151ffb84303dc217d09e24ee9f0"
+    },
+    {
+      "device": "desktop",
+      "state": "materials",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "file": "desktop-materials.webp",
+      "sha256": "15cad5eb2f5fd3b9b44bc12d0d4202c20200c3ed42a5e2a6d0eb0046eae49920",
+      "beforeSHA256": "5e720eedaf493545ade206f3a41f5a9e77639b1155365f7b044e92d66454dd0a",
+      "afterSHA256": "63ada2c072dffa0f822cc227ffbffec9656f74ebc4df346fab0f2a6461081681"
+    },
+    {
+      "device": "desktop",
+      "state": "circuit",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "file": "desktop-circuit.webp",
+      "sha256": "f105fac943c96a41142e2769b2532f8ed4cccba6cbe999acb3bfbe3145a841e8",
+      "beforeSHA256": "e75733d5dbf360deee4147903889e24eaaf971eb8d6b85915ed24da19cfc81c8",
+      "afterSHA256": "f0923fdadc9dc5b8597731ab2bdfd404c08518fe902d03a572c74ffd8471c101"
+    },
+    {
+      "device": "desktop",
+      "state": "circuit-switch",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "file": "desktop-circuit-switch.webp",
+      "sha256": "88de63439eaa4795634f59138b35513851ceebe143164bb74e06a61290e9b9c0",
+      "beforeSHA256": "ac956806a0f609ca624dff42b15342da19f7d9ec10d5273c1673c05fe45d9539",
+      "afterSHA256": "bae883c1eb60ad68662b3185313f11004b78a20032908bfb8aa6a623c1a6753c"
+    },
+    {
+      "device": "desktop",
+      "state": "panel",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "file": "desktop-panel.webp",
+      "sha256": "1800a920aad562a492e4e034d04e00de38cb84afa2dc74a7e4c4e1237e3363c7",
+      "beforeSHA256": "471ddbf79d8c530ab602d8aac51d1f36d7b0c8c6fc6cfb4b1a49c84df1b2ba2e",
+      "afterSHA256": "15e2d75ad50c881fc4112086b3ae1708ebfe3656e8e76dd01d0b734f7eaaa6bc"
+    },
+    {
+      "device": "desktop",
+      "state": "panel-rcd",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "file": "desktop-panel-rcd.webp",
+      "sha256": "20265a2366e738b5dc48ea722511d0e8c080b2e0c1e509b92364e85e81efc6ed",
+      "beforeSHA256": "ab2c3488a8a6b37d994aca728c82529f674fa715f3ca95af9caf51b6ba396f48",
+      "afterSHA256": "a651eee47492beef732c7a9218b4ea3f87a8dd7a826197493bf96b6611f1d3de"
+    }
+  ],
+  "npm-test.txt": "55050662c696d5c685fd3fc80baca38033f5d06709f890950e27e04fc67c465f",
+  "product-art-test.txt": "dad3207b350adbe86c5f682ad3ae5453916d5821edbb629b2e581e1c909f0a9d",
+  "v4.30-product-art-test.txt": "b513126e4b9bf879948f3bea476b5dfb31a465a59cb9c3c3f8c54ea49bffe8ee"
+}

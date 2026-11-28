@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const {basename} = require('node:path');
 const {loadProjectModels} = require('./review-model');
 const {legacyFixture,openMore,closeMore} = require('./verify-review-neutral-ui');
 const {navigate} = require('./verify-review-unassigned');
@@ -99,7 +100,10 @@ async function inputAndCommon({file,open,act,shot}) {
   }
 }
 
-async function visibleVersion({open,act,shot}) {
+async function visibleVersion({file,open,act,shot}) {
+  const match = /^lighting-layout-(v\d+\.\d+)(?:-|\.html$)/.exec(basename(file));
+  assert.ok(match, '受測檔名應含工作台版號');
+  const release = new RegExp('\\b'+match[1].replace('.', '\\.')+'\\b');
   const project=legacyFixture(false);
   assert.equal(project.schemaVersion,6,'使用歷史 v4.29 的真實資料格式');
   const page=await open();
@@ -124,22 +128,22 @@ async function visibleVersion({open,act,shot}) {
     await act(files.locator('summary'));
     if(id==='layout'){
       await shot(page,'version');
-      assert.match(footerText,/\bv4\.30\b/,'頁尾應顯示目前使用的 v4.30 工作台');
-      assert.match(await page.locator('#host-fallback h1').textContent(),/\bv4\.30\b/,'工作台啟動前的靜態預覽也應顯示 v4.30');
+      assert.match(footerText,release,'頁尾應顯示受測工作台的版號');
+      assert.match(await page.locator('#host-fallback h1').textContent(),release,'工作台啟動前的靜態預覽也應顯示受測工作台的版號');
     }
-    assert.match(await files.innerText(),/\bv4\.30\b/,id+' 的檔案選單可讀到工作台版本');
-    const version=files.getByText(/\bv4\.30\b/).last(), box=await version.boundingBox();
+    assert.match(await files.innerText(),release,id+' 的檔案選單可讀到工作台版本');
+    const version=files.getByText(release).last(), box=await version.boundingBox();
     assert.ok(box && box.height>=12 && box.y>=0 && box.y+box.height<=page.viewportSize().height,id+' 的版號應在螢幕內');
     assert.ok(await version.evaluate(el=>!el.closest('button,summary,a,[role="button"]')),'版號是純文字');
     await page.keyboard.press('Escape');
     if(id!=='panel'){
       const footer=frame.locator('.page-footer,.app-footer,.space-footer').first();
-      assert.match(await footer.textContent(),/\bv4\.30\b/,id+' 的工作台頁尾版號也應更新');
+      assert.match(await footer.textContent(),release,id+' 的工作台頁尾版號也應更新');
     }
   }
 }
 
 module.exports = {cases:[
   {id:'R8',title:'施工圖以同一個 IC 黑線（COM）名稱保留兩根既有線，並區分現場 N 支線',run:inputAndCommon},
-  {id:'R13',title:'檔案選單與頁尾可辨識 v4.30，仍能讀取 v4.29 專案',run:visibleVersion}
+  {id:'R13',title:'檔案選單與頁尾可辨識受測工作台的版號，仍能讀取 v4.29 專案',run:visibleVersion}
 ]};
