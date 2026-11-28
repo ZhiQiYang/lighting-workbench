@@ -1,0 +1,802 @@
+{
+  "sourceApplication": {
+    "file": "app/lighting-layout-v4.30-review-fixes.html",
+    "sha256": "947f3327ee4c301d7a7df1681d3fc0425a460018abe420e01b17ffa534f01aa3"
+  },
+  "captureDirectory": "work/stage8/8.18/Q4/verified-after",
+  "testOutputSha256": {
+    "run.log": "bec0f63ba7893b54393ae15951aa2fa49ab4a0c162166b74772efbbc8d977ae3",
+    "r8/run.log": "49b8c73867a876fbcedc6597c92b2647283132162f42636e68aecc639370abf7"
+  },
+  "mobile": "Chromium 390 × 844，isMobile 與 hasTouch，觸控操作",
+  "desktop": "Chromium 1440 × 900，滑鼠與鍵盤操作",
+  "pixels": "regionXYWH 是合圖內以左上角為原點的原尺寸矩形。依區域裁出 RGB 位元即可驗 rgbSha256。",
+  "figures": [
+    {
+      "id": "V1",
+      "title": "短路跳線與分路保護",
+      "figure": "V1.webp",
+      "figureSha256": "98c17fc626dd1e905f81852de07ef08c4fd49038e4fe9688baa5c473cb39f917",
+      "mobile": {
+        "state": "嘗試從燈 1 B 跳接燈 2 A",
+        "source": "v1v4/mobile-V1-嘗試跳接.png",
+        "sourcePngSha256": "e2bc4b8fe8879b3243a2897879f32716d736f913acfc4786f02ea9eeeb8f305b",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "7721f6aa8f7492755b65e5c94a50145e7685dc8303bf328f71f58e6497ada88d"
+      },
+      "desktop": {
+        "state": "打開已存有短路跳線的舊案",
+        "source": "v1v4/desktop-V1-舊檔短路診斷.png",
+        "sourcePngSha256": "9c995276e641cbe132be9d32e1ff2fdc0f1ab33811bed43a3c1914abd3e9f1fe",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "e1297498bb40089909a621807c4d51a64ba66c66163b3eb7869b848314eb2591"
+      }
+    },
+    {
+      "id": "V2",
+      "title": "重新排燈後的 IC 機身與端子",
+      "figure": "V2.webp",
+      "figureSha256": "fcfd45764d0fe033e7a0ab79c191c9188fb86461362e2536c69e56f1e5d2d30f",
+      "mobile": {
+        "state": "套用 8 × 3 公尺房間並重新排燈",
+        "source": "v2/mobile-V2-8x3.png",
+        "sourcePngSha256": "7fa1936ed800b1a50b3aec934671481af0b9c0573f05302e860a64d1423bb556",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "666402f504297a4aabd99759a184dbbae717f6e20e619b9b21b7133c948604d5"
+      },
+      "desktop": {
+        "state": "套用 8 × 3 公尺房間並重新排燈",
+        "source": "v2/desktop-V2-8x3.png",
+        "sourcePngSha256": "12abcd01906bcf7911c2f6d68e375df72197daa20fffdc8a98e1e9e48cefeb9b",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "c690252c140607a0da8df552cafc64894ad88790103113930bddf5051044699d"
+      }
+    },
+    {
+      "id": "V3",
+      "title": "示範燈距下的施工圖端點",
+      "figure": "V3.webp",
+      "figureSha256": "b0c11e4def28f0863e78009c73b8161f2c0543ea70fe6b45382c0edc135adf63",
+      "mobile": {
+        "state": "示範燈距 1.5 公尺，施工圖 100%",
+        "source": "v3/mobile-V3-demo-100.png",
+        "sourcePngSha256": "8314f2270367de62cc2c225b9244cff598b106f70ed9260f9fcee81f0d2c9c92",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "521d1fcd3efd21a9aebd3b43ac1aafcfa98a277b4a8d11e8a9e9ef6644816a86"
+      },
+      "desktop": {
+        "state": "示範燈距 1.5 公尺，施工圖 100%",
+        "source": "v3/desktop-V3-demo-100.png",
+        "sourcePngSha256": "6e8c4d74f5a0b19326b9d86d15b59bb4e72ae06badc7dff45da09b946f7412a8",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "a671f955788102cd285282ffd5b3b9ddc71cc54f5e98f4b42f26e5b7d040c130"
+      }
+    },
+    {
+      "id": "V4",
+      "title": "IC 黑線（COM）與現場中性線",
+      "figure": "V4.webp",
+      "figureSha256": "8d1bbff6c686b6fc7cd58e269d2fa2bfb164e6e871c43c67b241fe9e9ce17080",
+      "mobile": {
+        "state": "接線圖上已接 N 的 IC 黑線（COM）",
+        "source": "v1v4/mobile-V4-示範實接COM.png",
+        "sourcePngSha256": "69b1908e03a98058886622ff6692c139c47f6dd1c3bbe75859b1549024e866b3",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "91514b7ac2c9222a0328f337f105973250e337bc0e739ce3f558d5c04df11d03"
+      },
+      "desktop": {
+        "state": "施工接線表，對照 IC 黑線與白色 N 回線",
+        "source": "r8/desktop-R8-white-table.png",
+        "sourcePngSha256": "ead32cea7638a89c5c80f913b9d2bb248b1760f1b109a5dfaa7245576c04cc33",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "4f95d3eaf989d1ca4f654e916e90ff8801a19983a829b784a224c69ba4bf3d16"
+      }
+    },
+    {
+      "id": "V5",
+      "title": "放大盤面後的共用頁首",
+      "figure": "V5.webp",
+      "figureSha256": "c9c370f92a24f0b13ea5625a1fa059c0279b65a70a38e489db4238cc0e54a2ae",
+      "mobile": {
+        "state": "從配電盤直接放大盤面",
+        "source": "panel/mobile-V5-zoom.png",
+        "sourcePngSha256": "e2e4f6b9ebbe542f0921867b8cf93d91c2af3cad1de0aa1f78cc4b5715770a65",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "1d09dc61a1701486aa989a901f1f303342b4c0b6ea649e9fb8f75b5a9503b4aa"
+      },
+      "desktop": {
+        "state": "從配電盤直接放大盤面",
+        "source": "panel/desktop-V5-zoom.png",
+        "sourcePngSha256": "3df9d25288271ccbe3fd344580c84f4198d042bb793b6527a01a4830e06d05e2",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "a086800a8de73aba025b6bab6ba396fe62603f01a244de3f7c2b5f401d8bac10"
+      }
+    },
+    {
+      "id": "V6",
+      "title": "新專案第一次建立配電盤",
+      "figure": "V6.webp",
+      "figureSha256": "a01beff12c719a500d3c2be7e0198026e27f3ba8a8c0066c09e43b8f02abcedc",
+      "mobile": {
+        "state": "撥動房間照明後建立實際配電盤",
+        "source": "panel/mobile-V6-created.png",
+        "sourcePngSha256": "9de5c86c7c1040a7c05f6269fad96bc075c65440d29a65fe0331e49b0e8218d6",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "c8dd0f3e75323956895df73e395a67c5e0f39553b2a12d1b79a2e6a4784ff7b5"
+      },
+      "desktop": {
+        "state": "撥動房間照明後建立實際配電盤",
+        "source": "panel/desktop-V6-created.png",
+        "sourcePngSha256": "1dff29ba20b59b2fc19f1c620cad603e3de257c8305f1d1162a58bbdd419c094",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "a3cf5e05a4dbe4aea0a1f9ed5769bc056455c5930dc857dc0f82a701daa5cfb2"
+      }
+    },
+    {
+      "id": "V7",
+      "title": "漏電斷路器的並聯回流與極性",
+      "figure": "V7.webp",
+      "figureSha256": "27ded393f450cf3a843cee74eb10d2c5b4c260ecf1949742657901ae79a7b9e6",
+      "mobile": {
+        "state": "帶載且 N 有並聯回路，查看跳脫",
+        "source": "panel/mobile-V7-parallel-device.png",
+        "sourcePngSha256": "952946486f4f18d64c44322e41d03611bb9cac2f9de9d05d453760165542e579",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "51bb5ba5ddfd93e4ee63274284efcfc14b4e1e933dc26ae8da3bee973e8f9a27"
+      },
+      "desktop": {
+        "state": "L、N 對調時查看斷路器與極性提示",
+        "source": "panel/desktop-V7-reversed-device.png",
+        "sourcePngSha256": "67f7098a78d0af599402a6e035659cbf0fb9bba97f56fcfcd49e78ad63126acc",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "ebd5afdee96fa381500c5d0289f6098dd20a152b8a904adf72239e7080d4dca1"
+      }
+    },
+    {
+      "id": "V8",
+      "title": "點燈查看與改接確認",
+      "figure": "V8.webp",
+      "figureSha256": "586fb82eef214cb55f7af65a282b6f99c038f826d6068afe5595762eb60617a1",
+      "mobile": {
+        "state": "點燈具 2 查看接法",
+        "source": "v8/mobile-V8-view.png",
+        "sourcePngSha256": "fa09feb71443e35829bbf6e211c6778ab17be37515340d02aed25e70d25d0b04",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "a6628bf2b14488b9ccb46f2b4986ce86a392210c5e25e6ce400fac01a2e51d17"
+      },
+      "desktop": {
+        "state": "點改接線後試選藍線，仍是草稿",
+        "source": "v8/desktop-V8-draft.png",
+        "sourcePngSha256": "b1bba8ba5c142bec25b21d2f0deb1f8301add7ad2c7ee2fe6bf2f231ec87c6b8",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "a7b9b2f87a1e7682e7b1927b7498c539c8adc141eaf49f4aab73dbfc21e131ca"
+      }
+    },
+    {
+      "id": "V9",
+      "title": "末燈點選與跨版本開檔",
+      "figure": "V9.webp",
+      "figureSha256": "79e31a4501dfc188e70cd0647b5f9352505dfc02e1a86ae5ca036f8e71706d6c",
+      "mobile": {
+        "state": "捲到末端後，點燈具 6 查看",
+        "source": "v9/mobile-V9-g6.png",
+        "sourcePngSha256": "2fe2327831b551212e18977458eeb1dd679ca6bceadadaf1ddf8b547754fd0d7",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "3b6e488c09f6ac367bf784870da574892cd9b2e698322c42f6275a34ff0c3bdc"
+      },
+      "desktop": {
+        "state": "在成品關閉房間後開啟歷史 v4.29，畫面為目的檔",
+        "source": "v9/desktop-V9-navigation-after.png",
+        "sourcePngSha256": "a6326584be38b43f05d8061cbbb1742d1feeb87045b2d84d2036c5ec022c50ce",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "aae04c3c9013ef91c465515974608a682a0a8d2e4c100f5c88dfd072c1a0377d",
+        "destination": {
+          "file": "app/lighting-layout-v4.29-construction.html",
+          "sha256": "dab0c8d4943ccc9238a4fed6e5db6ad3a7056dca19225d158a87825e3e1ec493"
+        }
+      }
+    },
+    {
+      "id": "V10",
+      "title": "接線遭拒時的提示位置",
+      "figure": "V10.webp",
+      "figureSha256": "440a72d95e0f72df8a651e4e88fba0bb17b6ab9da7ec74b3a6d87b84dd76101e",
+      "mobile": {
+        "state": "在空接線按拔除，顯示提示",
+        "source": "wiring-details/mobile-V10-沒有可拔除的支線.png",
+        "sourcePngSha256": "bd464993b5489cf80394a2f8fbf6bbd0b59b797d3010c27c5cef167934272cb3",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "12f67fe8f97f11371d918d59092cddd6d0e82e3b4f5878d167680b68ab2eeb6d"
+      },
+      "desktop": {
+        "state": "拖線到已接支線的燈端，顯示提示",
+        "source": "wiring-details/desktop-V10-已有支線提示.png",
+        "sourcePngSha256": "f33d73010e26277a8aae03ed8790e2a6b9fce7c046522c0d727cd9ec04a79d6f",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "918f88b256d8a033b3e5ace77b6e7eca4170a262f84867d2bc53152d20ba4a04"
+      }
+    },
+    {
+      "id": "V11",
+      "title": "燈具 5 錯接火線時的三段結果",
+      "figure": "V11.webp",
+      "figureSha256": "c3f3674ffef6e7a907287399f1e319f42fd940a60cf3c2f506ada675e39ba40b",
+      "mobile": {
+        "state": "燈具 5 的 B 接 L，打開三段結果",
+        "source": "wiring-details/mobile-V11-燈5三段.png",
+        "sourcePngSha256": "fd47ca7568e635b82bc2a6e307927f7a6f28c22da57dd82f742c7d8453fb4ce5",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "bbd4f25eb488122600a96c3dd2b1ad61f1b719dbe22f4a687e6988a53faf1c39"
+      },
+      "desktop": {
+        "state": "燈具 5 的 B 接 L，打開三段結果",
+        "source": "wiring-details/desktop-V11-燈5三段.png",
+        "sourcePngSha256": "f831e3b54e6b3da69b192bea6ffb0320a5f31e6f3e61028c90b6d70bd692c07c",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "0945402aacc18ea5a8782c20d150913b187daae73bf13190b428249abb4077ab"
+      }
+    },
+    {
+      "id": "V12",
+      "title": "關閉分路影響的直供燈與 IC 燈",
+      "figure": "V12.webp",
+      "figureSha256": "9470f2db808c6efa27792f686d22f3ad47a77ae6e926dc71694c2b37559730cc",
+      "mobile": {
+        "state": "查看四盞 IC 燈與一盞直供燈",
+        "source": "panel-details/mobile-V12-direct.png",
+        "sourcePngSha256": "fa290127b900ead65a53e09b4d4513ac2fa37d6663c41b272cc13ea4d7019967",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "05a89bb596c7f1cc736dc223655616f246d71bee04485c159a6bc69509583e99"
+      },
+      "desktop": {
+        "state": "查看四盞 IC 燈與一盞直供燈",
+        "source": "panel-details/desktop-V12-direct.png",
+        "sourcePngSha256": "fc1cbec32e7db9db8cb0fb48c05fb2e5bfb12f011b2286dfe1e73b1987c4731a",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "c0cb99b2216cf3e79a1bb01b3d06c7f58dee9cf3ae3048cac666d36981b6dd3f"
+      }
+    },
+    {
+      "id": "V13",
+      "title": "空白專案的配電盤預覽",
+      "figure": "V13.webp",
+      "figureSha256": "0291436dabd5bdb6ee53ceed50572d4d9a032069f060b3deec9beb5169bb4d32",
+      "mobile": {
+        "state": "未建立盤體，查看空白專案總覽",
+        "source": "panel-details/mobile-V13-preview.png",
+        "sourcePngSha256": "44299ebb27a546310ba3336977778541b919f0a01b2cf3a4fababdf341621a2d",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "c5e193ae708070ce20576606c0311afd0bc746487a6b025ba0d0eef6612c8a53"
+      },
+      "desktop": {
+        "state": "未建立盤體，查看空白專案總覽",
+        "source": "panel-details/desktop-V13-preview.png",
+        "sourcePngSha256": "2f9b566956d7367fb75aa7aa9139e21472ae9517a3d514e41558ae2e9615af55",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "4fd2812043da6ebc0d9d8bf298cf903067c23aa79cbed051116e4f81c0939116"
+      }
+    },
+    {
+      "id": "V14",
+      "title": "施工圖下載檔重新整理後的返回",
+      "figure": "V14.webp",
+      "figureSha256": "7a33241455db8ba53d967b18fba8537333623c702c3f9ffb13cd5362a2f2b5dc",
+      "mobile": {
+        "state": "師傅檔重整後第一次按返回",
+        "source": "history-details/mobile-V14-standalone-warning.png",
+        "sourcePngSha256": "96dbabed76d6b817153d44169c0fd3bce495630d7f883cee9ab2932b9e34d184",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "748d230403d6b828df6d05d158df780328d33d7a38a45d920890f4cb134442a0",
+        "document": "由本輪受驗工作台實際下載並獨立開啟的唯讀施工圖 HTML"
+      },
+      "desktop": {
+        "state": "師傅檔在分路燈卡重整後回到該燈卡",
+        "source": "history-details/desktop-V14-standalone-deep-reload.png",
+        "sourcePngSha256": "4ebbf9593a353219477170d4661e18fbfdbc67b8324f6a77824c9c4f7c9247f0",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "47fb1feab01239748694815f4ac22599a9b33f86b2ae2b4ff2d77dcc3602a130",
+        "document": "由本輪受驗工作台實際下載並獨立開啟的唯讀施工圖 HTML"
+      }
+    },
+    {
+      "id": "V15",
+      "title": "排燈時確認移除並啟用套用",
+      "figure": "V15.webp",
+      "figureSha256": "bf16cb8a14f3fb8e86b2e9bf0752cbbc59a88ea12a92238385fe06d1a8e2860b",
+      "mobile": {
+        "state": "在 L 型排燈清單按確認移除",
+        "source": "flow-details/mobile-V15-confirmed.png",
+        "sourcePngSha256": "444666d62bf0ff19dd6fe8b022c8633580a34d7aa3813e75b63faaf42397aeea",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "c0ff5b3f3f106821b2589e55405cadffec2641c3807940a14809ba6746b793d0"
+      },
+      "desktop": {
+        "state": "在 L 型排燈清單按確認移除",
+        "source": "flow-details/desktop-V15-confirmed.png",
+        "sourcePngSha256": "1e8c0752eba73e66eeb67645b602fb0fc0a61cd8e29a4f17b6184d4066a6f252",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "4c96f52acb7c30e349002f56bf384ddac7ea91546e11fb521a787442db6e4eb3"
+      }
+    },
+    {
+      "id": "V16",
+      "title": "IC 供電未判定時仍可讀的輸入說明",
+      "figure": "V16.webp",
+      "figureSha256": "01798d08033109945c59c4fcb69233bfedbf7e194dc7976842534f2d9ffb4ed2",
+      "mobile": {
+        "state": "查看 IC 的未判定說明與布局入口",
+        "source": "wiring-details/mobile-V16-IC輸入未判定.png",
+        "sourcePngSha256": "f5e1eaf3fd3bb7176089cfcceac6ae642b60e682d8f4b1f95711a149a1148384",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "5b06b0d5c2ec5bdfc8665ee425632df7cf9a9399ae44bf922f9aee7df248459c"
+      },
+      "desktop": {
+        "state": "查看 IC 的未判定說明與布局入口",
+        "source": "wiring-details/desktop-V16-IC輸入未判定.png",
+        "sourcePngSha256": "7079b1fd62e16204bd8a4d662ec239ef52900230bfbb0311b8489021bd2c9adb",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "d6e5533206dad3f28973c150814177f997f38b1880f430ddcda2ffab8fbd9489"
+      }
+    },
+    {
+      "id": "V17",
+      "title": "24 盞接線圖的末燈與捲動提示",
+      "figure": "V17.webp",
+      "figureSha256": "69a3535fd4ee8468c028497ea21c47d01ebb1a8dedb456b0ac394a702bbe2503",
+      "mobile": {
+        "state": "捲到結尾並開啟燈具 24",
+        "source": "wiring-details/mobile-V17-24盞末端.png",
+        "sourcePngSha256": "51bd369a91bd1b10e2a4f98081a9efc2be3c5c6be4c91621b2bdbfd4a4623937",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "3b3f3e6a9145be58348983eb0fb10c9d3bc931eb7d3abb5bba916780c8f27e04"
+      },
+      "desktop": {
+        "state": "捲到結尾並開啟燈具 24",
+        "source": "wiring-details/desktop-V17-24盞末端.png",
+        "sourcePngSha256": "c88c4dd10b51d70389bcf483d4ac7ef12180262c474ed4402f8213c2597b9d91",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "77662739ecace47fbe56cd9639e4af59c01bb38d379a3cd21696074c4673a83f"
+      }
+    },
+    {
+      "id": "V18",
+      "title": "分路負載試算的快捷鍵",
+      "figure": "V18.webp",
+      "figureSha256": "55aec44c7d009f84d6cb9acc7a34a8e01ba454a92745acef01f44db0a1bb15f4",
+      "mobile": {
+        "state": "展開分路的負載試算",
+        "source": "panel-details/mobile-V18-presets.png",
+        "sourcePngSha256": "d1a5b72a0830f7c624c00748a957dfe4ae07f80af7b995973272626a13fcbe9a",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "6c801b4fa3d7bfbe2a3bbaa7c708a937d0a21d5c674a3c6993376d1d75c38c2f"
+      },
+      "desktop": {
+        "state": "展開分路的負載試算",
+        "source": "panel-details/desktop-V18-presets.png",
+        "sourcePngSha256": "1c796f3e342a7dfe1701ce23fd87a9d491cd5f37ffdd2465d0721aa6c68243c1",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "a75d7cab8fe8cee10dcb2fb14b156bef4dcdd4ddfdaddb43a6629f7e7891bc6c"
+      }
+    },
+    {
+      "id": "V19",
+      "title": "配電盤的定位列與開關狀態",
+      "figure": "V19.webp",
+      "figureSha256": "d7cee6f0e6c4f29bdc106021bb9337abe352f23410dd46c01379c554fe8c5f22",
+      "mobile": {
+        "state": "按定位後查看分路與總開關",
+        "source": "panel-details/mobile-V19-located.png",
+        "sourcePngSha256": "996d75f99c3c885e80d82e86a98e478aa7d98a6568e98c3afe7e540307491daa",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "f73fd3839d9af81f02ba75fd3de2408b1cd887711ba858069b4fd1d8d99339e4"
+      },
+      "desktop": {
+        "state": "按定位後查看分路與總開關",
+        "source": "panel-details/desktop-V19-located.png",
+        "sourcePngSha256": "d14050e9a22664b094f2ef03f6ea9ebac68d32b99fd7cf3367d49b72b8adb420",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "4eb4d27d2282a751bd40b4e1ee0dc7da60ee192b1dbdca41c7a947e602cc3cc9"
+      }
+    },
+    {
+      "id": "V20",
+      "title": "布局全圖能讀到 N、燈腳與 IC",
+      "figure": "V20.webp",
+      "figureSha256": "cdbc49a621ebafcb66fce1c2a9ce36fbd764d37544104c3fb5ecf4425a660e90",
+      "mobile": {
+        "state": "8 × 3 公尺房間重新排燈後的全圖",
+        "source": "layout-labels/mobile-V20-8x3.png",
+        "sourcePngSha256": "7fa1936ed800b1a50b3aec934671481af0b9c0573f05302e860a64d1423bb556",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "666402f504297a4aabd99759a184dbbae717f6e20e619b9b21b7133c948604d5"
+      },
+      "desktop": {
+        "state": "8 × 3 公尺房間重新排燈後的全圖",
+        "source": "layout-labels/desktop-V20-8x3.png",
+        "sourcePngSha256": "12abcd01906bcf7911c2f6d68e375df72197daa20fffdc8a98e1e9e48cefeb9b",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "c690252c140607a0da8df552cafc64894ad88790103113930bddf5051044699d"
+      }
+    },
+    {
+      "id": "V21",
+      "title": "刪除房間後的頂端提示",
+      "figure": "V21.webp",
+      "figureSha256": "b5eb08515cc50032dc27667cfb2f0b8f200e91869a8ede4840b7df18c906fd8a",
+      "mobile": {
+        "state": "刪除臥室後查看提示與平面圖",
+        "source": "sheet-details/mobile-V21-移除房間.png",
+        "sourcePngSha256": "9be839a6d0ca28fe07aabf949daa0dcaaa86ee68f55ff41fb17d4ebe2c9868ef",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "25e710194e0cd5a8456901dbb2dfdd97586afb0017fdaa9024c60b2f6d539ad5"
+      },
+      "desktop": {
+        "state": "刪除臥室後查看提示與平面圖",
+        "source": "sheet-details/desktop-V21-移除房間.png",
+        "sourcePngSha256": "ab3c3c42c9c4d407ad57ddb0c15a6a2370903e727781583fe430dc5635b56db2",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "2c3c8e33cbbe495b7399a1869475ed61da7826c038a38d4aa0edc94e5a73d677"
+      }
+    },
+    {
+      "id": "V22",
+      "title": "跨頁定位保留接線盒與 IC",
+      "figure": "V22.webp",
+      "figureSha256": "c3b15f2928076e3b44362d27d109622120f4100f14d7250cbe1e3ee99b1e9517",
+      "mobile": {
+        "state": "150% 放大，同時保留定位與復原提示",
+        "source": "sheet-details/mobile-V22-放大定位.png",
+        "sourcePngSha256": "9e3ab5da532c74949916a84153e91c4a59a1c6e14e1d827dfe1e1a6ad25b6143",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "c6cc00e172cbd3caf12fde327a62031e95a93ee934a750fb386b7eb65c9337fc"
+      },
+      "desktop": {
+        "state": "回到布局，查看定位提示及設備",
+        "source": "sheet-details/desktop-V22-布局定位.png",
+        "sourcePngSha256": "b007eb0a1bfd376b9d3d49af3077ea679d11d9f0d7aa600f9879f5bc6d09fe62",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "d3ee3d10173c95133f1489844185754be8eca0cd9162d547933c5a2da99186db"
+      }
+    },
+    {
+      "id": "V23",
+      "title": "施工接線表依閱讀順序連號",
+      "figure": "V23.webp",
+      "figureSha256": "98239f5d0e38231436738d699806e1b94eeed2e8326f7e48ceeb277432d901a2",
+      "mobile": {
+        "state": "查看 IC 電源、輸出線的連號",
+        "source": "sheet-details/mobile-V23-接線表.png",
+        "sourcePngSha256": "6ea9cff1e0640380b60af757a15888db60e542e61cb61a07019623b420f9c5f7",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "5b8684cbfd0e48c29cc47a39902ed133dc72b35aa8d84bf6c505158f4c2b04a1"
+      },
+      "desktop": {
+        "state": "查看 N 線列延續全表編號",
+        "source": "sheet-details/desktop-V23-N線.png",
+        "sourcePngSha256": "049bb1e8fe9f8799f69a901a108ab1bbe4a91b26f97ae9307b8d664fb572331a",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "211961d54ee0c56e75d7190c67d345c43f00b8dab74bebd5b20565952909f166"
+      }
+    },
+    {
+      "id": "V24",
+      "title": "工作台內施工圖重整保留燈卡",
+      "figure": "V24.webp",
+      "figureSha256": "6a406ef7f64ca3bbf8fa4f7cfb30b07dc46413a31d5d4dc6a9f1a495d4d23c00",
+      "mobile": {
+        "state": "從接線圖進入施工圖後在燈具 2 重整",
+        "source": "history-details/mobile-V24-workbench-reload.png",
+        "sourcePngSha256": "bf15177ef4241e9c06405a45af0a8fd16d7a8ff28eec0169b89ab2d917677cdd",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "63958383347ceab05e9d96f451cfda1ea0ad80b94db39543722dfbc58cddffe4"
+      },
+      "desktop": {
+        "state": "從接線圖進入施工圖後在燈具 2 重整",
+        "source": "history-details/desktop-V24-workbench-reload.png",
+        "sourcePngSha256": "2fbb5f739bfd3abe95652d73d507c658246fd4babd83368f5c1cb9c3ad201ed0",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "3c8a77aa572d78f9a25d9beebf70e93945064e8574b892163e609e7f7044ae11"
+      }
+    },
+    {
+      "id": "V25",
+      "title": "四個分頁共用的檔案選單",
+      "figure": "V25.webp",
+      "figureSha256": "f603fb87420a3b5cc78366aec79f84da07c392735229f17e18b2631f0313fb70",
+      "mobile": {
+        "state": "從配電盤打開共用檔案選單",
+        "source": "panel-details/mobile-V25-file.png",
+        "sourcePngSha256": "77837dde736eca5611b60f8d374cd2384d414f1ac605bdd0dd0bf358175de9a5",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "88f5e93bb1a309cb7955374f5438212a2c2a843e9afd53960730f4ed16002af0"
+      },
+      "desktop": {
+        "state": "從配電盤打開共用檔案選單",
+        "source": "panel-details/desktop-V25-file.png",
+        "sourcePngSha256": "3e3f0465eb2e6b7fe67dadc18849ae4f21ad3386bfad95c2391a1a60ea7a9f86",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "0c2069e14400f950e63941db267686c0a74f8e493f1fbe69d5ff60f7896ca675"
+      }
+    },
+    {
+      "id": "V26",
+      "title": "L 型修改說明與刪燈復原文案",
+      "figure": "V26.webp",
+      "figureSha256": "1ca1b16a9de395bdc4795e3eaa24916cf5f8e02a1f97d8acc47eb7ed0e2b6390",
+      "mobile": {
+        "state": "查看待套用缺角的位置與尺寸",
+        "source": "flow-details/mobile-V26-L-draft.png",
+        "sourcePngSha256": "4103d6fb8ab80c339eff8c711beea66452a13156e466704fe53dc311d40c9cae",
+        "regionXYWH": [
+          0,
+          109,
+          390,
+          844
+        ],
+        "rgbSha256": "22d0ded6eac9252576b55cd4e0c83af39fe222710fcf9432c29aaf0d8b87aad0"
+      },
+      "desktop": {
+        "state": "從刪燈提示復原後，查看重做選項",
+        "source": "flow-details/desktop-V26-lamp-undo.png",
+        "sourcePngSha256": "75584483869776cc9eddcc690cddec51e5bde4b6c7fcf84a764354ed892514da",
+        "regionXYWH": [
+          402,
+          109,
+          1440,
+          900
+        ],
+        "rgbSha256": "f3c40ee4a7d61450330a46ff83cec221431425bb3b94d1a58023b0a7c5fab223"
+      }
+    }
+  ]
+}

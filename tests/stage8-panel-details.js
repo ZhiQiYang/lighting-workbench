@@ -100,16 +100,29 @@ async function run(file,outputDir,only) {
             await navigate(page,'panel',act);
             await act(frame.locator('[data-linked-notice] [data-linked-locate]'));
             await frame.locator('#panel-board [data-part][data-linked-located]').first().waitFor({state:'attached'});
-            await snap('located');
-            const info=await frame.locator('[data-linked-notice]').evaluate((n,mobile)=>{
+            const locatedNotice=frame.locator('[data-linked-notice]');
+            const info=await locatedNotice.evaluate((n,mobile)=>{
               const area=n.getBoundingClientRect();
               const controls=mobile?[...document.querySelectorAll('[data-mobile-device],#panel-mobile-zoom,.panel-work-tools > button,.panel-work-tools > details > summary,#panel-mobile-tools')]:[...document.querySelectorAll('#panel-board [data-part] [data-panel-device-label]')];
               const blocked=controls.filter(b=>{const r=b.getBoundingClientRect();return r.width && r.height && r.bottom>0 && r.top<innerHeight && Math.min(r.right,area.right)>Math.max(r.left,area.left) && Math.min(r.bottom,area.bottom)>Math.max(r.top,area.top);}).map(n=>n.textContent);
-              return {blocked,label:n.textContent,controls:controls.length};
+              const main=mobile && document.querySelector('[data-mobile-device="d1"]');
+              const box=main && main.getBoundingClientRect();
+              const mainHit=!main || main.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2));
+              return {blocked,label:n.textContent,controls:controls.length,mainHit};
             },mobile);
             assert.match(info.label,/已標出/);assert.ok(info.controls>0);
             assert.deepEqual(info.blocked,[]);
-            if(mobile)await act(frame.locator('[data-mobile-device="d1"]'));
+            assert.ok(info.mainHit,'定位提示出現時，總開關中心必須能接收觸控');
+            // A focused receipt stays available during screenshot capture and filesystem I/O.
+            const close=locatedNotice.locator('[data-linked-close]');
+            await close.focus();
+            await snap('located');
+            assert.ok(await close.evaluate(n=>n===document.activeElement),'截圖期間仍是同一張可關閉的定位提示');
+            if(mobile){
+              const main=frame.locator('[data-mobile-device="d1"]');
+              await act(main);
+              assert.equal(await main.getAttribute('aria-expanded'),'true');
+            }
           }
           if(id==='V25'){
             const menus={};
