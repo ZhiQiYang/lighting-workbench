@@ -1,0 +1,287 @@
+測試對象：app\lighting-layout-v4.30-review-fixes.html
+
+── verify-components.js：通過
+   7 項通過，0 項未通過
+── verify-construction.js：通過
+   5 項通過，0 項未通過
+── verify-declutter.js：未通過
+   FAIL D5-setup 從同一份有線存檔載入並完成兩尺寸量測 → jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend at eval (eval at evaluate (:370:30), <anonymous>:5:39)
+   12 項通過，1 項未通過
+   驗收腳本未正常完成，結束碼 1
+── verify-header.js：未通過
+   26 項通過，2 項未通過
+   FAIL 8.9h 手機 55 次真正修改後重新開啟僅有最近 50 筆，50 次實際復原後停止 locator.tap: Timeout 5500ms exceeded. Call log: [2m - waiting for locator('#layout-frame').contentFrame().locator('#lamp-reduction-dialog[open] #lamp-reduction-apply')[22m [2m - locator resolved to <button type="button" class="danger" id="lamp-reduction-apply">確認移除</button>[22m [2m - attempting tap action[22m [2m - waiting for element to be visible, enabled and stable[22m [2m - element is visible, enabled and stable[22m [2m - scrolling into view if needed[22m [2m - done scrolling[22m
+   FAIL 8.9h 桌面 布局頁的檔案項目一致且可直接開啟真的施工圖 locator.click: Timeout 5500ms exceeded. Call log: [2m - waiting for locator('#layout-frame').contentFrame().locator('header[data-workbench-header] [data-workbench-file]').locator(':scope > summary')[22m [2m - locator resolved to <summary class="wb-control" aria-label="檔案，儲存與載入專案">…</summary>[22m [2m - attempting click action[22m [2m - waiting for element to be visible, enabled and stable[22m
+   驗收腳本未正常完成，結束碼 1
+FAIL 8.9h 手機 55 次真正修改後重新開啟僅有最近 50 筆，50 次實際復原後停止 locator.tap: Timeout 5500ms exceeded. Call log: [2m - waiting for locator('#layout-frame').contentFrame().locator('#lamp-reduction-dialog[open] #lamp-reduction-apply')[22m [2m - locator resolved to <button type="button" class="danger" id="lamp-reduction-apply">確認移除</button>[22m [2m - attempting tap action[22m [2m - waiting for element to be visible, enabled and stable[22m [2m - element is visible, enabled and stable[22m [2m - scrolling into view if needed[22m [2m - done scrolling[22m 
+FAIL 8.9h 桌面 布局頁的檔案項目一致且可直接開啟真的施工圖 locator.click: Timeout 5500ms exceeded. Call log: [2m - waiting for locator('#layout-frame').contentFrame().locator('header[data-workbench-header] [data-workbench-file]').locator(':scope > summary')[22m [2m - locator resolved to <summary class="wb-control" aria-label="檔案，儲存與載入專案">…</summary>[22m [2m - attempting click action[22m [2m - waiting for element to be visible, enabled and stable[22m
+── verify-journeys.js：通過
+   6 項通過，0 項未通過
+── verify-layout.js：通過
+   版面：53 項通過，0 項未通過
+   33 項通過，0 項未通過
+── verify-linked.js：未通過
+   FAIL P4.8 配電盤的燈具定位不更改分路指派，其他頁可以繼續操作這盞燈 → locator.click: Timeout 4000ms exceeded. Call log: [2m - waiting for locator('[data-locate-room="pmwzsb63zp71oaobo"][data-room-lamp="g2"]')[22m [2m - locator resolved to <button type="button" data-room-lamp="g2" aria-label="定位次臥的燈具 2" data-locate-room="pmwzsb63zp71oaobo">燈具 2・未接線</button>[22m [2m - attempting click action[22m [2m - waiting for element to be visible, enabled and stable[22m [2m - element is visible, enabled and stable[22m
+   FAIL P4.M2 手機房間與配電盤可同時操作定位及抽屜按鈕，房間縮放可用 → locator.getAttribute: Timeout 4000ms exceeded. Call log: [2m - waiting for locator('[data-mobile-device="d2"]')[22m
+   FAIL P4.M3 手機從雙房分支接線案點燈名與接法可選到同一盞燈，A、B 仍可拉線 → locator.waitFor: Timeout 4000ms exceeded. Call log: [2m - waiting for locator('#layout-drawer') to be visible[22m
+   10 項通過，3 項未通過
+   驗收腳本未正常完成，結束碼 1
+── verify-rcd.js：通過
+   6 項通過，0 項未通過
+── verify-review-arrange-draft.js：通過
+   2 項通過，0 項未通過
+── verify-review-arrange-fit.js：通過
+   12 項通過，0 項未通過
+── verify-review-arrange-journey.js：通過
+   8 項通過，0 項未通過
+── verify-review-component-art.js：未通過
+   3 項通過，1 項未通過
+   FAIL 8.16-D2 mobile locator.waitFor: Timeout 12000ms exceeded.
+   驗收腳本未正常完成，結束碼 1
+FAIL 8.16-D2 mobile locator.waitFor: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for locator('#panel-frame').contentFrame().locator('[data-mobile-device="d2"]') to be visible[22m
+
+    at panelArt (C:\Users\Yang\AppData\Local\Temp\claude\e2d8b6a570bc0e8e\ef9ed932-4a4d-4aa1-a09c-b1da643d3e9a\scratchpad\wtq4\tests\verify-review-component-art.js:247:93)
+    at async run (C:\Users\Yang\AppData\Local\Temp\claude\e2d8b6a570bc0e8e\ef9ed932-4a4d-4aa1-a09c-b1da643d3e9a\scratchpad\wtq4\tests\verify-review-component-art.js:325:20)
+── verify-review-construction-data.js：通過
+   10 項通過，0 項未通過
+── verify-review-construction-entry.js：通過
+   2 項通過，0 項未通過
+── verify-review-construction-export.js：通過
+   16 項通過，0 項未通過
+── verify-review-construction-navigation.js：通過
+   12 項通過，0 項未通過
+── verify-review-construction-numbers.js：通過
+   6 項通過，0 項未通過
+── verify-review-construction-plan.js：通過
+   6 項通過，0 項未通過
+── verify-review-construction-viewer.js：通過
+   2 項通過，0 項未通過
+── verify-review-empty-room-ui.js：通過
+   2 項通過，0 項未通過
+── verify-review-empty-room.js：通過
+   2 項通過，0 項未通過
+── verify-review-fixback.js：通過
+   48 項通過，0 項未通過
+── verify-review-harness.js：通過
+   4 項通過，0 項未通過
+── verify-review-house-ui.js：通過
+   30 項通過，0 項未通過
+── verify-review-house.js：通過
+   5 項通過，0 項未通過
+── verify-review-ic-model.js：通過
+   6 項通過，0 項未通過
+── verify-review-ic-presets.js：通過
+   2 項通過，0 項未通過
+── verify-review-ic-ui.js：通過
+   30 項通過，0 項未通過
+── verify-review-keyboard-dialogs.js：通過
+   6 項通過，0 項未通過
+── verify-review-keyboard-recovery.js：通過
+   6 項通過，0 項未通過
+── verify-review-keyboard.js：通過
+   8 項通過，0 項未通過
+── verify-review-lamp-identities.js：通過
+   9 項通過，0 項未通過
+── verify-review-lamp-numbers.js：通過
+   7 項通過，0 項未通過
+── verify-review-layout-equipment-cost.js：通過
+   3 項通過，0 項未通過
+── verify-review-layout-equipment-spacing.js：通過
+   2 項通過，0 項未通過
+── verify-review-layout-history.js：通過
+   3 項通過，0 項未通過
+── verify-review-layout-neutral.js：通過
+   5 項通過，0 項未通過
+── verify-review-layout-numbers.js：通過
+   14 項通過，0 項未通過
+── verify-review-layout-tools.js：通過
+   2 項通過，0 項未通過
+── verify-review-linked-changes.js：通過
+   11 項通過，0 項未通過
+── verify-review-linked-fit.js：通過
+   4 項通過，0 項未通過
+── verify-review-mobile-wiring-geometry.js：未通過
+   1 項通過，3 項未通過
+   FAIL 8.12g 6盞 jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+   FAIL 8.12g 12盞 jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+   FAIL 8.12g 24盞 jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+   驗收腳本未正常完成，結束碼 1
+FAIL 8.12g 6盞 jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+    at eval (eval at evaluate (:370:30), <anonymous>:5:39)
+FAIL 8.12g 12盞 jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+    at eval (eval at evaluate (:370:30), <anonymous>:5:39)
+FAIL 8.12g 24盞 jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+    at eval (eval at evaluate (:370:30), <anonymous>:5:39)
+── verify-review-neutral-model.js：通過
+   8 項通過，0 項未通過
+── verify-review-neutral-preview.js：通過
+   6 項通過，0 項未通過
+── verify-review-neutral-ui.js：通過
+   32 項通過，0 項未通過
+── verify-review-number-ui.js：通過
+   18 項通過，0 項未通過
+── verify-review-panel-branch-status.js：通過
+   4 項通過，0 項未通過
+── verify-review-panel-branches.js：通過
+   18 項通過，0 項未通過
+── verify-review-panel-camera.js：通過
+   16 項通過，0 項未通過
+── verify-review-panel-cards.js：通過
+   9 項通過，0 項未通過
+── verify-review-panel-entry.js：通過
+   5 項通過，0 項未通過
+── verify-review-panel-history.js：通過
+   2 項通過，0 項未通過
+── verify-review-panel-layout.js：通過
+   9 項通過，0 項未通過
+── verify-review-panel-neutral.js：通過
+   8 項通過，0 項未通過
+── verify-review-panel-selection.js：通過
+   10 項通過，0 項未通過
+── verify-review-panel-targets.js：通過
+   6 項通過，0 項未通過
+── verify-review-panel-tools.js：通過
+   13 項通過，0 項未通過
+── verify-review-project-timeline.js：通過
+   10 項通過，0 項未通過
+── verify-review-rcd-feed.js：通過
+   6 項通過，0 項未通過
+── verify-review-rcd-room.js：通過
+   6 項通過，0 項未通過
+── verify-review-rcd-ui.js：通過
+   26 項通過，0 項未通過
+── verify-review-rcd-wiring.js：通過
+   10 項通過，0 項未通過
+── verify-review-receipt-clearance.js：通過
+   6 項通過，0 項未通過
+── verify-review-room-clearance.js：通過
+   8 項通過，0 項未通過
+── verify-review-room-controls.js：通過
+   2 項通過，0 項未通過
+── verify-review-room-export.js：通過
+   5 項通過，0 項未通過
+── verify-review-room-journey.js：通過
+   14 項通過，0 項未通過
+── verify-review-room-lifecycle.js：通過
+   8 項通過，0 項未通過
+── verify-review-room-manager-ui.js：通過
+   2 項通過，0 項未通過
+── verify-review-room-notice.js：通過
+   2 項通過，0 項未通過
+── verify-review-routing-desktop.js：通過
+   14 項通過，0 項未通過
+── verify-review-save-backup.js：通過
+   3 項通過，0 項未通過
+── verify-review-save-divergence.js：通過
+   10 項通過，0 項未通過
+── verify-review-save-fork-ui.js：通過
+   18 項通過，0 項未通過
+── verify-review-save-races.js：通過
+   15 項通過，0 項未通過
+── verify-review-sheet-neutral.js：通過
+   8 項通過，0 項未通過
+── verify-review-space-tools.js：通過
+   2 項通過，0 項未通過
+── verify-review-stage8.js：未通過
+   77 項通過，3 項未通過
+   FAIL 8.18-V2 desktop l Expected values to be strictly deep-equal:
+   FAIL 8.18-V1 舊檔短路診斷與修復 桌面 locator.waitFor: Timeout 5500ms exceeded.
+   FAIL 8.18-V17 mobile jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+   驗收腳本未正常完成，結束碼 1
+FAIL 8.18-V2 desktop l Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   '直接點 ic:blue 選到 null'
++ ]
+- []
+
+FAIL 8.18-V1 舊檔短路診斷與修復 桌面 locator.waitFor: Timeout 5500ms exceeded.
+Call log:
+[2m  - waiting for locator('#layout-frame').contentFrame().locator('#plan [data-item="lamp:g1"]').first() to be visible[22m
+
+FAIL 8.18-V17 mobile jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+    at eval (eval at evaluate (:370:30), <anonymous>:5:39)
+── verify-review-supply.js：通過
+   10 項通過，0 項未通過
+── verify-review-unassigned.js：未通過
+   FAIL 8.2h 手機 操作流程 → locator.waitFor: Timeout 5000ms exceeded.
+   22 項通過，1 項未通過
+   驗收腳本未正常完成，結束碼 1
+── verify-review-welcome.js：通過
+   6 項通過，0 項未通過
+── verify-review-wiring-desktop-camera.js：通過
+   15 項通過，0 項未通過
+── verify-review-wiring-desktop-count.js：通過
+   3 項通過，0 項未通過
+── verify-review-wiring-desktop-labels.js：通過
+   8 項通過，0 項未通過
+── verify-review-wiring-drawer.js：未通過
+   3 項通過，1 項未通過
+   FAIL 8.12d 手機 24 jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+   驗收腳本未正常完成，結束碼 1
+FAIL 8.12d 手機 24 jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+    at eval (eval at evaluate (:370:30), <anonymous>:5:39)
+    at swipeToRest (C:\Users\Yang\AppData\Local\Temp\claude\e2d8b6a570bc0e8e\ef9ed932-4a4d-4aa1-a09c-b1da643d3e9a\scratchpad\wtq4\tests\touch-scroll.js:26:19)
+    at async scrollToLastLamp (C:\Users\Yang\AppData\Local\Temp\claude\e2d8b6a570bc0e8e\ef9ed932-4a4d-4aa1-a09c-b1da643d3e9a\scratchpad\wtq4\tests\verify-review-wiring-drawer.js:31:7)
+    at async run (C:\Users\Yang\AppData\Local\Temp\claude\e2d8b6a570bc0e8e\ef9ed932-4a4d-4aa1-a09c-b1da643d3e9a\scratchpad\wtq4\tests\verify-review-wiring-drawer.js:110:46)
+── verify-review-wiring-history.js：通過
+   8 項通過，0 項未通過
+── verify-review-wiring-issues-popover.js：未通過
+   3 項通過，1 項未通過
+   FAIL 8.13p 桌面 問題清單、定位及修復 locator.click: Timeout 5500ms exceeded.
+   驗收腳本未正常完成，結束碼 1
+FAIL 8.13p 桌面 問題清單、定位及修復 locator.click: Timeout 5500ms exceeded.
+Call log:
+[2m  - waiting for locator('#simulator-frame').contentFrame().locator('#tidy-circuit')[22m
+[2m    - locator resolved to <button type="button" id="tidy-circuit" title="把接線圖排成每盞燈一列" data-ui-icon="route" aria-pressed="false" aria-controls="board">整線</button>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - performing click action[22m
+── verify-review-wiring-mobile-shell.js：未通過
+   39 項通過，2 項未通過
+   FAIL 8.12 shell 24盞實際剩餘提示、抽屜避讓與手指捲到底 → jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+   FAIL 8.12 shell 在布局匯入另一個專案，返回時從新案圖面頂端開始 → locator.waitFor: Timeout 6000ms exceeded.
+   驗收腳本未正常完成，結束碼 1
+FAIL 8.12 shell 24盞實際剩餘提示、抽屜避讓與手指捲到底 → jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+    at eval (eval at evaluate (:370:30), <anonymous>:5:39)
+FAIL 8.12 shell 在布局匯入另一個專案，返回時從新案圖面頂端開始 → locator.waitFor: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for locator('#layout-frame').contentFrame().locator('#plan [data-item="lamp:g1"]').first() to be visible[22m
+── verify-review-wiring-neutral.js：通過
+   6 項通過，0 項未通過
+── verify-review-wiring-notice.js：通過
+   15 項通過，0 項未通過
+── verify-review-wiring-numbers.js：通過
+   7 項通過，0 項未通過
+── verify-review-wiring-pin-faults.js：通過
+   25 項通過，0 項未通過
+── verify-review-wiring-startup.js：未通過
+   1 項通過，1 項未通過
+   FAIL 8.12 尺寸通知後點燈、長按接腳與轉向 jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+   驗收腳本未正常完成，結束碼 1
+FAIL 8.12 尺寸通知後點燈、長按接腳與轉向 jsHandle.evaluate: Error: 手指已放開，捲動區未回報本次移動的 scrollend
+    at eval (eval at evaluate (:370:30), <anonymous>:5:39)
+    at swipeToRest (C:\Users\Yang\AppData\Local\Temp\claude\e2d8b6a570bc0e8e\ef9ed932-4a4d-4aa1-a09c-b1da643d3e9a\scratchpad\wtq4\tests\touch-scroll.js:26:19)
+    at async scrollToLastLamp (C:\Users\Yang\AppData\Local\Temp\claude\e2d8b6a570bc0e8e\ef9ed932-4a4d-4aa1-a09c-b1da643d3e9a\scratchpad\wtq4\tests\verify-review-wiring-drawer.js:31:7)
+    at async mobileFlow (C:\Users\Yang\AppData\Local\Temp\claude\e2d8b6a570bc0e8e\ef9ed932-4a4d-4aa1-a09c-b1da643d3e9a\scratchpad\wtq4\tests\verify-review-wiring-startup.js:41:14)
+    at async C:\Users\Yang\AppData\Local\Temp\claude\e2d8b6a570bc0e8e\ef9ed932-4a4d-4aa1-a09c-b1da643d3e9a\scratchpad\wtq4\tests\verify-review-wiring-startup.js:85:42
+── verify-review-wiring-supply-text.js：通過
+   6 項通過，0 項未通過
+── verify-review-wiring-touch-mode.js：通過
+   5 項通過，0 項未通過
+── verify-rooms.js：通過
+   4 項通過，0 項未通過
+── verify-touch.js：通過
+   5 項通過，0 項未通過
+── verify-wiring-design.js：通過
+   19 項通過，0 項未通過
+── verify-wiring.js：通過
+   17 項通過，0 項未通過
+
+11 支腳本未通過
