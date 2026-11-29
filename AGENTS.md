@@ -8,7 +8,6 @@
 2. 找出 `docs/路線圖.md` 標著「目前階段」的那一段，從第一個沒打勾的任務開始，**一路做到這個階段全部打勾**，中間不要停下來問使用者。
 3. 卡住的事寫進 `docs/決策佇列.md`，然後跳過，做下一個不受影響的任務。
 4. 整個階段做完：寫階段報告（第 6 節），把路線圖的「目前階段」標記移到下一個階段，然後結束。
-
 5. 每完成一個任務，先讀 `docs/指令佇列.md`：有待做的指令就先做（詳見該檔開頭）。這是使用者不用等你停下、就能追加工作的方式。
 
 ## 1. 開工前必讀
@@ -18,25 +17,54 @@
 3. `docs/路線圖.md`：階段、任務清單與驗收方式。
 4. `docs/決策佇列.md`：還在等使用者回答的問題。被卡住的任務先跳過。
 5. `docs/進度日誌.md`：上次做到哪裡。
-6. 任務提到設計稿時，讀 `references/design/` 裡對應的 `定稿-*.html` 與 `*-規格.md`。
+6. `src/release.json` 與 `src/README.md`：目前正式版本、正式來源與重建方式。
+7. 任務提到設計稿時，讀 `references/design/` 裡對應的 `定稿-*.html` 與 `*-規格.md`。
 
-## 2. 檔案與版本
+## 2. 正式來源、產物與版本
 
-- `app/`：app 本體，**單一 HTML 檔**，四頁：燈具布局、接線圖、房間建模、配電盤。
-- **永遠不要覆寫舊版本。** 每個階段開始時，把最新版複製成下一個版本號，例如 `v4.23-<簡短主題>.html`，這個階段只改這個新檔。
-- HTML 的結構（改之前一定要懂）：
-  - 四個頁面各自以 JSON 字串存在 `<script id="<頁>-document" type="application/json">`，用 `tools/pack.py` 拆出來改、再裝回去（拆出來的檔案放 `work/`，不進版本控制）；裝回去前後都跑 `python tools/pack.py check <檔>`。
-  - 共用程式模組放在 `<script data-project-bundle data-project-module="路徑">` 標籤裡，可以直接改。頁面文件以 `@@MODULE:路徑@@` 引用模組；另有少數模組只存在 `<script id="project-modules">` 的 JSON 裡。同一個模組名不會同時存在兩處，改之前先確認你改的是實際被載入的那一份。
-- `tests/`：驗收腳本（node + playwright）。`reports/`：階段報告與截圖。`references/`：設計稿與實物照片，**只讀**。
+- `src/release.json`：目前正式版本、artifact、來源資料夾、固定入口、bytes 與 SHA-256。
+- `src/releases/vX.Y/`：**正式來源**。主要內容：
+  - `template.html`：單檔外框與來源插槽。
+  - `views/`：燈具布局、接線圖、房間建模、配電盤四頁原始 HTML。
+  - `modules/`：共用與各頁 JavaScript 模組。
+  - `manifest.json`：每個來源檔與重建產物的雜湊。
+- `app/lighting-layout-vX.Y-*.html`：由正式來源重建的**單一離線 HTML 產物**。
+- `index.html` → `app/latest.html` → 目前正式 artifact，是固定最新版入口。
+- **永遠不要覆寫舊版本。** 每個新階段／版本，複製最新版來源成下一個版本號，例如 `src/releases/v4.32/`，並建立新的 `app/lighting-layout-v4.32-<簡短主題>.html`。
+- **不得直接修改目前正式的 `app/lighting-layout-v*.html`。** 應修改 `src/releases/<目前版本>/`，再執行 `npm run source:refresh` 重建產物與更新雜湊。
+- 修改來源前先讀 `src/README.md`。正常開發不要執行 `bootstrap`；`bootstrap` 只供第一次匯入歷史單檔使用，會重建整個來源資料夾。
+- `tools/release.py`：驗證來源、重建、版本、固定入口、離線依賴與 bytes／SHA-256。
+- `tools/refresh_source.py`：採納來源修改、刷新來源雜湊並重建正式 artifact。
+- `tools/pack.py`：歷史單檔或臨時診斷用的四頁拆裝工具；目前正式開發流程以 `src/` 為準。
+- `tests/`：驗收腳本（Node + Playwright）。`reports/`：階段報告與截圖。`references/`：設計稿與實物照片，**只讀**。
 
 ## 3. 工作迴圈（每個任務）
 
 1. 在 `docs/進度日誌.md` 寫下：要做什麼、怎麼驗。
 2. **先寫驗收**：能用腳本判斷的，寫進 `tests/verify-*.js`（第一個參數是 HTML 路徑；全部通過時結束碼 0；輸出格式照既有腳本：每項一行 `PASS/FAIL 編號 說明`，最後一行「N 項通過，M 項未通過」）。改之前跑一次，應該不過。
-3. 實作。
-4. 跑全部測試：`npm test`（自動測 `app/` 裡版本號最新的檔案）。
-5. 全部通過才算完成：把路線圖的 `- [ ]` 改成 `- [x]`，在日誌記下改了什麼、測試結果、截圖路徑。
-6. 接下一個任務。
+3. 在 `src/releases/<目前版本>/` 實作，不直接改正式 artifact。
+4. 採納來源修改並重建：
+
+   ```bash
+   npm run source:refresh
+   ```
+
+5. 驗證發布完整性：
+
+   ```bash
+   npm run verify:release
+   python tools/release.py build --check
+   ```
+
+6. 跑全部測試：
+
+   ```bash
+   npm test
+   ```
+
+   `npm test` 會自動測 `app/` 裡版本號最新的檔案。
+7. 全部通過才算完成：把路線圖的 `- [ ]` 改成 `- [x]`，在日誌記下改了什麼、發布驗證、完整測試結果與截圖路徑。
+8. 接下一個任務。
 
 ## 4. 你可以自己決定的（D13）
 
@@ -58,7 +86,8 @@
 
 - 這個階段做了什麼（白話，一項一行）。
 - 截圖：桌面 1440×900，必要時加手機 390×844。有設計稿的，放「設計稿／成品」並排截圖；沒有的，放「改前／改後」。
-- `npm test` 的完整結果。
+- `npm run verify:release` 與 `npm test` 的完整結果。
+- 正式 artifact 的路徑、bytes 與 SHA-256。
 - 沒做到的，以及原因。
 - 需要使用者決定的問題（同步寫進 `docs/決策佇列.md`）。
 
@@ -66,10 +95,27 @@
 
 - 不刪除、不放寬既有測試來讓它通過。**唯一的例外是 D20**：某一項舊測試和決策紀錄衝突時，可以只改那一項，並在日誌寫明是哪條決定取代了它。
 - 不修改 `docs/決策紀錄.md` 和 `references/`。
+- 不直接修改目前正式的 `app/lighting-layout-v*.html`；必須由 `src/` 重建。
+- 不手動偽造來源或 artifact 雜湊；由 `npm run source:refresh` 更新。
+- 不加入外部執行期 CDN、字型、圖片、JavaScript 或 CSS；正式單檔必須能離線開啟。
 - 同一個任務連續失敗 2 次：換做法，或寫進佇列後跳過。不要在同一條路上一直重試。
-- 測試沒過，就不要打勾、不要宣稱完成。
+- 發布完整性或測試沒過，就不要打勾、不要宣稱完成。
 
-## 8. 環境（Codex 雲端）
+## 8. 環境（Codex 雲端／本機）
 
-- 環境的 setup script：`npm install && npx playwright install --with-deps chromium`。這一步需要網路；之後執行測試不需要網路，所有腳本都只開本機檔案。
-- 本機執行時，第一次先跑同一行指令。
+- 第一次安裝：
+
+  ```bash
+  npm ci
+  npm run setup
+  ```
+
+- Playwright 安裝需要網路；之後測試只開本機檔案。
+- 提交前至少執行：
+
+  ```bash
+  npm run verify:release
+  npm test
+  ```
+
+- GitHub Actions 會對 Pull Request 與 `master` 執行發布完整性與完整瀏覽器驗收。
