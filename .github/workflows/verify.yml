@@ -3,7 +3,7 @@ name: Verify workbench
 on:
   push:
     branches:
-      - master
+      - '**'
   pull_request:
   workflow_dispatch:
 
@@ -22,6 +22,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Keep released HTML identical to the base branch
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git diff --exit-code --no-renames --diff-filter=MDT "$BASE_SHA" HEAD -- 'app/lighting-layout-v*.html'
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -40,6 +48,9 @@ jobs:
       - name: Check Python syntax
         run: python -m py_compile tools/pack.py tools/release.py tools/refresh_source.py
 
+      - name: Run release tooling regressions
+        run: python tests/release-tooling.py
+
       - name: Verify reproducible release
         run: npm run verify:release
 
@@ -55,10 +66,32 @@ jobs:
             exit 1
           fi
 
+  windows-checkout:
+    name: Windows clean checkout
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Enable Windows checkout conversion
+        run: git config --global core.autocrlf true
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify source and artifact bytes
+        run: python tools/release.py verify
+
+      - name: Verify build has no diff
+        run: python tools/release.py build --check
+
   browser-acceptance:
     name: Browser acceptance
-    needs: release-integrity
-    runs-on: ubuntu-latest
+    needs: [release-integrity, windows-checkout]
+    runs-on: windows-latest
     timeout-minutes: 120
     env:
       CI: "true"
@@ -81,7 +114,7 @@ jobs:
         run: npm ci
 
       - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Run all acceptance tests
         run: npm test

@@ -31,7 +31,7 @@
 - `app/lighting-layout-vX.Y-*.html`：由正式來源重建的**單一離線 HTML 產物**。
 - `index.html` → `app/latest.html` → 目前正式 artifact，是固定最新版入口。
 - **永遠不要覆寫舊版本。** 每個新階段／版本，複製最新版來源成下一個版本號，例如 `src/releases/v4.32/`，並建立新的 `app/lighting-layout-v4.32-<簡短主題>.html`。
-- **不得直接修改目前正式的 `app/lighting-layout-v*.html`。** 應修改 `src/releases/<目前版本>/`，再執行 `npm run source:refresh` 重建產物與更新雜湊。
+- `src/published-releases.json` 固定已發布的產物與 SHA-256。修改新版本的來源後，搭配草稿清單執行 `npm run source:refresh -- --manifest src/release-vX.Y.json`。
 - 修改來源前先讀 `src/README.md`。正常開發不要執行 `bootstrap`；`bootstrap` 只供第一次匯入歷史單檔使用，會重建整個來源資料夾。
 - `tools/release.py`：驗證來源、重建、版本、固定入口、離線依賴與 bytes／SHA-256。
 - `tools/refresh_source.py`：採納來源修改、刷新來源雜湊並重建正式 artifact。
@@ -42,11 +42,11 @@
 
 1. 在 `docs/進度日誌.md` 寫下：要做什麼、怎麼驗。
 2. **先寫驗收**：能用腳本判斷的，寫進 `tests/verify-*.js`（第一個參數是 HTML 路徑；全部通過時結束碼 0；輸出格式照既有腳本：每項一行 `PASS/FAIL 編號 說明`，最後一行「N 項通過，M 項未通過」）。改之前跑一次，應該不過。
-3. 在 `src/releases/<目前版本>/` 實作，不直接改正式 artifact。
+3. 在未發布版本的 `src/releases/vX.Y/` 實作，並準備草稿清單 `src/release-vX.Y.json`。
 4. 採納來源修改並重建：
 
    ```bash
-   npm run source:refresh
+   npm run source:refresh -- --manifest src/release-vX.Y.json
    ```
 
 5. 驗證發布完整性：
@@ -118,4 +118,4 @@
   npm test
   ```
 
-- GitHub Actions 會對 Pull Request 與 `master` 執行發布完整性與完整瀏覽器驗收。
+- GitHub Actions 會對分支 push 和 Pull Request 執行發布完整性、Windows checkout 與完整瀏覽器驗收。

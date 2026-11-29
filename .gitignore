@@ -5,3 +5,5 @@ work/
 .browsers/
 reports/autopilot/round-*.log
 reports/autopilot/test-*.log
+/.release-write.lock
+__pycache__/

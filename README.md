@@ -110,8 +110,8 @@ npm run verify:release
 # 只確認目前 artifact 可由來源重建，不寫檔
 python tools/release.py build --check
 
-# 修改 src/releases/v4.31/ 後，更新來源雜湊並重建 app 單檔
-npm run source:refresh
+# 修改未發布版本的來源後，更新草稿雜湊並重建單檔
+npm run source:refresh -- --manifest src/release-v4.32.json
 
 # 執行全部瀏覽器驗收
 npm test
@@ -128,15 +128,9 @@ npm run test:ci
 - `src/releases/v4.31/views/`
 - `src/releases/v4.31/modules/`
 
-是正式來源。
+保留 v4.31 的來源。新功能從新的版本開始，例如 v4.32。
 
-`app/lighting-layout-v4.31-product-art.html` 是由上述來源產生的交付物，不應直接修改。修改來源後執行：
-
-```bash
-npm run source:refresh
-npm run verify:release
-npm test
-```
+`src/published-releases.json` 記錄已發布版本的檔名和 SHA-256。建置與來源更新都會保護這些檔案，並在寫入前確認版本和輸出路徑。重新使用既有的草稿檔名需明確加上 `--replace-unreleased`。
 
 建置工具會確認重建結果與正式 HTML **byte-for-byte 相同**，並固定每個頁面與模組的 SHA-256。
 
@@ -144,7 +138,7 @@ npm test
 
 ## GitHub Actions
 
-Pull Request 與 `master` 更新時會自動執行兩層驗收：
+分支 push 與 Pull Request 更新時會自動執行三項驗收。
 
 1. **Release integrity**
    - Python 語法
@@ -153,12 +147,17 @@ Pull Request 與 `master` 更新時會自動執行兩層驗收：
    - artifact bytes 與 SHA-256
    - 四頁 JSON 往返完整性
    - 固定最新版入口
-   - 無外部執行期資源
+   - 靜態外部資源檢查與發布工具回歸驗收
 
-2. **Browser acceptance**
-   - 安裝固定版 Playwright Chromium
-   - 執行完整 `npm test`
-   - 失敗時上傳 `reports/latest-shots/` 作為診斷證據
+2. **Windows clean checkout**
+   - 使用 `core.autocrlf=true` 重新 checkout，驗證固定雜湊和逐位元建置。
+
+3. **Browser acceptance**
+   - 在 Windows 安裝固定版 Playwright Chromium 並執行完整 `npm test`。
+   - 從正式單檔開啟四個頁面，攔截外部 HTTP 和 WebSocket。
+   - 失敗時上傳 `reports/latest-shots/` 作為診斷證據。
+
+workflow 負責執行驗收。要由 GitHub 阻擋紅燈合併，須在儲存庫設定對 `master` 要求 PR，並把上述三個工作設為 required status checks。此私有儲存庫須有支援分支保護的 GitHub 方案才能強制執行。
 
 ## 重要文件
 

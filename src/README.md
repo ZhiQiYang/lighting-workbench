@@ -64,52 +64,29 @@ src/releases/v4.31/
 
 固定模板、四頁與每個模組的 SHA-256，並記錄重建後 artifact 的 bytes 與 SHA-256。
 
-## 修改流程
+## 開始下一個版本
 
-1. 只修改 `src/releases/v4.31/` 裡的正式來源。
-2. 能自動驗證的行為，先補 `tests/verify-*.js`。
-3. 採納來源修改並重建單檔：
-
-   ```bash
-   npm run source:refresh
-   ```
-
-4. 驗證來源與 artifact 完整一致：
+1. 複製 `src/releases/v4.31/` 為 `src/releases/v4.32/`。在新來源的 `manifest.json` 把 `version` 和 `artifact` 改成 `4.32` 和 `app/lighting-layout-v4.32-<主題>.html`。
+2. 複製 `src/release.json` 為 `src/release-v4.32.json`。填入相同的 `version` 和 `artifact`，並把 `sourceDir` 改為 `src/releases/v4.32`。
+3. 修改草稿來源後執行下列命令。第二次重建同一草稿時加上 `--replace-unreleased`。
 
    ```bash
-   npm run verify:release
-   ```
-
-5. 執行完整瀏覽器測試：
-
-   ```bash
+   npm run source:refresh -- --manifest src/release-v4.32.json
+   python tools/release.py --manifest src/release-v4.32.json build --check
    npm test
    ```
 
-`source:refresh` 會同步更新：
+`source:refresh` 先在記憶體建置和檢查輸出，再一併更新草稿 HTML 與兩份清單。任一替換失敗時，程式會回復先前的寫入。若回復也失敗，錯誤訊息會列出備份位置。
 
-- `src/releases/v4.31/manifest.json` 的各檔 SHA-256
-- 正式 artifact
-- source manifest 的 artifact bytes／SHA-256
-- `src/release.json` 的 artifact bytes／SHA-256
+發布新版本時，將已驗收的草稿清單移到 `src/release.json`，同步更新 `index.html`、`app/latest.html` 與 README，並把新版本的產物路徑及 SHA-256 加入 `src/published-releases.json`。提交前執行 `npm run verify:release`。已發布版本的檔名與雜湊應永久保留。
 
-## 禁止事項
+## 從歷史單檔匯入
 
-- 不直接修改目前正式的 `app/lighting-layout-v*.html`。
-- 不手動偽造 manifest 雜湊。
-- 不移除舊版本 HTML。
-- 不加入外部執行期 CDN、字型、圖片、JavaScript 或 CSS。
-- 不用 `bootstrap` 覆蓋已存在的正式來源。
-
-## 歷史單檔匯入
-
-`bootstrap` 只用於把一個歷史單檔第一次轉成正式來源：
+`bootstrap` 預設只建立全新的來源目錄。需要重抽既有目錄時，須明確使用 `--force`。工具會先在暫存目錄抽取並逐位元核對，通過後才替換來源目錄。替換失敗時會還原原目錄。
 
 ```bash
-python tools/release.py bootstrap
+python tools/release.py bootstrap --force
 ```
-
-它會刪除並重建 `src/release.json` 指定的 `sourceDir`。正常開發請使用 `npm run source:refresh`，不要重新 bootstrap。
 
 ## 建置與驗證
 

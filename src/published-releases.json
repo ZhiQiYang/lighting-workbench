@@ -1,0 +1,42 @@
+{
+  "4.22": {
+    "artifact": "app/lighting-layout-v4.22-panel-outlet.html",
+    "sha256": "d50e14df5c78c466f2d10b71572b21c50b55c0b8f5cea5e4ff273eedd04f4ecf"
+  },
+  "4.23": {
+    "artifact": "app/lighting-layout-v4.23-wiring-design.html",
+    "sha256": "e48efcf4a366da2f09b93ec31eb80dd5282c10175250b7ff40f88f09dcce3d7a"
+  },
+  "4.24": {
+    "artifact": "app/lighting-layout-v4.24-components.html",
+    "sha256": "2f155093b711c3313f8884b68e5345f27c391365a0dc6cd5b7f03a55bce40c91"
+  },
+  "4.25": {
+    "artifact": "app/lighting-layout-v4.25-declutter.html",
+    "sha256": "d9f8f92be2a6746979f7c85202de9e04895fc65ce0577238d973b6da21fc9ecf"
+  },
+  "4.26": {
+    "artifact": "app/lighting-layout-v4.26-linked-views.html",
+    "sha256": "db6b1dcd09b2e19e6ac190affef139eba774e74673bfe8d9d67c74e81e5382d3"
+  },
+  "4.27": {
+    "artifact": "app/lighting-layout-v4.27-rcd.html",
+    "sha256": "566d8ad4c8ea695b527042537592f21c3987f52ec43fb7bc7eac027669631275"
+  },
+  "4.28": {
+    "artifact": "app/lighting-layout-v4.28-rooms.html",
+    "sha256": "dcd6af4c4b0fb4c2736a9fd77ef33384addae80958cee9ea8a04c5bff845d219"
+  },
+  "4.29": {
+    "artifact": "app/lighting-layout-v4.29-construction.html",
+    "sha256": "23dea55dbf04b7e08c82344f646b6bbf3f3b2a904e69f9a7d04113ccea270bbb"
+  },
+  "4.30": {
+    "artifact": "app/lighting-layout-v4.30-review-fixes.html",
+    "sha256": "311a74ff8241dbd6b9edc3d63aeff0243e4b812bc6fd2ccaa3c57816be571996"
+  },
+  "4.31": {
+    "artifact": "app/lighting-layout-v4.31-product-art.html",
+    "sha256": "bda66a6412c0d5451b04d754f565e1d0cda930e7e0fb8ba9287d33d50683d589"
+  }
+}

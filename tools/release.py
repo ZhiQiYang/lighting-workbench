@@ -10,14 +10,19 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import ntpath
+import os
 import re
 import shutil
 import sys
-from pathlib import Path, PurePosixPath
+import tempfile
+from contextlib import contextmanager
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "src" / "release.json"
+VERSION_RE = re.compile(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)", re.ASCII)
 MARKER_PREFIX = "@@LIGHTING_WORKBENCH_SOURCE:"
 
 DOCUMENT_RE = re.compile(
@@ -74,11 +79,137 @@ def write_text(path: Path, content: str) -> None:
         handle.write(content)
 
 
-def safe_repo_path(relative: str, *, base: Path = ROOT) -> Path:
+def is_windows_reserved(name: str) -> bool:
+    if hasattr(ntpath, "isreserved"):
+        return ntpath.isreserved(name)
+    return PureWindowsPath(name).is_reserved()
+
+
+def safe_repo_path(relative: str, *, base: Path | None = None) -> Path:
+    base = ROOT if base is None else base
     pure = PurePosixPath(relative)
-    if pure.is_absolute() or not pure.parts or ".." in pure.parts:
+    if (pure.is_absolute() or not pure.parts or pure.as_posix() != relative
+            or ".." in pure.parts
+            or any(re.search(r'[\x00-\x1f<>:"\\|?*]', part) or part.endswith((".", " "))
+                   or is_windows_reserved(part)
+                   for part in pure.parts)):
         raise ReleaseError(f"不安全的儲存庫路徑：{relative!r}")
-    return base.joinpath(*pure.parts)
+    candidate = base.joinpath(*pure.parts)
+    if candidate.resolve() != candidate or not candidate.is_relative_to(ROOT):
+        raise ReleaseError(f"不允許使用連結或儲存庫外的路徑：{relative!r}")
+    return candidate
+
+
+def check_artifact_path(version: str, path: str) -> Path:
+    name = rf"app/lighting-layout-v{re.escape(version)}-[^/]+\.html"
+    if not VERSION_RE.fullmatch(version) or not re.fullmatch(name, path):
+        raise ReleaseError(f"v{version} 產物必須是 app/ 下同版本的單檔：{path!r}")
+    return safe_repo_path(path)
+
+
+def published_releases() -> dict[str, Any]:
+    pins = load_json(safe_repo_path("src/published-releases.json"))
+    if not pins:
+        raise ReleaseError("已發布版本清單不可為空")
+    for version, pin in pins.items():
+        check_artifact_path(version, pin["artifact"])
+        if not re.fullmatch(r"[0-9a-f]{64}", pin["sha256"]):
+            raise ReleaseError(f"v{version} 的發布雜湊格式無效")
+    return pins
+
+
+def verify_published_artifacts() -> dict[str, Any]:
+    pins = published_releases()
+    for version, pin in pins.items():
+        path = safe_repo_path(pin["artifact"])
+        if not path.is_file() or sha256_bytes(path.read_bytes()) != pin["sha256"]:
+            raise ReleaseError(f"已發布的 v{version} 遺失或已變更：{pin['artifact']}")
+    return pins
+
+
+def check_release_output(release: dict[str, Any], built: bytes, *, replace_unreleased: bool = False) -> Path:
+    version = str(release["version"])
+    path = check_artifact_path(version, release["artifact"])
+    pins = verify_published_artifacts()
+    if version in pins:
+        pin = pins[version]
+        if release["artifact"] != pin["artifact"] or sha256_bytes(built) != pin["sha256"]:
+            raise ReleaseError(f"已發布的 v{version} 不可覆寫或改名，請建立新版本")
+    elif path.exists() and path.read_bytes() != built and not replace_unreleased:
+        raise ReleaseError(f"草稿已存在：{release['artifact']}。要覆寫請使用 --replace-unreleased")
+    return path
+
+
+def check_source_identity(release: dict[str, Any], source: dict[str, Any]) -> None:
+    for key in ("version", "artifact"):
+        if source.get(key) != release[key]:
+            raise ReleaseError(f"source manifest 與 release manifest 的 {key} 不一致")
+
+
+def check_release_bytes(release: dict[str, Any], built: bytes) -> None:
+    if release["artifactSha256"] != sha256_bytes(built) or release["artifactBytes"] != len(built):
+        raise ReleaseError("產物的 bytes 或 SHA-256 與發布清單不符")
+
+
+@contextmanager
+def release_write_lock():
+    lock = ROOT / ".release-write.lock"
+    try:
+        handle = lock.open("x")
+    except FileExistsError as exc:
+        raise ReleaseError("另一個發布命令持有寫入鎖") from exc
+    try:
+        yield
+    finally:
+        handle.close()
+        lock.unlink()
+
+
+def json_bytes(value: dict[str, Any]) -> bytes:
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def replace_files(changes: dict[Path, bytes]) -> None:
+    """Stage every write beside its target and restore earlier writes on failure."""
+    staged: list[tuple[Path, Path, Path | None]] = []
+    directories: list[Path] = []
+    keep_backups = False
+    try:
+        for target, data in changes.items():
+            current = target.read_bytes() if target.exists() else None
+            if current == data:
+                continue
+            directory = Path(tempfile.mkdtemp(prefix=".release-", dir=target.parent))
+            directories.append(directory)
+            pending = directory / "pending.new"
+            pending.write_bytes(data)
+            backup = None
+            if current is not None:
+                backup = directory / "previous"
+                backup.write_bytes(current)
+            staged.append((target, pending, backup))
+        for target, pending, backup in staged:
+            os.replace(pending, target)
+    except BaseException:
+        rollback_errors = []
+        for target, pending, backup in reversed(staged):
+            if pending.exists():
+                continue
+            try:
+                if backup is None:
+                    target.unlink()
+                else:
+                    os.replace(backup, target)
+            except OSError as exc:
+                rollback_errors.append(f"{target}（備份 {backup}）：{exc}")
+        if rollback_errors:
+            keep_backups = True
+            raise ReleaseError("發布回復失敗，請保留備份：" + " / ".join(rollback_errors))
+        raise
+    finally:
+        if not keep_backups:
+            for directory in directories:
+                shutil.rmtree(directory)
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -109,12 +240,22 @@ def load_release_manifest(path: Path = DEFAULT_MANIFEST) -> dict[str, Any]:
         raise ReleaseError("release manifest 缺少欄位：" + ", ".join(missing))
     if data["schemaVersion"] != 1:
         raise ReleaseError(f"不支援的 release manifest schema：{data['schemaVersion']!r}")
-    if not re.fullmatch(r"\d+\.\d+", str(data["version"])):
-        raise ReleaseError(f"版本格式必須是 major.minor：{data['version']!r}")
+    version = str(data["version"])
+    check_artifact_path(version, data["artifact"])
     if not isinstance(data["requiredDocuments"], list) or not data["requiredDocuments"]:
         raise ReleaseError("requiredDocuments 必須是非空陣列")
-    for key in ("artifact", "sourceDir", "latestEntry", "rootEntry"):
-        safe_repo_path(str(data[key]))
+    for key, expected in {
+        "sourceDir": f"src/releases/v{version}",
+        "latestEntry": "app/latest.html",
+        "rootEntry": "index.html",
+    }.items():
+        if data[key] != expected:
+            raise ReleaseError(f"{key} 必須是 {expected}")
+        safe_repo_path(expected)
+    if path != DEFAULT_MANIFEST and path != ROOT / f"src/release-v{version}.json":
+        raise ReleaseError(f"發布清單必須位於 src/release.json 或 src/release-v{version}.json")
+    if safe_repo_path(path.relative_to(ROOT).as_posix()) != path:
+        raise ReleaseError("不安全的發布清單路徑")
     return data
 
 
@@ -240,8 +381,9 @@ def extract_source(
     if missing_documents:
         raise ReleaseError("artifact 缺少必要頁面：" + ", ".join(missing_documents))
 
-    if output_dir.exists():
-        shutil.rmtree(output_dir)
+    module_paths = [item["name"].casefold() for item in modules]
+    if len(module_paths) != len(set(module_paths)):
+        raise ReleaseError("內嵌模組檔名有大小寫衝突")
     output_dir.mkdir(parents=True)
 
     template_chunks: list[str] = []
@@ -326,8 +468,11 @@ def verify_part_hash(base: Path, entry: dict[str, Any], description: str) -> str
     return content
 
 
-def build_source(source_dir: Path) -> tuple[bytes, dict[str, Any]]:
-    manifest = load_json(source_dir / "manifest.json")
+def build_source(
+    source_dir: Path, manifest: dict[str, Any] | None = None
+) -> tuple[bytes, dict[str, Any]]:
+    if manifest is None:
+        manifest = load_json(safe_repo_path("manifest.json", base=source_dir))
     if manifest.get("schemaVersion") != 1:
         raise ReleaseError("不支援的 source manifest schema")
     template_path = safe_repo_path(str(manifest["template"]), base=source_dir)
@@ -396,20 +541,17 @@ def verify_release(release_path: Path = DEFAULT_MANIFEST) -> list[str]:
     root_entry = safe_repo_path(str(release["rootEntry"]))
 
     built, source_manifest = build_source(source_dir)
+    check_source_identity(release, source_manifest)
+    check_release_output(release, built, replace_unreleased=True)
+    if release_path == DEFAULT_MANIFEST and release["version"] not in published_releases():
+        raise ReleaseError("正式入口的版本必須先加入已發布版本清單")
     artifact = artifact_path.read_bytes()
     if built != artifact:
         raise ReleaseError(
             "模組來源重建結果與正式 artifact 不同；請先執行 python tools/release.py build"
         )
     actual_sha = sha256_bytes(artifact)
-    if actual_sha != release["artifactSha256"]:
-        raise ReleaseError(
-            f"artifact SHA-256 不符：expected={release['artifactSha256']} actual={actual_sha}"
-        )
-    if len(artifact) != release["artifactBytes"]:
-        raise ReleaseError(
-            f"artifact bytes 不符：expected={release['artifactBytes']} actual={len(artifact)}"
-        )
+    check_release_bytes(release, artifact)
     if source_manifest.get("artifactSha256") != actual_sha:
         raise ReleaseError("source manifest 的 artifactSha256 與正式檔不一致")
     if source_manifest.get("artifactBytes") != len(artifact):
@@ -417,9 +559,6 @@ def verify_release(release_path: Path = DEFAULT_MANIFEST) -> list[str]:
 
     artifact_name = artifact_path.name
     version = str(release["version"])
-    if not re.search(rf"-v{re.escape(version)}(?:-|\.)", artifact_name):
-        raise ReleaseError(f"artifact 檔名未包含版本 v{version}：{artifact_name}")
-
     html = artifact.decode("utf-8")
     embedded = collect_embedded_parts(html)
     document_names = {item["name"] for item in embedded if item["kind"] == "document"}
@@ -427,6 +566,9 @@ def verify_release(release_path: Path = DEFAULT_MANIFEST) -> list[str]:
     if not required <= document_names:
         raise ReleaseError("正式檔缺少必要頁面：" + ", ".join(sorted(required - document_names)))
     assert_no_remote_runtime_resources(html, str(artifact_path.relative_to(ROOT)))
+    for item in embedded:
+        if item["kind"] == "document":
+            assert_no_remote_runtime_resources(item["content"], item["name"])
 
     assert_launcher(latest_entry, artifact_name, version)
     root_target = str(latest_entry.relative_to(ROOT)).replace("\\", "/")
@@ -437,48 +579,74 @@ def verify_release(release_path: Path = DEFAULT_MANIFEST) -> list[str]:
         f"artifact SHA-256 與 {len(artifact):,} bytes 固定值一致",
         f"{len(document_names)} 個頁面文件可由 tools/pack.py 規則無損往返",
         f"{len(source_manifest.get('modules', []))} 個 bundle 模組名稱唯一且雜湊一致",
-        "正式檔沒有外部執行期資源",
+        "靜態掃描未發現正式檔載入外部資源",
         f"固定入口 {root_entry.relative_to(ROOT)} → {latest_entry.relative_to(ROOT)} → {artifact_name}",
     ]
 
 
 def command_bootstrap(args: argparse.Namespace) -> int:
-    release_path = Path(args.manifest).resolve()
-    release = load_release_manifest(release_path)
-    artifact_path = safe_repo_path(str(release["artifact"]))
-    source_dir = safe_repo_path(str(release["sourceDir"]))
-    generated = extract_source(artifact_path, source_dir, release)
-    if generated["artifactSha256"] != release["artifactSha256"]:
-        raise ReleaseError("bootstrap 來源 SHA-256 與 release manifest 不同")
-    if generated["artifactBytes"] != release["artifactBytes"]:
-        raise ReleaseError("bootstrap 來源 bytes 與 release manifest 不同")
-    print(
-        f"已建立 {source_dir.relative_to(ROOT)}："
-        f"{len(generated['documents'])} 個頁面、{len(generated['modules'])} 個模組"
-    )
+    with release_write_lock():
+        release = load_release_manifest(Path(args.manifest).absolute())
+        artifact = safe_repo_path(release["artifact"])
+        source = safe_repo_path(release["sourceDir"])
+        if source.exists() and not source.is_dir():
+            raise ReleaseError(f"來源路徑須是目錄：{release['sourceDir']}")
+        if source.exists() and not args.force:
+            raise ReleaseError(f"來源已存在：{release['sourceDir']}。重抽請明確使用 --force")
+        original = artifact.read_bytes()
+        check_release_bytes(release, original)
+        check_release_output(release, original)
+        source.parent.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix=f".{source.name}-bootstrap-", dir=source.parent))
+        keep_backup = False
+        backup = work / "previous"
+        new = work / "new"
+        try:
+            generated = extract_source(artifact, new, release)
+            built, _ = build_source(new)
+            if built != original:
+                raise ReleaseError("來源抽取結果無法逐位元重建原始產物")
+            if source.exists():
+                os.replace(source, backup)
+            os.replace(new, source)
+        except BaseException:
+            if backup.exists():
+                try:
+                    if source.exists() and not new.exists():
+                        os.replace(source, new)
+                    os.replace(backup, source)
+                except OSError as exc:
+                    keep_backup = True
+                    raise ReleaseError(f"無法還原原始來源，已保留備份於 {backup}：{exc}") from exc
+            raise
+        finally:
+            if not keep_backup:
+                shutil.rmtree(work)
+    print(f"已建立 {release['sourceDir']}：{len(generated['documents'])} 個頁面、{len(generated['modules'])} 個模組")
     return 0
 
 
 def command_build(args: argparse.Namespace) -> int:
-    release_path = Path(args.manifest).resolve()
-    release = load_release_manifest(release_path)
-    source_dir = safe_repo_path(str(release["sourceDir"]))
-    artifact_path = safe_repo_path(str(release["artifact"]))
-    built, _ = build_source(source_dir)
-    if args.check:
-        current = artifact_path.read_bytes()
-        if current != built:
-            raise ReleaseError("正式 artifact 不是目前模組來源的可重現產物")
-        print(f"PASS build --check：{artifact_path.relative_to(ROOT)} 無差異")
-        return 0
-    artifact_path.parent.mkdir(parents=True, exist_ok=True)
-    artifact_path.write_bytes(built)
-    print(f"已重建 {artifact_path.relative_to(ROOT)} ({len(built):,} bytes)")
+    with release_write_lock():
+        release = load_release_manifest(Path(args.manifest).absolute())
+        source = safe_repo_path(release["sourceDir"])
+        built, manifest = build_source(source)
+        check_source_identity(release, manifest)
+        check_release_bytes(release, built)
+        check_release_bytes(manifest, built)
+        artifact = check_release_output(release, built, replace_unreleased=args.replace_unreleased)
+        if args.check:
+            if artifact.read_bytes() != built:
+                raise ReleaseError("正式 artifact 不是目前模組來源的可重現產物")
+            print(f"PASS build --check：{release['artifact']} 無差異")
+        else:
+            replace_files({artifact: built})
+            print(f"建置結果：{release['artifact']} ({len(built):,} bytes)")
     return 0
 
 
 def command_verify(args: argparse.Namespace) -> int:
-    checks = verify_release(Path(args.manifest).resolve())
+    checks = verify_release(Path(args.manifest).absolute())
     for index, description in enumerate(checks, 1):
         print(f"PASS R{index} {description}")
     print(f"{len(checks)} 項通過，0 項未通過")
@@ -494,9 +662,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
     bootstrap = subparsers.add_parser("bootstrap", help="由既有單檔匯入正式模組來源")
+    bootstrap.add_argument("--force", action="store_true", help="驗證後才替換現有來源")
     bootstrap.set_defaults(func=command_bootstrap)
     build = subparsers.add_parser("build", help="由正式模組來源重建單一 HTML")
     build.add_argument("--check", action="store_true", help="只比較，不寫入 artifact")
+    build.add_argument("--replace-unreleased", action="store_true", help="允許替換未發布的草稿")
     build.set_defaults(func=command_build)
     verify = subparsers.add_parser("verify", help="驗證重建、版本、入口與離線完整性")
     verify.set_defaults(func=command_verify)
