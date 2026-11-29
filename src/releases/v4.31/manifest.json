@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "version": "4.31",
+  "artifact": "app/lighting-layout-v4.31-product-art.html",
+  "artifactBytes": 4501861,
+  "artifactSha256": "bda66a6412c0d5451b04d754f565e1d0cda930e7e0fb8ba9287d33d50683d589",
+  "template": "template.html",
+  "templateSha256": "9063dea6dc9105a624299843e3108502f5915a82575a11f535daa2e69ed8e18d",
+  "documents": [
+    {
+      "name": "layout",
+      "path": "views/layout.html",
+      "sha256": "06d296975866b7a17e938bfd73dbddf92b8dcf2f78bd5420b1aab62a268c22c7"
+    },
+    {
+      "name": "panel",
+      "path": "views/panel.html",
+      "sha256": "b434c57cbc824cb151aed2d88a5c46b66afd946cd0403c36a6f9ed86559a9f69"
+    },
+    {
+      "name": "simulator",
+      "path": "views/simulator.html",
+      "sha256": "7aac0efcbbb55a1cf29ebbf3441ac06d8fd2e5e990f48f8887288c2e907ca898"
+    },
+    {
+      "name": "space",
+      "path": "views/space.html",
+      "sha256": "761e7c915274194fb4d8ded35cb3a5756438b1be04a8e5d3be0182ea33d8fe90"
+    }
+  ],
+  "modules": [
+    {
+      "name": "shared/wiring-component-art.js",
+      "path": "modules/shared/wiring-component-art.js",
+      "sha256": "b2f4cfb458ff18ca1418f15548cf113f03a70aef664379ca80d9afd4c43dcd57"
+    },
+    {
+      "name": "shared/neutral-wire.js",
+      "path": "modules/shared/neutral-wire.js",
+      "sha256": "841c72a0f93ef1ccf04d053c37c5087cb21cb6541697b18b5c70e80317792fa9"
+    },
+    {
+      "name": "shared/lamp-numbers.js",
+      "path": "modules/shared/lamp-numbers.js",
+      "sha256": "2149e1fe16b7cd1b3781dd74caf2927a41ff1c41fb8d89325eaa7fe968265c27"
+    },
+    {
+      "name": "shared/controller-profiles.js",
+      "path": "modules/shared/controller-profiles.js",
+      "sha256": "f1f3e2faeeacbb9122c5fe8cba368da0f4c4e35e40db54cd0958ca8a131b387b"
+    },
+    {
+      "name": "simulator/graph-model.js",
+      "path": "modules/simulator/graph-model.js",
+      "sha256": "33a7c34a554fe33e29a87fdcea5634bfc14b99f94c4e9f142f32a97de4812ab3"
+    },
+    {
+      "name": "shared/wire-splice.js",
+      "path": "modules/shared/wire-splice.js",
+      "sha256": "3e0cb0aef76851c368478fffcba761e592171e99c8525d0e231261e468d60499"
+    },
+    {
+      "name": "shared/room-geometry.js",
+      "path": "modules/shared/room-geometry.js",
+      "sha256": "1f839d3ab84de3e7d8d3b3658c260c05cf690889c9db511319fa14fa38a67a5a"
+    },
+    {
+      "name": "panel/branch-current.js",
+      "path": "modules/panel/branch-current.js",
+      "sha256": "a10a78d46552b9e8f6a3058133c2d24206db79e37eaf61dced28e52355d4bd13"
+    },
+    {
+      "name": "panel/protection.js",
+      "path": "modules/panel/protection.js",
+      "sha256": "8d146ab4ed9b37a0b62a7a62dca5eca0a145c36e278756d8b04fbca25c701594"
+    },
+    {
+      "name": "panel/model.js",
+      "path": "modules/panel/model.js",
+      "sha256": "5c0e14dfaa81b08a7d626958f2ef5d7f8cf203f9feb5e4a48d7b48b42e6d1caf"
+    },
+    {
+      "name": "panel/materials.js",
+      "path": "modules/panel/materials.js",
+      "sha256": "13466540e6c354a3f22dc825ac4678b65b04fd4e63a40ebf3142ab72cdc4314c"
+    },
+    {
+      "name": "panel/enclosure-art.js",
+      "path": "modules/panel/enclosure-art.js",
+      "sha256": "00e2e0fbcbb1defab7e6e70a032ddf28de139798e96059297ff7b671cc2f1931"
+    },
+    {
+      "name": "panel/terminal-art.js",
+      "path": "modules/panel/terminal-art.js",
+      "sha256": "90c4b1a31409809a7a387348ef4171f9013c4c269f4e10fdd215389556badcaa"
+    },
+    {
+      "name": "panel/breaker-art.js",
+      "path": "modules/panel/breaker-art.js",
+      "sha256": "ee879029779a3e88d5bcb9b08dfa60a34577af21afd11d2168bef42536dafa49"
+    },
+    {
+      "name": "panel/outlet-wires.js",
+      "path": "modules/panel/outlet-wires.js",
+      "sha256": "ee425b3d5ee66284cb9bf92671ce151a7965c129191c6f17eeb2d712090d365f"
+    },
+    {
+      "name": "panel/art.js",
+      "path": "modules/panel/art.js",
+      "sha256": "708b377828a983ae68aa10b2ac10f97c9a8a4794d11b49f66dcdb7da404c2839"
+    },
+    {
+      "name": "layout/layout-model.js",
+      "path": "modules/layout/layout-model.js",
+      "sha256": "d71e8a48e030ef738a06a8ff5a3febd8890ebdc817c8aa6d7f54d3621d0306e0"
+    },
+    {
+      "name": "layout/layout-view.js",
+      "path": "modules/layout/layout-view.js",
+      "sha256": "42e226a5bdf337745e8344152e60e4e0faac6007511b35732237854f37d2de1e"
+    },
+    {
+      "name": "space/model.js",
+      "path": "modules/space/model.js",
+      "sha256": "1298de3f1d2e6990b075e31f8e68524efd955b48e122c200be7e7d43d062eee7"
+    },
+    {
+      "name": "space/wall-geometry.js",
+      "path": "modules/space/wall-geometry.js",
+      "sha256": "c0362be6a62bac8b1f7fa13fbf77161349ff6bfbd7d9184bc443ffbb3075342e"
+    },
+    {
+      "name": "space/depth-order.js",
+      "path": "modules/space/depth-order.js",
+      "sha256": "3e63094b4d2a202ea17e0c15f116ffe00886bc920cc5b838c0168108a432ac57"
+    },
+    {
+      "name": "space/downlight.js",
+      "path": "modules/space/downlight.js",
+      "sha256": "2bd00df47948d32445caa53e9f4adb5500ffef3ffa16b5d906ea55176fc2ff0d"
+    },
+    {
+      "name": "space/view.js",
+      "path": "modules/space/view.js",
+      "sha256": "b86535c8a9f5cdab8024376645567bf9b6ef0933ab8d5314e7197efff8cbeaa6"
+    },
+    {
+      "name": "shared/project.js",
+      "path": "modules/shared/project.js",
+      "sha256": "792c662e987fef14aff6e9e3b544b169d7c6a9ef0c201fad76dee5b1403dc78f"
+    },
+    {
+      "name": "simulator/graph-routing.js",
+      "path": "modules/simulator/graph-routing.js",
+      "sha256": "c17465d17a60de491b4aa3eef48a50d307fc5eaf6eabe6364efecda979414bfa"
+    },
+    {
+      "name": "simulator/circuit-view.js",
+      "path": "modules/simulator/circuit-view.js",
+      "sha256": "de1ac260ac57cc14279062b898b8f2774e05b7b1329115f4a5d290549a198f2a"
+    },
+    {
+      "name": "shared/portable.js",
+      "path": "modules/shared/portable.js",
+      "sha256": "11ed997ba2c0aceb9ccd9c7117ef3e5367a594c16a727b5c14e1782de7e438b2"
+    },
+    {
+      "name": "shared/viewport.js",
+      "path": "modules/shared/viewport.js",
+      "sha256": "faee898ccf0b004f25841752a07032efa30f81abd4d7fc3ac50478c7b1ac5842"
+    },
+    {
+      "name": "shared/linked-client.js",
+      "path": "modules/shared/linked-client.js",
+      "sha256": "a40014bdda5062a25f97d7953256528bbc7f8f68c7595ab430246842e1a2015b"
+    },
+    {
+      "name": "shared/header.js",
+      "path": "modules/shared/header.js",
+      "sha256": "d056eb05e8d2252093a43788d133f5cc5df1822629e19c32d3f0be2cfc3b6dad"
+    },
+    {
+      "name": "layout/planning.js",
+      "path": "modules/layout/planning.js",
+      "sha256": "010b3ba53ab15c0968cd9bc2ff12aa3d73d7d76b825ffe0bba85f788e569afca"
+    },
+    {
+      "name": "shared/project-io.js",
+      "path": "modules/shared/project-io.js",
+      "sha256": "2129a52b190fee5cae87d227637a61a756936987821551d4ac4a4593c422e09b"
+    },
+    {
+      "name": "shared/construction-sheets.js",
+      "path": "modules/shared/construction-sheets.js",
+      "sha256": "cf5f7c38e74d8bef3d8c2bba10937af626a8b97e423561a885bc7ebc73cca5f1"
+    },
+    {
+      "name": "shared/construction-data.js",
+      "path": "modules/shared/construction-data.js",
+      "sha256": "84933ad5a132d188150bf98fe774cefe0623db732c314a4a0fe529d6708fa7e5"
+    },
+    {
+      "name": "shared/construction-plan.js",
+      "path": "modules/shared/construction-plan.js",
+      "sha256": "b2d1b0acab965ffdcc2d61684c7d5eec3b13e3f81aa80f05d30ece9d7ba0f061"
+    },
+    {
+      "name": "shared/construction-viewer.js",
+      "path": "modules/shared/construction-viewer.js",
+      "sha256": "70644f7a19f350cd23d5ee4640a3d87dc7f17f8d69a10be35aa18edfc8302340"
+    },
+    {
+      "name": "shared/construction-export.js",
+      "path": "modules/shared/construction-export.js",
+      "sha256": "bd50f920e1bc543aaa8a478b59bffc2efb6b74bf80ff7fe1416554ed51a1e195"
+    },
+    {
+      "name": "shared/construction-entry.js",
+      "path": "modules/shared/construction-entry.js",
+      "sha256": "33251ac5ee4af6349c79f25d40a4984a3acacaf84c8cb92f2d4ee5c19e781254"
+    },
+    {
+      "name": "shared/host.js",
+      "path": "modules/shared/host.js",
+      "sha256": "1cad5583180635f99cb9fc02cd39ac10b7efa9c9782d3f4255140a391e352e46"
+    },
+    {
+      "name": "shared/room-manager.js",
+      "path": "modules/shared/room-manager.js",
+      "sha256": "34c3a38a2c9edeff789143a4ded2295f2106ff9bbed19bf37852868996c2515b"
+    }
+  ],
+  "projectModules": null
+}
