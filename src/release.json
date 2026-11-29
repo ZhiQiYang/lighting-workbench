@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "version": "4.31",
+  "artifact": "app/lighting-layout-v4.31-product-art.html",
+  "artifactSha256": "bda66a6412c0d5451b04d754f565e1d0cda930e7e0fb8ba9287d33d50683d589",
+  "artifactBytes": 4501861,
+  "sourceDir": "src/releases/v4.31",
+  "latestEntry": "app/latest.html",
+  "rootEntry": "index.html",
+  "requiredDocuments": [
+    "layout",
+    "simulator",
+    "space",
+    "panel"
+  ]
+}

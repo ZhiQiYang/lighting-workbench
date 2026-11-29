@@ -1,0 +1,3 @@
+# Release verification hashes exact bytes. Preserve even mixed line endings.
+src/** -text
+app/lighting-layout-v*.html -text

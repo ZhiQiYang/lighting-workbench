@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant" data-release-version="4.31" data-release-target="lighting-layout-v4.31-product-art.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=lighting-layout-v4.31-product-art.html">
+  <title>開啟 Lighting Workbench v4.31</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui,-apple-system,"Segoe UI",sans-serif; }
+    body { min-height:100vh; margin:0; display:grid; place-items:center; background:#141a22; color:#e8eef2; }
+    main { width:min(34rem,calc(100% - 2rem)); padding:1.5rem; border:1px solid #35414c; border-radius:.75rem; background:#1b222b; }
+    h1 { margin:0 0 .75rem; font-size:1.25rem; }
+    p { color:#a6b4c1; line-height:1.65; }
+    a { display:inline-flex; min-height:2.75rem; align-items:center; padding:0 1rem; border-radius:.4rem; background:#1c5662; color:#fff; font-weight:700; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>正在開啟 Lighting Workbench v4.31</h1>
+    <p>未自動開啟時，請按下面的按鈕。</p>
+    <a href="lighting-layout-v4.31-product-art.html">開啟最新版工作台</a>
+  </main>
+  <script>
+    (() => {
+      const target = document.documentElement.dataset.releaseTarget;
+      const next = new URL(target, window.location.href);
+      if (next.href !== window.location.href) window.location.replace(next.href);
+    })();
+  </script>
+</body>
+</html>

@@ -1,9 +1,13 @@
 {
   "name": "lighting-workbench",
   "private": true,
-  "description": "天花布局工作台：單一 HTML app 與驗收腳本",
+  "description": "住宅照明工作台：可重現建置的離線單一 HTML 與 Playwright 驗收",
   "scripts": {
+    "build": "python tools/release.py build",
+    "source:refresh": "python tools/refresh_source.py",
+    "verify:release": "python tools/release.py verify",
     "test": "node tests/run-all.js",
+    "test:ci": "npm run verify:release && npm test",
     "setup": "npx playwright install --with-deps chromium"
   },
   "devDependencies": {
