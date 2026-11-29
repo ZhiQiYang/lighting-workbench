@@ -1,0 +1,5 @@
+# Cloudflare 只上傳下面列出的檔案；其餘一律不發布。
+*
+!index.html
+!app/
+!app/*.html
