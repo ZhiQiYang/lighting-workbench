@@ -1,0 +1,56 @@
+{
+  "gesture": {
+    "lifts": 1,
+    "nativeScrollEnds": 0,
+    "end": 184
+  },
+  "framesAfterRest": [
+    [
+      0,
+      184
+    ],
+    [
+      0,
+      184
+    ],
+    [
+      0,
+      184
+    ],
+    [
+      0,
+      184
+    ],
+    [
+      0,
+      184
+    ],
+    [
+      0,
+      184
+    ]
+  ],
+  "drawer": {
+    "ready": true,
+    "firstOpen": 2697.8000000715256,
+    "observedAt": 2757.8000000715256,
+    "events": [
+      {
+        "type": "touchstart",
+        "t": 2642.8000000715256,
+        "trusted": true,
+        "target": "g1",
+        "hit": "g1"
+      },
+      {
+        "type": "touchend",
+        "t": 2643.8000000715256,
+        "trusted": true,
+        "target": "g1",
+        "hit": "g1"
+      }
+    ],
+    "id": "g1",
+    "mode": "view"
+  }
+}

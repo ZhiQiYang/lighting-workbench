@@ -1,0 +1,18 @@
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+FAIL W3 layout 初始化頁籤 locator.waitFor: Timeout 4000ms exceeded.
+Call log:
+  - waiting for locator('#space-frame:visible') to be visible
+
+FAIL W3 panel 初始化頁籤 locator.waitFor: Timeout 4000ms exceeded.
+Call log:
+  - waiting for locator('#space-frame:visible') to be visible
+
+FAIL W3 simulator 初始化頁籤 locator.waitFor: Timeout 4000ms exceeded.
+Call log:
+  - waiting for locator('#layout-frame:visible') to be visible
+
+FAIL W3 space 初始化頁籤 locator.waitFor: Timeout 4000ms exceeded.
+Call log:
+  - waiting for locator('#panel-frame:visible') to be visible
+
+0 項通過，4 項未通過

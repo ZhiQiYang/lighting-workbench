@@ -1,0 +1,37 @@
+{
+  "role": "learner",
+  "device": "mobile",
+  "sha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "hasTouch": true,
+  "isMobile": true,
+  "steps": [
+    {
+      "id": "A1",
+      "detail": "從 g1 A（ic:blue）滑到 g3 A（ic:white），圖面捲動 0 → 242 px，所有導線和歷程保留。"
+    },
+    {
+      "id": "A8",
+      "detail": "第 4 盞 B 實接火線 L，只有它的 B 有紅圈、診斷僅一筆。藍輸出供電時同線燈 1 亮、燈 4 滅；定位到燈 4，修成 N 後紅圈歸零，其餘 14 條線保留。"
+    },
+    {
+      "id": "A10",
+      "detail": "查看時無改接控制，示範編輯可返回主案。拔除須按完成，修正提示與抽屜、段位、三段結果的交集為零，改接按鈕可點。"
+    },
+    {
+      "id": "A3",
+      "detail": "從布局頁復原，回到原房接線圖，燈 4 B 恢復接 L；重做後接 N。歷程游標 5 → 4 → 5。"
+    }
+  ],
+  "screens": [
+    "mobile-learner-learner-view.png",
+    "mobile-learner-learner-demo.png",
+    "mobile-learner-learner-fault.png",
+    "mobile-learner-learner-repaired.png",
+    "mobile-learner-learner-cross-undo.png"
+  ],
+  "passed": true
+}

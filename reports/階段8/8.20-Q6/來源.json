@@ -1,0 +1,1605 @@
+{
+  "baseline": "92fc1c164f735a873518a419f72b49d0a35c993ee8d99963c2494ecbb1dba934",
+  "application": "311a74ff8241dbd6b9edc3d63aeff0243e4b812bc6fd2ccaa3c57816be571996",
+  "issues": [
+    {
+      "id": "X1",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "正常極性，關閉分路",
+          "file": "X1-desktop-1-before.webp",
+          "sha256": "9f55f5c04fcb5fd7100d8a34e59abbf5d45d8277c0ceeca4be1239909abe77a7",
+          "leftSource": "work/q6/electrical/before/desktop-X1-branch-normal.png",
+          "leftSHA256": "007aa4bb285ae62a149a5897d50e26baa7788edfce2495892516006d9784ba02",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X1-branch-normal.png",
+          "afterSHA256": "007aa4bb285ae62a149a5897d50e26baa7788edfce2495892516006d9784ba02"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "進線反接，手動關閉客廳照明分路",
+          "file": "X1-desktop-2-before.webp",
+          "sha256": "b20f48994a92946e872bd09f8d5e688136875511259ab724826351cbbd629cd3",
+          "leftSource": "work/q6/electrical/before/desktop-X1-branch-reversed.png",
+          "leftSHA256": "004c4efef2ed98280456b4776cd6890ab5b8e843621c08ad3047187796d1f976",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X1-branch-reversed.png",
+          "afterSHA256": "876ef748ea957c67071c5f50bafd3295bad62e538c3d94ab410974bee9c24e38"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "進線反接，手動關閉客廳照明分路",
+          "file": "X1-desktop-2-target.webp",
+          "sha256": "c378db5bfba81a5e5884cfa5a41804713fac4bdf2c09caef9388596a7a7bddec",
+          "leftSource": "work/q6/targets/01/shots/desktop-01-整線檢視.png",
+          "leftSHA256": "5bcdeac2cbd0b148f886523d8756c7a955186369fb218cd73e74b199139588a3",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X1-branch-reversed.png",
+          "afterSHA256": "876ef748ea957c67071c5f50bafd3295bad62e538c3d94ab410974bee9c24e38",
+          "targetDesign": "references/design/修正稿/01-接線圖/目標稿.html",
+          "targetSHA256": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+          "targetState": "01-整線檢視"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "正常極性，關閉總開關",
+          "file": "X1-desktop-3-before.webp",
+          "sha256": "f4246978694f7bcaeb0fb7d330980dbcecf2440d080171b0ba6f5432ab0c0f17",
+          "leftSource": "work/q6/electrical/before/desktop-X1-main-normal.png",
+          "leftSHA256": "d05d8b03c9aaf082234b372d016911261060780db8c49566fa06e504468c1098",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X1-main-normal.png",
+          "afterSHA256": "88d04ba6699a0795ea736f5772593a060e3eb83104dd8b9fbfee2f2f519e807e"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "進線反接，關閉總開關",
+          "file": "X1-desktop-4-before.webp",
+          "sha256": "a147853ad6a1aec950f1d5ef3c8b6325001836aee544db7b3eb3d262e9c0efb7",
+          "leftSource": "work/q6/electrical/before/desktop-X1-main-reversed.png",
+          "leftSHA256": "071bc161234a81a3bfe17975d0a08bb59ad06df854cc27ed26207f2507e7f69d",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X1-main-reversed.png",
+          "afterSHA256": "c7bb366d19baf4a9093ca1ba387d0bcb92645e424031e934a59a6ae783c1c620"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "漏電斷路器確實跳脫",
+          "file": "X1-desktop-5-before.webp",
+          "sha256": "c9363a0c7852e15af5164ac6a12c0e6c000161b0d57bcbfaf99888f0a657d8da",
+          "leftSource": "work/q6/electrical/before/desktop-X1-rcd-trip.png",
+          "leftSHA256": "abb51075e2ca7d01b99a8a776d246d711979457be85e351fb588ab65c87783ba",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X1-rcd-trip.png",
+          "afterSHA256": "28edeb3884c92d7105e7b1c1b25eefea4b738fff053286914a20d8a854ab26bf"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "正常極性，關閉分路",
+          "file": "X1-mobile-6-before.webp",
+          "sha256": "d9f0a5adc25f5b506d535d2c6f5a8fb6edf3daae020ed9a47c24d25b18ca839e",
+          "leftSource": "work/q6/electrical/before/mobile-X1-branch-normal.png",
+          "leftSHA256": "e1437783d0a45939f10a8bb732a1d3b66acbfeb0cacc3ed4d10636ed2e096b06",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X1-branch-normal.png",
+          "afterSHA256": "e1437783d0a45939f10a8bb732a1d3b66acbfeb0cacc3ed4d10636ed2e096b06"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "進線反接，手動關閉客廳照明分路",
+          "file": "X1-mobile-7-before.webp",
+          "sha256": "c529b96d04b08759f651a413741e2eb0d5fe3de7587bf327b96358a7b6636ffb",
+          "leftSource": "work/q6/electrical/before/mobile-X1-branch-reversed.png",
+          "leftSHA256": "dda6eedb212ef54b6164ef890a3704564d2eba89f81bc8397f12f4938d0e0dc9",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X1-branch-reversed.png",
+          "afterSHA256": "f8fe60ae88f8bd1cebd1449dadc772b00a5e980c5275efbe1d0ae188340b5f95"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "進線反接，手動關閉客廳照明分路",
+          "file": "X1-mobile-7-target.webp",
+          "sha256": "50261b70ca29fbb9be9a06162b1c9cfa13b708553013d5a88e6b046f5302f612",
+          "leftSource": "work/q6/targets/01/shots/mobile-01-整線檢視.png",
+          "leftSHA256": "2905064680679e0db04ec5c6146a356f3f10deca887ab960c7b8baf23e393f48",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X1-branch-reversed.png",
+          "afterSHA256": "f8fe60ae88f8bd1cebd1449dadc772b00a5e980c5275efbe1d0ae188340b5f95",
+          "targetDesign": "references/design/修正稿/01-接線圖/目標稿.html",
+          "targetSHA256": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+          "targetState": "01-整線檢視"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "正常極性，關閉總開關",
+          "file": "X1-mobile-8-before.webp",
+          "sha256": "eec19401866c89a6a3630a46d4af14d981ea42604aba2575109d397c363bb9e2",
+          "leftSource": "work/q6/electrical/before/mobile-X1-main-normal.png",
+          "leftSHA256": "695c2a19305631f7969f8e048493d833e0daa8a8c60dcd45c5510d0122a9e95b",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X1-main-normal.png",
+          "afterSHA256": "695c2a19305631f7969f8e048493d833e0daa8a8c60dcd45c5510d0122a9e95b"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "進線反接，關閉總開關",
+          "file": "X1-mobile-9-before.webp",
+          "sha256": "e46dfe822a2a1cf37da68bdec42df630453163b1e433f8f1e3cf9992fc50496d",
+          "leftSource": "work/q6/electrical/before/mobile-X1-main-reversed.png",
+          "leftSHA256": "1661f6edb34e1b78177002634a468243e100b44851e6657d046c0c378a50b452",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X1-main-reversed.png",
+          "afterSHA256": "03436d90e9327b9c1e971f20cf787a161f74e36f49624ca545546fc4b577bd0d"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "漏電斷路器確實跳脫",
+          "file": "X1-mobile-10-before.webp",
+          "sha256": "5664f21f0f43444d4c0e9ccd63a32133423c74687d49c6ad018e7d249550d24b",
+          "leftSource": "work/q6/electrical/before/mobile-X1-rcd-trip.png",
+          "leftSHA256": "80732df7c10587e0cee142209e5772698d516004a1eeb105efffd80aa2e4d08c",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X1-rcd-trip.png",
+          "afterSHA256": "80732df7c10587e0cee142209e5772698d516004a1eeb105efffd80aa2e4d08c"
+        }
+      ],
+      "additionalAfter": []
+    },
+    {
+      "id": "X2",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "故障分路的修正操作",
+          "file": "X2-desktop-1-before.webp",
+          "sha256": "bddf4752478468556168fa3838f5fea9870920abb6ef664927eb9ba2025caf28",
+          "leftSource": "work/q6/board/before/desktop-X2-breaker.png",
+          "leftSHA256": "b139b4bf2602a86bd18a5c9f2cac42e3561de64b5219a447b349ec45605970dc",
+          "afterSource": "work/q6/release-3/capture/board/desktop-X2-breaker.png",
+          "afterSHA256": "899eb5b3365669591b120541a48760591985b618f58064752540225ea1d7a906"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "故障分路的修正操作",
+          "file": "X2-desktop-1-target.webp",
+          "sha256": "033f0eb4f355630374fe024b2664c1d00455240ba80e05db52aa523d65834b36",
+          "leftSource": "work/q6/targets/02/desktop-02-room-branch-selected.png",
+          "leftSHA256": "1c9f3332353e25567b3b2dbe8bb740840125c63a262b448a8ac3fee0fa55fae4",
+          "afterSource": "work/q6/release-3/capture/board/desktop-X2-breaker.png",
+          "afterSHA256": "899eb5b3365669591b120541a48760591985b618f58064752540225ea1d7a906",
+          "targetDesign": "references/design/修正稿/02-配電盤/目標稿.html",
+          "targetSHA256": "ce3bc221239e620adef4f13e02da3351f6938e93d4ac8960a6b2bc1a0756588d",
+          "targetState": "02-room-branch-selected"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "施工首頁標出供電分路和盤內錯線",
+          "file": "X2-desktop-2-before.webp",
+          "sha256": "6b467017b3f4071ebf79ceb09f997a1e2633b3704967dc3cef75c7090dfab551",
+          "leftSource": "work/q6/board-home/before/desktop-X2-construction-home.png",
+          "leftSHA256": "55257328196ee9ef034f26df09360eb266f225feeb758bf4b736a2251290212a",
+          "afterSource": "work/q6/release-3/capture/board/desktop-X2-construction-home.png",
+          "afterSHA256": "7278bd0153452cf83efa3812bae3199e019fdc60b1c507f67dcf537d9287c16a"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "分路施工圖",
+          "file": "X2-desktop-3-before.webp",
+          "sha256": "d02c9c4bf2364477d2355d7e77fff89cd350f01bb8500c2f331f09b310c201b4",
+          "leftSource": "work/q6/board/before/desktop-X2-drawing.png",
+          "leftSHA256": "7a2ec2d389905cb5afda58b9c1846e768e45a3f9b103732f0e832f5af59a622c",
+          "afterSource": "work/q6/release-3/capture/board/desktop-X2-drawing.png",
+          "afterSHA256": "c4e5849d1ffe21b33754baf70c58a3cbd3c4cc14b3b2cb8d16bad5d3aa29904f"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "總開關下游統計",
+          "file": "X2-desktop-4-before.webp",
+          "sha256": "ef15e5aed0af9632dd8246d14f71f42fd56960dc96999a8c15272482cb66946f",
+          "leftSource": "work/q6/board/before/desktop-X2-main.png",
+          "leftSHA256": "a4771c3a2a27578c3fd995ff6adc4e08427d3fa9dcdd9c80b4510e878292cfb7",
+          "afterSource": "work/q6/release-3/capture/board/desktop-X2-main.png",
+          "afterSHA256": "29ed948aa94675f1a5b90bfddd6ee02abbe2ab00630cc74224b429a3cd35a7d8"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "點選實體錯線",
+          "file": "X2-desktop-6-before.webp",
+          "sha256": "aa17799ddfa9f978f34fe3b11a8215a5f329867ceee3a3570db37b28e9d7dc47",
+          "leftSource": "work/q6/board/before/desktop-X2-wire-detail.png",
+          "leftSHA256": "6236e0191d0916a5a0fef13b687ad5e5c8ca25e2c57e861183b1d4e3aa04f273",
+          "afterSource": "work/q6/release-3/capture/board/desktop-X2-wire-detail.png",
+          "afterSHA256": "9168466ad737cc4aae627bd71b0fc17a775ede4650854a16b7c9c2a6d6c9ba6a"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "實際故障導線",
+          "file": "X2-desktop-7-before.webp",
+          "sha256": "723fcbc87e692fe57615ede44fbbeb4c4301c8610e53d73aae82a62eca059a38",
+          "leftSource": "work/q6/board/before/desktop-X2-wire.png",
+          "leftSHA256": "a4771c3a2a27578c3fd995ff6adc4e08427d3fa9dcdd9c80b4510e878292cfb7",
+          "afterSource": "work/q6/release-3/capture/board/desktop-X2-wire.png",
+          "afterSHA256": "29ed948aa94675f1a5b90bfddd6ee02abbe2ab00630cc74224b429a3cd35a7d8"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "故障分路的修正操作",
+          "file": "X2-mobile-8-before.webp",
+          "sha256": "3896ebbe90e541bb3221c216352f171c879fc190256b6b63ec2358c6e8bc0197",
+          "leftSource": "work/q6/board/before/mobile-X2-breaker.png",
+          "leftSHA256": "35242eebd9228058931d6ca06aced5f4c8500ebd1a0a8e030a5e2ee9f757bc9e",
+          "afterSource": "work/q6/release-3/capture/board/mobile-X2-breaker.png",
+          "afterSHA256": "06a9e89ea8859604709be2622883cf138741069ac6d1ed87f76ccf60d0f1a65a"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "故障分路的修正操作",
+          "file": "X2-mobile-8-target.webp",
+          "sha256": "09adf663659a6dc776c1e763d1430e4450a9702b527bf493a623f648a35fb67c",
+          "leftSource": "work/q6/targets/02/mobile-02-room-branch-selected.png",
+          "leftSHA256": "a5bc67784d8f17c11f858634b08bb9438bfcaf35fa1b7859ff6c0c95fa596c60",
+          "afterSource": "work/q6/release-3/capture/board/mobile-X2-breaker.png",
+          "afterSHA256": "06a9e89ea8859604709be2622883cf138741069ac6d1ed87f76ccf60d0f1a65a",
+          "targetDesign": "references/design/修正稿/02-配電盤/目標稿.html",
+          "targetSHA256": "ce3bc221239e620adef4f13e02da3351f6938e93d4ac8960a6b2bc1a0756588d",
+          "targetState": "02-room-branch-selected"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "施工首頁標出供電分路和盤內錯線",
+          "file": "X2-mobile-9-before.webp",
+          "sha256": "2ba4253f1643dcfd0653b33fb37f4c7e1919c28fcd06c34b6db81fd73476929b",
+          "leftSource": "work/q6/board-home/before/mobile-X2-construction-home.png",
+          "leftSHA256": "f9f4be7cabe6cac315ae6661bca4af1fba9715bbc5209872457fe94e97e630b5",
+          "afterSource": "work/q6/release-3/capture/board/mobile-X2-construction-home.png",
+          "afterSHA256": "196c513cf4b407e9bd2d13f11161d9f187f1e56c13e9d385ffc0cccca9d3f4ac"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "分路施工圖",
+          "file": "X2-mobile-10-before.webp",
+          "sha256": "dcd0509cabc23befd6ca1dbdc3aa0de9081f75771578aa9979ed00685b547249",
+          "leftSource": "work/q6/board/before/mobile-X2-drawing.png",
+          "leftSHA256": "c4f0415a456ae9ac1a7882584261aca46d5bfb7092e35e822a972da129c96527",
+          "afterSource": "work/q6/release-3/capture/board/mobile-X2-drawing.png",
+          "afterSHA256": "7767715f543612da4fefd82b0085285066da9cbb62fe339bf098a402c35d29f4"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "總開關下游統計",
+          "file": "X2-mobile-11-before.webp",
+          "sha256": "e16051e103c9a74b9e73c7728a5db13807a143503f326a9f6c34293c74d4f1bf",
+          "leftSource": "work/q6/board/before/mobile-X2-main.png",
+          "leftSHA256": "c9b1037c14188f0ad029b7817a625defd61d949a7faf3b26ed64f4e7b332ff8c",
+          "afterSource": "work/q6/release-3/capture/board/mobile-X2-main.png",
+          "afterSHA256": "0c0a80f697fd8ffe58b07a1761342166f16d73b1636ded4fb65cea1461214f66"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "點選實體錯線",
+          "file": "X2-mobile-13-before.webp",
+          "sha256": "8720b8c18d257c1c8e250d1c2f43e264e0e0539a12969be3b103124870d9022f",
+          "leftSource": "work/q6/board/before/mobile-X2-wire-detail.png",
+          "leftSHA256": "c9eb39919ef38587e9d881326b1bd35df0076ba4f2c6493fe9b2047bcf18a72d",
+          "afterSource": "work/q6/release-3/capture/board/mobile-X2-wire-detail.png",
+          "afterSHA256": "3a32d2f3439a46ba0042e72ced7175091d8868fb5dd5346d78da2093bbf1571c"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "實際故障導線",
+          "file": "X2-mobile-14-before.webp",
+          "sha256": "7855310aed4b9ee95bb332443495671f48f3c102655fea629892a11b23b2063a",
+          "leftSource": "work/q6/board/before/mobile-X2-wire.png",
+          "leftSHA256": "ba9a6e116ac5fe87b0b70719acc2393b2fb552f0dae7dec76e058dfd4ab38aed",
+          "afterSource": "work/q6/release-3/capture/board/mobile-X2-wire.png",
+          "afterSHA256": "8016095c5530ac5e0610f4a788d7ace00b7e55292c36c3918fdecdf3a0cb9a37"
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "X2-desktop-5-after.png",
+          "device": "desktop",
+          "description": "移除故障導線、復歸再合閘",
+          "sha256": "f5d3f8b22376f223dba7cc3a02b6af5f31a3b895d2975ea15b9cc54a84c96a3b",
+          "afterSource": "work/q6/release-3/capture/board/desktop-X2-reclosed.png"
+        },
+        {
+          "file": "X2-mobile-12-after.png",
+          "device": "mobile",
+          "description": "移除故障導線、復歸再合閘",
+          "sha256": "cd7021dd45626fa986b3310d6b616b706d22479a338da3d56acfb65cebadb4e1",
+          "afterSource": "work/q6/release-3/capture/board/mobile-X2-reclosed.png"
+        }
+      ]
+    },
+    {
+      "id": "X3",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "接線圖診斷中的 L′ 與 N",
+          "file": "X3-desktop-2-before.webp",
+          "sha256": "dc4e9974e3bb892be63b3ab7bf0d2134fafd2f9ab3abe5ff12f1bfe0c3cbaab0",
+          "leftSource": "work/q6/electrical/before/desktop-X3-box-control-diagnosis.png",
+          "leftSHA256": "fc098f48d8a6edec8b1da8c2404f16f96e943f0068a58f070f9e1e90b6ea880f",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-box-control-diagnosis.png",
+          "afterSHA256": "d6dde16e1b729f1c89bacd95dabc31d5c87e93b0a86a6847b9b68c93d2548be4"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "L′ 接 N，布局",
+          "file": "X3-desktop-3-before.webp",
+          "sha256": "c101ba6b2d259813a4b122ec0c99e8bf7d2a2ec53616208fa6d967f7b2804201",
+          "leftSource": "work/q6/electrical/before/desktop-X3-box-control-layout.png",
+          "leftSHA256": "faec6ee23d096337e5612130ea42e63736a8d6431aa2360eeddf90c97658dc2d",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-box-control-layout.png",
+          "afterSHA256": "0b0d79aa359c9b0db5ab1a5bee7edef1c56ada4f2bfa210bd3e24bdc8d6d57fe"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "L′ 接 N，布局",
+          "file": "X3-desktop-3-target.webp",
+          "sha256": "86540dcc3d3f81768863ee8878c970924d446a0bb76329b65dd483329ee114b5",
+          "leftSource": "work/q6/targets/04/01-home-桌面.png",
+          "leftSHA256": "5205c6f82658003623b8e9146918e6e3d17abb2caf083fb70d4061d841938abf",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-box-control-layout.png",
+          "afterSHA256": "0b0d79aa359c9b0db5ab1a5bee7edef1c56ada4f2bfa210bd3e24bdc8d6d57fe",
+          "targetDesign": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+          "targetSHA256": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+          "targetState": "01-home-桌面"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "L′ 接 N，接線圖",
+          "file": "X3-desktop-4-before.webp",
+          "sha256": "fe330336c773b7f5ecc7faf54ecaded5ad79e46cc60d768ed716dd9bdbb6bccf",
+          "leftSource": "work/q6/electrical/before/desktop-X3-box-control-simulator.png",
+          "leftSHA256": "affbaf5094d96cb9dc60331cfe589f8c17f4b4980e8d82769dc7d05e2aff0838",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-box-control-simulator.png",
+          "afterSHA256": "10e109406863ead713f02d40a28880aa8dbd479b96141c3f59fd43b09ed28d9d"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "L′ 接 N，房間建模",
+          "file": "X3-desktop-5-before.webp",
+          "sha256": "43ef5b133365667ad79704842126bb52b588c69a2b052faac2cc9c82de79308a",
+          "leftSource": "work/q6/electrical/before/desktop-X3-box-control-space.png",
+          "leftSHA256": "49de446331c9f8d3232e49197577a321f241bc7912263f89635692b9ecac6874",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-box-control-space.png",
+          "afterSHA256": "dac16130cb8fe508624ffe6436796828df907d712dbfad4a0381fc4223d02675"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "接線圖診斷中的 IC 黃輸出與 N",
+          "file": "X3-desktop-8-before.webp",
+          "sha256": "15aadce02a881351cf4f7f3aeb5155dcfd281812e05a9a44651a9361aedce106",
+          "leftSource": "work/q6/electrical/before/desktop-X3-ic-yellow-diagnosis.png",
+          "leftSHA256": "818d5220dde9b5c784f36ef522d6d141bbf34ed82529feed3a2784ddba9a3529",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-ic-yellow-diagnosis.png",
+          "afterSHA256": "3b90cc2646e42c20a0db89f3a383792c328938a9ec0fa984eb6798eae66f24c8"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "IC 輸出接 N，布局",
+          "file": "X3-desktop-9-before.webp",
+          "sha256": "007c0e9bd7b78d7aa11dcd7a816d6f13e5dd2c2f1d4a743471325adadfbd63a5",
+          "leftSource": "work/q6/electrical/before/desktop-X3-ic-yellow-layout.png",
+          "leftSHA256": "1e1ef5d0776dda7e54ce24e56260dec81cbc917261915cfc4f5edec9b5d7c95f",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-ic-yellow-layout.png",
+          "afterSHA256": "d31d096c67c17c72f47f2067fa1a3a3a10290f609adf155a3469bffcc9de847a"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "IC 輸出接 N，接線圖",
+          "file": "X3-desktop-10-before.webp",
+          "sha256": "4b60d9aa140d8770693e680c30081e3ec944d16ad8c33dac5404ca44a6209b4d",
+          "leftSource": "work/q6/electrical/before/desktop-X3-ic-yellow-simulator.png",
+          "leftSHA256": "b70a99956c458d1778e47e410d35e64feb818a71dcf46e502012c6389239dc1c",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-ic-yellow-simulator.png",
+          "afterSHA256": "d364896b2cfc86cded107464b956967b5eea732e32196a3ebf283e9e7691eec0"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "IC 輸出接 N，房間建模",
+          "file": "X3-desktop-11-before.webp",
+          "sha256": "cece5ffc53010a3e8b818d7a05dcf5ca68606c2f4c65a4ebe6c58e212755c43c",
+          "leftSource": "work/q6/electrical/before/desktop-X3-ic-yellow-space.png",
+          "leftSHA256": "18714f18c5df121b91c644fe395481940043141ea5d7967d8da62703a93a8359",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-ic-yellow-space.png",
+          "afterSHA256": "62904580349398a15b5ca456d6957122bb3d23eb5f2ac27acefb021b87a89799"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "接通開關",
+          "file": "X3-desktop-12-before.webp",
+          "sha256": "0698be66eadedc528120fb1fa72786603e0be43557e8f0af319fd7595136de96",
+          "leftSource": "work/q6/electrical/before/desktop-X3-switched-on.png",
+          "leftSHA256": "e17d310e0159dbbf2216c10a11412b0d43ce88f4628b511d21a02e683c9b21de",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-switched-on.png",
+          "afterSHA256": "f21b50067c8958e371ef94126393c91db73dcee682016f4d3755dc9de2ebda70"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "接線圖診斷中的 L′ 與 N",
+          "file": "X3-mobile-14-before.webp",
+          "sha256": "e22df9dca201d2387d2beb397476e394094ca7eabe4146f7aeb3fc1f39a205f4",
+          "leftSource": "work/q6/electrical/before/mobile-X3-box-control-diagnosis.png",
+          "leftSHA256": "9494d2817480537fb2667dda895557992e3e3633e6b9e015622ef08ac4ea2c32",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-box-control-diagnosis.png",
+          "afterSHA256": "9494d2817480537fb2667dda895557992e3e3633e6b9e015622ef08ac4ea2c32"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "L′ 接 N，布局",
+          "file": "X3-mobile-15-before.webp",
+          "sha256": "9529cca3bb9101c75a609ce08bc7707181c03d5c48e8b6602ac56b67fe0ce17b",
+          "leftSource": "work/q6/electrical/before/mobile-X3-box-control-layout.png",
+          "leftSHA256": "c80f1da4e1babd4bc0a817bb08cffdc4c3b5f4cdeda3bec5a247309f77955a16",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-box-control-layout.png",
+          "afterSHA256": "93ba6fe13a4832f4e45b00c304dcf093ae91b6e36ffa76815fa29da01e9c2356"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "L′ 接 N，布局",
+          "file": "X3-mobile-15-target.webp",
+          "sha256": "31f64a8207083e1861e6d8a6f57d88401eaa7a431201a8908af81b32353b0de5",
+          "leftSource": "work/q6/targets/04/01-home-手機.png",
+          "leftSHA256": "67c504785640b21acc6a2baff479948cd9daa8061cf36b661129a234abef8489",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-box-control-layout.png",
+          "afterSHA256": "93ba6fe13a4832f4e45b00c304dcf093ae91b6e36ffa76815fa29da01e9c2356",
+          "targetDesign": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+          "targetSHA256": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+          "targetState": "01-home-手機"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "L′ 接 N，接線圖",
+          "file": "X3-mobile-16-before.webp",
+          "sha256": "b3eb05e6f7f1b1ec37df44b175b2710861f098adb41d220e836a94eb9a4e2543",
+          "leftSource": "work/q6/electrical/before/mobile-X3-box-control-simulator.png",
+          "leftSHA256": "d24a0dd2be7856a3243ed79d019e6f04b786d4356ed28985dd4fa7cf5731da6a",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-box-control-simulator.png",
+          "afterSHA256": "d24a0dd2be7856a3243ed79d019e6f04b786d4356ed28985dd4fa7cf5731da6a"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "L′ 接 N，房間建模",
+          "file": "X3-mobile-17-before.webp",
+          "sha256": "5bb237c9dd24a420f79dfb4812a9c9a00f51e7d52f8ff0921d608eef45543492",
+          "leftSource": "work/q6/electrical/before/mobile-X3-box-control-space.png",
+          "leftSHA256": "dd7783ae20ee39c9290258c0806ed2712cb9f87352ee7fd9a287536a54346137",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-box-control-space.png",
+          "afterSHA256": "85ba5552007b8c7c5e99ae13fc010582e2d56101b10b00d88411fbb92e307c40"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "接線圖診斷中的 IC 黃輸出與 N",
+          "file": "X3-mobile-20-before.webp",
+          "sha256": "51e45f9b7816a53b7a1525f25eb13b39c891ac88782f428434025d2da87637ca",
+          "leftSource": "work/q6/electrical/before/mobile-X3-ic-yellow-diagnosis.png",
+          "leftSHA256": "0c692fab020bf8a792b04c741ae1f5484717ca658fcfb73f11bdf9e9026a8bbc",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-ic-yellow-diagnosis.png",
+          "afterSHA256": "0c692fab020bf8a792b04c741ae1f5484717ca658fcfb73f11bdf9e9026a8bbc"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "IC 輸出接 N，布局",
+          "file": "X3-mobile-21-before.webp",
+          "sha256": "67455bf2b1aa7529781113104310003d5b3af66751ac426ce8f9ddd619ccf1c3",
+          "leftSource": "work/q6/electrical/before/mobile-X3-ic-yellow-layout.png",
+          "leftSHA256": "70873da41ce43f86885c5cab0d70855450953fda43d56919a7464fc404786320",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-ic-yellow-layout.png",
+          "afterSHA256": "5bf4b800207f88efeb5ce52e8c1013488c95a843736c5a2522b0c7553e3ef842"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "IC 輸出接 N，接線圖",
+          "file": "X3-mobile-22-before.webp",
+          "sha256": "e96a2c3ea8bfb656a0b1368a84c77429f7816139d7a4dc39de5cfb8f6fe7e3aa",
+          "leftSource": "work/q6/electrical/before/mobile-X3-ic-yellow-simulator.png",
+          "leftSHA256": "44f6191442e6ad7379dcbf4daafa75a31ef323ab3c5d9ad608983738c357dd54",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-ic-yellow-simulator.png",
+          "afterSHA256": "db071485fbb0cad274e9ba52955fcda0f4fc53315649c659b56a1b6357b37460"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "IC 輸出接 N，房間建模",
+          "file": "X3-mobile-23-before.webp",
+          "sha256": "e22105c7183205dd2cb02eb94d77715aa5990770e56d2e2b23030c317070bd62",
+          "leftSource": "work/q6/electrical/before/mobile-X3-ic-yellow-space.png",
+          "leftSHA256": "0172c1352bea7efbb5d3bae7e9c05f95a3afe67624c5543e8e9d85b2382c644b",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-ic-yellow-space.png",
+          "afterSHA256": "00d935a13d178379fbfaaeab8709e7460067e55481b2b40d2d048894ce62e12a"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "接通開關",
+          "file": "X3-mobile-24-before.webp",
+          "sha256": "9a076d9881c304054c9e6fb187d75aeecacb28f1b261f36fa2da30d5bd54cc12",
+          "leftSource": "work/q6/electrical/before/mobile-X3-switched-on.png",
+          "leftSHA256": "b60e4105054fa3e2213dbd69166a7c3b4f96db56637814092a50613ca3d2c04c",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-switched-on.png",
+          "afterSHA256": "7ad3f784a06a792c16c16c391fc98e0b1aafafe356f26167b9c37ce11ea5cdda"
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "X3-desktop-1-after.png",
+          "device": "desktop",
+          "description": "布局故障列與燈卡間距",
+          "sha256": "0b0d79aa359c9b0db5ab1a5bee7edef1c56ada4f2bfa210bd3e24bdc8d6d57fe",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-box-control-banner.png"
+        },
+        {
+          "file": "X3-desktop-6-after.png",
+          "device": "desktop",
+          "description": "開關關閉時核對配電盤狀態",
+          "sha256": "55d890dfc60f5579bdeefade524f4391ce3e31b524cb0efd486bd65e0a4429fc",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-cold-panel.png"
+        },
+        {
+          "file": "X3-desktop-7-after.png",
+          "device": "desktop",
+          "description": "IC 黃輸出未啟用時的布局警示",
+          "sha256": "d31d096c67c17c72f47f2067fa1a3a3a10290f609adf155a3469bffcc9de847a",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X3-ic-yellow-banner.png"
+        },
+        {
+          "file": "X3-mobile-13-after.png",
+          "device": "mobile",
+          "description": "布局故障列與燈卡間距",
+          "sha256": "93ba6fe13a4832f4e45b00c304dcf093ae91b6e36ffa76815fa29da01e9c2356",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-box-control-banner.png"
+        },
+        {
+          "file": "X3-mobile-18-after.png",
+          "device": "mobile",
+          "description": "開關關閉時核對配電盤狀態",
+          "sha256": "20d4c7fb6daa96f9b90b2943f81f1098a78dd3b37b26ebf82e552aeada7c09ee",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-cold-panel.png"
+        },
+        {
+          "file": "X3-mobile-19-after.png",
+          "device": "mobile",
+          "description": "IC 黃輸出未啟用時的布局警示",
+          "sha256": "5bf4b800207f88efeb5ce52e8c1013488c95a843736c5a2522b0c7553e3ef842",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X3-ic-yellow-banner.png"
+        }
+      ]
+    },
+    {
+      "id": "X4",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "開關後的 L′",
+          "file": "X4-desktop-1-before.webp",
+          "sha256": "aab1c0578eb82bed3a9eb7fd1e3deb5221405c217324996c4f457797447e6fb9",
+          "leftSource": "work/q6/electrical/before/desktop-X4-box-control.png",
+          "leftSHA256": "0ef2049ecb196154c2f33455b2db9d30498834da924e8977212f3c4feb2fe7e8",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X4-box-control.png",
+          "afterSHA256": "43a47c5385c28403d226c25088e8495e93c5296c716b418fb16f703c3d0c705e"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "開關前的 L",
+          "file": "X4-desktop-2-before.webp",
+          "sha256": "782db463228e6621244945f459f4015082611411f7c2651abe29604f085aa124",
+          "leftSource": "work/q6/electrical/before/desktop-X4-box-live.png",
+          "leftSHA256": "aaa6d3461a19775dd066edbd057252ed4e7a55e6b18f8e13e4ab0008be6a471d",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X4-box-live.png",
+          "afterSHA256": "877e78a8fa4379a42a3e4016bdd85a53471552d87c07f739d85dba0fd5a0be30"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "IC 紅線",
+          "file": "X4-desktop-3-before.webp",
+          "sha256": "8171ef8da695be11ba497f9e67c647df116c65aa990440f2c26d4f885319ff83",
+          "leftSource": "work/q6/electrical/before/desktop-X4-ic-red.png",
+          "leftSHA256": "614521bab95ef8279be6131524071cfaa2570aaffa57b60c221d59caaf761e53",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X4-ic-red.png",
+          "afterSHA256": "6e4f92488946a3c2d65518edc426b7dd4a69db6ff5ad9d6b05aaee3fc57b2b58"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "IC 紅線",
+          "file": "X4-desktop-3-target.webp",
+          "sha256": "017e546c466c726b310f53b6811ac647d2b94af770643f2c078b1f40ffe5cbfe",
+          "leftSource": "work/q6/targets/01/shots/desktop-01-整線檢視.png",
+          "leftSHA256": "5bcdeac2cbd0b148f886523d8756c7a955186369fb218cd73e74b199139588a3",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X4-ic-red.png",
+          "afterSHA256": "6e4f92488946a3c2d65518edc426b7dd4a69db6ff5ad9d6b05aaee3fc57b2b58",
+          "targetDesign": "references/design/修正稿/01-接線圖/目標稿.html",
+          "targetSHA256": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+          "targetState": "01-整線檢視"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "直供燈具 A 端",
+          "file": "X4-desktop-4-before.webp",
+          "sha256": "41a92c7273de30755fef1a1b90058cbd854397ffd973f1af1576ff2058cb01d5",
+          "leftSource": "work/q6/electrical/before/desktop-X4-lamp-g1-a.png",
+          "leftSHA256": "e278040b4d859498c8ab32b4c601d436d7e0b30b9fb25c3babcb8af135298eec",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X4-lamp-g1-a.png",
+          "afterSHA256": "5e414e925b4427af70e4e9ac8570744459d4120071b83a92e76858f8aeda3ca8"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "開關後的 L′",
+          "file": "X4-mobile-6-before.webp",
+          "sha256": "7029dcf1c5ec7df72e729de6ba86f15f76de1fe4121e57be950658133ad05cf9",
+          "leftSource": "work/q6/electrical/before/mobile-X4-box-control.png",
+          "leftSHA256": "3b62407499e268dece68efae0bdaddd496377bdc88c94f22734b48424ee6d347",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X4-box-control.png",
+          "afterSHA256": "0a69722faa1fb1969cfdd6d718248164b38e67bf90d297017d6636a4b9c2f57b"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "開關前的 L",
+          "file": "X4-mobile-7-before.webp",
+          "sha256": "c02d6d2c8dd605c7ee788ca9bd7063179f5d6e0ffa35a377cfec5cd87dfaccb0",
+          "leftSource": "work/q6/electrical/before/mobile-X4-box-live.png",
+          "leftSHA256": "a798be9903e1336ebabf9e2b0fbb52bf26b9289c1d0d8237cd6bf2ab4e681dff",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X4-box-live.png",
+          "afterSHA256": "bc350f42a6c3c8836a187318bd520fc44e9031aba7a3e7788caf1ad5b30e60c3"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "IC 紅線",
+          "file": "X4-mobile-8-before.webp",
+          "sha256": "cda8208b748c89e0f0defcd9ca1ce0561f7ce68e627eac519ed742a01f37ae3d",
+          "leftSource": "work/q6/electrical/before/mobile-X4-ic-red.png",
+          "leftSHA256": "807cec560123d0c3b1932961908e87a303ee5a30940b4a7a32cfa0a2e7eb3a05",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X4-ic-red.png",
+          "afterSHA256": "d54e1be8d22a849356e9825ba7da3309075d76e6988bf02d659c67cc373ce930"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "IC 紅線",
+          "file": "X4-mobile-8-target.webp",
+          "sha256": "08f7a7bb54f69a61ac259559adcf81a69ad1f80d6d4bb30e3fc37f455d6e38dd",
+          "leftSource": "work/q6/targets/01/shots/mobile-01-整線檢視.png",
+          "leftSHA256": "2905064680679e0db04ec5c6146a356f3f10deca887ab960c7b8baf23e393f48",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X4-ic-red.png",
+          "afterSHA256": "d54e1be8d22a849356e9825ba7da3309075d76e6988bf02d659c67cc373ce930",
+          "targetDesign": "references/design/修正稿/01-接線圖/目標稿.html",
+          "targetSHA256": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+          "targetState": "01-整線檢視"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "直供燈具 A 端",
+          "file": "X4-mobile-9-before.webp",
+          "sha256": "998bd6c8e589f79d05b2b8f6a753af354cc17c6ebab49348f2445eeb074ee278",
+          "leftSource": "work/q6/electrical/before/mobile-X4-lamp-g1-a.png",
+          "leftSHA256": "a2366fd723839b10600743d4d68eb73582dc8c29c966f9798300d6bdd1517e4f",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X4-lamp-g1-a.png",
+          "afterSHA256": "b32077d8b22d1ee1fffe775b9ef509c8cd06ac375ee9fab05ca65de9bd96cf8c"
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "X4-desktop-5-after.png",
+          "device": "desktop",
+          "description": "故障分路跳脫後核對配電盤狀態",
+          "sha256": "aed2df20bf79f027b62f47ff7f0e91a61850ef47249d727cb36381fb6204c55a",
+          "afterSource": "work/q6/release-3/capture/electrical/desktop-X4-tripped-panel.png"
+        },
+        {
+          "file": "X4-mobile-10-after.png",
+          "device": "mobile",
+          "description": "故障分路跳脫後核對配電盤狀態",
+          "sha256": "812fdb14cb454a29a5a39f51aa9fd0927e4209f6622686ea8d310fefbe7a906a",
+          "afterSource": "work/q6/release-3/capture/electrical/mobile-X4-tripped-panel.png"
+        }
+      ]
+    },
+    {
+      "id": "X5",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "燈號與設備",
+          "file": "X5-desktop-1-before.webp",
+          "sha256": "bfd94dea11a545d2d8bea03587b98ac7233a30e72606d617bf9532491e2dd9d7",
+          "leftSource": "work/q6/plan/before/desktop-X5-plan.png",
+          "leftSHA256": "d1d9ade58778d18cafeadafba0f4a20f366c608a013afc8721f07a005655d1d3",
+          "afterSource": "work/q6/release-3/capture/plan/desktop-X5-plan.png",
+          "afterSHA256": "5b4f5d3eb200b8098ad8c98cdf734ece913ef10fe86d07ab092b01534dea71bc"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "燈號與設備",
+          "file": "X5-desktop-1-target.webp",
+          "sha256": "15c2df6bbae39044e8c37104e06ce5b759b6fce1b6bba770ee1f9d535483f067",
+          "leftSource": "work/q6/targets/03/desktop-04-room.png",
+          "leftSHA256": "81aba8b1bad0a8e37eedba4a3094e0ad2ff85f7e39a041b631a151524ec8bad4",
+          "afterSource": "work/q6/release-3/capture/plan/desktop-X5-plan.png",
+          "afterSHA256": "5b4f5d3eb200b8098ad8c98cdf734ece913ef10fe86d07ab092b01534dea71bc",
+          "targetDesign": "references/design/修正稿/03-施工圖/目標稿.html",
+          "targetSHA256": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+          "targetState": "04-room"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "燈號與設備",
+          "file": "X5-mobile-2-before.webp",
+          "sha256": "62c987fcc1c376943ac4c9d5e6735e063366308f1c36e6de0fab763966397ab8",
+          "leftSource": "work/q6/plan/before/mobile-X5-plan.png",
+          "leftSHA256": "586750cc46e819b25d66ab6a8582c37e8d965fc106db7520d17ec71d546545bb",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X5-plan.png",
+          "afterSHA256": "49100003952fa8f19d69cd0e1491869c3d91582adbc9bf28af931b2e2bc3d3a5"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "燈號與設備",
+          "file": "X5-mobile-2-target.webp",
+          "sha256": "e97f9633a258a497635a32a3f2bd267e76441af927c1d37d517104ad66f38d34",
+          "leftSource": "work/q6/targets/03/mobile-04-room.png",
+          "leftSHA256": "1b39a03621c9adbf0c89836fe0c0328fbfbbebfa76b0872a03ace17efc15bfa7",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X5-plan.png",
+          "afterSHA256": "49100003952fa8f19d69cd0e1491869c3d91582adbc9bf28af931b2e2bc3d3a5",
+          "targetDesign": "references/design/修正稿/03-施工圖/目標稿.html",
+          "targetSHA256": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+          "targetState": "04-room"
+        }
+      ],
+      "additionalAfter": []
+    },
+    {
+      "id": "X6",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "燈具 2 改接線草稿",
+          "file": "X6-desktop-1-before.webp",
+          "sha256": "1ce95b47c8a7a646ab3115d487dd56b9aad1af34378a9a6e730e878ede059756",
+          "leftSource": "work/q6/geometry/before-final/desktop-X6-g2-draft.png",
+          "leftSHA256": "1e4edbaee00c3b7855bf3afb81096c677cc405160d3fe39a53ea8f4b8aa43b2f",
+          "afterSource": "work/q6/release-3/capture/layout/desktop-X6-g2-draft.png",
+          "afterSHA256": "5b3ae389994073c5b5ebaeef73b42198dc7dd1cec4e7c2714e4967f86d4e9c01"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "選擇燈具 2",
+          "file": "X6-desktop-2-before.webp",
+          "sha256": "ce229395c54490a3bc1f7fe2df427b8ea8bf27a9544b4bd31c7a619fb10c9e30",
+          "leftSource": "work/q6/geometry/before-final/desktop-X6-g2-selected.png",
+          "leftSHA256": "e0398ecb51ecd62f582643d18de80d61c24eefb14ba9a40d31577fb4985b84de",
+          "afterSource": "work/q6/release-3/capture/layout/desktop-X6-g2-selected.png",
+          "afterSHA256": "bbd3375e5ead6e748fc877f2b4c6ace1c4690bba802f81be1f394827d1877edb"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "選擇燈具 2",
+          "file": "X6-desktop-2-target.webp",
+          "sha256": "497f7f747685d7b2bdca35d27e09c7041fe9fe55d4eaf50162eb61b260df01d3",
+          "leftSource": "work/q6/targets/04/10-applied-桌面.png",
+          "leftSHA256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+          "afterSource": "work/q6/release-3/capture/layout/desktop-X6-g2-selected.png",
+          "afterSHA256": "bbd3375e5ead6e748fc877f2b4c6ace1c4690bba802f81be1f394827d1877edb",
+          "targetDesign": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+          "targetSHA256": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+          "targetState": "10-applied-桌面"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "燈具 2 改接線草稿",
+          "file": "X6-mobile-3-before.webp",
+          "sha256": "2d85e1438f144a37a074a6d67ff2ffa605e864f9b82f3f2b1b5eac77b91b85b2",
+          "leftSource": "work/q6/geometry/before-final/mobile-X6-g2-draft.png",
+          "leftSHA256": "c96b4193fb1cda64e357200203281d08045d701c87b768d12df3213a7021f7ca",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X6-g2-draft.png",
+          "afterSHA256": "5d475dadf6ca315129a25230509fed4fde0bc86ffb2468f04c20f4890768906a"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "選擇燈具 2",
+          "file": "X6-mobile-4-before.webp",
+          "sha256": "76f18a665375de5469a7a92e4c17c4deec0bbd656623ebcc3bd7a69c86207aa7",
+          "leftSource": "work/q6/geometry/before-final/mobile-X6-g2-selected.png",
+          "leftSHA256": "a18c4b6e87202fbcd2a43f6686a4d50ffb7efd1be6a60822d2351cbbad8a3d16",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X6-g2-selected.png",
+          "afterSHA256": "594feb110a19cf3b96c1daf69e3968ae92773021c7b1f8a2da2b3c06161e60b4"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "選擇燈具 2",
+          "file": "X6-mobile-4-target.webp",
+          "sha256": "34853e2db7078784d06d58ce958b28ec198740f648e98de8e837f64eeb01affb",
+          "leftSource": "work/q6/targets/04/10-applied-手機.png",
+          "leftSHA256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X6-g2-selected.png",
+          "afterSHA256": "594feb110a19cf3b96c1daf69e3968ae92773021c7b1f8a2da2b3c06161e60b4",
+          "targetDesign": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+          "targetSHA256": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+          "targetState": "10-applied-手機"
+        },
+        {
+          "comparison": "intermediate",
+          "device": "mobile",
+          "description": "手機點第 7 盞並等待延遲 click",
+          "leftVersion": "Q6 中間版 R15",
+          "leftAppSHA256": "4d37e932ccd06c9b94db875f20b797fb74f38ce71e01e27a64f8a9af02c3f7b6",
+          "leftApplication": "work/q6/lamp/frozen-r15.html",
+          "leftSource": "work/q6/geometry/touch-r15/mobile-X6-slow-tap.png",
+          "leftSHA256": "d09b7acadb9e78fc9a90c7d49f49c77240654de4deccd8835747b1cc34303c80",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X6-slow-tap.png",
+          "afterSHA256": "e14ff9ee997fab2e6885c1e900c40029a0d9c09fbdbcb85671ab159cdcc16c38",
+          "file": "X6-mobile-R15-延遲點選.webp",
+          "sha256": "7cc4fb6dbd874af79ba81efdea9a5ba6b5ce0cd1814a0c50283d29cac248cd66",
+          "events": "慢速點選量測.json"
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "X6-mobile-5-after.png",
+          "device": "mobile",
+          "description": "點第 7 盞燈名並等待瀏覽器延遲送出 click",
+          "sha256": "e14ff9ee997fab2e6885c1e900c40029a0d9c09fbdbcb85671ab159cdcc16c38",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X6-slow-tap.png"
+        }
+      ]
+    },
+    {
+      "id": "X7",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "拖左下角後查看燈卡",
+          "file": "X7-desktop-1-before.webp",
+          "sha256": "a76d7e01f38c46e0fb73186736eb1c11a7566978964a386cd7c407516610903c",
+          "leftSource": "work/q6/geometry/before-final/desktop-X7-lower-left-lower-left.png",
+          "leftSHA256": "ec89da7f4008b6ca0459e6d01680c77c07c3d870ff2e029f0375489f5fbad88b",
+          "afterSource": "work/q6/release-3/capture/layout/desktop-X7-lower-left-lower-left.png",
+          "afterSHA256": "fd79f31ead43c68622634707a5ac14d6ee88c39f9235671a2aab8f08e21373ca"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "拖右下角後查看燈卡",
+          "file": "X7-desktop-2-before.webp",
+          "sha256": "c8a720b3eb8d1eec29eec70a797a39433455c8f767884d5790f1c305f118d1a9",
+          "leftSource": "work/q6/geometry/before-final/desktop-X7-lower-right-lower-right.png",
+          "leftSHA256": "4f941634cadad3e884f4324b2f7e53543d8d8276fb7b23fd2647816fe05a0edf",
+          "afterSource": "work/q6/release-3/capture/layout/desktop-X7-lower-right-lower-right.png",
+          "afterSHA256": "18bd72a05d4684de060a3df84f9173fd6897f11d3748bee670412d9eaf875cd2"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "拖右下角後查看燈卡",
+          "file": "X7-desktop-2-target.webp",
+          "sha256": "5676a9a9b02c98fecb9909050cfd40a2a0c0bff7c184eb833796f48df4df1c4b",
+          "leftSource": "work/q6/targets/04/10-applied-桌面.png",
+          "leftSHA256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+          "afterSource": "work/q6/release-3/capture/layout/desktop-X7-lower-right-lower-right.png",
+          "afterSHA256": "18bd72a05d4684de060a3df84f9173fd6897f11d3748bee670412d9eaf875cd2",
+          "targetDesign": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+          "targetSHA256": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+          "targetState": "10-applied-桌面"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "拖右上角後查看燈卡",
+          "file": "X7-desktop-3-before.webp",
+          "sha256": "b6983f90c97ee4de4365372a8807aa957ae707eeaf480a8f062d2d4d989f2c4d",
+          "leftSource": "work/q6/geometry/before-final/desktop-X7-upper-right-upper-right.png",
+          "leftSHA256": "e57e5927cf7e83c4e1310dab8d2d1ad342f61f71a1bf4e3dfdf7ce3ac772a6ae",
+          "afterSource": "work/q6/release-3/capture/layout/desktop-X7-upper-right-upper-right.png",
+          "afterSHA256": "4dfb29d134dc2946b268420a348a5a2d55733a9baa2ad3d980d4874aa913eb98"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "拖左下角後查看燈卡",
+          "file": "X7-mobile-4-before.webp",
+          "sha256": "5e932eab7e51df9ed7a5e8142e7e5ebec84397bf7a12c497bc973becaf0c0b0f",
+          "leftSource": "work/q6/geometry/before-final/mobile-X7-lower-left-lower-left.png",
+          "leftSHA256": "ddf5058e7abce5281773b222dd928a5fa6d577e63ba2b0294278b61f2aac2c2f",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X7-lower-left-lower-left.png",
+          "afterSHA256": "c74114a0082823bddc73ed1af37855f8ff149953479efb0710668c7f7a7c1adb"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "拖右下角後查看燈卡",
+          "file": "X7-mobile-5-before.webp",
+          "sha256": "268c7f297abd067b4368679df379ced942880152c5fb9752ccc4ef720fa6786c",
+          "leftSource": "work/q6/geometry/before-final/mobile-X7-lower-right-lower-right.png",
+          "leftSHA256": "fec4c82aad0ae76b63d3ef733885c990ea0b3edf938889c9298e475456059ebd",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X7-lower-right-lower-right.png",
+          "afterSHA256": "93c01359344edef91ae5965b8d25fe80a57ca554faf384e826cd473bb5d1594c"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "拖右下角後查看燈卡",
+          "file": "X7-mobile-5-target.webp",
+          "sha256": "5a078a946023ba6a2658e7153308da8904dfeec3ce723a6ff2517b919bc20b24",
+          "leftSource": "work/q6/targets/04/10-applied-手機.png",
+          "leftSHA256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X7-lower-right-lower-right.png",
+          "afterSHA256": "93c01359344edef91ae5965b8d25fe80a57ca554faf384e826cd473bb5d1594c",
+          "targetDesign": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+          "targetSHA256": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+          "targetState": "10-applied-手機"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "拖右上角後查看燈卡",
+          "file": "X7-mobile-6-before.webp",
+          "sha256": "e2d205d85aeeb012334581964c46124d085c37e94d5b67953d46a20be67f5ad4",
+          "leftSource": "work/q6/geometry/before-final/mobile-X7-upper-right-upper-right.png",
+          "leftSHA256": "ffd768acc625560502b86e4899c1824446a7e4a203943336c25fd2d52ad24684",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X7-upper-right-upper-right.png",
+          "afterSHA256": "a5bea1d2a425f0b7381231cfde46ddbffe5510b8a7652079684af4a39cab6234"
+        }
+      ],
+      "additionalAfter": []
+    },
+    {
+      "id": "X8",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "檢查跳線的建議端點",
+          "file": "X8-desktop-1-before.webp",
+          "sha256": "83667c41daa4bcdde65bfd31174df3c8cfffab892543bfe7296c073b3c30dc46",
+          "leftSource": "work/q6/confirm/before/desktop-X8-jumper-targets.png",
+          "leftSHA256": "997aa5fefa1d9058ba7127e680f202f66bce311b04905ac1a41afadb37054a48",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-jumper-targets.png",
+          "afterSHA256": "3d2db4139c8c9dad476b389e0387462ef20c9a5ea4a6a48312bb3d8745a31750"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "布局，選擇故障端點",
+          "file": "X8-desktop-3-before.webp",
+          "sha256": "b8a72819bab17e909827dd7b2c3456e56b4d93951d8005dd01723ce603d9bd5a",
+          "leftSource": "work/q6/confirm/before/desktop-X8-layout-review.png",
+          "leftSHA256": "bcc255dabd615a837486e39a9b8cc9ec7a55c77b9bd8f69d2b831b2ac1a77f99",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-layout-review.png",
+          "afterSHA256": "d52e2595bd5ea391a145d4751fdfff6b5396b20e10de9fcc2cd02332a4bbb781"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "配電盤，選擇故障端點",
+          "file": "X8-desktop-5-before.webp",
+          "sha256": "dfed252a938a2178164efa307b58db8165b6957aa386ed6a11e239b221684f91",
+          "leftSource": "work/q6/confirm/before/desktop-X8-panel-review.png",
+          "leftSHA256": "f63079598a09500019a254b3f21512623dd1a0dafbc5dc49b62de75b2a9da16e",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-panel-review.png",
+          "afterSHA256": "38cf0ebc40f74ba33e953e0abaedbef8703eba5eb7a804f8b5ae3f0009eab892"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "配電盤，選擇故障端點",
+          "file": "X8-desktop-7-before.webp",
+          "sha256": "1924d804d308aad097e9ec59f3a38a22a9189fa25265ea729fe88a1f1a193c54",
+          "leftSource": "work/q6/confirm/before/desktop-X8-panel-upstream-off-review.png",
+          "leftSHA256": "c43fe703bc1fcdacec986c91244850bab8806f92545ab33fe483a1990fe88d09",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-panel-upstream-off-review.png",
+          "afterSHA256": "f9a653666aba52fc3a768ed96a335b9d1b97020156ae2557dd605334634a9826"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "同一盞 A、B 跨接的確認視窗",
+          "file": "X8-desktop-9-before.webp",
+          "sha256": "856548cfc0ebe69339deb82f157ac4aa53f4300165007676a1928171d3f353d7",
+          "leftSource": "work/q6/confirm/before/desktop-X8-same-lamp-review.png",
+          "leftSHA256": "74c78d9c7744c1366880e4b4575fb08c3b74be7480a15addd6d217983a8edc8e",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-same-lamp-review.png",
+          "afterSHA256": "07de1a54a21bfdea758df65b0ef95f7cc8541cabba1b4e22d1baf2371fb41065"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "接線圖，選擇故障端點",
+          "file": "X8-desktop-11-before.webp",
+          "sha256": "32e4dfe901eb3b2d7d737f13111ec450fbdb410e5edb4c442a26a38cb59b1f99",
+          "leftSource": "work/q6/confirm/before/desktop-X8-simulator-review.png",
+          "leftSHA256": "f63e6efca6abc11d856b6393cad43b0c50ff72c786c195584b842fd7c388ec46",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-simulator-review.png",
+          "afterSHA256": "c23a467f2761b9a6ba6c8bf10cbff3786ef115cd7b68fe5f9368591dd5534123"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "接線圖，選擇故障端點",
+          "file": "X8-desktop-11-target.webp",
+          "sha256": "d80736f200cff28655b550962c5d02c2eefc89b69a60b2736f6e471fae2e9823",
+          "leftSource": "work/q6/targets/01/shots/desktop-06-接線模式.png",
+          "leftSHA256": "9a579b8839d775de64d41e2483e36e76acc11e8f779a2f27527a44e42e49725f",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-simulator-review.png",
+          "afterSHA256": "c23a467f2761b9a6ba6c8bf10cbff3786ef115cd7b68fe5f9368591dd5534123",
+          "targetDesign": "references/design/修正稿/01-接線圖/目標稿.html",
+          "targetSHA256": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+          "targetState": "06-接線模式"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "檢查跳線的建議端點",
+          "file": "X8-mobile-12-before.webp",
+          "sha256": "b07ef4ab4d0eb0954fb35d68bde8d3cd96c9c24377c91ae7ab677165bcb442ef",
+          "leftSource": "work/q6/confirm/before/mobile-X8-jumper-targets.png",
+          "leftSHA256": "38eb9b8f07c40123ad7a39487ccd9630c3caf733f8877fbbfd82ed6bae76b414",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-jumper-targets.png",
+          "afterSHA256": "38eb9b8f07c40123ad7a39487ccd9630c3caf733f8877fbbfd82ed6bae76b414"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "布局，開關關閉，選擇故障端點",
+          "file": "X8-mobile-14-before.webp",
+          "sha256": "3fb253eee7ab35afb4fa9451055341973eba44b7674417d6a3420a1c92862456",
+          "leftSource": "work/q6/confirm/before/mobile-X8-layout-cold-review.png",
+          "leftSHA256": "86bcd7054690f1d15830d67adf519f0d1d5870bf90e830d185b6e67e020efd24",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-layout-cold-review.png",
+          "afterSHA256": "c4e0a2d89618c373acc96812162b012622a4572da0eebac7e980324c2920baee"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "布局，選擇故障端點",
+          "file": "X8-mobile-16-before.webp",
+          "sha256": "8ab510d462ea561b0bc8e3291ce2101e1e44ab00dd798c39c4c280c8a4f41ab9",
+          "leftSource": "work/q6/confirm/before/mobile-X8-layout-review.png",
+          "leftSHA256": "d9123ea0501363497e168e2b732f12043acfaeff1b78814b7f257a39bb10fb3e",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-layout-review.png",
+          "afterSHA256": "47cb7009cd19281e351c44483f745aa0c4ac0cb879c78bd33e0e57c06b1acff6"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "配電盤，選擇故障端點",
+          "file": "X8-mobile-18-before.webp",
+          "sha256": "6388d131a68d95755f6cdb6176284050f398b7bbdf704605cb3c5c9fd1c32657",
+          "leftSource": "work/q6/confirm/before/mobile-X8-panel-review.png",
+          "leftSHA256": "80be4293a6fe323fd101ac160d31691b54c9de88e633ed694715a0430ce115d3",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-panel-review.png",
+          "afterSHA256": "ffa3b2b1eb35a11f1748e3f32d17a709e0fced30257d10f2ab68a859d5a53c9b"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "配電盤，選擇故障端點",
+          "file": "X8-mobile-20-before.webp",
+          "sha256": "9e46fcdd0f6e51a8afa78d46854773663dc239a7b321e7a20b512148c7ad18e1",
+          "leftSource": "work/q6/confirm/before/mobile-X8-panel-upstream-off-review.png",
+          "leftSHA256": "57fdf82d2158630bf4871461cc920080161b211c9ba8bef254667ad3bcf32e45",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-panel-upstream-off-review.png",
+          "afterSHA256": "578f85064087e707f4e4679c7392110a90800ab9559037a8dbc613e13ffd8431"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "同一盞 A、B 跨接的確認視窗",
+          "file": "X8-mobile-22-before.webp",
+          "sha256": "8271bd58ce234d2034ff8d6f372ff89ad08eb91ba9f880e0331c656a0e7b96dd",
+          "leftSource": "work/q6/confirm/before/mobile-X8-same-lamp-review.png",
+          "leftSHA256": "472b3a6787b4ac2c841932e74bbcca6db5bc2805d24140f15bce0ca5d563490d",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-same-lamp-review.png",
+          "afterSHA256": "449383d2df89e081fb8b10ea43f01cb00aba81a15232ab9f89b03d2aaf9e6326"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "接線圖，選擇故障端點",
+          "file": "X8-mobile-24-before.webp",
+          "sha256": "da5c6f9b2bd5754a46eddc7218f58f713e8b4a163c7e801bf741d8ce83269c95",
+          "leftSource": "work/q6/confirm/before/mobile-X8-simulator-review.png",
+          "leftSHA256": "56a80572afba1ab2c2bfe9827dd08e481e71ca75bf59ef57a9c8696f40f48fab",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-simulator-review.png",
+          "afterSHA256": "406423946fdc170f017671886880a7cccf45cb17c8937ceca69325bb93b1afef"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "接線圖，選擇故障端點",
+          "file": "X8-mobile-24-target.webp",
+          "sha256": "56241603f9710104e10e84f6c24318392fe54e45704bf7421a55785c1beba128",
+          "leftSource": "work/q6/targets/01/shots/mobile-06-接線模式.png",
+          "leftSHA256": "52191fa0864487b88c5df1fd47e629260e9863485fb132a94395b139ac9a01a4",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-simulator-review.png",
+          "afterSHA256": "406423946fdc170f017671886880a7cccf45cb17c8937ceca69325bb93b1afef",
+          "targetDesign": "references/design/修正稿/01-接線圖/目標稿.html",
+          "targetSHA256": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+          "targetState": "06-接線模式"
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "X8-desktop-2-after.png",
+          "device": "desktop",
+          "description": "布局，確認後",
+          "sha256": "86d5ff47f323ca04cef62593c3e1cb4244f78bfff45a8455789140f6849e5827",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-layout-confirmed.png"
+        },
+        {
+          "file": "X8-desktop-4-after.png",
+          "device": "desktop",
+          "description": "配電盤，確認後",
+          "sha256": "5d0a388598fa023308c8802e72428bc8be61120db43782fb8a800c2430f518d7",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-panel-confirmed.png"
+        },
+        {
+          "file": "X8-desktop-6-after.png",
+          "device": "desktop",
+          "description": "配電盤，確認後",
+          "sha256": "320a62f32bb357958c7f0457aa652f45e7f683df3a86f4ef9dcbae053b330b4d",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-panel-upstream-off-confirmed.png"
+        },
+        {
+          "file": "X8-desktop-8-after.png",
+          "device": "desktop",
+          "description": "確認同一盞 A、B 跨接後",
+          "sha256": "fbeec64a8ac1e21c0fa908ebf6915c477d1a50fe76e9923ba0b22601ce8c0a8f",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-same-lamp-confirmed.png"
+        },
+        {
+          "file": "X8-desktop-10-after.png",
+          "device": "desktop",
+          "description": "接線圖，確認後",
+          "sha256": "5abed3160959c73fa13cbf0ac6e5d95892e8a6ac3e42eacefa274fea15a2c01b",
+          "afterSource": "work/q6/release-3/capture/confirm/desktop-X8-simulator-confirmed.png"
+        },
+        {
+          "file": "X8-mobile-13-after.png",
+          "device": "mobile",
+          "description": "布局，開關關閉，確認後",
+          "sha256": "e4cc9a92f872f93cd8b442b19ccb84fe3f11f78cac0e8927e3ea997887abe5d9",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-layout-cold-confirmed.png"
+        },
+        {
+          "file": "X8-mobile-15-after.png",
+          "device": "mobile",
+          "description": "布局，確認後",
+          "sha256": "5710450ef39f13b4cea1ce80f747b6e7b619cf94b17fddc3b8667051cace3d9f",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-layout-confirmed.png"
+        },
+        {
+          "file": "X8-mobile-17-after.png",
+          "device": "mobile",
+          "description": "配電盤，確認後",
+          "sha256": "ae2fccf6bcc67239949bb4c9e14e0fe8c349dafebde4969ace54f82d183726cc",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-panel-confirmed.png"
+        },
+        {
+          "file": "X8-mobile-19-after.png",
+          "device": "mobile",
+          "description": "配電盤，確認後",
+          "sha256": "57fdf82d2158630bf4871461cc920080161b211c9ba8bef254667ad3bcf32e45",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-panel-upstream-off-confirmed.png"
+        },
+        {
+          "file": "X8-mobile-21-after.png",
+          "device": "mobile",
+          "description": "確認同一盞 A、B 跨接後",
+          "sha256": "c624494cb87ccc1d4fedcb75d88698a4e8f81f27970e35b3c343933bf5ea2e97",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-same-lamp-confirmed.png"
+        },
+        {
+          "file": "X8-mobile-23-after.png",
+          "device": "mobile",
+          "description": "接線圖，確認後",
+          "sha256": "5e46db9630c79595c0a9a82610a9d920c74ece581bf5b4bbb7b0a8255cfb4cc5",
+          "afterSource": "work/q6/release-3/capture/confirm/mobile-X8-simulator-confirmed.png"
+        }
+      ]
+    },
+    {
+      "id": "X9",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "選擇密集圖燈具",
+          "file": "X9-desktop-1-before.webp",
+          "sha256": "caddcd87b0dbd1990ce9b5e47817832db06e58c3102a62e7a4b4fc6a63dfe19f",
+          "leftSource": "work/q6/plan/before/desktop-X9-selected.png",
+          "leftSHA256": "2e09eada6809fa811bfb4b14c27f1d6297300a5030c7186779906d82789ad991",
+          "afterSource": "work/q6/release-3/capture/plan/desktop-X9-selected.png",
+          "afterSHA256": "9ffbd295e09fd083606ff31b367d457e7baee79ff267baf2aa52e3b8afd23406"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "密集燈具選取區",
+          "file": "X9-desktop-2-before.webp",
+          "sha256": "215ad31557e0408cff9d408b84090b0e33551759d572b1b50ca273df683d1b0f",
+          "leftSource": "work/q6/plan/before/desktop-X9-targets.png",
+          "leftSHA256": "099c110c9e630d577609f84c14cbb36112f41bdd627ff6b32b4a13dd03c17862",
+          "afterSource": "work/q6/release-3/capture/plan/desktop-X9-targets.png",
+          "afterSHA256": "2d3c2b0e68fb94b4d431140943db18a6b80866196669aa514c4b7e581071db4f"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "密集燈具選取區",
+          "file": "X9-desktop-2-target.webp",
+          "sha256": "79c47c224137e308d58fb6de911537154656a88d70923824acc214dd39f7c90c",
+          "leftSource": "work/q6/targets/03/desktop-07-lamps.png",
+          "leftSHA256": "9e339be67b7f6e3ead72fb3f8842df9d89f6a9cd5ef815d5568cce172bcf72f5",
+          "afterSource": "work/q6/release-3/capture/plan/desktop-X9-targets.png",
+          "afterSHA256": "2d3c2b0e68fb94b4d431140943db18a6b80866196669aa514c4b7e581071db4f",
+          "targetDesign": "references/design/修正稿/03-施工圖/目標稿.html",
+          "targetSHA256": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+          "targetState": "07-lamps"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "200% 平面圖點選燈具",
+          "file": "X9-desktop-3-before.webp",
+          "sha256": "9a3a0d71457529ac98773f873997807305d45c47c2543ed939d1a4dfcec5789b",
+          "leftSource": "work/q6/plan/x9-direct/baseline/desktop-X9-zoom-selected.png",
+          "leftSHA256": "6b77c38b98d9784eae5fbff5854634a2c5a4e7da1d630c593a308d605af5a2c6",
+          "afterSource": "work/q6/release-3/capture/plan/desktop-X9-zoom-selected.png",
+          "afterSHA256": "6f60cc4e3fde6d460c6f167037f0de70fb60891db4cfd3981c1797f6884a7904"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "將施工平面圖放大至 200%",
+          "file": "X9-desktop-4-before.webp",
+          "sha256": "4a6221c95013ebaef3295f7f8a196216d5fed0867b2ea5b7e3f90e48469b7250",
+          "leftSource": "work/q6/plan/x9-direct/baseline/desktop-X9-zoom.png",
+          "leftSHA256": "8abca9685c3bb0d67f39821b43d3b89ec4caaeffd74040173f42b336e4dc1593",
+          "afterSource": "work/q6/release-3/capture/plan/desktop-X9-zoom.png",
+          "afterSHA256": "1f03ffcb5920d4bc11c99ce664303bec0842d479d2a4164a9c2ecad34b16ca06"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "100% 密集圖觸碰印在圖上的小燈號",
+          "file": "X9-mobile-5-before.webp",
+          "sha256": "dabb40b5965981920c6237e7c0bdeed29d1b65fceaa3aa54c7799444d056a7f1",
+          "leftSource": "work/q6/plan/x9-direct/baseline/mobile-X9-printed-number.png",
+          "leftSHA256": "7205482d25cfa34d3245e98b8ea2c64216659aec489f0d8c47196d3146d5f2f7",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X9-printed-number.png",
+          "afterSHA256": "5d282f6f5457c91487b965cba4631d4a9d601af65165f6c32ddb3931dbbbb3aa"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "密集燈具選取區",
+          "file": "X9-mobile-7-before.webp",
+          "sha256": "9b73719e9b55fb1ac009953992eb9528bee2087911fb6bff0665c427c1681741",
+          "leftSource": "work/q6/plan/before/mobile-X9-targets.png",
+          "leftSHA256": "352c97fe589057a5c27584bcecfe981dfa7437b17ec70c1da5ae3220b2cc389f",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X9-targets.png",
+          "afterSHA256": "c8e9c3c4442313225303c3f4d7ee924317ac799d358989ed29bd3d23d7e8b847"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "密集燈具選取區",
+          "file": "X9-mobile-7-target.webp",
+          "sha256": "60ced8296b61cc645752a7f53d31d1cf527a6bb0b34c8c5fdd5ccd05aad1df0c",
+          "leftSource": "work/q6/targets/03/mobile-07-lamps.png",
+          "leftSHA256": "bd06cea85aec489bfa4edee889120b5031e9052ab331db4d495f2595d9fca644",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X9-targets.png",
+          "afterSHA256": "c8e9c3c4442313225303c3f4d7ee924317ac799d358989ed29bd3d23d7e8b847",
+          "targetDesign": "references/design/修正稿/03-施工圖/目標稿.html",
+          "targetSHA256": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+          "targetState": "07-lamps"
+        }
+      ],
+      "additionalAfter": [
+        {
+          "file": "X9-mobile-6-after.png",
+          "device": "mobile",
+          "description": "選擇密集圖燈具",
+          "sha256": "623cf6a08ed6d65ac0584efea5866d3c6e9728c763b506aab120534187e47630",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X9-selected.png"
+        },
+        {
+          "file": "X9-mobile-8-after.png",
+          "device": "mobile",
+          "description": "200% 平面圖點選燈具",
+          "sha256": "c8f55efec2dda2c58385bab08c6d07577886f311fb598f89f3715240aae6f6b3",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X9-zoom-selected.png"
+        },
+        {
+          "file": "X9-mobile-9-after.png",
+          "device": "mobile",
+          "description": "將施工平面圖放大至 200%",
+          "sha256": "2fb56539feb512baac5346a2dc01f5259a5245ac9ec30ca7475ff7d9ca76d247",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X9-zoom.png"
+        }
+      ]
+    },
+    {
+      "id": "X10",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "施工圖首頁",
+          "file": "X10-desktop-1-before.webp",
+          "sha256": "19bc5f07d43ac8b0611ae742e4179afe3fae5951cf59770878315b37fd9e2c49",
+          "leftSource": "work/q6/plan/x10-matched/before/desktop-X10-home.png",
+          "leftSHA256": "3b936832b5a5987fe6010475043033803ac3dbd641d86df02a6f6208ee724544",
+          "afterSource": "work/q6/release-3/capture/plan/desktop-X10-home.png",
+          "afterSHA256": "97601f156e5ae1f81d925467bb6e10dbb4c911fcae192d398ef45e984b3a1029"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "施工圖首頁",
+          "file": "X10-desktop-1-target.webp",
+          "sha256": "530f50bb015e43edc800c039a7b73013c3373b8edea63e9d439f5d58731940cc",
+          "leftSource": "work/q6/targets/03/desktop-03-handoff.png",
+          "leftSHA256": "2db46fce7b912d1ef83fc40392d02ab8846cc095eaddd015edace91adc561b45",
+          "afterSource": "work/q6/release-3/capture/plan/desktop-X10-home.png",
+          "afterSHA256": "97601f156e5ae1f81d925467bb6e10dbb4c911fcae192d398ef45e984b3a1029",
+          "targetDesign": "references/design/修正稿/03-施工圖/目標稿.html",
+          "targetSHA256": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+          "targetState": "03-handoff"
+        },
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "實際故障導線",
+          "file": "X10-desktop-2-before.webp",
+          "sha256": "a02556e735119345a8606afe5532912d0860c1d2fc8dbdad795160bfa5585d13",
+          "leftSource": "work/q6/plan/x10-matched/before/desktop-X10-wire.png",
+          "leftSHA256": "2bedbae345b75792e1edbec5c23a94e8a3311114e9a4b48512a21d78b55c6901",
+          "afterSource": "work/q6/release-3/capture/plan/desktop-X10-wire.png",
+          "afterSHA256": "254d572244ea348e58a27d8da65679e8c5d58b66a174ec7a97258adc6fc3172d"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "實際故障導線",
+          "file": "X10-desktop-2-target.webp",
+          "sha256": "e478a02ac255fb3ee5c0ad4ccad58fac84fb22bc7c070ed48db804b428a69b14",
+          "leftSource": "work/q6/targets/03/desktop-06-table.png",
+          "leftSHA256": "81aba8b1bad0a8e37eedba4a3094e0ad2ff85f7e39a041b631a151524ec8bad4",
+          "afterSource": "work/q6/release-3/capture/plan/desktop-X10-wire.png",
+          "afterSHA256": "254d572244ea348e58a27d8da65679e8c5d58b66a174ec7a97258adc6fc3172d",
+          "targetDesign": "references/design/修正稿/03-施工圖/目標稿.html",
+          "targetSHA256": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+          "targetState": "06-table"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "施工圖首頁",
+          "file": "X10-mobile-3-before.webp",
+          "sha256": "1d33e44961c1432195f3a205d7f53fea1bddc8d474224f13f227323fc64e698d",
+          "leftSource": "work/q6/plan/x10-matched/before/mobile-X10-home.png",
+          "leftSHA256": "cc4cd95b9c95e7606730a3a5498506ab282ef044e9ef079a4eeeb1cae12099f8",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X10-home.png",
+          "afterSHA256": "8eb9853aaa079f067139c5a1e919a2776beed45dc7f8f4f59075779fd196fc3d"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "施工圖首頁",
+          "file": "X10-mobile-3-target.webp",
+          "sha256": "4b6a66e0e7c2a1d2ea903f9a0c6775221c0fce09bdfb91497802ed76cb5005a4",
+          "leftSource": "work/q6/targets/03/mobile-03-handoff.png",
+          "leftSHA256": "108874312b6367f615ccb3710d05edfdb6f592036e4fc343b1755762d69a2b6e",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X10-home.png",
+          "afterSHA256": "8eb9853aaa079f067139c5a1e919a2776beed45dc7f8f4f59075779fd196fc3d",
+          "targetDesign": "references/design/修正稿/03-施工圖/目標稿.html",
+          "targetSHA256": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+          "targetState": "03-handoff"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "實際故障導線",
+          "file": "X10-mobile-4-before.webp",
+          "sha256": "41ff10f1d86e261a0d5bad3c8ff58fa0fa659493d7b93651438de057276b6bad",
+          "leftSource": "work/q6/plan/x10-matched/before/mobile-X10-wire.png",
+          "leftSHA256": "2243c94e99cc271d1701b8612b4a4c06830be503c693f08723342c9ff4128236",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X10-wire.png",
+          "afterSHA256": "bfb867e5fa74dca7f061fe3ee7763033e7e3496eefb2cc456bc48936a36728a2"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "實際故障導線",
+          "file": "X10-mobile-4-target.webp",
+          "sha256": "47c3a539f99e1d208d73bfd8885352ca9f6b76060636db37dce930ec2efbe4d6",
+          "leftSource": "work/q6/targets/03/mobile-06-table.png",
+          "leftSHA256": "453c6b214f0a9c0584860cb72e878f42a1cebb973ac6a13995e74d1af9e04d13",
+          "afterSource": "work/q6/release-3/capture/plan/mobile-X10-wire.png",
+          "afterSHA256": "bfb867e5fa74dca7f061fe3ee7763033e7e3496eefb2cc456bc48936a36728a2",
+          "targetDesign": "references/design/修正稿/03-施工圖/目標稿.html",
+          "targetSHA256": "8682d8f350c4ebbabd639e8a30fc816e6c190218bee9df5a85208b17b1fc0af0",
+          "targetState": "06-table"
+        }
+      ],
+      "additionalAfter": []
+    },
+    {
+      "id": "X11",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "8×3 公尺全圖",
+          "file": "X11-desktop-1-before.webp",
+          "sha256": "104b83beb93ac9ccdb53a2a19908c340fce10c341f0e8c37af466f76d7bfd6a4",
+          "leftSource": "work/q6/geometry/before-final/desktop-X11-8x3-8x3.png",
+          "leftSHA256": "d4aeabbcd772b3120c4dd2b82a6b974aff09086ef066ea484ab27414e23ab4e6",
+          "afterSource": "work/q6/release-3/capture/layout/desktop-X11-8x3-8x3.png",
+          "afterSHA256": "d1de15be27bf2548cdd41a8f4f479ae83aa567012884f6906d957243a6e2de30"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "8×3 公尺全圖",
+          "file": "X11-desktop-1-target.webp",
+          "sha256": "8035fe7e4930c14294cdeed9c3b3624f6434f9d172528c780256c28822f720d9",
+          "leftSource": "work/q6/targets/04/10-applied-桌面.png",
+          "leftSHA256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+          "afterSource": "work/q6/release-3/capture/layout/desktop-X11-8x3-8x3.png",
+          "afterSHA256": "d1de15be27bf2548cdd41a8f4f479ae83aa567012884f6906d957243a6e2de30",
+          "targetDesign": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+          "targetSHA256": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+          "targetState": "10-applied-桌面"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "8×3 公尺全圖",
+          "file": "X11-mobile-2-before.webp",
+          "sha256": "b764b41d3c7f481e2ca4744ff510c19e833295f1a127285104950f6108d1e044",
+          "leftSource": "work/q6/geometry/before-final/mobile-X11-8x3-8x3.png",
+          "leftSHA256": "95ca18d9b0f94726f15fb53fe84992b6c6f1b32255a5f4b801aafc04bf9ab3d9",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X11-8x3-8x3.png",
+          "afterSHA256": "123d6fabc0b8dcd6fde925c3a83cacfee8cabd4406ac0e589e1cb51c30866e89"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "8×3 公尺全圖",
+          "file": "X11-mobile-2-target.webp",
+          "sha256": "696f8c1dd0b9d0ed957263734e6e9706beae173825fa36354d6065319480ee24",
+          "leftSource": "work/q6/targets/04/10-applied-手機.png",
+          "leftSHA256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X11-8x3-8x3.png",
+          "afterSHA256": "123d6fabc0b8dcd6fde925c3a83cacfee8cabd4406ac0e589e1cb51c30866e89",
+          "targetDesign": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+          "targetSHA256": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+          "targetState": "10-applied-手機"
+        }
+      ],
+      "additionalAfter": []
+    },
+    {
+      "id": "X12",
+      "images": [
+        {
+          "comparison": "before",
+          "device": "desktop",
+          "description": "24 盞全圖",
+          "file": "X12-desktop-1-before.webp",
+          "sha256": "a2daf4d78c687bac952c9ce2fabe5a9f1f5f8a7ad4fa7e897218cf65879cc48a",
+          "leftSource": "work/q6/geometry/before-final/desktop-X12-24-24.png",
+          "leftSHA256": "e2d5c8a14b5c06f11c6a0538800112e9f8537acdd2bb31a96a06e1c8b8f8748d",
+          "afterSource": "work/q6/release-3/capture/layout/desktop-X12-24-24.png",
+          "afterSHA256": "439038f2f850ffba1ff26be56df52f63969ad4051a28b4224e06589442c4743d"
+        },
+        {
+          "comparison": "target",
+          "device": "desktop",
+          "description": "24 盞全圖",
+          "file": "X12-desktop-1-target.webp",
+          "sha256": "dd8a3f14b1012dbcdef53a8ebdd1530de59b66551c351935d793edc65564a479",
+          "leftSource": "work/q6/targets/04/10-applied-桌面.png",
+          "leftSHA256": "38dc412e1ce8650d721969c3df22aa1b521d79fde2273f606084e0bd373d2b6e",
+          "afterSource": "work/q6/release-3/capture/layout/desktop-X12-24-24.png",
+          "afterSHA256": "439038f2f850ffba1ff26be56df52f63969ad4051a28b4224e06589442c4743d",
+          "targetDesign": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+          "targetSHA256": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+          "targetState": "10-applied-桌面"
+        },
+        {
+          "comparison": "before",
+          "device": "mobile",
+          "description": "24 盞全圖",
+          "file": "X12-mobile-2-before.webp",
+          "sha256": "15b2bbfa639af03c843db4c35d725c63e9ccae5f4e0cf38d8bf2b98cfd32768f",
+          "leftSource": "work/q6/geometry/before-final/mobile-X12-24-24.png",
+          "leftSHA256": "8c25f1840c185b7f5ca296cce035a8ecbfc3b09e2556d39b9d8b2a6c876228b2",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X12-24-24.png",
+          "afterSHA256": "b654c2c89af45eca6fa9781c67ebaf70667df36d61b1d3c96fbde935ffc5ead7"
+        },
+        {
+          "comparison": "target",
+          "device": "mobile",
+          "description": "24 盞全圖",
+          "file": "X12-mobile-2-target.webp",
+          "sha256": "3e9c8f7fee882a9ff2111f40651180993907aa2703a2c8537c63027dc2113ac5",
+          "leftSource": "work/q6/targets/04/10-applied-手機.png",
+          "leftSHA256": "49a246d0c5a2c6fe53f222cacac3ad9d2c080c2a7e6fe1feedb183f3fc89763e",
+          "afterSource": "work/q6/release-3/capture/layout/mobile-X12-24-24.png",
+          "afterSHA256": "b654c2c89af45eca6fa9781c67ebaf70667df36d61b1d3c96fbde935ffc5ead7",
+          "targetDesign": "references/design/修正稿/04-頁首復原與房間/目標稿.html",
+          "targetSHA256": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+          "targetState": "10-applied-手機"
+        }
+      ],
+      "additionalAfter": []
+    }
+  ],
+  "npm-test.txt": "f809fa1da901220984de9de25bb393e879331e7178848b480b115afdc5f3f90f",
+  "q6-test.txt": "b7accee222c53c2cc538e2a706d4ba8335f540caea3b24c1a38fd32b2483cdb8",
+  "browser": "Chrome Headless Shell 159.0.8154.6, Playwright build 1255",
+  "captures": "work/q6/release-3/capture",
+  "baselineCommit": "7e40892",
+  "testsSHA256": "094b2cf9c03bf10f5ad7929fa590ea7138a471259f2f4848994d1ed346d99a15",
+  "testSourceFileCount": 172,
+  "燈卡量測.json": "022f40eb8920b6c2c1e279e0548fb0e2f7f02ef2451906bf08a62b2095ae5132",
+  "電氣與施工圖量測.json": "18f397d198e17a22e24d144831c72572b82dc07ce1db6ba59d82ee821ad4bcb5",
+  "慢速點選量測.json": "70365a48cfe291d76ad45723acb358e3293bcde13dc981a7215fdb16f103fa78"
+}

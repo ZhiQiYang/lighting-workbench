@@ -1,0 +1,82 @@
+{
+  "role": "installer",
+  "device": "desktop",
+  "sha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "hasTouch": false,
+  "isMobile": false,
+  "steps": [
+    {
+      "id": "A6",
+      "detail": {
+        "檢視兩手柄": "名稱與兩顆實體元件相符，檢視並未改寫專案或歷程",
+        "明確關閉": "d3",
+        "客廳仍亮": [
+          "g1",
+          "g4",
+          "g5"
+        ],
+        "臥室亮燈": []
+      }
+    },
+    {
+      "id": "B3",
+      "detail": {
+        "刪除2號後": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        "同名主燈的實體線": {
+          "1": [
+            "w3",
+            "w4"
+          ],
+          "3": [
+            "w7",
+            "w8"
+          ]
+        },
+        "三號A": "IC 白輸出",
+        "三號B": "接線盒 N"
+      }
+    },
+    {
+      "id": "A9",
+      "detail": "從 3 號主燈逐層返回原房施工圖、首頁、原接線圖，全程留在同一工作台"
+    },
+    {
+      "id": "A9",
+      "detail": "師傅離線檔依序返回房圖和首頁，第一次返回有提示，再按才離開"
+    },
+    {
+      "id": "A7",
+      "detail": {
+        "入口": "接線圖頁首",
+        "工班": "照明施工圖.html",
+        "離線起始": "唯讀施工圖首頁",
+        "屋主": "lighting-layout.html",
+        "屋主起始": "可編輯燈具布局",
+        "專案": "pmwxwn89iewuqprlq"
+      }
+    }
+  ],
+  "screens": [
+    "desktop-installer-兩分路檢視.png",
+    "desktop-installer-客廳持續供電.png",
+    "desktop-installer-臥室分路關閉.png",
+    "desktop-installer-工作台施工圖首頁.png",
+    "desktop-installer-同名燈實體線表.png",
+    "desktop-installer-同名三號接法.png",
+    "desktop-installer-師傅離線開檔.png",
+    "desktop-installer-離線燈卡.png",
+    "desktop-installer-離線返回提示.png",
+    "desktop-installer-屋主離線開檔.png"
+  ],
+  "passed": true
+}

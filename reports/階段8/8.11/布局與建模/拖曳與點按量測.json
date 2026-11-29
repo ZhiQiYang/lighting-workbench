@@ -1,0 +1,117 @@
+{
+  "appSha256": "cea0ca84ac62d65b35ca42846a3c40d66f0e708958d0f99616ff6702d3003066",
+  "viewport": [
+    390,
+    844
+  ],
+  "isMobile": true,
+  "hasTouch": true,
+  "dragAndFirstTap": [
+    {
+      "attempt": 1,
+      "control": "reset-view",
+      "clickEvents": 1
+    },
+    {
+      "attempt": 2,
+      "control": "rotate-left",
+      "clickEvents": 1
+    },
+    {
+      "attempt": 3,
+      "control": "pan-mode",
+      "clickEvents": 1
+    },
+    {
+      "attempt": 4,
+      "control": "reset-view",
+      "clickEvents": 1
+    },
+    {
+      "attempt": 5,
+      "control": "rotate-left",
+      "clickEvents": 1
+    },
+    {
+      "attempt": 6,
+      "control": "pan-mode",
+      "clickEvents": 1
+    },
+    {
+      "attempt": 7,
+      "control": "reset-view",
+      "clickEvents": 1
+    },
+    {
+      "attempt": 8,
+      "control": "rotate-left",
+      "clickEvents": 1
+    },
+    {
+      "attempt": 9,
+      "control": "pan-mode",
+      "clickEvents": 1
+    },
+    {
+      "attempt": 10,
+      "control": "reset-view",
+      "clickEvents": 1
+    },
+    {
+      "attempt": 11,
+      "control": "rotate-left",
+      "clickEvents": 1
+    },
+    {
+      "attempt": 12,
+      "control": "pan-mode",
+      "clickEvents": 1
+    }
+  ],
+  "relatedUiChecksPassed": {
+    "verify-review-space-tools.js": 2,
+    "verify-review-layout-numbers.js": 14
+  },
+  "roomWidthDuringNoticeMeters": 8,
+  "noticeText": "燈具布局\n套用房間 8 × 4 m 輪廓\n房間 1\n×",
+  "controlsWhileNoticeVisible": [
+    {
+      "mode": "3d",
+      "name": "3D",
+      "top": 125,
+      "bottom": 169,
+      "noticeTop": 228,
+      "noticeBottom": 304.390625,
+      "centerExposed": true,
+      "intersectionPx2": 0
+    },
+    {
+      "mode": "plan",
+      "name": "平面",
+      "top": 125,
+      "bottom": 169,
+      "noticeTop": 228,
+      "noticeBottom": 304.390625,
+      "centerExposed": true,
+      "intersectionPx2": 0
+    },
+    {
+      "mode": "elevation",
+      "name": "牆面正視",
+      "top": 125,
+      "bottom": 169,
+      "noticeTop": 228,
+      "noticeBottom": 304.390625,
+      "centerExposed": true,
+      "intersectionPx2": 0
+    }
+  ],
+  "selectedModesByTap": [
+    "plan",
+    "elevation",
+    "3d"
+  ],
+  "screenshotSha256": "bc1077f4250c55eba28dbb24adfdd6a0c3316e2cb8f48694d05e9521ac7c167c",
+  "earlierNoticeAfterSha256": "15c199d4a24a7ce1a4e5607c523dbdca350f21505252249abc52fb9d6fe98228",
+  "samePixelsAsEarlierNoticeShot": true
+}

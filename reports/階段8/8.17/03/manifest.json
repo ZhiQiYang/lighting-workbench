@@ -1,0 +1,1097 @@
+{
+  "app": "app/lighting-layout-v4.30-review-fixes.html",
+  "appSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+  "pack": "03",
+  "states": [
+    {
+      "id": "01-shell",
+      "title": "工作台的施工圖入口",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-01-shell.png",
+      "sha256": "A55F31257FEB08C3B67F49EBCE012BEA3260F97BE450AEB729737612140130F4",
+      "target": "work/stage8/8.17/target03/mobile-01-shell.png",
+      "targetSHA256": "93F3C2783E6E8F9B4F64D57D654CA05D17121BC45F7AEF25A30CE48E6FFF66DC",
+      "productSHA256": "D864A913B6EAA604018B4FE3BAD87F37D31640449C0948BA47941360AF7F48D5",
+      "fixture": "two-20a-reference",
+      "step": "01-shell"
+    },
+    {
+      "id": "02-menu",
+      "title": "檔案選單",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-02-menu.png",
+      "sha256": "DC9F060D52849DB8A87D06C57A3FE6BFA2BCEE3E0B150AF65944A30C8EDE06EE",
+      "target": "work/stage8/8.17/target03/mobile-02-menu.png",
+      "targetSHA256": "51DDECAE522F110E6F091EC852B2944226361FDDFA6933366BA6445317C858E1",
+      "productSHA256": "3EBD40DB6CEAA754235A55491E9298229FEBF8F6A5A0DBCBBA4548476E1A94E5",
+      "fixture": "two-20a-reference",
+      "step": "02-menu"
+    },
+    {
+      "id": "03-handoff",
+      "title": "開啟下載的師傅檔",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-03-handoff.png",
+      "sha256": "32859434A39FC10182CFAFD18707C6D742FBFDD0DBE22EC22EBBD159E05C5AF4",
+      "target": "work/stage8/8.17/target03/mobile-03-handoff.png",
+      "targetSHA256": "C85AACC1894206F423A07DD08E4D07D7F9CC0783F31231845D33F3EED208CA60",
+      "productSHA256": "0B377A3E8528AAD839A340F7889773164FC9B2C726FCADCCD2204A6CD49585D9",
+      "fixture": "two-20a-reference",
+      "step": "03-handoff"
+    },
+    {
+      "id": "04-room",
+      "title": "房間 1 平面圖",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-04-room.png",
+      "sha256": "349D230B28AC17DCB9840511431A252E8774FB925003E13E0EB76B694F052A02",
+      "target": "work/stage8/8.17/target03/mobile-04-room.png",
+      "targetSHA256": "3F69EFCC793C68E48BD130EA4657BEDE89E690956EC6D451126502A31AB9E8BB",
+      "productSHA256": "3431BD58167C4C6EBED5075849EF699B734C0E9B1A2764FAC26CBFA2556D4F0F",
+      "fixture": "two-20a-reference",
+      "step": "04-room"
+    },
+    {
+      "id": "05-lamp",
+      "title": "燈具 2 接法",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-05-lamp.png",
+      "sha256": "4628458DAD29D51FDA6D580B070682837D572693DDBE1A587BCFBF4E2101ACEF",
+      "target": "work/stage8/8.17/target03/mobile-05-lamp.png",
+      "targetSHA256": "9FD038E06E06F40ECD47A278C88141983E27ACE09292663DB183637DE207ABD9",
+      "productSHA256": "25D72705B27E8B80D43F5977373608BFD46617960985D03B0849015EAA945D22",
+      "fixture": "two-20a-reference",
+      "step": "05-lamp"
+    },
+    {
+      "id": "06-table",
+      "title": "逐線起點與終點",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-06-table.png",
+      "sha256": "8A27A056C6C63E2CF01F424BA9624CEA08DADBD76CE728E1F684E4646FBC0ACA",
+      "target": "work/stage8/8.17/target03/mobile-06-table.png",
+      "targetSHA256": "3A47F644E6405FD03ABB7D36AD48DD7D614AF859537A2FF35F43554A6E652633",
+      "productSHA256": "AEA77CB44F04282F9DE95914E93AAFD2CEDEF2E957C8A77D286417EE98E2F763",
+      "fixture": "two-20a-reference",
+      "step": "06-table"
+    },
+    {
+      "id": "07-lamps",
+      "title": "燈具清單與驗收段數",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-07-lamps.png",
+      "sha256": "1FCE1B9EF1598B719231E5CCF84E70837338FD63CC30373F1A79722621419D20",
+      "target": "work/stage8/8.17/target03/mobile-07-lamps.png",
+      "targetSHA256": "215A8DCC2C7E1269E10D2FBE12439621F9E3E02EDCF25F59F7C5BDDAE77734A6",
+      "productSHA256": "2370D745CDFD93B190FF27AB64008D636F5E17D93146D36EE90B49862110D246",
+      "fixture": "two-20a-reference",
+      "step": "07-lamps"
+    },
+    {
+      "id": "08-bedroom",
+      "title": "同名主燈與缺接端",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-08-bedroom.png",
+      "sha256": "86C5AEBAA70774946A47B9982AE1AA81F4CB9A1EE55A0D13FA92DE0032C2651D",
+      "target": "work/stage8/8.17/target03/mobile-08-bedroom.png",
+      "targetSHA256": "4C8C027C8B17AB15EE66BAD5D4765D8393B92621359E8C5EC2DAF94BFD6EC761",
+      "productSHA256": "F58D1B002547E25F55160017882678D1154A1EB313CED5D6B65AF9456E900E7B",
+      "fixture": "two-20a-reference",
+      "step": "08-bedroom"
+    },
+    {
+      "id": "09-branch",
+      "title": "客廳照明分路",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-09-branch.png",
+      "sha256": "ACE17EC7D58FD3FDF7F00B1FEF0DBC10DCDFE757F4DFD8CEE69FB26C85E19501",
+      "target": "work/stage8/8.17/target03/mobile-09-branch.png",
+      "targetSHA256": "7513D183103F2C3C830EDDEF2DA137D072D622B59AD84EC8F01E49A8E7C4D997",
+      "productSHA256": "A2997890344A0E1AE416D5899063F7B34CCF74E8CC401F6E811032CC6FF3F418",
+      "fixture": "two-20a-reference",
+      "step": "09-branch"
+    },
+    {
+      "id": "10-zoom",
+      "title": "平面圖放大至 200%",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-10-zoom.png",
+      "sha256": "AE9B0BC56D432DA5CBE8B27855B6225A4170E41F7B9D0B1C4F2FEFC4385B85C7",
+      "target": "work/stage8/8.17/target03/mobile-10-zoom.png",
+      "targetSHA256": "F7CD9A82FF1603397841CA9D9EA830BD6277F1163C17CF3370F32C19C7672BBB",
+      "productSHA256": "38061F1EA1814CA19EA12E2854ACB0E422F6F9D0262F965CAB8332B966B85157",
+      "fixture": "two-20a-reference",
+      "step": "10-zoom"
+    },
+    {
+      "id": "11-nblack",
+      "title": "黑色 N 線",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-11-nblack.png",
+      "sha256": "E0ED7681E619A1DFB76E60BF0903484CD9CA35AF3C743447748DCA1026800371",
+      "target": "work/stage8/8.17/target03/mobile-11-nblack.png",
+      "targetSHA256": "17D24D3C1A594BED6D84F7C04EC8EDE05B485604431B0B689545BB39D89E3929",
+      "productSHA256": "813E91CBC7B8BF990BBCE09483A414C07A3139E89B1276EBA0F1520325221E00",
+      "fixture": "two-20a-black",
+      "step": "11-nblack"
+    },
+    {
+      "id": "12-back",
+      "title": "在燈具 2 開始返回",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-12-back.png",
+      "sha256": "724C58A212E25C4DECB9BD7101EE602A56BB499D2D0E899C41AC33F5126944D7",
+      "target": "work/stage8/8.17/target03/mobile-12-back.png",
+      "targetSHA256": "423FE6002A9690AA9EF6A1A9FF12378C85EF5E74836C1A089E26EABC6D3EA8AE",
+      "productSHA256": "25D72705B27E8B80D43F5977373608BFD46617960985D03B0849015EAA945D22",
+      "fixture": "two-20a-reference",
+      "step": "12-back"
+    },
+    {
+      "id": "12-back-1-room",
+      "title": "第一次返回房間",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-12-back-1-room.png",
+      "sha256": "A1DA629BBF580F2338134AD7682EA5190C5543198D4722D20EB6D8CC59032AB7",
+      "target": "work/stage8/8.17/target03/mobile-12-back-1-room.png",
+      "targetSHA256": "C1AD58556D3046CD903F4ACE6695A9F81C30F297CF3423E75E8192701E0459BB",
+      "productSHA256": "3431BD58167C4C6EBED5075849EF699B734C0E9B1A2764FAC26CBFA2556D4F0F",
+      "fixture": "two-20a-reference",
+      "step": "12-back-1-room"
+    },
+    {
+      "id": "12-back-2-home",
+      "title": "第二次返回施工圖首頁",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-12-back-2-home.png",
+      "sha256": "65F9F0CF9FB66CEE643927093333B948E2D120BE10C2D64FEE2FEA4BCFEB1972",
+      "target": "work/stage8/8.17/target03/mobile-12-back-2-home.png",
+      "targetSHA256": "E3CF0908F63319D92EDE3227B584CBCD2764642BDE9EA0E96DA47040DD580EDD",
+      "productSHA256": "3A03CEB6E118111C707CEB876A50D34B627116097823F618DA9F505B28CEE1D2",
+      "fixture": "two-20a-reference",
+      "step": "12-back-2-home"
+    },
+    {
+      "id": "12-back-3-shell",
+      "title": "第三次返回原來工作台",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-12-back-3-shell.png",
+      "sha256": "97C622C711471E93A74F99981D04EFAEF69C6B9A34E7D9B6743B9698F48CAA80",
+      "target": "work/stage8/8.17/target03/mobile-12-back-3-shell.png",
+      "targetSHA256": "413ED2735D88111F2C1F5A1FCEBE026172E274A82200CF3AF8485EDE51F9F97A",
+      "productSHA256": "D864A913B6EAA604018B4FE3BAD87F37D31640449C0948BA47941360AF7F48D5",
+      "fixture": "two-20a-reference",
+      "step": "12-back-3-shell"
+    },
+    {
+      "id": "filter-lamp",
+      "title": "接線表只看燈具 2",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-filter-lamp.png",
+      "sha256": "3CF118A188B37EE60110EBF2EDA8994235E619A68EBD5F2A262E640DC0B5CFB7",
+      "target": "work/stage8/8.17/atlas03/target-extra/mobile-filter-lamp.png",
+      "targetSHA256": "7AEAC355CE1D50A6BF78275EBD7F7B629A53F4052228FF8BCAB25C6A17CA1043",
+      "productSHA256": "12BE019E4A0C60FCD8D87980198F360403ABF62FDF33EA08440FF94247844DD9",
+      "fixture": "two-20a-reference",
+      "step": "filter-lamp"
+    },
+    {
+      "id": "highlight-w6",
+      "title": "從接線表標出燈 2 至燈 5 的黃線",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-highlight-w6.png",
+      "sha256": "52C2D15ADCD44BE1CA3C63621F96146D3A6AA6F6B45ED400E7917A3144BE47C7",
+      "target": "work/stage8/8.17/atlas03/target-extra/mobile-highlight-w6.png",
+      "targetSHA256": "03CC00071579B39E979BAB15EB350B1AC5BC843A0383D55767A659C4CC2F3863",
+      "productSHA256": "D53AA24000FAC21AE10108B97ADD7197325E92222CD46B61DFF82CD8F6712756",
+      "fixture": "two-20a-reference",
+      "step": "highlight-w6"
+    },
+    {
+      "id": "extra-black-table",
+      "title": "黑色 N 的接線表",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-extra-black-table.png",
+      "sha256": "9802B80683076FCF7DD0EF78A0463AE66DE2B4AF6CFDC116C5023B218CD9BA2B",
+      "target": "work/stage8/8.17/atlas03/target-extra/mobile-extra-black-table.png",
+      "targetSHA256": "3A47F644E6405FD03ABB7D36AD48DD7D614AF859537A2FF35F43554A6E652633",
+      "productSHA256": "6C9FD50E8AC7B1DA022F8FF9349499208A24D93D2ED7318B00BAAEFDB48BD729",
+      "fixture": "two-20a-black",
+      "step": "extra-black-table"
+    },
+    {
+      "id": "extra-standalone-lamp5",
+      "title": "師傅檔離線查看燈具 5",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-extra-standalone-lamp5.png",
+      "sha256": "CDBAF8B588BA8474F01ECD46CB86701B7102DC9E6CE0608746B4E7EE7F107716",
+      "target": "work/stage8/8.17/atlas03/target-extra/mobile-extra-standalone-lamp5.png",
+      "targetSHA256": "A57F4B3B2E3D6CAFFB834AC614C1A692384054F94147F7A7D8B69E453544130B",
+      "productSHA256": "D6519B0D3AE2F05321B219F23DF9E87D1FE0391BFD35CCA2B17F87C417CCBD2B",
+      "fixture": "two-20a-reference",
+      "step": "extra-standalone-lamp5"
+    },
+    {
+      "id": "extra-standalone-back",
+      "title": "師傅檔首頁第一次返回的提示",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-extra-standalone-back.png",
+      "sha256": "D2E472515214321FEB8BC4A4707A4BBD4958DAB93D280937F6A6D1005FCD2FC3",
+      "target": "work/stage8/8.17/atlas03/target-extra/mobile-extra-standalone-back.png",
+      "targetSHA256": "48FA4E41B63E10C18AAB3E82232339E8C642B8E3C1875A202CE0AFC3711AB5EB",
+      "productSHA256": "13DEA62AA724BC464185A776ADED8117EE12D6C4DC0599484568232C576C47B2",
+      "fixture": "two-20a-reference",
+      "step": "extra-standalone-back"
+    },
+    {
+      "id": "extra-pinch",
+      "title": "雙指放大平面圖",
+      "device": "mobile",
+      "size": [
+        780,
+        844
+      ],
+      "png": "mobile-extra-pinch.png",
+      "sha256": "5363C3ABC6631D3D5FAB300AF37EA7597068FD9CF38B2738C5F828FF3A0E010B",
+      "target": "work/stage8/8.17/atlas03/target-extra/mobile-extra-pinch.png",
+      "targetSHA256": "63C1F67098F7EDFE3F99908EEB59126A8CEBE0B7AB65002EE7DAE7BB239AA871",
+      "productSHA256": "2639056027E0524059A9F951FA54D6D8021FF832206FD00965114D900A72DD86",
+      "fixture": "two-20a-reference",
+      "step": "extra-pinch"
+    },
+    {
+      "id": "01-shell",
+      "title": "工作台的施工圖入口",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-01-shell.png",
+      "sha256": "8BAA8CD23036F8B592D1A2BC1CD4918F06E90EE1AD5612B79E096573754AE631",
+      "target": "work/stage8/8.17/target03/desktop-01-shell.png",
+      "targetSHA256": "180B9900D3D03F1A0F20FDD6DC4E72CC1D3AD13310142774BF429DADD6C9A894",
+      "productSHA256": "188C2995A3A76D6594C45048A9D173C145C82DBF5994414CF28D97F0DB73E86D",
+      "fixture": "two-20a-reference",
+      "step": "01-shell"
+    },
+    {
+      "id": "02-menu",
+      "title": "檔案選單",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-02-menu.png",
+      "sha256": "5F9529E524E055F1C45E0542768DA8C6A92455CFBCFB9FDED723E9745EFBD53E",
+      "target": "work/stage8/8.17/target03/desktop-02-menu.png",
+      "targetSHA256": "0F05EA4BC702DEC2089BE0C9E99A59FCC13CFF7AF6DD57ADDCD403BA9DB51F8B",
+      "productSHA256": "C22FF8DDF9A796D27E14BF2B87898B3B0A0D200DF641EE4F48706C8FC18F4947",
+      "fixture": "two-20a-reference",
+      "step": "02-menu"
+    },
+    {
+      "id": "03-handoff",
+      "title": "開啟下載的師傅檔",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-03-handoff.png",
+      "sha256": "994FAC461DAD6E7488EC2A53219DDCC08090101E07B3EE6BB79A51134923BF66",
+      "target": "work/stage8/8.17/target03/desktop-03-handoff.png",
+      "targetSHA256": "1C917B7CD18E8B5B614B5B04C4B8F36504E58ED7CD0B66125F2C2E92C6B6ACD3",
+      "productSHA256": "8CE9D9A2FAA5E392799766D8D84B2C319C2FC6C221C6452B128A958B4B549D29",
+      "fixture": "two-20a-reference",
+      "step": "03-handoff"
+    },
+    {
+      "id": "04-room",
+      "title": "房間 1 平面圖",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-04-room.png",
+      "sha256": "C54048F4C6B6C017816C7C7D339926C2211F0EFF01408DB5D2F8286CABDA18DB",
+      "target": "work/stage8/8.17/target03/desktop-04-room.png",
+      "targetSHA256": "F703737F518757A60B4163C47BF392A91256CCB17FA6289C1A287842FEB4915B",
+      "productSHA256": "C7A26F245378C12A34625918D64E0600270E4956695F0558AA6094A17C746FC0",
+      "fixture": "two-20a-reference",
+      "step": "04-room"
+    },
+    {
+      "id": "05-lamp",
+      "title": "燈具 2 接法",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-05-lamp.png",
+      "sha256": "21EB1F48AD166BFC5BA4518E3AD9301EB01EF489C8D03BD319BB8494BC4C4CD6",
+      "target": "work/stage8/8.17/target03/desktop-05-lamp.png",
+      "targetSHA256": "BF9DC31311E03545E5BDF780DD45D233AA6865A04B1E16CDEBB0E300F2CC37AC",
+      "productSHA256": "56D6D567955131B0BFECB94221EC1288F45150EC82A1AEBC346CE118206C7B12",
+      "fixture": "two-20a-reference",
+      "step": "05-lamp"
+    },
+    {
+      "id": "06-table",
+      "title": "逐線起點與終點",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-06-table.png",
+      "sha256": "C54048F4C6B6C017816C7C7D339926C2211F0EFF01408DB5D2F8286CABDA18DB",
+      "target": "work/stage8/8.17/target03/desktop-06-table.png",
+      "targetSHA256": "F703737F518757A60B4163C47BF392A91256CCB17FA6289C1A287842FEB4915B",
+      "productSHA256": "C7A26F245378C12A34625918D64E0600270E4956695F0558AA6094A17C746FC0",
+      "fixture": "two-20a-reference",
+      "step": "06-table"
+    },
+    {
+      "id": "07-lamps",
+      "title": "燈具清單與驗收段數",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-07-lamps.png",
+      "sha256": "A421679C078DBB4EBF2D0997F0B21D7E2B4097A051E63498169AF27770D06128",
+      "target": "work/stage8/8.17/target03/desktop-07-lamps.png",
+      "targetSHA256": "3E26C59778DC293F0BFCD2641139AC7A76F2B8A9FF8FCA868AF6B7F43798E8BF",
+      "productSHA256": "542294C9DD81C1B7C71B202E7D19040C2D6CB25133EE41DDEEB98491B26514F5",
+      "fixture": "two-20a-reference",
+      "step": "07-lamps"
+    },
+    {
+      "id": "08-bedroom",
+      "title": "同名主燈與缺接端",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-08-bedroom.png",
+      "sha256": "6CF5DD3B7164EC06BCB376CF8985959250383BF8408BCFEB8ECAF80C01EEE1DB",
+      "target": "work/stage8/8.17/target03/desktop-08-bedroom.png",
+      "targetSHA256": "50836329FE5603A5CCC11A7A4F401CAB23A0913280632C55D6018381F691FC1E",
+      "productSHA256": "9FFCA5A44561DE87F82526BB0DD6D2572612E54B37EA07FE40E1C64C8705F76B",
+      "fixture": "two-20a-reference",
+      "step": "08-bedroom"
+    },
+    {
+      "id": "09-branch",
+      "title": "客廳照明分路",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-09-branch.png",
+      "sha256": "BF4DA922918B7E2BF1597E286EACC416B8B62E5F709A86D1AC28AAD32BB39AA8",
+      "target": "work/stage8/8.17/target03/desktop-09-branch.png",
+      "targetSHA256": "ED198150282C8A8B10EC7AEF492261A623D4A89F6F3B425B5252B2CB154FC376",
+      "productSHA256": "677E5D64C71995D287BCA72AD7D3264B68882069D082A6420CD5EEA340F9AC43",
+      "fixture": "two-20a-reference",
+      "step": "09-branch"
+    },
+    {
+      "id": "10-zoom",
+      "title": "平面圖放大至 200%",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-10-zoom.png",
+      "sha256": "F59BC82A21B0348BA008DF00D5F5F2DC65A1E991429B9AC6C15A2C59FC0B7087",
+      "target": "work/stage8/8.17/target03/desktop-10-zoom.png",
+      "targetSHA256": "F84A49FF02880AE9DA565600E9E1C26DB67900BA662AB14AF2742E2CF655622F",
+      "productSHA256": "2F127338517BA538F2655856FD744FBB8A1A4D63AD769F0054366FBA41599156",
+      "fixture": "two-20a-reference",
+      "step": "10-zoom"
+    },
+    {
+      "id": "11-nblack",
+      "title": "黑色 N 線",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-11-nblack.png",
+      "sha256": "1C05160F07A4BB97168C3A3E6E8BE7946724F6FA426C59C14F943B40CAE7DDCC",
+      "target": "work/stage8/8.17/target03/desktop-11-nblack.png",
+      "targetSHA256": "612AB1AA62125B900DBBE11C0A644D15335273A52DA4A1D72E0FF513358E5735",
+      "productSHA256": "7B57B090C33806556D82E82862C3DFC527206BAE9EB9CABED173E5AD9B9C0443",
+      "fixture": "two-20a-black",
+      "step": "11-nblack"
+    },
+    {
+      "id": "12-back",
+      "title": "在燈具 2 開始返回",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-12-back.png",
+      "sha256": "2A28309A82C8AD5659ECD6B7696E9031CE32116F549789A22997D4EFC83041A7",
+      "target": "work/stage8/8.17/target03/desktop-12-back.png",
+      "targetSHA256": "46BD78BBD7C16473844ABD6A1A4549F69D8031DA0687160934EF237C979DB86C",
+      "productSHA256": "56D6D567955131B0BFECB94221EC1288F45150EC82A1AEBC346CE118206C7B12",
+      "fixture": "two-20a-reference",
+      "step": "12-back"
+    },
+    {
+      "id": "12-back-1-room",
+      "title": "第一次返回房間",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-12-back-1-room.png",
+      "sha256": "07DB41BB543915FD435F953D89FD5340EDD6B558226C68D78180733B43343E6B",
+      "target": "work/stage8/8.17/target03/desktop-12-back-1-room.png",
+      "targetSHA256": "34C9B8A43376A79874BE2E9DDE8B0579F9DE126884FDC5FDF3156728BF5B7AE5",
+      "productSHA256": "C7A26F245378C12A34625918D64E0600270E4956695F0558AA6094A17C746FC0",
+      "fixture": "two-20a-reference",
+      "step": "12-back-1-room"
+    },
+    {
+      "id": "12-back-2-home",
+      "title": "第二次返回施工圖首頁",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-12-back-2-home.png",
+      "sha256": "731E24F46311D47B905338FF49F24DB2635E567C65D4E8FC592F53C4694A5658",
+      "target": "work/stage8/8.17/target03/desktop-12-back-2-home.png",
+      "targetSHA256": "4C29AF2604F9CC579D6A946BE14BB2EEB78978B4407F9B2A9D67D9E1EBF3F47A",
+      "productSHA256": "C6F10FA77C91B5A76614713B6ABA98372FD5CB84477CB2A6B99B75BE3685BBA6",
+      "fixture": "two-20a-reference",
+      "step": "12-back-2-home"
+    },
+    {
+      "id": "12-back-3-shell",
+      "title": "第三次返回原來工作台",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-12-back-3-shell.png",
+      "sha256": "93226CB075151BA483F18554A9E82835E3BCD3DC73D13E481D8EBCFD67D96DA8",
+      "target": "work/stage8/8.17/target03/desktop-12-back-3-shell.png",
+      "targetSHA256": "3D307086AF488D0E18CF7D2E341FF79803C296EC4019D6CA61BF8B3095BBDD20",
+      "productSHA256": "188C2995A3A76D6594C45048A9D173C145C82DBF5994414CF28D97F0DB73E86D",
+      "fixture": "two-20a-reference",
+      "step": "12-back-3-shell"
+    },
+    {
+      "id": "filter-lamp",
+      "title": "接線表只看燈具 2",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-filter-lamp.png",
+      "sha256": "F1C82B6AC6125A81045FE9FA4A42C9C75EF10952F7E4976E938DBEF97E9EC3A6",
+      "target": "work/stage8/8.17/atlas03/target-extra/desktop-filter-lamp.png",
+      "targetSHA256": "08BE3810EE37318EE085F642079FB4982234EEDA86663FD109FF7CC68356AF14",
+      "productSHA256": "5E05E10704BCAB5DB5228C4112A75B6BB55579407A981382929E24CAABF2040A",
+      "fixture": "two-20a-reference",
+      "step": "filter-lamp"
+    },
+    {
+      "id": "highlight-w6",
+      "title": "從接線表標出燈 2 至燈 5 的黃線",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-highlight-w6.png",
+      "sha256": "81070BCBBFDC17776A1902843F74F08E977646DDAF824519B794696931D8A8B2",
+      "target": "work/stage8/8.17/atlas03/target-extra/desktop-highlight-w6.png",
+      "targetSHA256": "371C75C737603A3A9AA4AEA36853C5669A57CE8D23FE15616CE479778B3A18BD",
+      "productSHA256": "59DBBB51BC5750313EFA011305B272A5B339C7B300D764CD37C481BFBADA2FD3",
+      "fixture": "two-20a-reference",
+      "step": "highlight-w6"
+    },
+    {
+      "id": "extra-black-table",
+      "title": "黑色 N 的接線表",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-extra-black-table.png",
+      "sha256": "1C05160F07A4BB97168C3A3E6E8BE7946724F6FA426C59C14F943B40CAE7DDCC",
+      "target": "work/stage8/8.17/atlas03/target-extra/desktop-extra-black-table.png",
+      "targetSHA256": "612AB1AA62125B900DBBE11C0A644D15335273A52DA4A1D72E0FF513358E5735",
+      "productSHA256": "7B57B090C33806556D82E82862C3DFC527206BAE9EB9CABED173E5AD9B9C0443",
+      "fixture": "two-20a-black",
+      "step": "extra-black-table"
+    },
+    {
+      "id": "extra-standalone-lamp5",
+      "title": "師傅檔離線查看燈具 5",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-extra-standalone-lamp5.png",
+      "sha256": "B5DD786D31CE317689BE727823895769C8FE4F7FA8FB49B8EB9067402297E8AB",
+      "target": "work/stage8/8.17/atlas03/target-extra/desktop-extra-standalone-lamp5.png",
+      "targetSHA256": "35FAF944E05F3228E81BAB8430CB49C2B32EDDA47A16CF3F90690E7C5D4C90D4",
+      "productSHA256": "B7B48CBA2179DE3C6D6F7EEE492A4BBC238E614FF35832C8532821D8DF5B20FD",
+      "fixture": "two-20a-reference",
+      "step": "extra-standalone-lamp5"
+    },
+    {
+      "id": "extra-standalone-back",
+      "title": "師傅檔首頁第一次返回的提示",
+      "device": "desktop",
+      "size": [
+        2880,
+        900
+      ],
+      "png": "desktop-extra-standalone-back.png",
+      "sha256": "41595FA825D7CF8F99363129E591272EFFEC53AB22E4C4D67A24E77B6F26A262",
+      "target": "work/stage8/8.17/atlas03/target-extra/desktop-extra-standalone-back.png",
+      "targetSHA256": "7D42B3927718DC2C391D30F2DC722A34B40593EDDEECD6AF6778DD3243BF3A5E",
+      "productSHA256": "4CE6E270837F7FD1EC5906617385A2838580872FABE6E61EB2E0843A4181F8EA",
+      "fixture": "two-20a-reference",
+      "step": "extra-standalone-back"
+    }
+  ],
+  "checks": [
+    "mobile 01-shell 照片",
+    "mobile 02-menu 照片",
+    "mobile 03-handoff 照片",
+    "mobile 04-room 照片",
+    "mobile 05-lamp 照片",
+    "mobile 06-table 照片",
+    "mobile 07-lamps 照片",
+    "mobile 08-bedroom 照片",
+    "mobile 09-branch 照片",
+    "mobile 10-zoom 照片",
+    "mobile 11-nblack 照片",
+    "mobile 12-back 照片",
+    "mobile 12-back-1-room 照片",
+    "mobile 12-back-2-home 照片",
+    "mobile 12-back-3-shell 照片",
+    "mobile 四頁入口44px、同位置",
+    "mobile 四頁選單的施工／存檔／歷程項目相同",
+    "mobile 無文件水平溢出",
+    "mobile 04-room 六盞完整",
+    "mobile 09-branch 六盞完整",
+    "mobile 15條真線",
+    "mobile 臥室6條線",
+    "mobile 列六盞",
+    "mobile 列驗收段數",
+    "mobile 同名與缺B",
+    "mobile 獨立師傅檔",
+    "mobile 真200%",
+    "mobile 04-room 手機字級",
+    "mobile 燈的真實觸控區 04-room",
+    "mobile 10-zoom 手機字級",
+    "mobile 燈的真實觸控區 10-zoom",
+    "mobile 放大後可雙向捲動",
+    "mobile 200% 圖框隨圖擴大，可用足顯示兩排燈的手機高度",
+    "mobile 單燈過濾",
+    "mobile 只標出一條線",
+    "mobile 真圖 N 色 04-room",
+    "mobile 真圖 N 色 11-nblack",
+    "mobile extra-retained-plan 真號碼",
+    "mobile extra-reversed-plan 真號碼",
+    "mobile 倒接實際A=N、B藍",
+    "mobile 04-room 按鈕44px",
+    "mobile 06-table 按鈕44px",
+    "mobile 07-lamps 按鈕44px",
+    "mobile 08-bedroom 按鈕44px",
+    "mobile 09-branch 按鈕44px",
+    "mobile 05-lamp 按鈕44px",
+    "desktop 01-shell 照片",
+    "desktop 02-menu 照片",
+    "desktop 03-handoff 照片",
+    "desktop 04-room 照片",
+    "desktop 05-lamp 照片",
+    "desktop 06-table 照片",
+    "desktop 07-lamps 照片",
+    "desktop 08-bedroom 照片",
+    "desktop 09-branch 照片",
+    "desktop 10-zoom 照片",
+    "desktop 11-nblack 照片",
+    "desktop 12-back 照片",
+    "desktop 12-back-1-room 照片",
+    "desktop 12-back-2-home 照片",
+    "desktop 12-back-3-shell 照片",
+    "desktop 四頁入口44px、同位置",
+    "desktop 四頁選單的施工／存檔／歷程項目相同",
+    "desktop 無文件水平溢出",
+    "desktop 04-room 六盞完整",
+    "desktop 09-branch 六盞完整",
+    "desktop 15條真線",
+    "desktop 臥室6條線",
+    "desktop 列六盞",
+    "desktop 列驗收段數",
+    "desktop 同名與缺B",
+    "desktop 獨立師傅檔",
+    "desktop 真200%",
+    "desktop 04-room 可讀字級",
+    "desktop 10-zoom 可讀字級",
+    "desktop 單燈過濾",
+    "desktop 只標出一條線",
+    "desktop 真圖 N 色 04-room",
+    "desktop 真圖 N 色 11-nblack",
+    "desktop extra-retained-plan 真號碼",
+    "desktop extra-reversed-plan 真號碼",
+    "desktop 倒接實際A=N、B藍",
+    "desktop 04-room 按鈕44px",
+    "desktop 06-table 按鈕44px",
+    "desktop 07-lamps 按鈕44px",
+    "desktop 08-bedroom 按鈕44px",
+    "desktop 09-branch 按鈕44px",
+    "desktop 05-lamp 按鈕44px"
+  ],
+  "fixtures": {
+    "reference": "B2CF71AE37A268CA725C12F680263E4A7E8B8CC2586014415AE49A176F044250",
+    "black": "800B32B709ED22A509B600492464EAE06518730A962C4A9CDB0CC877FB6ED579",
+    "retained": "E498400F3A400C42294CD1F067727698A256AA9966B8A605A35641DA0C61C8E5",
+    "reversed": "C44228C3F1562D571B1748E85135A5DC678716D6C945797DD6187F4684AB85B9"
+  },
+  "additional": [
+    {
+      "id": "entry-layout",
+      "device": "mobile",
+      "png": "實拍/mobile-entry-layout.png",
+      "sha256": "BBEC8F4580A9993A7F8AEC54660346517BE9F0E839A0ACBBD5870BA35B424390",
+      "productSHA256": "BBEC8F4580A9993A7F8AEC54660346517BE9F0E839A0ACBBD5870BA35B424390",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "entry-layout",
+      "device": "desktop",
+      "png": "實拍/desktop-entry-layout.png",
+      "sha256": "E7EF13E218DA51E7F46A1073C78178A7917C9612EF1FE710E134AE30C0C54BCD",
+      "productSHA256": "E7EF13E218DA51E7F46A1073C78178A7917C9612EF1FE710E134AE30C0C54BCD",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "entry-panel",
+      "device": "mobile",
+      "png": "實拍/mobile-entry-panel.png",
+      "sha256": "9A0FCA806221350898FE15E2D8817118779D0E6C5A05CF374B542C47D1FD3D1A",
+      "productSHA256": "9A0FCA806221350898FE15E2D8817118779D0E6C5A05CF374B542C47D1FD3D1A",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "entry-panel",
+      "device": "desktop",
+      "png": "實拍/desktop-entry-panel.png",
+      "sha256": "68CFE7B9E2D165BCDBADB0BBA8CB54E89C9C2A006D8FBD5E033BFA83F6A1F2FF",
+      "productSHA256": "68CFE7B9E2D165BCDBADB0BBA8CB54E89C9C2A006D8FBD5E033BFA83F6A1F2FF",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "entry-simulator",
+      "device": "mobile",
+      "png": "實拍/mobile-entry-simulator.png",
+      "sha256": "D864A913B6EAA604018B4FE3BAD87F37D31640449C0948BA47941360AF7F48D5",
+      "productSHA256": "D864A913B6EAA604018B4FE3BAD87F37D31640449C0948BA47941360AF7F48D5",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "entry-simulator",
+      "device": "desktop",
+      "png": "實拍/desktop-entry-simulator.png",
+      "sha256": "188C2995A3A76D6594C45048A9D173C145C82DBF5994414CF28D97F0DB73E86D",
+      "productSHA256": "188C2995A3A76D6594C45048A9D173C145C82DBF5994414CF28D97F0DB73E86D",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "entry-space",
+      "device": "mobile",
+      "png": "實拍/mobile-entry-space.png",
+      "sha256": "7BF85E694B41DF884CE0258DF74C7D7C4F956692857DF58E55DBC7E2E1CE25F6",
+      "productSHA256": "7BF85E694B41DF884CE0258DF74C7D7C4F956692857DF58E55DBC7E2E1CE25F6",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "entry-space",
+      "device": "desktop",
+      "png": "實拍/desktop-entry-space.png",
+      "sha256": "95FE150AB63A4E62F2416FE98D177F5EB8CCF74C13155B95F83EFEDA3FA86AC3",
+      "productSHA256": "95FE150AB63A4E62F2416FE98D177F5EB8CCF74C13155B95F83EFEDA3FA86AC3",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "extra-retained-lamp",
+      "device": "mobile",
+      "png": "實拍/mobile-extra-retained-lamp.png",
+      "sha256": "16F7A54127F9F3CE2F76B776F79E6159D8931DADE062A818034A1DC2BECBE228",
+      "productSHA256": "16F7A54127F9F3CE2F76B776F79E6159D8931DADE062A818034A1DC2BECBE228",
+      "fixture": "two-20a-retained"
+    },
+    {
+      "id": "extra-retained-lamp",
+      "device": "desktop",
+      "png": "實拍/desktop-extra-retained-lamp.png",
+      "sha256": "9DA276EFE8873BC1AAF67A8C588ED513BE415B0821BD4BA48712B4234C286C9F",
+      "productSHA256": "9DA276EFE8873BC1AAF67A8C588ED513BE415B0821BD4BA48712B4234C286C9F",
+      "fixture": "two-20a-retained"
+    },
+    {
+      "id": "extra-retained-missing",
+      "device": "mobile",
+      "png": "實拍/mobile-extra-retained-missing.png",
+      "sha256": "61F73BFBC8A1CB2BE08D35B321766BE8D4C6DDF951585B75E3F721C73182E171",
+      "productSHA256": "61F73BFBC8A1CB2BE08D35B321766BE8D4C6DDF951585B75E3F721C73182E171",
+      "fixture": "two-20a-retained"
+    },
+    {
+      "id": "extra-retained-missing",
+      "device": "desktop",
+      "png": "實拍/desktop-extra-retained-missing.png",
+      "sha256": "605540D33421FCE8CFB6468E2B00B656944B41F331986D9748EFEA445379F1CE",
+      "productSHA256": "605540D33421FCE8CFB6468E2B00B656944B41F331986D9748EFEA445379F1CE",
+      "fixture": "two-20a-retained"
+    },
+    {
+      "id": "extra-retained-plan",
+      "device": "mobile",
+      "png": "實拍/mobile-extra-retained-plan.png",
+      "sha256": "F450EE846B88942B0D8D012B75820FDB335AA89C59EBC6B68AE25BA06617ADA0",
+      "productSHA256": "F450EE846B88942B0D8D012B75820FDB335AA89C59EBC6B68AE25BA06617ADA0",
+      "fixture": "two-20a-retained"
+    },
+    {
+      "id": "extra-retained-plan",
+      "device": "desktop",
+      "png": "實拍/desktop-extra-retained-plan.png",
+      "sha256": "605540D33421FCE8CFB6468E2B00B656944B41F331986D9748EFEA445379F1CE",
+      "productSHA256": "605540D33421FCE8CFB6468E2B00B656944B41F331986D9748EFEA445379F1CE",
+      "fixture": "two-20a-retained"
+    },
+    {
+      "id": "extra-retained-table",
+      "device": "mobile",
+      "png": "實拍/mobile-extra-retained-table.png",
+      "sha256": "5878E37B8FE8C0B351199FC2ADA39E3182774E60E223E6C372D5246ACEEF64BB",
+      "productSHA256": "5878E37B8FE8C0B351199FC2ADA39E3182774E60E223E6C372D5246ACEEF64BB",
+      "fixture": "two-20a-retained"
+    },
+    {
+      "id": "extra-retained-table",
+      "device": "desktop",
+      "png": "實拍/desktop-extra-retained-table.png",
+      "sha256": "958A9E84AC752D6412A85A279E1A5E164D023238E2DC85549929B28EE5E6C00C",
+      "productSHA256": "958A9E84AC752D6412A85A279E1A5E164D023238E2DC85549929B28EE5E6C00C",
+      "fixture": "two-20a-retained"
+    },
+    {
+      "id": "extra-reversed-lamp",
+      "device": "mobile",
+      "png": "實拍/mobile-extra-reversed-lamp.png",
+      "sha256": "256B64DDEBB193DC1D2205666B9346E32062D9A66E2DFDFC98EDF3E109872D5F",
+      "productSHA256": "256B64DDEBB193DC1D2205666B9346E32062D9A66E2DFDFC98EDF3E109872D5F",
+      "fixture": "two-20a-reversed"
+    },
+    {
+      "id": "extra-reversed-lamp",
+      "device": "desktop",
+      "png": "實拍/desktop-extra-reversed-lamp.png",
+      "sha256": "48695D46EB6B5271B9ADE317F4E48A7E681DE430D40DF3B1FBF0DE4355743405",
+      "productSHA256": "48695D46EB6B5271B9ADE317F4E48A7E681DE430D40DF3B1FBF0DE4355743405",
+      "fixture": "two-20a-reversed"
+    },
+    {
+      "id": "extra-reversed-missing",
+      "device": "mobile",
+      "png": "實拍/mobile-extra-reversed-missing.png",
+      "sha256": "811C13A10368DF16E2FF5247EB0BF9BF2C1B0DC240196BF3A87A0C202E7D024F",
+      "productSHA256": "811C13A10368DF16E2FF5247EB0BF9BF2C1B0DC240196BF3A87A0C202E7D024F",
+      "fixture": "two-20a-reversed"
+    },
+    {
+      "id": "extra-reversed-missing",
+      "device": "desktop",
+      "png": "實拍/desktop-extra-reversed-missing.png",
+      "sha256": "FB6C8B9DDB5BAB69723412ADF561E26A37FC7C15BEF7755E9A2565D1129C00B0",
+      "productSHA256": "FB6C8B9DDB5BAB69723412ADF561E26A37FC7C15BEF7755E9A2565D1129C00B0",
+      "fixture": "two-20a-reversed"
+    },
+    {
+      "id": "extra-reversed-plan",
+      "device": "mobile",
+      "png": "實拍/mobile-extra-reversed-plan.png",
+      "sha256": "109847D06888C9984CA1599D8D87F90A5EA990D381F15937DEFF8605110BA5EF",
+      "productSHA256": "109847D06888C9984CA1599D8D87F90A5EA990D381F15937DEFF8605110BA5EF",
+      "fixture": "two-20a-reversed"
+    },
+    {
+      "id": "extra-reversed-plan",
+      "device": "desktop",
+      "png": "實拍/desktop-extra-reversed-plan.png",
+      "sha256": "FB6C8B9DDB5BAB69723412ADF561E26A37FC7C15BEF7755E9A2565D1129C00B0",
+      "productSHA256": "FB6C8B9DDB5BAB69723412ADF561E26A37FC7C15BEF7755E9A2565D1129C00B0",
+      "fixture": "two-20a-reversed"
+    },
+    {
+      "id": "extra-reversed-table",
+      "device": "mobile",
+      "png": "實拍/mobile-extra-reversed-table.png",
+      "sha256": "6F10B06236A4F94307824986BFC0EE3A6918255DCAB3A6B6EBCA63E9EBFADD62",
+      "productSHA256": "6F10B06236A4F94307824986BFC0EE3A6918255DCAB3A6B6EBCA63E9EBFADD62",
+      "fixture": "two-20a-reversed"
+    },
+    {
+      "id": "extra-reversed-table",
+      "device": "desktop",
+      "png": "實拍/desktop-extra-reversed-table.png",
+      "sha256": "0460432AE20224A33070130E0BFDE44E67688293E0334CA956BA2A68F332CF58",
+      "productSHA256": "0460432AE20224A33070130E0BFDE44E67688293E0334CA956BA2A68F332CF58",
+      "fixture": "two-20a-reversed"
+    },
+    {
+      "id": "home",
+      "device": "mobile",
+      "png": "實拍/mobile-home.png",
+      "sha256": "3A03CEB6E118111C707CEB876A50D34B627116097823F618DA9F505B28CEE1D2",
+      "productSHA256": "3A03CEB6E118111C707CEB876A50D34B627116097823F618DA9F505B28CEE1D2",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "home",
+      "device": "desktop",
+      "png": "實拍/desktop-home.png",
+      "sha256": "C6F10FA77C91B5A76614713B6ABA98372FD5CB84477CB2A6B99B75BE3685BBA6",
+      "productSHA256": "C6F10FA77C91B5A76614713B6ABA98372FD5CB84477CB2A6B99B75BE3685BBA6",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "menu-layout",
+      "device": "mobile",
+      "png": "實拍/mobile-menu-layout.png",
+      "sha256": "E74354DDA100E8E98870758F8CF28347EAFCEF8EB9D52060A24021E70EC15C15",
+      "productSHA256": "E74354DDA100E8E98870758F8CF28347EAFCEF8EB9D52060A24021E70EC15C15",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "menu-layout",
+      "device": "desktop",
+      "png": "實拍/desktop-menu-layout.png",
+      "sha256": "BB42167FD026275D52696DAD3562590E596785FB89E0395BC920EA636FAB53B9",
+      "productSHA256": "BB42167FD026275D52696DAD3562590E596785FB89E0395BC920EA636FAB53B9",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "menu-panel",
+      "device": "mobile",
+      "png": "實拍/mobile-menu-panel.png",
+      "sha256": "785B69AD8B0491F7EDACE80CAC6B0639D23A339F3624F89DA0AA46086383AF26",
+      "productSHA256": "785B69AD8B0491F7EDACE80CAC6B0639D23A339F3624F89DA0AA46086383AF26",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "menu-panel",
+      "device": "desktop",
+      "png": "實拍/desktop-menu-panel.png",
+      "sha256": "6F272875BA4B1199C10749D2DD8E6E3CCB00C140B202BF9862D43907E224458D",
+      "productSHA256": "6F272875BA4B1199C10749D2DD8E6E3CCB00C140B202BF9862D43907E224458D",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "menu-simulator",
+      "device": "mobile",
+      "png": "實拍/mobile-menu-simulator.png",
+      "sha256": "3EBD40DB6CEAA754235A55491E9298229FEBF8F6A5A0DBCBBA4548476E1A94E5",
+      "productSHA256": "3EBD40DB6CEAA754235A55491E9298229FEBF8F6A5A0DBCBBA4548476E1A94E5",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "menu-simulator",
+      "device": "desktop",
+      "png": "實拍/desktop-menu-simulator.png",
+      "sha256": "C22FF8DDF9A796D27E14BF2B87898B3B0A0D200DF641EE4F48706C8FC18F4947",
+      "productSHA256": "C22FF8DDF9A796D27E14BF2B87898B3B0A0D200DF641EE4F48706C8FC18F4947",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "menu-space",
+      "device": "mobile",
+      "png": "實拍/mobile-menu-space.png",
+      "sha256": "CB92AB90AC49ED6300F11EB324B876021E7E6B91C02D328F544621533D2B337B",
+      "productSHA256": "CB92AB90AC49ED6300F11EB324B876021E7E6B91C02D328F544621533D2B337B",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "menu-space",
+      "device": "desktop",
+      "png": "實拍/desktop-menu-space.png",
+      "sha256": "03F8FB6C8C5B8DBD4219E9DAF513A29C5CBD2C1CD5E623FCDD6E27D0C611A5EC",
+      "productSHA256": "03F8FB6C8C5B8DBD4219E9DAF513A29C5CBD2C1CD5E623FCDD6E27D0C611A5EC",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "opened-layout",
+      "device": "mobile",
+      "png": "實拍/mobile-opened-layout.png",
+      "sha256": "7F37E3E5C4CF1C70DE6299514739C3746A6BC7C88C0A1B36A0B225F0BF8CE5DA",
+      "productSHA256": "7F37E3E5C4CF1C70DE6299514739C3746A6BC7C88C0A1B36A0B225F0BF8CE5DA",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "opened-layout",
+      "device": "desktop",
+      "png": "實拍/desktop-opened-layout.png",
+      "sha256": "33875F80ABFE823C9BCE4B6441BB87B191EC0FCCFCBFC3169E8DBB9C01DFA6A6",
+      "productSHA256": "33875F80ABFE823C9BCE4B6441BB87B191EC0FCCFCBFC3169E8DBB9C01DFA6A6",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "opened-panel",
+      "device": "mobile",
+      "png": "實拍/mobile-opened-panel.png",
+      "sha256": "7F37E3E5C4CF1C70DE6299514739C3746A6BC7C88C0A1B36A0B225F0BF8CE5DA",
+      "productSHA256": "7F37E3E5C4CF1C70DE6299514739C3746A6BC7C88C0A1B36A0B225F0BF8CE5DA",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "opened-panel",
+      "device": "desktop",
+      "png": "實拍/desktop-opened-panel.png",
+      "sha256": "33875F80ABFE823C9BCE4B6441BB87B191EC0FCCFCBFC3169E8DBB9C01DFA6A6",
+      "productSHA256": "33875F80ABFE823C9BCE4B6441BB87B191EC0FCCFCBFC3169E8DBB9C01DFA6A6",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "opened-simulator",
+      "device": "mobile",
+      "png": "實拍/mobile-opened-simulator.png",
+      "sha256": "7F37E3E5C4CF1C70DE6299514739C3746A6BC7C88C0A1B36A0B225F0BF8CE5DA",
+      "productSHA256": "7F37E3E5C4CF1C70DE6299514739C3746A6BC7C88C0A1B36A0B225F0BF8CE5DA",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "opened-simulator",
+      "device": "desktop",
+      "png": "實拍/desktop-opened-simulator.png",
+      "sha256": "33875F80ABFE823C9BCE4B6441BB87B191EC0FCCFCBFC3169E8DBB9C01DFA6A6",
+      "productSHA256": "33875F80ABFE823C9BCE4B6441BB87B191EC0FCCFCBFC3169E8DBB9C01DFA6A6",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "opened-space",
+      "device": "mobile",
+      "png": "實拍/mobile-opened-space.png",
+      "sha256": "7F37E3E5C4CF1C70DE6299514739C3746A6BC7C88C0A1B36A0B225F0BF8CE5DA",
+      "productSHA256": "7F37E3E5C4CF1C70DE6299514739C3746A6BC7C88C0A1B36A0B225F0BF8CE5DA",
+      "fixture": "two-20a-reference"
+    },
+    {
+      "id": "opened-space",
+      "device": "desktop",
+      "png": "實拍/desktop-opened-space.png",
+      "sha256": "33875F80ABFE823C9BCE4B6441BB87B191EC0FCCFCBFC3169E8DBB9C01DFA6A6",
+      "productSHA256": "33875F80ABFE823C9BCE4B6441BB87B191EC0FCCFCBFC3169E8DBB9C01DFA6A6",
+      "fixture": "two-20a-reference"
+    }
+  ]
+}

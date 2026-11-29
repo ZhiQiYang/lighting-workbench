@@ -1,5 +1,7 @@
 // D28. Begin with an actual v6 save and use the UI to delete the middle lamp and add another.
 const {selectRoom} = require('./existing-workbench');
+const {activateVisible} = require('./visible-control-input');
+const {constructionPage} = require('./construction-page');
 const assert=require('node:assert/strict');
 const {readFile,mkdtemp,unlink,rmdir}=require('node:fs/promises');
 const {tmpdir}=require('node:os');
@@ -66,13 +68,17 @@ async function removeMiddle(page,activate) {
   await activate(dialog.locator('button[data-action="remove-lamp"]'));
   await f.locator('#plan [data-item="lamp:g2"]').waitFor({state:'detached'});
 }
-async function addLamp(page,activate) {
-  const f=page.frameLocator('#layout-frame');
-  const count=f.locator('#lamp-count');
-  if(!await count.isVisible()) await activate(f.locator('#configuration > summary'));
+async function addLamp(page,mobile) {
+  const editor=page.frameLocator('#layout-frame');
+  const settings=editor.locator('#configuration'), popover=settings.locator('.configuration-popover');
+  if(!await settings.evaluate(el=>el.open)) await activateVisible(settings.locator(':scope > summary'),mobile);
+  await popover.waitFor({state:'visible'});
+  const count=popover.locator('#lamp-count');
   await count.fill('3');await count.press('Enter');
   await page.waitForFunction(()=>LightingProjectHost.get().layout.lamps.length===3);
-  if(await f.locator('#configuration').evaluate(node=>node.open)) await activate(f.locator('#configuration > summary'));
+  if(await settings.evaluate(el=>el.open)) await activateVisible(popover.locator('[data-layout-more-close]'),mobile);
+  await popover.waitFor({state:'hidden'});
+  assert.equal(await settings.evaluate(el=>el.open),false);
 }
 const label=(n)=>new RegExp('(?:^|[^0-9])'+n+'\\s*號\\s*主燈');
 async function panelDetail(page,activate,mobile) {
@@ -98,31 +104,40 @@ async function panelNumbers(detail) {
   }
 }
 async function sheetNumbers(page,activate){
-  const f=page.frameLocator('#layout-frame'),sheet=f.locator('#construction-sheet[open]');
-  if(!await f.locator('#open-construction-sheet').isVisible()) await activate(f.locator('#file-menu > summary'));
-  await activate(f.locator('#open-construction-sheet'));
+  const layout=page.frameLocator('#layout-frame'), sheet=constructionPage(page,activate);
+  await activate(layout.locator('[data-open-construction]'));
   try{
-    await f.locator('#sheet-choice').selectOption('branch:d3');
-    const room=sheet.locator('[data-sheet-room="r1"]');
-    for(const [id,number] of [['g1',1],['g3',3]]){
-      const marker=room.locator('[data-plan-lamp="'+id+'"]');
-      const row=room.locator('[data-load-row="'+id+'"]');
-      assert.equal(await marker.locator('[data-lamp-number]').allTextContents().then(t=>t.join('')),String(number));
-      assert.equal(await row.locator('[data-lamp-number]').allTextContents().then(t=>t.join('')),String(number));
+    await sheet.choose('branch','d3');
+    await sheet.tab('plan');
+    const lamps=[['r1','g1',1],['r1','g3',3],['r2','g1',1]];
+    for(const [room,id,number] of lamps){
+      const marker=sheet.plan(room).locator('[data-plan-lamp="'+id+'"] [data-lamp-number]');
+      assert.equal(await marker.isVisible(),true);
+      assert.equal(await marker.textContent(),String(number));
+    }
+    await sheet.tab('lamps');
+    for(const [room,id,number] of lamps){
+      const row=sheet.root.locator('[data-room-id="'+room+'"][data-load-row="'+id+'"]');
+      assert.equal(await row.isVisible(),true);
+      assert.equal(await row.locator('[data-lamp-number]').textContent(),String(number));
       assert.match(await row.innerText(),new RegExp(number+'.*主燈','s'));
     }
-    const wire=room.locator('[data-wire-row="w5"] td');
-    const [from,to]=[await wire.nth(1).innerText(),await wire.nth(2).innerText()];
-    assert.match(from,/1.*主燈.*A/s);assert.match(to,/3.*主燈.*A/s);
-    assert.match(await sheet.locator('[data-sheet-room="r2"] [data-load-row="g1"]').innerText(),/1.*主燈/s);
+    await sheet.tab('wires');
+    const wire=sheet.root.locator('[data-wire-row="w5"][data-room-id="r1"]');
+    assert.equal(await wire.isVisible(),true);
+    assert.match(await wire.locator('[data-c-from]').innerText(),/1.*主燈.*A/s);
+    assert.match(await wire.locator('[data-c-to]').innerText(),/3.*主燈.*A/s);
+    assert.equal(await sheet.root.locator('[data-wire-row="w5"][data-room-id="r2"]').count(),0);
   }finally{
-    await page.keyboard.press('Escape');await sheet.waitFor({state:'hidden'});
+    await sheet.close();
   }
 }
-async function download(page,activate,selector) {
+async function download(page,activate,selector,mobile) {
   const f=page.frameLocator('#layout-frame'),button=f.locator(selector);
   if (!await button.isVisible()) await activate(f.locator('#file-menu > summary'));
-  const [file]=await Promise.all([page.waitForEvent('download'),activate(button)]);
+  // The export handler closes the menu and starts a download. Use the visible
+  // button's actual hit point once and observe the browser's download event.
+  const [file]=await Promise.all([page.waitForEvent('download'),activateVisible(button,mobile)]);
   return file;
 }
 async function runJourney({page,browser,mobile,file,check,record=async()=>{}}) {
@@ -164,7 +179,7 @@ async function runJourney({page,browser,mobile,file,check,record=async()=>{}}) {
   await navigate(page,'layout',activate);
   await switchRoom('r1');
   await check('施工圖兩房的平面圖、清單與同名 A 端跨燈導線一致',()=>sheetNumbers(page,activate));
-  await addLamp(page,activate);
+  await addLamp(page,mobile);
   await check('新增燈不補空號，取得 4 並保存下一個可用號',async()=>{
     const snapshot=await state(page);expectNumbers(snapshot,[1,3,4]);
     assert.equal(snapshot.rooms[0].next,5);
@@ -177,7 +192,7 @@ async function runJourney({page,browser,mobile,file,check,record=async()=>{}}) {
     assert.ok(legacy.layout.lamps.every(lamp=>!Object.hasOwn(lamp,'number')));
   });
   const options={viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile};
-  const json=await download(page,activate,'#export-json');
+  const json=await download(page,activate,'#export-json',mobile);
   const bytes=await readFile(await json.path());
   await check('下載的 JSON 與重新匯入到另一份工作台皆保存同號、缺號及高水位',async()=>{
     const raw=JSON.parse(bytes);
@@ -212,7 +227,7 @@ async function runJourney({page,browser,mobile,file,check,record=async()=>{}}) {
       } finally {await destination.close();}
     }
   });
-  const html=await download(page,activate,'#save-html');
+  const html=await download(page,activate,'#save-html',mobile);
   await check('下載完整工作台 HTML，離線獨立開啟仍可查正確的燈號與接線表',async()=>{
     const dir=await mkdtemp(join(tmpdir(),'lighting-kept-numbers-'));
     const saved=join(dir,'工作台.html');

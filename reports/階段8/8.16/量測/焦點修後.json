@@ -1,0 +1,42 @@
+{
+  "file": "D:\\lighting-workbench\\work\\stage8\\8.16\\integrated-c.html",
+  "sha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "records": [
+    {
+      "device": "mobile",
+      "id": "layout-menu-return",
+      "immediate": "SUMMARY# 更多",
+      "afterClose": "SUMMARY# 更多",
+      "afterPaint": "SUMMARY# 更多",
+      "focus": "SUMMARY# 更多",
+      "name": "mobile-layout-menu-return.png"
+    },
+    {
+      "device": "mobile",
+      "id": "space-lamp-return",
+      "immediate": "path# 燈具 1",
+      "afterClose": "path# 燈具 1",
+      "afterPaint": "path# 燈具 1",
+      "focus": "path# 燈具 1",
+      "name": "mobile-space-lamp-return.png"
+    },
+    {
+      "device": "desktop",
+      "id": "layout-menu-return",
+      "immediate": "SUMMARY# 現場設定",
+      "afterClose": "SUMMARY# 現場設定",
+      "afterPaint": "SUMMARY# 現場設定",
+      "focus": "SUMMARY# 現場設定",
+      "name": "desktop-layout-menu-return.png"
+    },
+    {
+      "device": "desktop",
+      "id": "space-lamp-return",
+      "immediate": "path# 燈具 1",
+      "afterClose": "path# 燈具 1",
+      "afterPaint": "path# 燈具 1",
+      "focus": "path# 燈具 1",
+      "name": "desktop-space-lamp-return.png"
+    }
+  ]
+}

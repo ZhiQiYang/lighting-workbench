@@ -22,6 +22,7 @@ const measure = (cfg) => {
   const mk = v => { const d = document.createElement('i'); d.style.color = 'var(' + v + ')'; document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; };
   const rail = q('[data-tool-rail]'), side = q('[data-side-panel]'), conf = q('[data-canvas-config]'), leg = q('[data-legend-toggle]');
   const solid = mk('--accent-solid');
+  const filled = Array.from(document.querySelectorAll('button,a[href],[role=button]')).filter(e => shown(e) && !e.closest('dialog') && !e.disabled && getComputedStyle(e).backgroundColor === solid);
   return {
     vw: innerWidth, vh: innerHeight, scrollY: document.documentElement.scrollHeight - innerHeight, overflowX: document.documentElement.scrollWidth - innerWidth,
     header: rect(q('.studio-header')), view: rect(q(cfg.view)), rail: rect(rail), side: rect(side), bar: rect(q('[data-power-bar]')), config: rect(conf), legend: rect(leg),
@@ -30,8 +31,13 @@ const measure = (cfg) => {
     railMissing: (cfg.rail || []).filter(s => { const e = q(s); return !(e && shown(e) && rail && rail.contains(e)); }),
     railSmall: rail ? Array.from(rail.querySelectorAll('button,a[href],summary')).filter(shown).map(e => { const r = e.getBoundingClientRect(); return { t: (e.id || e.textContent.trim()).slice(0, 14), w: Math.round(r.width), h: Math.round(r.height) }; }).filter(o => o.w < 44 || o.h < 44).map(o => o.t + ' ' + o.w + '×' + o.h) : [],
     railCount: rail ? Array.from(rail.querySelectorAll('button,a[href],summary')).filter(shown).length : 0,
-    primary: Array.from(document.querySelectorAll('button,a[href],[role=button]')).filter(e => shown(e) && !e.closest('dialog') && !e.disabled && getComputedStyle(e).backgroundColor === solid).map(e => (e.id || e.textContent.trim()).slice(0, 12)),
+    primary: filled.map(e => (e.id || e.textContent.trim()).slice(0, 12)),
+    sheetFilled: filled.includes(q('[data-open-construction]')),
+    spaceModes: Array.from(document.querySelectorAll('#space-view-modes button')).map(e => ({
+      mode:e.dataset.spaceMode, label:e.innerText.trim(), pressed:e.getAttribute('aria-pressed'), filled:filled.includes(e)
+    })),
     zoom: rect(q('.zoom-tools')), room: rect(q('#plan [data-room]')),
+    wiringDrawing: rect(q('#board')), wiringCamera: rect(q('.circuit-camera-controls')),
     floats: (cfg.floats || []).map(s => { const e = q(s), v = q(cfg.view); if (!e || !shown(e) || !v) return s + ' 不見了'; const r = e.getBoundingClientRect(), b = v.getBoundingClientRect(); if (r.left < b.left - 2 || r.right > b.right + 2 || r.top < b.top - 2 || r.bottom > b.bottom + 2) return s + ' 不在圖面裡'; return r.width < 44 || r.height < 44 ? s + ' ' + Math.round(r.width) + '×' + Math.round(r.height) : ''; }).filter(Boolean),
     wallChips: side ? Array.from(side.querySelectorAll('[data-wall-chip]')).filter(shown).length : 0,
     linkCard: (() => { const e = q('[data-layout-link]'); return side && e && side.contains(e) && shown(e) ? Math.round(side.getBoundingClientRect().bottom - e.getBoundingClientRect().bottom) : null; })(),
@@ -49,6 +55,7 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
   const version = /^lighting-layout-v(\d+)\.(\d+)/.exec(path.basename(src));
   const wiringRedesign = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 23);
   const declutter = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 25);
+  const reviewRedesign = !version || Number(version[1]) > 4 || (Number(version[1]) === 4 && Number(version[2]) >= 30);
   const R = []; const check = (id, name, pass, detail) => R.push({ id, name, pass: !!pass, detail: detail === undefined ? '' : (typeof detail === 'string' ? detail : JSON.stringify(detail)) });
   const browser = await chromium.launch(); const errors = [];
   const open = async (vp) => { const ctx = await browser.newContext({ viewport: vp }); await ctx.route('**/*', r => { const u = r.request().url(); if (/^(file|blob|data|about):/.test(u)) r.continue(); else r.abort(); });
@@ -83,7 +90,20 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
         check('B4', N + '預設收起右側抽屜，圖面使用整個視窗寬度',
           !m.side && m.view && Math.abs(m.view.w - m.vw) <= 1, { 右欄: m.side, 圖面: m.view });
       } else if (!declutter || K === 'B') check(K + '4', N + '右欄 [data-side-panel]：寬 320–400、從頁首下面一路到底、在圖面右邊', m.side && m.side.w >= 320 && m.side.w <= 400 && m.header && m.side.y - m.header.b <= 28 && m.vh - m.side.b <= 28 && m.view && m.side.x >= m.view.r - 2, m.side);
-      if (K === 'B' && wiringRedesign) {
+      if (K === 'B' && reviewRedesign) {
+        // 01 lines up the legend, segment dock and camera along the same bottom edge.
+        const bottom = [m.legend, m.bar, m.wiringCamera];
+        const regions = [...bottom, m.rail, m.wiringDrawing];
+        const clear = regions.every(region => inside(region, m.view)) &&
+          regions.every((region, i) => regions.slice(i + 1).every(other => !hit(region, other)));
+        check('B5', N + '圖例、73px 段位列、縮放鍵同列且完整可見，與左工具及接線繪圖區互不遮擋',
+          clear && m.scrollY <= 1 && m.view.b <= m.vh &&
+          bottom.every(region => Math.abs(m.view.b - region.b - 14) <= 1) &&
+          m.legend.r + 12 <= m.bar.x && m.bar.r + 12 <= m.wiringCamera.x &&
+          Math.abs(m.legend.x - m.view.x - 16) <= 1 && Math.abs(m.view.r - m.wiringCamera.r - 16) <= 1 &&
+          Math.abs(m.bar.x - m.view.x - 319) <= 2 && Math.abs(m.bar.w - 669) <= 2 && Math.abs(m.bar.h - 73) <= 1,
+          { 圖例: m.legend, 段位列: m.bar, 縮放: m.wiringCamera, 左工具: m.rail, 接線繪圖: m.wiringDrawing, 工作區: m.view });
+      } else if (K === 'B' && wiringRedesign) {
         check('B5', N + '開關列居中浮在圖面底部，高 ≤ 88px、不用捲就看得到',
           inside(m.bar, m.view) && m.bar.h <= 88 && m.view.b - m.bar.b <= 20 &&
           Math.abs(m.bar.x + m.bar.w / 2 - (m.view.x + m.view.w / 2)) <= 2, m.bar);
@@ -91,7 +111,26 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
       check(K + '6a', N + '整頁不捲動', m.scrollY <= 1, m.scrollY + 'px');
       check(K + '7', N + '設定浮在圖面左上角 [data-canvas-config]', m.config && m.view && inside(m.config, m.view) && m.config.x - m.view.x <= 40 && m.config.y - m.view.y <= 40, m.config);
       check(K + '8', N + '圖例收成一顆按鈕 [data-legend-toggle]，預設收起，在圖面裡', m.legend && m.view && inside(m.legend, m.view) && m.legendExpanded === 'false', { 位置: m.legend, 展開: m.legendExpanded });
-      check(K + '9', N + '實心的主要按鈕最多一顆', m.primary.length <= 1, m.primary);
+      if (K === 'C' && reviewRedesign) {
+        const states = [];
+        const views = ['3d','plan','elevation'];
+        const labels = ['3D','平面','牆面正視'];
+        for (const mode of [...views,'3d']) {
+          if (states.length) await L.locator('#space-view-modes button[data-space-mode="'+mode+'"]').click();
+          await L.locator('#space-scene .space-svg[data-space-mode="'+mode+'"]').waitFor();
+          const group=L.locator('#space-view-modes');
+          await group.evaluate(async element => {
+            await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+            await Promise.allSettled(element.getAnimations({subtree:true}).map(animation => animation.finished));
+          });
+          const {primary,sheetFilled,spaceModes} = await L.evaluate(measure,cfg);
+          const correct = primary.length === 2 && sheetFilled && spaceModes.length === 3 &&
+            spaceModes.every((button,i) => button.mode === views[i] && button.label === labels[i] &&
+              button.filled === (button.mode === mode) && button.pressed === String(button.mode === mode));
+          states.push({mode,primary,spaceModes,correct});
+        }
+        check('C9', '房間建模 施工圖是唯一實心主要動作，三種視圖只有目前顯示的選項為實心', states.every(s => s.correct), states);
+      } else check(K + '9', N + '實心的主要按鈕最多一顆', m.primary.length <= 1, m.primary);
 
       if (K === 'A') {
         const floats = [m.config, m.zoom, m.legend].filter(Boolean);
@@ -99,7 +138,22 @@ const same = (a, b) => a && b && ['x', 'y', 'w', 'h'].every(k => Math.abs(a[k] -
         await L.locator('#plan [data-item="lamp:g2"]').click(); await page.waitForTimeout(600);
         const a = await L.evaluate(() => { const side = document.querySelector('[data-side-panel]'), ins = document.querySelector('[data-inspector]'); const ok = !!(ins && side && side.contains(ins) && ins.offsetParent !== null && ins.getBoundingClientRect().height > 40); return { ok, quick: ok && Array.from(ins.querySelectorAll('button')).some(b => /藍/.test(b.textContent)) }; });
         const m2 = await L.evaluate(measure, cfg);
-        check('A10', '燈具布局 選一盞燈後，它的操作出現在右欄 [data-inspector]（含快接按鈕）', a.ok && a.quick, a);
+        if (reviewRedesign) {
+          const inspector = L.locator('[data-inspector]');
+          const edit = inspector.getByRole('button', {name:'改接線',exact:true});
+          const canEdit = await edit.isVisible();
+          let draftActions = false;
+          if (canEdit) {
+            await edit.click();
+            const cancel = inspector.getByRole('button',{name:'取消',exact:true});
+            draftActions = await inspector.getByRole('button',{name:'藍',exact:true}).isVisible()
+              && await inspector.getByRole('button',{name:'完成',exact:true}).isVisible() && await cancel.isVisible();
+            if (await cancel.isVisible()) await cancel.click();
+          }
+          check('A10','燈具布局 選燈在右欄查看，按改接線後才可選藍並確認或取消',a.ok && !a.quick && canEdit && draftActions,{...a,canEdit,draftActions});
+        } else {
+          check('A10','燈具布局 選一盞燈後，它的操作出現在右欄 [data-inspector]（含快接按鈕）',a.ok && a.quick,a);
+        }
         if (declutter) {
           check('A4', N + '預設收合右欄，選燈後在圖面右側展開 320–400px 的工具欄',
             !m.side && m.view && m.vw - m.view.r <= 28 && drawerFits(m2), { 預設: m.side, 選取: m2.side });

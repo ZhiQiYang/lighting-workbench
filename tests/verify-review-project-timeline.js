@@ -92,24 +92,34 @@ check('8.9m7','搬動燈後仍能還原名稱，遇新名稱衝突時保留目�
   s.redo();s.update(p=>{p.layout.lamps[0].name='外部的新名字';});
   assert.throws(()=>s.undo());assert.equal(lamp(s),'外部的新名字');s.destroy();
 });
-check('8.9m9','新增再復原保留永久燈號高水位，刪燈復原能保留同時改過的其他燈',()=>{
+check('8.9m9','新增再復原退還當次燈號，真刪與其他編輯已用的燈號仍保留',()=>{
   const s=P.open({storage:storage()});
   const initial=s.get().layout;
   const add=p=>{p.layout=L.setLampCount(p.layout,p.layout.lamps.length+1);};
   const first=s.edit(meta('layout','新增一盞'),add), added=first.layout.lamps.at(-1);
-  assert.equal(s.undo().layout.nextLampNumber,first.layout.nextLampNumber);
+  const undone=s.undo().layout;
+  assert.equal(undone.nextLampNumber,initial.nextLampNumber);
+  assert.equal(undone.nextLampId,first.layout.nextLampId);
   assert.equal(s.redo().layout.lamps.at(-1).number,added.number);
   s.edit(meta('layout','刪除燈具'),p=>{p.layout=L.removeLamp(p.layout,added.id);});
   s.update(p=>{p.layout.lamps[0].name='保留另一盞的新名字';});
   const restored=s.undo();
   assert.equal(restored.layout.lamps[0].name,'保留另一盞的新名字');
   assert.equal(restored.layout.lamps.at(-1).number,added.number);
-  assert.equal(restored.layout.lamps.length,initial.lamps.length+1);s.destroy();
+  assert.equal(restored.layout.lamps.length,initial.lamps.length+1);
+  // A separate editor can add and really delete the next lamp while this
+  // creation is still on the undo stack. Its retired number must survive.
+  s.update(add);
+  const reserved=s.get().layout.nextLampNumber;
+  s.update(p=>{p.layout=L.setLampCount(p.layout,restored.layout.lamps.length);});
+  assert.equal(s.undo().layout.nextLampNumber,reserved);
+  assert.equal(s.get().layout.lamps.length,initial.lamps.length);
+  s.destroy();
 });
 check('8.9m10','大型 JSON 先緊湊輸出，超過 4 MB 時保留可重匯的最多連續紀錄與原專案',()=>{
   const html=fs.readFileSync(process.argv[2],'utf8');
-  const modules=JSON.parse(html.match(/<script id="project-modules"[^>]*>([\s\S]*?)<\/script>/)[1]);
-  vm.runInContext(modules['shared/project-io.js'],models,{filename:'shared/project-io.js'});
+  const embedded = require('./review-model').embeddedModule;
+  vm.runInContext(embedded(html,'shared/project-io.js'),models,{filename:'shared/project-io.js'});
   const io=models.ProjectIO, p=P.fromLayout(L.demoState()), room=p.rooms[0];
   assert.match(io.exportJSON(p),/^\{\n  "format"/);
   const boundary=plain(p), baseBytes=Buffer.byteLength(JSON.stringify(P.toStoredProject(boundary)));

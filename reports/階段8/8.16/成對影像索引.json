@@ -1,0 +1,1338 @@
+{
+  "appSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+  "gitLfSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+  "baselineSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+  "reviewedSha256": "DAB0C8D4943CCC9238A4FED6E5DB6AD3A7056DCA19225D158A87825E3E1EC493",
+  "pairs": [
+    {
+      "device": "mobile",
+      "id": "01-tidy",
+      "section": "目標與成品",
+      "title": "01 接線圖・六盞整線",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品",
+      "leftSource": "work/stage8/8.16/target01/shots/mobile-01-整線檢視.png",
+      "rightSource": "work/stage8/8.16/qa/release-c/mobile-01-tidy.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "DC0C322D646CCC32EE8BF10D8281B491F002AEB5DC3E864839FB4A5D8DC09F63",
+      "rightImageSha256": "38637929EE29CA5F5E5EC28E4670E4D1A97A556333443064E1BA90F68C6CD05D",
+      "output": "目標與成品/mobile-01-tidy.png",
+      "sha256": "1711C37D9493C4C303C7E58FBBF91CAF514714B66C8CA0511D122DF2E71DA49B"
+    },
+    {
+      "device": "mobile",
+      "id": "02-branch",
+      "section": "目標與成品",
+      "title": "02 配電盤・選取房間照明",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品",
+      "leftSource": "work/stage8/8.16/target02/mobile-02-room-branch-selected.png",
+      "rightSource": "work/stage8/8.16/qa/release-c/mobile-02-branch.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "7225E910AC4AD26EA66BC2EAA94ECB76F6CBC662D89206822759DFBEC2E8F8FA",
+      "rightImageSha256": "4E466C508380B60B6C908D1A59665183F48D520CB30C8F923B922BD64744BD8D",
+      "output": "目標與成品/mobile-02-branch.png",
+      "sha256": "78989C5C1E2AA4E3783DFB43BE9029C89F26C011BA83969095B93D905A7821F6"
+    },
+    {
+      "device": "mobile",
+      "id": "03-lamp",
+      "section": "目標與成品",
+      "title": "03 施工圖・點選第二盞",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品",
+      "leftSource": "work/stage8/8.16/target03/mobile-05-lamp.png",
+      "rightSource": "work/stage8/8.16/qa/release-c/mobile-03-lamp.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "9FD038E06E06F40ECD47A278C88141983E27ACE09292663DB183637DE207ABD9",
+      "rightImageSha256": "338A0FBAD7D3092E4A6321520C41F036E8A21BC14F85D9740F00847E31D4F0BD",
+      "output": "目標與成品/mobile-03-lamp.png",
+      "sha256": "FEF911C109EABD22663EF31908C91A8FA779D4840B6FCA9DD70CBF54FA331C3B"
+    },
+    {
+      "device": "mobile",
+      "id": "04-rooms",
+      "section": "目標與成品",
+      "title": "04 頁首・房間管理",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品",
+      "leftSource": "work/stage8/8.16/target04/03-rooms-手機.png",
+      "rightSource": "work/stage8/8.16/qa/release-c/mobile-04-rooms.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "5B2E7AE7EC566B32C9A947FA87214627F4662195F8BB7FA1D3CEBFC4D91EC3E1",
+      "rightImageSha256": "1D7874C40C31D27616231B005A933C40F6172EE0A2DC805C036E69853F8A501A",
+      "output": "目標與成品/mobile-04-rooms.png",
+      "sha256": "2651CAC969801F3CFF01364A134389DF02A6AFFD00604180C707CDDFED6D2A6A"
+    },
+    {
+      "device": "mobile",
+      "id": "COM-route",
+      "section": "施工圖接線表",
+      "title": "IC 黑色 COM 第一條線接到梳妝燈 B 端",
+      "leftLabel": "8.15 同一份實接資料",
+      "rightLabel": "8.16 實際下一接點",
+      "leftSource": "work/stage8/8.16/qa/before/mobile-COM-route.png",
+      "rightSource": "work/stage8/8.16/qa/release-c/mobile-COM-route.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "DE835FFD20FC980014493C88560AAFAB92450467015DD0296AE643F6D515A155",
+      "rightImageSha256": "240ED498BBA72B16063C394E78EB0BE67D90B2DA38F7C20C537D2A714128DBB0",
+      "output": "施工圖接線表/mobile-COM-route.png",
+      "sha256": "B2E47BE53F4CAAFCED3AC054840D70D1791AA257CBD8696F66F37C9DE13B2828"
+    },
+    {
+      "device": "desktop",
+      "id": "01-tidy",
+      "section": "目標與成品",
+      "title": "01 接線圖・六盞整線",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品",
+      "leftSource": "work/stage8/8.16/target01/shots/desktop-01-整線檢視.png",
+      "rightSource": "work/stage8/8.16/qa/release-c/desktop-01-tidy.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "5A717AF2606B8D5E225DA1F931FAA873A4AD8290E7ECD8B241FB2296476AD307",
+      "rightImageSha256": "092FB7E771A02BC7F361271CB1385F96AF62593CE697BE943506809D0CBBB6FB",
+      "output": "目標與成品/desktop-01-tidy.png",
+      "sha256": "6B41425A1CC4DD25A05CFF872E9081FB2AF3B4F054D52B696DC1D4EE95E986C1"
+    },
+    {
+      "device": "desktop",
+      "id": "02-branch",
+      "section": "目標與成品",
+      "title": "02 配電盤・選取房間照明",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品",
+      "leftSource": "work/stage8/8.16/target02/desktop-02-room-branch-selected.png",
+      "rightSource": "work/stage8/8.16/qa/release-c/desktop-02-branch.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "CAB3E67ED95CDF3B36E74D8AF14B89AB641E1CFCE3303D72B96FFCC23800D7B4",
+      "rightImageSha256": "CC299665E65F592E7947EE7FFCF20C9F04E7D3E3D481FA402B3AFA984C721215",
+      "output": "目標與成品/desktop-02-branch.png",
+      "sha256": "F88631AD80B25197396F9F6BBFE00456409C907E3BCE1458CE977DCD0BE692A9"
+    },
+    {
+      "device": "desktop",
+      "id": "03-lamp",
+      "section": "目標與成品",
+      "title": "03 施工圖・點選第二盞",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品",
+      "leftSource": "work/stage8/8.16/target03/desktop-05-lamp.png",
+      "rightSource": "work/stage8/8.16/qa/release-c/desktop-03-lamp.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "BF9DC31311E03545E5BDF780DD45D233AA6865A04B1E16CDEBB0E300F2CC37AC",
+      "rightImageSha256": "809C7652F3954E30249A3F6F06053C923B635E80E4F9201DE39CF455CC34BB89",
+      "output": "目標與成品/desktop-03-lamp.png",
+      "sha256": "F5685D772F3FC1CEF2129B363B4BD6AF7577841FD09818AC83885D02E576F90A"
+    },
+    {
+      "device": "desktop",
+      "id": "04-rooms",
+      "section": "目標與成品",
+      "title": "04 頁首・房間管理",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品",
+      "leftSource": "work/stage8/8.16/target04/03-rooms-桌面.png",
+      "rightSource": "work/stage8/8.16/qa/release-c/desktop-04-rooms.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "34353CE1DFAF0A747FBB40FB1451E5D13BA9BDC3C960DCB8D816AA7CE32758E0",
+      "rightImageSha256": "E0E83798B6E4760650273112BA37D2F488AC722C64BC6D43380CBDB32B06A919",
+      "output": "目標與成品/desktop-04-rooms.png",
+      "sha256": "71325D5C3615904DFEB83902C71BC5F404DFE053DD016A95C499625FB8E04684"
+    },
+    {
+      "device": "desktop",
+      "id": "COM-route",
+      "section": "施工圖接線表",
+      "title": "IC 黑色 COM 第一條線接到梳妝燈 B 端",
+      "leftLabel": "8.15 同一份實接資料",
+      "rightLabel": "8.16 實際下一接點",
+      "leftSource": "work/stage8/8.16/qa/before/desktop-COM-route.png",
+      "rightSource": "work/stage8/8.16/qa/release-c/desktop-COM-route.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "594A34439533FE250F99F9DFFF88DB83D74C4912FB9EF995F470B22D8A6F6843",
+      "rightImageSha256": "E0F2D54BB32906B77D82073E0D7935FA572C136C1446793DD93BF0DE21B47587",
+      "output": "施工圖接線表/desktop-COM-route.png",
+      "sha256": "49BA3480C3EE6E53AD49CEA775F7B55DF1E393B8569415BC961C7644F75DEA08"
+    },
+    {
+      "device": "mobile",
+      "id": "room-notice",
+      "section": "房間切換提示",
+      "title": "切到臥室後打開牆壁開關時的提示及實接導線位置",
+      "leftLabel": "調整前的 8.16 候選",
+      "rightLabel": "本機受測成品",
+      "leftSource": "work/stage8/8.16/qa/room-notice-before/mobile-D3-臥室-開牆壁開關.png",
+      "rightSource": "work/stage8/8.16/rooms/final-c/mobile-D3-臥室-開牆壁開關.png",
+      "leftAppSha256": "A8CFAFCEF833C5CE00922326A18A526A1951B68CCBBEA82374638332CAE28CF6",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "5391D7896C74122C3144F19A3B2E6D7A2DFB952E3041D88920505ED1B43F39C7",
+      "rightImageSha256": "0BB2D3EA9A0ADD5FDCA7634B47DA417E363404C5719BAEDB865B5B0CD1B1224D",
+      "output": "房間切換提示/mobile-room-notice.png",
+      "sha256": "188F443B36375E1A51DF079DBE871675B5EB64617970319F40657BCF3064F304"
+    },
+    {
+      "device": "desktop",
+      "id": "room-notice",
+      "section": "房間切換提示",
+      "title": "切到臥室後打開牆壁開關時的提示及實接導線位置",
+      "leftLabel": "調整前的 8.16 候選",
+      "rightLabel": "本機受測成品",
+      "leftSource": "work/stage8/8.16/qa/room-notice-before/desktop-D3-臥室-開牆壁開關.png",
+      "rightSource": "work/stage8/8.16/rooms/final-c/desktop-D3-臥室-開牆壁開關.png",
+      "leftAppSha256": "A8CFAFCEF833C5CE00922326A18A526A1951B68CCBBEA82374638332CAE28CF6",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "CC5C555520191D5C6390DCCF568C6FB68DFABD8A6321C9FB1C87A137996077B7",
+      "rightImageSha256": "CC5C555520191D5C6390DCCF568C6FB68DFABD8A6321C9FB1C87A137996077B7",
+      "output": "房間切換提示/desktop-room-notice.png",
+      "sha256": "A5650BEC254CE760A1F03A26E54A9BCD6FF105FDA4069C643C787DC8CEA6C83A"
+    },
+    {
+      "device": "mobile",
+      "id": "room",
+      "section": "接線圖提示幾何",
+      "title": "以實際命中點檢查房間切換提示與電位、控制、線段",
+      "leftLabel": "調整前的 8.16 候選",
+      "rightLabel": "本機受測成品",
+      "leftSource": "work/stage8/8.16/touch/clearance-b/mobile-room.png",
+      "rightSource": "work/stage8/8.16/touch/clearance-c/mobile-room.png",
+      "leftAppSha256": "A8CFAFCEF833C5CE00922326A18A526A1951B68CCBBEA82374638332CAE28CF6",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "D47384E8CA44FB7C890A72AF228CC51638F5A0044B7FCED2A86B3C1F0632F812",
+      "rightImageSha256": "78681D8ACE9F187EBE3B95F5D762957181341857708ADEA6B405FE524165798B",
+      "output": "接線圖提示幾何/mobile-room.png",
+      "sha256": "8C971716CF48623F23C308B630E42EE0281B4BEA1AC13A58C8D99C5507EA3CF6"
+    },
+    {
+      "device": "mobile",
+      "id": "issue",
+      "section": "接線圖提示幾何",
+      "title": "以實際命中點檢查有缺腳的房間切換提示與電位、控制、線段",
+      "leftLabel": "調整前的 8.16 候選",
+      "rightLabel": "本機受測成品",
+      "leftSource": "work/stage8/8.16/touch/clearance-b/mobile-issue.png",
+      "rightSource": "work/stage8/8.16/touch/clearance-c/mobile-issue.png",
+      "leftAppSha256": "A8CFAFCEF833C5CE00922326A18A526A1951B68CCBBEA82374638332CAE28CF6",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "9A31937765472B226DE7064CCBFA1E405E7FD750A3CBF9AFA22CD62F9C0E42EF",
+      "rightImageSha256": "ADF8420A250018CBB8D9C455744EAC66736CD358527EEA710C3B8B8723CF9523",
+      "output": "接線圖提示幾何/mobile-issue.png",
+      "sha256": "65ACAC5488D3CBBBB0DA2EDE8DD9810933B48AEB00611F2DC8BA148886286EDA"
+    },
+    {
+      "device": "mobile",
+      "id": "edit",
+      "section": "接線圖提示幾何",
+      "title": "以實際命中點檢查接線編輯提示與電位、控制、線段",
+      "leftLabel": "調整前的 8.16 候選",
+      "rightLabel": "本機受測成品",
+      "leftSource": "work/stage8/8.16/touch/clearance-b/mobile-edit.png",
+      "rightSource": "work/stage8/8.16/touch/clearance-c/mobile-edit.png",
+      "leftAppSha256": "A8CFAFCEF833C5CE00922326A18A526A1951B68CCBBEA82374638332CAE28CF6",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "516A41232C0041879A313387DFBE8FBC39A216126684DECECA4522310A636ABA",
+      "rightImageSha256": "E6CAE13F4FF9754EDE2784ABDAA5C04C49EA9D4C160AD7304F3C1841E0B27980",
+      "output": "接線圖提示幾何/mobile-edit.png",
+      "sha256": "C1EAFFB5E688CB4636471AF7D09BF9961DF30C59233AF86B4716BC92CD87353C"
+    },
+    {
+      "device": "desktop",
+      "id": "room",
+      "section": "接線圖提示幾何",
+      "title": "以實際命中點檢查房間切換提示與電位、控制、線段",
+      "leftLabel": "調整前的 8.16 候選",
+      "rightLabel": "本機受測成品",
+      "leftSource": "work/stage8/8.16/touch/clearance-b/desktop-room.png",
+      "rightSource": "work/stage8/8.16/touch/clearance-c/desktop-room.png",
+      "leftAppSha256": "A8CFAFCEF833C5CE00922326A18A526A1951B68CCBBEA82374638332CAE28CF6",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "77CF2E3AFA45D6CCDDD5D10CDCB7FD6312C967618C8B451BC4FC70305A7C128D",
+      "rightImageSha256": "2E7172133187F8DB8FDE1F8DC3AC80376F9D5971D6A04144321552185B40584F",
+      "output": "接線圖提示幾何/desktop-room.png",
+      "sha256": "28625F1E35ACD6B4C5D78BD39A8F67ED7FCDBC0F25896C19E5B1D995DC1E3D9A"
+    },
+    {
+      "device": "desktop",
+      "id": "issue",
+      "section": "接線圖提示幾何",
+      "title": "以實際命中點檢查有缺腳的房間切換提示與電位、控制、線段",
+      "leftLabel": "調整前的 8.16 候選",
+      "rightLabel": "本機受測成品",
+      "leftSource": "work/stage8/8.16/touch/clearance-b/desktop-issue.png",
+      "rightSource": "work/stage8/8.16/touch/clearance-c/desktop-issue.png",
+      "leftAppSha256": "A8CFAFCEF833C5CE00922326A18A526A1951B68CCBBEA82374638332CAE28CF6",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "87CE9EBF3095718F20EF2032F45BC9BC5B8946936D87A1A6F3259D60B8F1A957",
+      "rightImageSha256": "65C3ECA259418AFAAC04B0A9E4636FC473C60B486C1D47025B4C4819F3AB1CAC",
+      "output": "接線圖提示幾何/desktop-issue.png",
+      "sha256": "C9269166C0FC6A51287B14DAE8E973E522D1E0951E26645DBC0EB5D26D1719FC"
+    },
+    {
+      "device": "desktop",
+      "id": "edit",
+      "section": "接線圖提示幾何",
+      "title": "以實際命中點檢查接線編輯提示與電位、控制、線段",
+      "leftLabel": "調整前的 8.16 候選",
+      "rightLabel": "本機受測成品",
+      "leftSource": "work/stage8/8.16/touch/clearance-b/desktop-edit.png",
+      "rightSource": "work/stage8/8.16/touch/clearance-c/desktop-edit.png",
+      "leftAppSha256": "A8CFAFCEF833C5CE00922326A18A526A1951B68CCBBEA82374638332CAE28CF6",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "979D6F7B46C9B0026E5F45F9F69D711B4B29C37C36BC774B6641296505AD0B84",
+      "rightImageSha256": "7E1587F3AB6F307EFDD9913E5A34131A444AC6557C1FDE3CBF57B746D3B4290A",
+      "output": "接線圖提示幾何/desktop-edit.png",
+      "sha256": "797A38556A43C5EC9E38334BA2F8435956DD37BA313AB607721184B1B2745F3A"
+    },
+    {
+      "device": "mobile",
+      "id": "room-manager",
+      "section": "鍵盤操作",
+      "title": "頁首開房間管理",
+      "leftLabel": "8.15 鍵盤操作",
+      "rightLabel": "8.16 鍵盤操作",
+      "leftSource": "work/stage8/8.16/keyboard/baseline/mobile-room-manager.png",
+      "rightSource": "work/stage8/8.16/keyboard/final/mobile-room-manager.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "9DD3B632A389E26359721F10B5C79396A28991C2017BA066143BE4D56E24AE6E",
+      "rightImageSha256": "9DD3B632A389E26359721F10B5C79396A28991C2017BA066143BE4D56E24AE6E",
+      "output": "鍵盤操作/mobile-room-manager.png",
+      "sha256": "3FCF1401E6819D3D4FDC41079056E99EE2B716DB3950C630A8F21B8139394211"
+    },
+    {
+      "device": "mobile",
+      "id": "sheet-lamp",
+      "section": "鍵盤操作",
+      "title": "施工圖燈卡",
+      "leftLabel": "8.15 鍵盤操作",
+      "rightLabel": "8.16 鍵盤操作",
+      "leftSource": "work/stage8/8.16/keyboard/baseline/mobile-sheet-lamp.png",
+      "rightSource": "work/stage8/8.16/keyboard/final/mobile-sheet-lamp.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "1F33976CFC99F47E6765EDAEB88F80E01C90952515A509A359C0328968821FBF",
+      "rightImageSha256": "1F33976CFC99F47E6765EDAEB88F80E01C90952515A509A359C0328968821FBF",
+      "output": "鍵盤操作/mobile-sheet-lamp.png",
+      "sha256": "25443FC15233B7F35F0495A54213839BED4068C7A309294627A838AC7E780FE3"
+    },
+    {
+      "device": "mobile",
+      "id": "lamp-focus-restored",
+      "section": "鍵盤操作",
+      "title": "關閉後焦點退回原燈",
+      "leftLabel": "8.15 鍵盤操作",
+      "rightLabel": "8.16 鍵盤操作",
+      "leftSource": "work/stage8/8.16/keyboard/baseline/mobile-lamp-focus-restored.png",
+      "rightSource": "work/stage8/8.16/keyboard/final/mobile-lamp-focus-restored.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "6F35A941363FF46C3A9EC56C935264F66B2D84257693B7E284DB02ACAEFDBAEC",
+      "rightImageSha256": "6F35A941363FF46C3A9EC56C935264F66B2D84257693B7E284DB02ACAEFDBAEC",
+      "output": "鍵盤操作/mobile-lamp-focus-restored.png",
+      "sha256": "2B50D2542A00A989386B6AA98526E9E0FAD3559B8A84253CC597043A129F60DD"
+    },
+    {
+      "device": "desktop",
+      "id": "room-manager",
+      "section": "鍵盤操作",
+      "title": "頁首開房間管理",
+      "leftLabel": "8.15 鍵盤操作",
+      "rightLabel": "8.16 鍵盤操作",
+      "leftSource": "work/stage8/8.16/keyboard/baseline/desktop-room-manager.png",
+      "rightSource": "work/stage8/8.16/keyboard/final/desktop-room-manager.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "DDE18DB27D2F96415082992142F76CC2DF8D98715C9866146A075C9B700A1E42",
+      "rightImageSha256": "DDE18DB27D2F96415082992142F76CC2DF8D98715C9866146A075C9B700A1E42",
+      "output": "鍵盤操作/desktop-room-manager.png",
+      "sha256": "3849EC980E52EBF9EEEA72EF0CC9110AFC31D7AF318E61A535D5BD422483AE89"
+    },
+    {
+      "device": "desktop",
+      "id": "sheet-lamp",
+      "section": "鍵盤操作",
+      "title": "施工圖燈卡",
+      "leftLabel": "8.15 鍵盤操作",
+      "rightLabel": "8.16 鍵盤操作",
+      "leftSource": "work/stage8/8.16/keyboard/baseline/desktop-sheet-lamp.png",
+      "rightSource": "work/stage8/8.16/keyboard/final/desktop-sheet-lamp.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "6809BAEA677E47A728377199A138AD83E624135045A015A08063228EB6CAF195",
+      "rightImageSha256": "6809BAEA677E47A728377199A138AD83E624135045A015A08063228EB6CAF195",
+      "output": "鍵盤操作/desktop-sheet-lamp.png",
+      "sha256": "E46505294447921ECBBFD4E59500BA8487BDB9795605049864E715BE97B2641A"
+    },
+    {
+      "device": "desktop",
+      "id": "lamp-focus-restored",
+      "section": "鍵盤操作",
+      "title": "關閉後焦點退回原燈",
+      "leftLabel": "8.15 鍵盤操作",
+      "rightLabel": "8.16 鍵盤操作",
+      "leftSource": "work/stage8/8.16/keyboard/baseline/desktop-lamp-focus-restored.png",
+      "rightSource": "work/stage8/8.16/keyboard/final/desktop-lamp-focus-restored.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "8EC5EDAFDC0CA582B950A1D4CC3AF8830B99DA62E5A1BE0F0F6B8F1CA75BBD4B",
+      "rightImageSha256": "8EC5EDAFDC0CA582B950A1D4CC3AF8830B99DA62E5A1BE0F0F6B8F1CA75BBD4B",
+      "output": "鍵盤操作/desktop-lamp-focus-restored.png",
+      "sha256": "3FEFFE0FF0DC72F5B858B1CD1FE688C33342AA7C1D59A91AA15C5529523881A1"
+    },
+    {
+      "device": "mobile",
+      "id": "layout-menu-return",
+      "section": "鍵盤焦點",
+      "title": "布局・關閉備料表",
+      "leftLabel": "8.15 按 Esc 後",
+      "rightLabel": "8.16 按 Esc 後",
+      "leftSource": "work/stage8/8.16/keyboard/focus-before/mobile-layout-menu-return.png",
+      "rightSource": "work/stage8/8.16/keyboard/focus-after/mobile-layout-menu-return.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "B59AD30C3BD1BED3E12F30FF7D74698DE1E600C7F32334A502D5E2F9ADA9B9AF",
+      "rightImageSha256": "71D47670A6D43A31AF43B968EA44A8DDAB29FF5C5E3A694BCEAD6E90324291E8",
+      "output": "鍵盤焦點/mobile-layout-menu-return.png",
+      "sha256": "48E70324373FFB1FDFDCFE30887EFDE84AE892A5E72D03173D7E4B08F5966DDB"
+    },
+    {
+      "device": "mobile",
+      "id": "space-lamp-return",
+      "section": "鍵盤焦點",
+      "title": "房間建模・關閉崁燈詳情",
+      "leftLabel": "8.15 按 Esc 後",
+      "rightLabel": "8.16 按 Esc 後",
+      "leftSource": "work/stage8/8.16/keyboard/focus-before/mobile-space-lamp-return.png",
+      "rightSource": "work/stage8/8.16/keyboard/focus-after/mobile-space-lamp-return.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "50EAE8A73ABFDE9C30FAAD0B75355FC1C083F173458B875A9FD71107057D3058",
+      "rightImageSha256": "F7BAACC6B095222346350DD1501EABF7E2DE01D22E5E362A772C06AB8E736274",
+      "output": "鍵盤焦點/mobile-space-lamp-return.png",
+      "sha256": "A7601B524FB453207233F52660A419E6E6696C5475B9C86C89960F73757DDCDF"
+    },
+    {
+      "device": "desktop",
+      "id": "layout-menu-return",
+      "section": "鍵盤焦點",
+      "title": "布局・關閉現場接線盒設定",
+      "leftLabel": "8.15 按 Esc 後",
+      "rightLabel": "8.16 按 Esc 後",
+      "leftSource": "work/stage8/8.16/keyboard/focus-before/desktop-layout-menu-return.png",
+      "rightSource": "work/stage8/8.16/keyboard/focus-after/desktop-layout-menu-return.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "5F5FC1E47C0B727CC56901E4B8E5DC642C6033D7729224CF8B2985FC88B04685",
+      "rightImageSha256": "ECF41DBAB1739AD5D14A6C69335EC8CDCEE26C2B2760C288C83DB0B668B21A38",
+      "output": "鍵盤焦點/desktop-layout-menu-return.png",
+      "sha256": "7BFF31D9DFBCFCAD5B23D7C764C6FA432945CEF6D2AF1FFB25DE92AFF904E63C"
+    },
+    {
+      "device": "desktop",
+      "id": "space-lamp-return",
+      "section": "鍵盤焦點",
+      "title": "房間建模・關閉崁燈詳情",
+      "leftLabel": "8.15 按 Esc 後",
+      "rightLabel": "8.16 按 Esc 後",
+      "leftSource": "work/stage8/8.16/keyboard/focus-before/desktop-space-lamp-return.png",
+      "rightSource": "work/stage8/8.16/keyboard/focus-after/desktop-space-lamp-return.png",
+      "leftAppSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "4A81BE0EC75066A40B3953B1508F718E6B47C1E133B08FA87FCDE1D12834D669",
+      "rightImageSha256": "4A81BE0EC75066A40B3953B1508F718E6B47C1E133B08FA87FCDE1D12834D669",
+      "output": "鍵盤焦點/desktop-space-lamp-return.png",
+      "sha256": "9144F83E13B0119713EF2DAEFB9C4712ACBF26E568950B4BD711CF57B8FA9C07"
+    },
+    {
+      "device": "mobile",
+      "id": "07-welcome",
+      "section": "目標與成品",
+      "title": "04 初次開案・鍵盤選擇",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品・以鍵盤巡覽",
+      "leftSource": "work/stage8/8.16/target04/07-welcome-手機.png",
+      "rightSource": "work/stage8/8.16/keyboard/recovery-release-c/mobile-welcome.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "21CB22FA33D30A52F08A9244812C6B431A7DB6C67FC3F0E9E6C4961DA578EFF1",
+      "rightImageSha256": "24A5EE2EB21CA94A17618FD88BAA5DAB27AC2C42272F80B326B4AA0826A8F938",
+      "output": "目標與成品/mobile-07-welcome.png",
+      "sha256": "41F3D42BCB9D080BE51FECA9F067B330A942A9467D1262D317E630FD519E0832"
+    },
+    {
+      "device": "desktop",
+      "id": "07-welcome",
+      "section": "目標與成品",
+      "title": "04 初次開案・鍵盤選擇",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品・以鍵盤巡覽",
+      "leftSource": "work/stage8/8.16/target04/07-welcome-桌面.png",
+      "rightSource": "work/stage8/8.16/keyboard/recovery-release-c/desktop-welcome.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "E18733005E1F6201035C9425A20A17F34BD9F323C4488928E1E112FEE4421645",
+      "rightImageSha256": "A49D170CD4CA6CE924B4E2E9F5292602EC6627143A9F43C1300C79702681BA19",
+      "output": "目標與成品/desktop-07-welcome.png",
+      "sha256": "B1CC54EAA127BE7F1A1BE3AA05AE085CD2C469DBDC0075BBE14D0DA8A94F3FF2"
+    },
+    {
+      "device": "desktop",
+      "id": "file-welcome",
+      "section": "鍵盤焦點",
+      "title": "從檔案重新選案，Esc 的返回位置",
+      "leftLabel": "修正前的鍵盤候選",
+      "rightLabel": "8.16 回到檔案",
+      "leftSource": "work/stage8/8.16/layout-keys/c/desktop-layout-重新選擇專案-返回.png",
+      "rightSource": "work/stage8/8.16/keyboard/layout-release-c/desktop-layout-重新選擇專案-返回.png",
+      "leftAppSha256": "B94C64E43ED6E924F38D34FEA42582FA9A08645EBC78699C29E355BE059A07FA",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "CDBF250E989D10129D8D5FDF62FD8093626C3C2253080DF8DE06B97B1A9598C3",
+      "rightImageSha256": "CDBF250E989D10129D8D5FDF62FD8093626C3C2253080DF8DE06B97B1A9598C3",
+      "output": "鍵盤焦點/desktop-file-welcome.png",
+      "sha256": "B474CDD6744FF76F0FDCBDD05DF985D02A89733553DEB574BF73625281A4BE87"
+    },
+    {
+      "device": "mobile",
+      "id": "mobile-organized",
+      "section": "接線圖減雜",
+      "title": "同一份15條實接導線，保留燈 1 到燈 3 的 A 端跳線",
+      "leftLabel": "v4.29 手機整線",
+      "rightLabel": "8.16 手機整線",
+      "leftSource": "work/stage8/8.16/declutter/release-c/v4.29-mobile-organized.png",
+      "rightSource": "work/stage8/8.16/declutter/release-c/current-mobile-organized.png",
+      "leftAppSha256": "DAB0C8D4943CCC9238A4FED6E5DB6AD3A7056DCA19225D158A87825E3E1EC493",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "D6BBB8BF5914FDCC5FCEFA0890756F365EBCDA196F8CDAFDEF503B96A83F31CE",
+      "rightImageSha256": "C6C168588563984E632EB1B317F35A99FF7F2765D3FCB73A203D8A71194768EB",
+      "output": "接線圖減雜/mobile-mobile-organized.png",
+      "sha256": "DEE7EFBFF62DA84BB28123D76DC2E75FE760FB1B2F0D0D3E2F9996EC4EF24294"
+    },
+    {
+      "device": "mobile",
+      "id": "review-C",
+      "section": "目標與成品",
+      "title": "01 審查 C 實際跳線",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品",
+      "leftSource": "work/stage8/8.16/target01/shots/mobile-08-審查C系列接法.png",
+      "rightSource": "work/stage8/8.16/declutter/release-c/current-mobile-organized.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "9E2B95E292E87715FD3B8EB2106BE7399C7425BCBB291FB60D38C3C19DAA61D4",
+      "rightImageSha256": "C6C168588563984E632EB1B317F35A99FF7F2765D3FCB73A203D8A71194768EB",
+      "output": "目標與成品/mobile-review-C.png",
+      "sha256": "DA15404FC3E60767960C956BFD740E4EC935D9FA51330AB459BEB7CE0E4FCBAF"
+    },
+    {
+      "device": "desktop",
+      "id": "desktop-normal",
+      "section": "接線圖減雜",
+      "title": "同一份15條實接導線，保留燈 1 到燈 3 的 A 端跳線",
+      "leftLabel": "v4.29 桌面一般",
+      "rightLabel": "8.16 桌面一般",
+      "leftSource": "work/stage8/8.16/declutter/release-c/v4.29-desktop-normal.png",
+      "rightSource": "work/stage8/8.16/declutter/release-c/current-desktop-normal.png",
+      "leftAppSha256": "DAB0C8D4943CCC9238A4FED6E5DB6AD3A7056DCA19225D158A87825E3E1EC493",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "F38A97AC0EE7315AA6F9CD4DF0315922A3D3874D911E47BBA8CB2C7F78370580",
+      "rightImageSha256": "B023A4E1A2BF9FA2ECF57F37885408272685DF06BCFA03BDDDF467053DD0803E",
+      "output": "接線圖減雜/desktop-desktop-normal.png",
+      "sha256": "B57A2BE8B350A18DD9122B5EE7FC8BE83F0D069A587EB1A3052A2065EABF0BED"
+    },
+    {
+      "device": "desktop",
+      "id": "review-C",
+      "section": "目標與成品",
+      "title": "01 審查 C 實際跳線",
+      "leftLabel": "目標稿",
+      "rightLabel": "成品",
+      "leftSource": "work/stage8/8.16/target01/shots/desktop-08-審查C系列接法.png",
+      "rightSource": "work/stage8/8.16/declutter/release-c/current-desktop-normal.png",
+      "leftAppSha256": null,
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "3D0972952B1163B602CA3FD1AA5F149767645C194FE89EAC1DD8D1DF7568FEAF",
+      "rightImageSha256": "B023A4E1A2BF9FA2ECF57F37885408272685DF06BCFA03BDDDF467053DD0803E",
+      "output": "目標與成品/desktop-review-C.png",
+      "sha256": "CE33B23E6C279DD818180F88026E6325D426004F927023B4F46C24E0E5B273D5"
+    },
+    {
+      "device": "desktop",
+      "id": "desktop-organized",
+      "section": "接線圖減雜",
+      "title": "同一份15條實接導線，保留燈 1 到燈 3 的 A 端跳線",
+      "leftLabel": "v4.29 桌面整線",
+      "rightLabel": "8.16 桌面整線",
+      "leftSource": "work/stage8/8.16/declutter/release-c/v4.29-desktop-organized.png",
+      "rightSource": "work/stage8/8.16/declutter/release-c/current-desktop-organized.png",
+      "leftAppSha256": "DAB0C8D4943CCC9238A4FED6E5DB6AD3A7056DCA19225D158A87825E3E1EC493",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "1CFFAA9C54DA53EEAAA8DC361884F63C0647EB254A865AC11DBE18A43C37D5FB",
+      "rightImageSha256": "2C6E656AF2CB501691797EA54410E05E4387A0884B6AE9A7B5DECD0F8EDBD912",
+      "output": "接線圖減雜/desktop-desktop-organized.png",
+      "sha256": "D27CE7D39C8092211D65CB8665910B43C409138E9050269554B7D64A2C944647"
+    },
+    {
+      "device": "mobile",
+      "id": "current-mobile-organized-tail",
+      "section": "接線圖減雜",
+      "title": "同一專案捲到後段",
+      "leftLabel": "v4.29",
+      "rightLabel": "8.16",
+      "leftSource": "work/stage8/8.16/declutter/release-c/v4.29-mobile-organized-tail.png",
+      "rightSource": "work/stage8/8.16/declutter/release-c/current-mobile-organized-tail.png",
+      "leftAppSha256": "DAB0C8D4943CCC9238A4FED6E5DB6AD3A7056DCA19225D158A87825E3E1EC493",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "9EAE94FAC33CD29E04BB7C36314FA13011426D39BB8FD80582147DF5C6A805D5",
+      "rightImageSha256": "9A6AB027CAA09CEC2DA2A9CB7CE880EDE6B63D9089BF4643BDAD41183A8C94CD",
+      "output": "接線圖減雜/mobile-current-mobile-organized-tail.png",
+      "sha256": "7B55FDCD5D0044AE6966C636A390ED96969CFFAB50D23F50A0F4BC4F1C416B9E"
+    },
+    {
+      "device": "mobile",
+      "id": "touch-A1-edit-demo",
+      "section": "手機觸控",
+      "title": "A1 示範接線與主案",
+      "leftLabel": "v4.29 相同觸控動作",
+      "rightLabel": "8.16 相同觸控動作",
+      "leftSource": "work/stage8/8.16/touch/before-final/touch-A1-edit-demo.png",
+      "rightSource": "work/stage8/8.16/touch/release-c/touch-A1-edit-demo.png",
+      "leftAppSha256": "DAB0C8D4943CCC9238A4FED6E5DB6AD3A7056DCA19225D158A87825E3E1EC493",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "9D418EBBC5F3FAA2D2E08DCD783E27D221FF037FDE116D4E7F7058922A261105",
+      "rightImageSha256": "CD7F60EE0BB587DE14F214A8D95760D25A725949C26497A6E1A1F6633A5B7F05",
+      "output": "手機觸控/mobile-touch-A1-edit-demo.png",
+      "sha256": "71785897E8FCD698882A8286DE4A0D4F0C9BC1161C83D5CAFD9BD8212C5F4AF6"
+    },
+    {
+      "device": "mobile",
+      "id": "touch-A1-swiped",
+      "section": "手機觸控",
+      "title": "A1 滑過異色端子",
+      "leftLabel": "v4.29 相同觸控動作",
+      "rightLabel": "8.16 相同觸控動作",
+      "leftSource": "work/stage8/8.16/touch/before-final/touch-A1-swiped.png",
+      "rightSource": "work/stage8/8.16/touch/release-c/touch-A1-swiped.png",
+      "leftAppSha256": "DAB0C8D4943CCC9238A4FED6E5DB6AD3A7056DCA19225D158A87825E3E1EC493",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "404FE2CCB8BA13BBB0C8704587A8F7D1CB0DF3F9B5423E6548A992767AAE705B",
+      "rightImageSha256": "6B26AD0360FFF7E1023A659CF3F85F551C0CB48D9E00F1D3B6C8F15905F79604",
+      "output": "手機觸控/mobile-touch-A1-swiped.png",
+      "sha256": "72907EE9495B4D9A8C96870848709A4FB079F857669F73D984C0DD04C93FFFB6"
+    },
+    {
+      "device": "mobile",
+      "id": "touch-A6-second",
+      "section": "手機觸控",
+      "title": "A6 連點兩個實體手柄",
+      "leftLabel": "v4.29 相同觸控動作",
+      "rightLabel": "8.16 相同觸控動作",
+      "leftSource": "work/stage8/8.16/touch/before-final/touch-A6-second.png",
+      "rightSource": "work/stage8/8.16/touch/release-c/touch-A6-second.png",
+      "leftAppSha256": "DAB0C8D4943CCC9238A4FED6E5DB6AD3A7056DCA19225D158A87825E3E1EC493",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "FCD94A5230D553E82AD9553569E6E611C674AD966E8A380AEB77B27026B2388E",
+      "rightImageSha256": "8A49AEF2C65011852B8BF44EA2787598D1447A9572E895A19FBF650AFCB61BCE",
+      "output": "手機觸控/mobile-touch-A6-second.png",
+      "sha256": "2C1D2072F3CB2E9F6FE354426015DC00076F6C32822E098DE787D8F804CA1376"
+    },
+    {
+      "device": "mobile",
+      "id": "touch-A9-back",
+      "section": "手機觸控",
+      "title": "A9 系統返回",
+      "leftLabel": "v4.29 相同觸控動作",
+      "rightLabel": "8.16 相同觸控動作",
+      "leftSource": "work/stage8/8.16/touch/before-final/touch-A9-back.png",
+      "rightSource": "work/stage8/8.16/touch/release-c/touch-A9-back.png",
+      "leftAppSha256": "DAB0C8D4943CCC9238A4FED6E5DB6AD3A7056DCA19225D158A87825E3E1EC493",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "FB32313E11BC8FFBD5310A1660E630B64CEDB4622F8462A5EAE2D5464AC8279E",
+      "rightImageSha256": "8BC7A9DB8FD5996A585FF38B3DA2B124F4EAAB4302BA5DC79560B3F600BB289F",
+      "output": "手機觸控/mobile-touch-A9-back.png",
+      "sha256": "676B98E64BC85556337111EF82F5E06B922A507382D71AF1420FB155D15C2D34"
+    },
+    {
+      "device": "mobile",
+      "id": "touch-A9-card",
+      "section": "手機觸控",
+      "title": "A9 點施工圖的燈",
+      "leftLabel": "v4.29 相同觸控動作",
+      "rightLabel": "8.16 相同觸控動作",
+      "leftSource": "work/stage8/8.16/touch/before-final/touch-A9-card.png",
+      "rightSource": "work/stage8/8.16/touch/release-c/touch-A9-card.png",
+      "leftAppSha256": "DAB0C8D4943CCC9238A4FED6E5DB6AD3A7056DCA19225D158A87825E3E1EC493",
+      "rightAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "leftImageSha256": "4063F04165DDF0D06518B607AD42A2B03C0E344F5A6B508EC3F6898A6810F839",
+      "rightImageSha256": "0AA100D6BBCE7019693C63DF3840EF87EC3A1F530996FB7CDB30CAE36714DFB1",
+      "output": "手機觸控/mobile-touch-A9-card.png",
+      "sha256": "5C718D3F02AB5D7B795EE916BCD75ECA210A5C3AF484883ADB23862A2E24495C"
+    },
+    {
+      "device": "mobile",
+      "id": "換成PNG",
+      "section": "元件圖材",
+      "title": "同一接線畫面的控制器圖材替換驗證",
+      "leftLabel": "正式成品內建圖材",
+      "rightLabel": "測試副本換入點陣圖",
+      "leftSource": "work/stage8/8.16/art/final-c-pixels/mobile-original.png",
+      "rightSource": "work/stage8/8.16/art/final-c-pixels/mobile-raster.png",
+      "leftAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "rightAppSha256": "8FE37114E6465FBEB0DF6004C7A400AE093E6CEA0BA25378A2E92323E3DF7597",
+      "leftImageSha256": "0E90FB85B2392EB8B0EF7F3C5317CE13BDC2CFB3ECCC4DCE3DA0FF08EB42B7A4",
+      "rightImageSha256": "7581CBD20403EF70646D2AD81E2F8E48D194776AF8688335406483C4D1A74839",
+      "output": "元件圖材/mobile-換成PNG.png",
+      "sha256": "FC65C03E0C8E20BAB49D368F4E99C4C05ED24AE560EC96AC227FBFBFE56FC660"
+    },
+    {
+      "device": "mobile",
+      "id": "換成JPEG",
+      "section": "元件圖材",
+      "title": "士林 BH 1P 20 A 正面圖材替換驗證",
+      "leftLabel": "正式成品內建圖材",
+      "rightLabel": "測試副本換入 JPEG",
+      "leftSource": "work/stage8/8.16/art/final-c-pixels/mobile-panel-original.png",
+      "rightSource": "work/stage8/8.16/art/final-c-pixels/mobile-panel-raster.png",
+      "leftAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "rightAppSha256": "8EA48BECEBEDDDD2660BB64214EF4A09DE134DE0AE5FACB2A4FC1EBDD6F93A03",
+      "leftImageSha256": "C4791E293EAB58A9B2E3CC9B634FFDC64E165D49274F87320BEA06B328013B26",
+      "rightImageSha256": "4A27001EE943FC7862499D27676200105E9809A02DE38060496B307B4FC496A4",
+      "output": "元件圖材/mobile-換成JPEG.png",
+      "sha256": "BAD260F8EE1A30B7EC914EC90AA9D195AE22B1466E732DC4294C5C4FF97DE99B"
+    },
+    {
+      "device": "desktop",
+      "id": "換成PNG",
+      "section": "元件圖材",
+      "title": "同一接線畫面的控制器圖材替換驗證",
+      "leftLabel": "正式成品內建圖材",
+      "rightLabel": "測試副本換入點陣圖",
+      "leftSource": "work/stage8/8.16/art/final-c-pixels/desktop-original.png",
+      "rightSource": "work/stage8/8.16/art/final-c-pixels/desktop-raster.png",
+      "leftAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "rightAppSha256": "8FE37114E6465FBEB0DF6004C7A400AE093E6CEA0BA25378A2E92323E3DF7597",
+      "leftImageSha256": "1AF196571C52EA6B4167E7FEB7F0BFA3705F909CB3AECA7896A4578FEDB30981",
+      "rightImageSha256": "6F2DE6D52357B5DB48D70FB667CA86F1105F8959F44DFAADCD3B3A13FD6D825C",
+      "output": "元件圖材/desktop-換成PNG.png",
+      "sha256": "964D09741CD4181926C912CE6C9FF5C9EEE4EE395BACD4A6264027FC79B125E4"
+    },
+    {
+      "device": "desktop",
+      "id": "換成JPEG",
+      "section": "元件圖材",
+      "title": "士林 BH 1P 20 A 正面圖材替換驗證",
+      "leftLabel": "正式成品內建圖材",
+      "rightLabel": "測試副本換入 JPEG",
+      "leftSource": "work/stage8/8.16/art/final-c-pixels/desktop-panel-original.png",
+      "rightSource": "work/stage8/8.16/art/final-c-pixels/desktop-panel-raster.png",
+      "leftAppSha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+      "rightAppSha256": "8EA48BECEBEDDDD2660BB64214EF4A09DE134DE0AE5FACB2A4FC1EBDD6F93A03",
+      "leftImageSha256": "471DDBF79D8C530AB602D8AAC51D1F36D7B0C8C6FC6CFB4B1A49C84DF1B2BA2E",
+      "rightImageSha256": "A28283F646C4AE1BF2C97FAFB822DC7A400CCB31DF73B9AD2E4077FD3E7BDB25",
+      "output": "元件圖材/desktop-換成JPEG.png",
+      "sha256": "E42D8FCBAC65208890F84F4BED6548AAA84FE15BD1436AC6D3A0F428AD2E9495"
+    }
+  ],
+  "originals": [
+    {
+      "device": "mobile",
+      "title": "客廳-起始",
+      "source": "work/stage8/8.16/rooms/final-c/mobile-D3-客廳-起始.png",
+      "output": "三房獨立操作/mobile-D3-客廳-起始.png",
+      "sha256": "4392DC941B3C0D144E9290A19D1999EF8FD061500DC3DB68B89CF33AAD37AB7D"
+    },
+    {
+      "device": "mobile",
+      "title": "臥室-起始",
+      "source": "work/stage8/8.16/rooms/final-c/mobile-D3-臥室-起始.png",
+      "output": "三房獨立操作/mobile-D3-臥室-起始.png",
+      "sha256": "D7892128C59F54620D09C6E63EF4C461B2305EFA4A8A23F4AB0BEFC1AE170AAB"
+    },
+    {
+      "device": "mobile",
+      "title": "書房-起始",
+      "source": "work/stage8/8.16/rooms/final-c/mobile-D3-書房-起始.png",
+      "output": "三房獨立操作/mobile-D3-書房-起始.png",
+      "sha256": "AA885004744B6752395BBBFE9D117B51A5E5EBAE0DED9F181CFFBBD4BE41871B"
+    },
+    {
+      "device": "mobile",
+      "title": "書房-白輸出",
+      "source": "work/stage8/8.16/rooms/final-c/mobile-D3-書房-白輸出.png",
+      "output": "三房獨立操作/mobile-D3-書房-白輸出.png",
+      "sha256": "215DEA8620C31DC591F1D84D139EE374C6117BA6FC30653EDA4E2D1252D47ED1"
+    },
+    {
+      "device": "mobile",
+      "title": "客廳-第二段",
+      "source": "work/stage8/8.16/rooms/final-c/mobile-D3-客廳-第二段.png",
+      "output": "三房獨立操作/mobile-D3-客廳-第二段.png",
+      "sha256": "0A74904E3003B2022C7F032CEC9FBD1B0D6595D62C8F1FE36367995DEA515D27"
+    },
+    {
+      "device": "mobile",
+      "title": "臥室-開牆壁開關",
+      "source": "work/stage8/8.16/rooms/final-c/mobile-D3-臥室-開牆壁開關.png",
+      "output": "三房獨立操作/mobile-D3-臥室-開牆壁開關.png",
+      "sha256": "0BB2D3EA9A0ADD5FDCA7634B47DA417E363404C5719BAEDB865B5B0CD1B1224D"
+    },
+    {
+      "device": "mobile",
+      "title": "臥室-第四段",
+      "source": "work/stage8/8.16/rooms/final-c/mobile-D3-臥室-第四段.png",
+      "output": "三房獨立操作/mobile-D3-臥室-第四段.png",
+      "sha256": "A20CBACFE21C179E9E8093F731656B322DDD1FFA44F6185304F9566BCAF7E15F"
+    },
+    {
+      "device": "mobile",
+      "title": "臥室-分路關閉",
+      "source": "work/stage8/8.16/rooms/final-c/mobile-D3-臥室-分路關閉.png",
+      "output": "三房獨立操作/mobile-D3-臥室-分路關閉.png",
+      "sha256": "F509B8DCFEEB2B152F5344174A12E425018DFE813A07330F3AE4C7EED1492193"
+    },
+    {
+      "device": "mobile",
+      "title": "臥室-重開",
+      "source": "work/stage8/8.16/rooms/final-c/mobile-D3-臥室-重開.png",
+      "output": "三房獨立操作/mobile-D3-臥室-重開.png",
+      "sha256": "E32CCF8467438CD603594D15DD4AC31461343BFAAEEC0333EE4214F249332E98"
+    },
+    {
+      "device": "mobile",
+      "title": "書房-重開",
+      "source": "work/stage8/8.16/rooms/final-c/mobile-D3-書房-重開.png",
+      "output": "三房獨立操作/mobile-D3-書房-重開.png",
+      "sha256": "E53B77139AA4CAA3E5BBF68F92AB1FC37348342AA4DF51F620209D826ACC369F"
+    },
+    {
+      "device": "mobile",
+      "title": "客廳-重開",
+      "source": "work/stage8/8.16/rooms/final-c/mobile-D3-客廳-重開.png",
+      "output": "三房獨立操作/mobile-D3-客廳-重開.png",
+      "sha256": "0A74904E3003B2022C7F032CEC9FBD1B0D6595D62C8F1FE36367995DEA515D27"
+    },
+    {
+      "device": "desktop",
+      "title": "客廳-起始",
+      "source": "work/stage8/8.16/rooms/final-c/desktop-D3-客廳-起始.png",
+      "output": "三房獨立操作/desktop-D3-客廳-起始.png",
+      "sha256": "00F9549BB5F8F9E755434467CC3A0E7C0B46E060E746D6A801879F3C25A92C44"
+    },
+    {
+      "device": "desktop",
+      "title": "臥室-起始",
+      "source": "work/stage8/8.16/rooms/final-c/desktop-D3-臥室-起始.png",
+      "output": "三房獨立操作/desktop-D3-臥室-起始.png",
+      "sha256": "C76B294FFB6340646F5ACFBF8FBAC328A3242219C4E64E4C5A6D505A64E44F99"
+    },
+    {
+      "device": "desktop",
+      "title": "書房-起始",
+      "source": "work/stage8/8.16/rooms/final-c/desktop-D3-書房-起始.png",
+      "output": "三房獨立操作/desktop-D3-書房-起始.png",
+      "sha256": "8D191B5168487F8FE04E3C30317B636D4850D0F0FCCA5CCA9DB076CB1262C8EE"
+    },
+    {
+      "device": "desktop",
+      "title": "書房-白輸出",
+      "source": "work/stage8/8.16/rooms/final-c/desktop-D3-書房-白輸出.png",
+      "output": "三房獨立操作/desktop-D3-書房-白輸出.png",
+      "sha256": "15A51F448FAD47C497036A6B37F111D5FE82A070F0DEFCF85631D331DD6C385F"
+    },
+    {
+      "device": "desktop",
+      "title": "客廳-第二段",
+      "source": "work/stage8/8.16/rooms/final-c/desktop-D3-客廳-第二段.png",
+      "output": "三房獨立操作/desktop-D3-客廳-第二段.png",
+      "sha256": "CE98C8664D9D7EB9172396C7D445DEB3320B4B547E31A11F3905CCB58041F015"
+    },
+    {
+      "device": "desktop",
+      "title": "臥室-開牆壁開關",
+      "source": "work/stage8/8.16/rooms/final-c/desktop-D3-臥室-開牆壁開關.png",
+      "output": "三房獨立操作/desktop-D3-臥室-開牆壁開關.png",
+      "sha256": "CC5C555520191D5C6390DCCF568C6FB68DFABD8A6321C9FB1C87A137996077B7"
+    },
+    {
+      "device": "desktop",
+      "title": "臥室-第四段",
+      "source": "work/stage8/8.16/rooms/final-c/desktop-D3-臥室-第四段.png",
+      "output": "三房獨立操作/desktop-D3-臥室-第四段.png",
+      "sha256": "C0B1D9EA278AD83733ADC7067F84D4479957652C55E6A7AFE0197EF6655FB3E1"
+    },
+    {
+      "device": "desktop",
+      "title": "臥室-分路關閉",
+      "source": "work/stage8/8.16/rooms/final-c/desktop-D3-臥室-分路關閉.png",
+      "output": "三房獨立操作/desktop-D3-臥室-分路關閉.png",
+      "sha256": "E886D0B3D96A47C69B7B94E698A8AF51CFCD5583F147F82F0C00E323B2DD2A33"
+    },
+    {
+      "device": "desktop",
+      "title": "臥室-重開",
+      "source": "work/stage8/8.16/rooms/final-c/desktop-D3-臥室-重開.png",
+      "output": "三房獨立操作/desktop-D3-臥室-重開.png",
+      "sha256": "E0B6D8F9290CAF52076B5EBED9937EA0CC9D65172A73DB225F4F0BEA104F2924"
+    },
+    {
+      "device": "desktop",
+      "title": "書房-重開",
+      "source": "work/stage8/8.16/rooms/final-c/desktop-D3-書房-重開.png",
+      "output": "三房獨立操作/desktop-D3-書房-重開.png",
+      "sha256": "863E39CC3B41AC64E5C6AFB49ABD5203CDF5912DB43A4A44B03DA47BED3D8C49"
+    },
+    {
+      "device": "desktop",
+      "title": "客廳-重開",
+      "source": "work/stage8/8.16/rooms/final-c/desktop-D3-客廳-重開.png",
+      "output": "三房獨立操作/desktop-D3-客廳-重開.png",
+      "sha256": "CE98C8664D9D7EB9172396C7D445DEB3320B4B547E31A11F3905CCB58041F015"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-materials-dialog-return",
+      "source": "work/stage8/8.16/keyboard/final/mobile-materials-dialog-return.png",
+      "output": "鍵盤補充/mobile-materials-dialog-return.png",
+      "sha256": "71D47670A6D43A31AF43B968EA44A8DDAB29FF5C5E3A694BCEAD6E90324291E8"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-space-downlight-dialog-return",
+      "source": "work/stage8/8.16/keyboard/final/mobile-space-downlight-dialog-return.png",
+      "output": "鍵盤補充/mobile-space-downlight-dialog-return.png",
+      "sha256": "F7BAACC6B095222346350DD1501EABF7E2DE01D22E5E362A772C06AB8E736274"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-materials-dialog-return",
+      "source": "work/stage8/8.16/keyboard/final/desktop-materials-dialog-return.png",
+      "output": "鍵盤補充/desktop-materials-dialog-return.png",
+      "sha256": "548D8D6AA2B78E90F0FF8ECB9E188A544C45E4E4262F6335E44A990B8D0E5860"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-space-downlight-dialog-return",
+      "source": "work/stage8/8.16/keyboard/final/desktop-space-downlight-dialog-return.png",
+      "output": "鍵盤補充/desktop-space-downlight-dialog-return.png",
+      "sha256": "4A81BE0EC75066A40B3953B1508F718E6B47C1E133B08FA87FCDE1D12834D669"
+    },
+    {
+      "device": "mobile",
+      "title": "舊案分路決議",
+      "source": "work/stage8/8.16/keyboard/recovery-release-c/mobile-migration.png",
+      "output": "開案鍵盤操作/mobile-migration.png",
+      "sha256": "40DD313F1D4EB9D3448663A2A145B4556EAFA7E06D67DE8A570D3AD8E744855A"
+    },
+    {
+      "device": "mobile",
+      "title": "舊版較新存檔的選擇",
+      "source": "work/stage8/8.16/keyboard/recovery-release-c/mobile-save-conflict.png",
+      "output": "開案鍵盤操作/mobile-save-conflict.png",
+      "sha256": "9981BBEF83291A410F2773C9EAA37D490F13FC48C11740287A43088A6C495493"
+    },
+    {
+      "device": "desktop",
+      "title": "舊案分路決議",
+      "source": "work/stage8/8.16/keyboard/recovery-release-c/desktop-migration.png",
+      "output": "開案鍵盤操作/desktop-migration.png",
+      "sha256": "718EBCF4D12825E6AB86AA11E378A133D073E54CB19D16687AFE2C899A3B15EC"
+    },
+    {
+      "device": "desktop",
+      "title": "舊版較新存檔的選擇",
+      "source": "work/stage8/8.16/keyboard/recovery-release-c/desktop-save-conflict.png",
+      "output": "開案鍵盤操作/desktop-save-conflict.png",
+      "sha256": "865C27605416312D8F18A59B7207B283EE24ECD4C7E6FA15EC0E9D3659FD9EBF"
+    },
+    {
+      "device": "desktop",
+      "title": "circuit-results-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/desktop-simulator-circuit-results-dialog.png",
+      "output": "接線鍵盤操作/desktop-simulator-circuit-results-dialog.png",
+      "sha256": "289AD82689E5B455D08D0AEEF6B56455BC84DACA5B0D9ADFE30042A32F7E0A14"
+    },
+    {
+      "device": "desktop",
+      "title": "comparison-result-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/desktop-simulator-comparison-result-dialog.png",
+      "output": "接線鍵盤操作/desktop-simulator-comparison-result-dialog.png",
+      "sha256": "FBAA35BEA770AC5DED824D70F29231A4B988ACD833685BF413B4F35BB51AFE7C"
+    },
+    {
+      "device": "desktop",
+      "title": "confirm-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/desktop-simulator-confirm-dialog.png",
+      "output": "接線鍵盤操作/desktop-simulator-confirm-dialog.png",
+      "sha256": "D10A1622C00F86BEAD2FC4E585DB078D2B3C607F9906CDA3C4EB47B5900A92EB"
+    },
+    {
+      "device": "desktop",
+      "title": "controller-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/desktop-simulator-controller-dialog.png",
+      "output": "接線鍵盤操作/desktop-simulator-controller-dialog.png",
+      "sha256": "BC1B27901C7F925C9763222DDB7A31F63EEEAF7AA5B8C784BB7A4D872E0FE7A8"
+    },
+    {
+      "device": "desktop",
+      "title": "junction-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/desktop-simulator-junction-dialog.png",
+      "output": "接線鍵盤操作/desktop-simulator-junction-dialog.png",
+      "sha256": "1CCC12D575CF0018FAD95DD960F4A96A357512CF00A28C34FFA91E2F8022A3C3"
+    },
+    {
+      "device": "desktop",
+      "title": "lamp-leave-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/desktop-simulator-lamp-leave-dialog.png",
+      "output": "接線鍵盤操作/desktop-simulator-lamp-leave-dialog.png",
+      "sha256": "F50433B28E29D23E40B68DC49F6299BAB22EA68BDEC0C13F6A68DEBC42C8F0F5"
+    },
+    {
+      "device": "desktop",
+      "title": "neutral-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/desktop-simulator-neutral-dialog.png",
+      "output": "接線鍵盤操作/desktop-simulator-neutral-dialog.png",
+      "sha256": "6C5D173E58FFA6CFAE800E0B56619AE135CD6EEF119F8515BA21E8C424301CAB"
+    },
+    {
+      "device": "desktop",
+      "title": "switch-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/desktop-simulator-switch-dialog.png",
+      "output": "接線鍵盤操作/desktop-simulator-switch-dialog.png",
+      "sha256": "8A2A20A523C28A0E3227AFFA8436B1746D3A76ABD25A853E1250E0CF0C7D4AEC"
+    },
+    {
+      "device": "desktop",
+      "title": "wire-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/desktop-simulator-wire-dialog.png",
+      "output": "接線鍵盤操作/desktop-simulator-wire-dialog.png",
+      "sha256": "83D9F44613DCCAA69B89C753957631E8B73F1C65ED500AC3018A8A56E3584B27"
+    },
+    {
+      "device": "desktop",
+      "title": "wiring-issues-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/desktop-simulator-wiring-issues-dialog.png",
+      "output": "接線鍵盤操作/desktop-simulator-wiring-issues-dialog.png",
+      "sha256": "C6CC74E4E24E5208CD8D53FE37EA8FABE88DF57B5DEAA51F1E6530AD0D1629A8"
+    },
+    {
+      "device": "mobile",
+      "title": "circuit-results-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/mobile-simulator-circuit-results-dialog.png",
+      "output": "接線鍵盤操作/mobile-simulator-circuit-results-dialog.png",
+      "sha256": "35B9B641533E04E696CC47A1588AA1A7173AB27F06BE04A04D52FE4E2B0377EC"
+    },
+    {
+      "device": "mobile",
+      "title": "comparison-result-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/mobile-simulator-comparison-result-dialog.png",
+      "output": "接線鍵盤操作/mobile-simulator-comparison-result-dialog.png",
+      "sha256": "1C2F28979B3B876FC5255A75ABB3F8703A09A582F17A5A201A6275A05920AC0A"
+    },
+    {
+      "device": "mobile",
+      "title": "confirm-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/mobile-simulator-confirm-dialog.png",
+      "output": "接線鍵盤操作/mobile-simulator-confirm-dialog.png",
+      "sha256": "3FD3673BBD6F74A6E558F7574488DC092900E8BC0A8FEBF38060C8293768BBE3"
+    },
+    {
+      "device": "mobile",
+      "title": "controller-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/mobile-simulator-controller-dialog.png",
+      "output": "接線鍵盤操作/mobile-simulator-controller-dialog.png",
+      "sha256": "E4E4D0CB570B3C900844AC26D5DFB02FE007E231E7FB0B4BBAC64E4FD4DB51E3"
+    },
+    {
+      "device": "mobile",
+      "title": "junction-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/mobile-simulator-junction-dialog.png",
+      "output": "接線鍵盤操作/mobile-simulator-junction-dialog.png",
+      "sha256": "350D4CF73EFC09D424B6D8CE4F72065C18EA7EFF46F61C18A5B512D38CAE04C3"
+    },
+    {
+      "device": "mobile",
+      "title": "lamp-leave-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/mobile-simulator-lamp-leave-dialog.png",
+      "output": "接線鍵盤操作/mobile-simulator-lamp-leave-dialog.png",
+      "sha256": "C9B71B48DDEAD450E998470BAD3029E1CE05ED663257D71A0D5F5932B93D528C"
+    },
+    {
+      "device": "mobile",
+      "title": "neutral-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/mobile-simulator-neutral-dialog.png",
+      "output": "接線鍵盤操作/mobile-simulator-neutral-dialog.png",
+      "sha256": "8C31BE182A29262F4475DE7B4AE2EFD94B52140818F9C1B071DAD5BE1A44EC05"
+    },
+    {
+      "device": "mobile",
+      "title": "switch-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/mobile-simulator-switch-dialog.png",
+      "output": "接線鍵盤操作/mobile-simulator-switch-dialog.png",
+      "sha256": "05A626A88BA68BC6F3D2B36F2233AACEFC53651E7332328B22B679D91537DE52"
+    },
+    {
+      "device": "mobile",
+      "title": "wire-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/mobile-simulator-wire-dialog.png",
+      "output": "接線鍵盤操作/mobile-simulator-wire-dialog.png",
+      "sha256": "403C18D382BACE2019A1C549175703A311280C7D00756A411FC6D8EE462F6D00"
+    },
+    {
+      "device": "mobile",
+      "title": "wiring-issues-dialog",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/mobile-simulator-wiring-issues-dialog.png",
+      "output": "接線鍵盤操作/mobile-simulator-wiring-issues-dialog.png",
+      "sha256": "C4717B474D1E92512EED8BA9971BEB8C0620359A4BD519D81D2A5BE03411A973"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-layout-匯入專案預覽",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/desktop-layout-匯入專案預覽.png",
+      "output": "布局鍵盤操作/desktop-layout-匯入專案預覽.png",
+      "sha256": "F21AA1A313640A7ABE51F2D5E4AC37C3ABD543600B5030A8787F9B88B93C1D5E"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-layout-批次接線",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/desktop-layout-批次接線.png",
+      "output": "布局鍵盤操作/desktop-layout-批次接線.png",
+      "sha256": "7285386DECC64F51A236B1FDF72F37FD2FA81E2D5F3803B0DD517DC3CC983FE1"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-layout-更換專案確認",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/desktop-layout-更換專案確認.png",
+      "output": "布局鍵盤操作/desktop-layout-更換專案確認.png",
+      "sha256": "FD5FC35FB226CE4864495D7A7E12384858F20AEA27B3F26E29F6515A7400FF5C"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-layout-未套用房間草稿",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/desktop-layout-未套用房間草稿.png",
+      "output": "布局鍵盤操作/desktop-layout-未套用房間草稿.png",
+      "sha256": "E3DC351718185410BEFB92CD9B89063F2255BE10070EB3DD33B84A3DB9E6E8E7"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-layout-減少燈具",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/desktop-layout-減少燈具.png",
+      "output": "布局鍵盤操作/desktop-layout-減少燈具.png",
+      "sha256": "D18EB17715C69437955B8C58E09D380C892694BB4A9A04131B12AB511D80DE3D"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-layout-線路設定",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/desktop-layout-線路設定.png",
+      "output": "布局鍵盤操作/desktop-layout-線路設定.png",
+      "sha256": "D3CB96CA8DCA1BC617B2F5FF88B7D3218C8A7CFFB5B09365E98749E2D2104245"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-layout-重新選擇專案",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/desktop-layout-重新選擇專案.png",
+      "output": "布局鍵盤操作/desktop-layout-重新選擇專案.png",
+      "sha256": "63696D9A6E9104166B138767A12FD5D7C1DE3DAE3B8A3E83D4B136AC366A330A"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-layout-匯入專案預覽",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/mobile-layout-匯入專案預覽.png",
+      "output": "布局鍵盤操作/mobile-layout-匯入專案預覽.png",
+      "sha256": "63304B3BC9E87A69F481211D1228F0C65C9CABCE5CB654857973C513DC1E9CD1"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-layout-批次接線",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/mobile-layout-批次接線.png",
+      "output": "布局鍵盤操作/mobile-layout-批次接線.png",
+      "sha256": "DE41E03C18AC536186E1A0FBE210D1CF8CFF4CCA2B6CC58FA5A0A045100AAA3E"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-layout-更換專案確認",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/mobile-layout-更換專案確認.png",
+      "output": "布局鍵盤操作/mobile-layout-更換專案確認.png",
+      "sha256": "AABCA067E79A9FEDC3AF4C16F4A15779B22DBE2E773FA1317C10C8A407157CA7"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-layout-未套用房間草稿",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/mobile-layout-未套用房間草稿.png",
+      "output": "布局鍵盤操作/mobile-layout-未套用房間草稿.png",
+      "sha256": "B5EBC3104ED16402C3E532050459466B210061E45682CB6FBEFAFBE2E232DD0F"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-layout-減少燈具",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/mobile-layout-減少燈具.png",
+      "output": "布局鍵盤操作/mobile-layout-減少燈具.png",
+      "sha256": "2DA51A02739360D861E0C72CBE8F0B7F1D03DBF4F89AAFD8C6120FED2F55094D"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-layout-線路設定",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/mobile-layout-線路設定.png",
+      "output": "布局鍵盤操作/mobile-layout-線路設定.png",
+      "sha256": "2DA5632E1075C4EF7C23F6463D309A77342FDA6211830E65384D8AD4AC78DF15"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-layout-重新選擇專案-返回",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/mobile-layout-重新選擇專案-返回.png",
+      "output": "布局鍵盤操作/mobile-layout-重新選擇專案-返回.png",
+      "sha256": "B59AD30C3BD1BED3E12F30FF7D74698DE1E600C7F32334A502D5E2F9ADA9B9AF"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-layout-重新選擇專案",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/mobile-layout-重新選擇專案.png",
+      "output": "布局鍵盤操作/mobile-layout-重新選擇專案.png",
+      "sha256": "54EF872080F9F264DF5D4E13EF0EEBFFDE49D0BE6F369D1375B122F3A72A2346"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-space-IC-與關開換段",
+      "source": "work/stage8/8.16/keyboard/space-final-c/desktop-space-IC-與關開換段.png",
+      "output": "建模鍵盤操作/desktop-space-IC-與關開換段.png",
+      "sha256": "702B2BA559840F0A2A421D361342445842C27BCF70956C8278B57F564171DAC1"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-space-刪除門窗",
+      "source": "work/stage8/8.16/keyboard/space-final-c/desktop-space-刪除門窗.png",
+      "output": "建模鍵盤操作/desktop-space-刪除門窗.png",
+      "sha256": "78FD56690AEDA939B4A2DF68AF3C7FB0FAB8A6D1BE3E3BD822A8B0727754FCD4"
+    },
+    {
+      "device": "desktop",
+      "title": "desktop-space-還有未套用的變更",
+      "source": "work/stage8/8.16/keyboard/space-final-c/desktop-space-還有未套用的變更.png",
+      "output": "建模鍵盤操作/desktop-space-還有未套用的變更.png",
+      "sha256": "27EB9FA353206A8EDA36B88A3B745CDC4192787BA4838B8ADCEC577885D65408"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-space-IC-與關開換段",
+      "source": "work/stage8/8.16/keyboard/space-final-c/mobile-space-IC-與關開換段.png",
+      "output": "建模鍵盤操作/mobile-space-IC-與關開換段.png",
+      "sha256": "C3F9F122B493422D9351F43F3E1D3274049209BF6F3637E7BDDB395D2F75D315"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-space-刪除門窗",
+      "source": "work/stage8/8.16/keyboard/space-final-c/mobile-space-刪除門窗.png",
+      "output": "建模鍵盤操作/mobile-space-刪除門窗.png",
+      "sha256": "FF7AC5C1F9FF5FF856F201A2683874EF2A0031C48825A23B408B25B8578A8C18"
+    },
+    {
+      "device": "mobile",
+      "title": "mobile-space-還有未套用的變更",
+      "source": "work/stage8/8.16/keyboard/space-final-c/mobile-space-還有未套用的變更.png",
+      "output": "建模鍵盤操作/mobile-space-還有未套用的變更.png",
+      "sha256": "3EF2C6882CF4B505D8655110EC91FED866F2F9DA16C74794317B41AD8F143F49"
+    },
+    {
+      "device": "mobile",
+      "title": "touch-A9-file-guard",
+      "source": "work/stage8/8.16/touch/release-c/touch-A9-file-guard.png",
+      "output": "手機操作補充/touch-A9-file-guard.png",
+      "sha256": "790A313E245072424AF5E06A387CCA8D09A02828A3A5494882DF73893BEAD9DE"
+    },
+    {
+      "device": "mobile",
+      "title": "v4.29 開啟原有檔案選單",
+      "source": "work/stage8/8.16/touch/before-final/touch-A9-file-file-menu.png",
+      "output": "原審查操作補充/touch-A9-file-file-menu.png",
+      "sha256": "193752172111622CFAA85F99B14719CBFCBC6E7B9FF4C34F55085BF94BB2B727"
+    },
+    {
+      "device": null,
+      "title": "換入的 PNG 測試圖材",
+      "source": "work/stage8/8.16/art/final-c-pixels/controller-raster-sample.png",
+      "output": "元件圖材/controller-raster-sample.png",
+      "sha256": "2B61BDA6CE88BB315B7F6225EAEBBA558E03EDE08005BD70E083E8852B541C7F"
+    },
+    {
+      "device": null,
+      "title": "換入的 JPEG 測試圖材",
+      "source": "work/stage8/8.16/art/final-c-pixels/breaker-raster-sample.jpg",
+      "output": "元件圖材/breaker-raster-sample.jpg",
+      "sha256": "434877B557689C58E25F394892A17E0EB3701A0257C97C6D231ABC49CB7943CD"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "操作狀態",
+      "source": "work/stage8/8.16/qa/release-c/source.json",
+      "sha256": "D041B05350210BDE3BE9912FF24D9B838F0F25E3D33A3ACF77557666D6DF993C"
+    },
+    {
+      "name": "三房狀態",
+      "source": "work/stage8/8.16/rooms/final-c/capture.json",
+      "sha256": "D855CA340D9F9D07432DF0E212ADA8B7940E9D7890067AD2FFD039B963E34C1B"
+    },
+    {
+      "name": "鍵盤操作",
+      "source": "work/stage8/8.16/keyboard/final/keyboard.json",
+      "sha256": "09B462BA0619B0F99CB28ABD11338D0E8712714540EBF39EE99F7CEF26B96243"
+    },
+    {
+      "name": "焦點修前",
+      "source": "work/stage8/8.16/keyboard/focus-before/source.json",
+      "sha256": "5B5ABF520A7461D7A4BB7BF26D500D5163C1E6CE1889AE6E2943D3CD5FF8419C"
+    },
+    {
+      "name": "焦點修後",
+      "source": "work/stage8/8.16/keyboard/focus-after/source.json",
+      "sha256": "55EED4BD56D2F50F60475E0B41BDAFD6207884186C7255AAAD258561275286A4"
+    },
+    {
+      "name": "接線圖量測",
+      "source": "work/stage8/8.16/declutter/release-c/metrics.json",
+      "sha256": "A0FF15B07493C5842F48FFD15F6D403C2C18AB99A4646B898BCEA51531A73FC7"
+    },
+    {
+      "name": "圖材替換",
+      "source": "work/stage8/8.16/art/final-c-pixels/source.json",
+      "sha256": "543234CF330A051892AE1024D0BE72170EC777EC2E421C29FC32CEF946001E5E"
+    },
+    {
+      "name": "觸控舊版",
+      "source": "work/stage8/8.16/touch/before-final/manifest.json",
+      "sha256": "E2B7B18DF2A4A801786228C73DD6FF79B0D4DF1DA24FBDF92555E924FDF8C906"
+    },
+    {
+      "name": "觸控成品",
+      "source": "work/stage8/8.16/touch/release-c/manifest.json",
+      "sha256": "DEC6360922E7E28CF1E00A9D48EC4EA167A751B30FCEC2B87DC000EF8ACDD3B8"
+    },
+    {
+      "name": "開案鍵盤",
+      "source": "work/stage8/8.16/keyboard/recovery-release-c/recovery.json",
+      "sha256": "C3530CC01A352C9811DFC81CFA271F25D64B0B29FB77E2D33440F539D3138F16"
+    },
+    {
+      "name": "接線鍵盤",
+      "source": "work/stage8/8.16/rooms/dialogs-release-c/dialog-controls.json",
+      "sha256": "2DF92EB65FB8D0B42E30A086984C113B36133CA2EE2A08B4821070482F2AFFB8"
+    },
+    {
+      "name": "布局鍵盤",
+      "source": "work/stage8/8.16/keyboard/layout-release-c/dialog-controls.json",
+      "sha256": "57797BD65D7F3CCC63E868F6CBEA54D479FE6AE1C8440A7973E7AF43649EEE78"
+    },
+    {
+      "name": "建模鍵盤",
+      "source": "work/stage8/8.16/keyboard/space-final-c/dialog-controls.json",
+      "sha256": "741D4FC57BED7354C3030ACFA6C4A49F2767F15CA609E23DAAF55295F986D8B9"
+    }
+  ]
+}

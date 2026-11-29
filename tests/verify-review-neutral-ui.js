@@ -1,3 +1,5 @@
+const {constructionPage} = require('./construction-page');
+const {activateVisible} = require('./visible-control-input');
 // D25 / D29. Change only the on-site N conductor colour on an actual saved project.
 const assert=require('node:assert/strict');
 const {readFile,mkdtemp,writeFile,unlink,rmdir}=require('node:fs/promises');
@@ -24,12 +26,17 @@ function legacyFixture(missing=true){
   assert.ok(!Object.hasOwn(project,'nColor'));
   return structuredClone(P.sanitize(project));
 }
+// Navigation changes which iframe is visible. Hit-test the shared header
+// before sending one real device event; ordinary controls use their locators.
+async function switchView(page,view){
+  const mobile=await page.evaluate(()=>navigator.maxTouchPoints>0);
+  return navigate(page,view,tab=>activateVisible(tab,mobile));
+}
 async function openMore(page,activate){
-  const sim=await navigate(page,'simulator',activate);
-  const more=sim.locator('#wiring-tools');
-  await activate(more);
+  const sim=await switchView(page,'simulator');
   const dialog=sim.locator('#circuit-more-dialog[open]');
-  assert.ok(await dialog.isVisible(),'「更多」尚未開啟線色設定');
+  if(!await dialog.isVisible()) await activate(sim.locator('#wiring-tools'));
+  await dialog.waitFor({state:'visible'});
   for(const color of ['white','black']) assert.ok(await dialog.locator('[data-ncolor="'+color+'"]').isVisible(),'缺少可見 '+color+' 選擇');
   return dialog;
 }
@@ -93,23 +100,31 @@ async function moreActions(page,activate){
   assert.ok(await box.locator('#common-demo').isVisible()&&await box.locator('#clear-wires').isVisible());
   await activate(advanced);await box.locator('#common-demo').waitFor({state:'hidden'});
   await activate(box.locator('#switch-settings'));
-  await sim.locator('#switch-dialog[open]').waitFor();await activate(sim.locator('#switch-settings-close'));
+  const switching=sim.locator('#switch-dialog[open]');
+  await switching.waitFor();await activate(switching.locator('#switch-settings-close'));
+  await switching.waitFor({state:'hidden'});
   const reopened=await openMore(page,activate);
-  await activate(reopened.locator('#sample-wiring'));
+  await activate(reopened.getByRole('button',{name:'試用示範接線'}));
+  await reopened.waitFor({state:'hidden'});
   await sim.locator('#demo-notice').waitFor();await activate(sim.locator('#demo-undo'));
   await sim.locator('#demo-notice').waitFor({state:'hidden'});
   assert.deepEqual(await electrical(page),before,'試用示範後應能返回原本接線');
 }
 async function viewChecks(page,activate,mobile,colour,check){
-  const sim=await navigate(page,'simulator',activate);
   await check('接線圖 '+colour+' N 雙線與圓標；白輸出、灰 COM、缺 B 與完整燈實際可區別',async()=>{
+    const sim=await switchView(page,'simulator');
     const board=sim.locator('#board');
     await drawn(board,colour);
     const outline=board.locator('[data-neutral-wire] [data-neutral-outline]').first();
     const core=board.locator('[data-neutral-wire] [data-neutral-core]').first();
     assert.equal(await outline.evaluate(p=>parseFloat(getComputedStyle(p).strokeWidth)),6.5);
     assert.equal(await core.evaluate(p=>parseFloat(getComputedStyle(p).strokeWidth)),2.5);
-    for(const [kind,expected] of [['white','rgb(248, 250, 252)'],['ic-common','rgb(100, 116, 139)']]){
+    // The v4.29 demo has one factory COM cable, w2 from box:neutral to ic:neutral.
+    const factoryLead=board.locator('[data-wire-role="ic-black"]');
+    assert.equal(await factoryLead.count(),1);
+    assert.equal(await factoryLead.getAttribute('data-destination'),'neutral');
+    assert.equal(await board.locator('[data-wire-role="ic-common"]').count(),0,'不能替空的舊落點多畫一根 COM 引線');
+    for(const [kind,expected] of [['white','rgb(248, 250, 252)'],['ic-black','rgb(100, 116, 139)']]){
       const evidence=await board.locator('[data-wire-role="'+kind+'"]').evaluateAll((nodes,expected)=>nodes.some(node=>{
         const pieces=node.matches('path,line,polyline')?[node]:[...node.querySelectorAll('path,line,polyline')];
         return pieces.some(p=>p.getTotalLength()>0&&getComputedStyle(p).stroke===expected&&
@@ -129,46 +144,46 @@ async function viewChecks(page,activate,mobile,colour,check){
     assert.ok(!await board.locator('[stroke],[fill]').evaluateAll(nodes=>nodes.some(n=>
       [getComputedStyle(n).stroke,getComputedStyle(n).fill].includes('rgb(52, 211, 153)'))),'接線圖仍繪有綠色 N');
   });
-  const layout=await navigate(page,'layout',activate);
   await check('布局 '+colour+' 以同一專案配色繪製實際 N，實接燈與未接齊燈的亮滅維持',async()=>{
+    const layout=await switchView(page,'layout');
     const plan=layout.locator('#plan');await drawn(plan,colour);
     assert.ok(await plan.locator('[data-item="lamp:g1"] [data-lamp-light="halo"]').count());
     assert.equal(await plan.locator('[data-item="lamp:g2"] [data-lamp-light="halo"]').count(),0);
   });
-  const space=await navigate(page,'space',activate);
   await check('房間建模 '+colour+' 仍有同一房的亮燈與未接燈，不額外畫一套施工配線',async()=>{
+    const space=await switchView(page,'space');
     const scene=space.locator('#space-scene');
     assert.ok(await scene.locator('[data-space-lamp="g1"][data-lamp-state="on"]').count());
     assert.equal(await scene.locator('[data-space-lamp="g2"][data-lamp-state="on"]').count(),0);
     assert.equal(await scene.locator('[data-neutral-wire]').count(),0);
     assert.equal(await page.evaluate(()=>LightingProjectHost.get().nColor),colour);
   });
-  const panel=await navigate(page,'panel',activate);
   await check('配電盤 '+colour+' N 有實際導線及圓標，放大也能辨認',async()=>{
+    const panel=await switchView(page,'panel');
     if(mobile) await activate(panel.locator('#panel-mobile-zoom'));
     try{await drawn(panel.locator('#panel-board'),colour);}
     finally{if(mobile) await activate(panel.locator('#panel-mobile-done'));}
   });
-  await navigate(page,'layout',activate);
   await check('施工圖 '+colour+' N 實線與端點接線表一致，缺少 B 的燈仍待補',async()=>{
-    const trigger=layout.locator('#open-construction-sheet');
-    if(!await trigger.isVisible()) await activate(layout.locator('#file-menu > summary'));
-    await activate(trigger);
-    const sheet=layout.locator('#construction-sheet[open]');
+    const layout=await switchView(page,'layout');
+    const viewer=constructionPage(page,activate),sheet=viewer.root;
+    await activate(layout.locator('[data-workbench-header] [data-open-construction]'));
+    await viewer.choose('room',await page.evaluate(()=>LightingProjectHost.get().activeRoomId));
     try{
       const room=sheet.locator('[data-sheet-room]').first();await drawn(room,colour);
       const missing=room.locator('[data-plan-lamp="g2"] [data-missing-pin="b"]');
       assert.ok(await missing.count(),'缺少 B 接腳的待補線');
       assert.notEqual(await missing.evaluate(p=>getComputedStyle(p).strokeDasharray),'none');
       assert.match(await room.locator('[data-plan-lamp="g2"] [data-port-label="b"]').textContent(),/未接/);
-      const rows=(await room.locator('[data-wire-row]').allInnerTexts()).join('\n');
+      await viewer.tab('wires');
+      const rows=(await sheet.locator('[data-wire-row]').allInnerTexts()).join('\n');
       assert.match(rows,colour==='white'?/N\s*線[（(]\s*白/:/N\s*線[（(]\s*黑/);
       assert.match(rows,/白.*輸出|輸出.*白/s);
-    }finally{await page.keyboard.press('Escape');await sheet.waitFor({state:'hidden'});}
+    }finally{await viewer.close();}
   });
 }
 async function download(page,activate,id){
-  const layout=await navigate(page,'layout',activate),b=layout.locator(id);
+  const layout=await switchView(page,'layout'),b=layout.locator(id);
   if(!await b.isVisible()) await activate(layout.locator('#file-menu > summary'));
   const [result]=await Promise.all([page.waitForEvent('download'),activate(b)]);
   return readFile(await result.path());
@@ -189,11 +204,13 @@ async function portable(browser,page,activate,mobile){
   return json;
 }
 async function importAndReadColour(page,activate,project,colour,mobile){
-  const target=await navigate(page,'layout',activate),button=target.locator('#import-json');
+  const target=await switchView(page,'layout'),button=target.locator('#import-json');
   if(!await button.isVisible()) await activate(target.locator('#file-menu > summary'));
   const [picker]=await Promise.all([page.waitForEvent('filechooser'),activate(button)]);
   await picker.setFiles({name:'現場線色.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(project))});
-  await activate(target.locator('dialog[open] [data-import-action="confirm"]'));
+  const preview=target.locator('dialog.project-import-dialog[open]');
+  await activate(preview.locator('[data-import-action="confirm"]'));
+  await preview.waitFor({state:'hidden'});
   const current=await page.evaluate(()=>{const p=LightingProjectHost.get();return [p.id,p.nColor];});
   assert.deepEqual(current,[project.id,colour]);
   const d=await openMore(page,activate);await colourControls(d,colour,mobile);await closeMore(page,d,activate);

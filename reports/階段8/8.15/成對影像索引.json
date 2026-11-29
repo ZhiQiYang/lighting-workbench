@@ -1,0 +1,747 @@
+{
+  "appSha256": "BDBD62E6FB455E9FDAA2DB6CBCA3321F3E31D685723D641DE058D52938774256",
+  "fixtureHashes": {
+    "reference": "b2cf71ae37a268ca725c12f680263e4a7e8b8cc2586014415ae49a176f044250",
+    "black": "800b32b709ed22a509b600492464eae06518730a962c4a9cdb0cc877fb6ed579",
+    "retained": "e498400f3a400c42294cd1f067727698a256aa9966b8a605a35641da0c61c8e5",
+    "reversed": "c44228c3f1562d571b1748e85135a5dc678716d6c945797dd6187f4684ab85b9"
+  },
+  "pairs": [
+    {
+      "state": "01-shell",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-01-shell.png",
+      "sha256": "5a8a3ccef239e1c8b232d5728f0e56c5882d90a90be6428d5c59c50926f8583f",
+      "beforeActual": ""
+    },
+    {
+      "state": "01-shell",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-01-shell.png",
+      "sha256": "8048670004467c3851cb4a547a97335a5f90e4cc243de0dbd972b61d9a24b5b1",
+      "beforeActual": "從接線圖工作台進入"
+    },
+    {
+      "state": "02-menu",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-02-menu.png",
+      "sha256": "e0f1c5c178f31bfac6f283a0ed5dce30d1ca60da2e27a1f5c4115c5de7b5baf9",
+      "beforeActual": ""
+    },
+    {
+      "state": "02-menu",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-02-menu.png",
+      "sha256": "371d32f988fabf27677ccf9db8829d9a127055230df97d36b7c547c854dcccdc",
+      "beforeActual": "四頁共用選單。"
+    },
+    {
+      "state": "03-handoff",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-03-handoff.png",
+      "sha256": "42eb9b49a94cb7bbc860e0f730eab99dc1f37509470d5328248aaa7fcf800edd",
+      "beforeActual": ""
+    },
+    {
+      "state": "03-handoff",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-03-handoff.png",
+      "sha256": "00ecc1f84b67342127697cb4a66e8b127b3a861171af051ae4ea3dfc663c4711",
+      "beforeActual": "舊檔案選單沒有下載給師傅的施工圖檔。"
+    },
+    {
+      "state": "04-room",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-04-room.png",
+      "sha256": "2ded94d5874c53521a47fc8bd5143731239888f5e79afc6f633298d94a301634",
+      "beforeActual": ""
+    },
+    {
+      "state": "04-room",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-04-room.png",
+      "sha256": "606a3a30e6b9955edfba14e005de6eed8701b22950e1d0c77b7ad3277d4300a9",
+      "beforeActual": ""
+    },
+    {
+      "state": "05-lamp",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-05-lamp.png",
+      "sha256": "4bdfc1dd09cee1b05270b6bdb9b9c63e1dd8d885b4615fc0639ac951dfec8dd8",
+      "beforeActual": ""
+    },
+    {
+      "state": "05-lamp",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-05-lamp.png",
+      "sha256": "223aed2502f22fa1223444818460cf686beff93611258ae86dd6c1f3842f887d",
+      "beforeActual": "實際點第二盞，舊平面圖未顯示燈卡。"
+    },
+    {
+      "state": "06-table",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-06-table.png",
+      "sha256": "08c84d87f8151b5f423dd5cae3d4d18c731dc03977001a6e0a0d26f1e441abc9",
+      "beforeActual": ""
+    },
+    {
+      "state": "06-table",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-06-table.png",
+      "sha256": "4ec448927bac5fe291a8b92acdefa9ecdcdefd2fb4dd3426be3c1004bd7667d5",
+      "beforeActual": ""
+    },
+    {
+      "state": "07-lamps",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-07-lamps.png",
+      "sha256": "293f2c3b0b9ec9e9a5eb1ee5a6ef5373dc8306d4039c6485f1c2d2b4645ad2c0",
+      "beforeActual": ""
+    },
+    {
+      "state": "07-lamps",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-07-lamps.png",
+      "sha256": "fd53b7f2b819f58b826f52d688b204605353235418f7a6c526a8a36627f0e5b9",
+      "beforeActual": ""
+    },
+    {
+      "state": "08-bedroom",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-08-bedroom.png",
+      "sha256": "bd5edda2d2e1ff54a45a1756e48b141e484e9161c906f409983e5162bdd4c808",
+      "beforeActual": ""
+    },
+    {
+      "state": "08-bedroom",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-08-bedroom.png",
+      "sha256": "ae1477cbd8ed6645715d825af68116fe01838e9421e30f17761e0eb995a274b5",
+      "beforeActual": ""
+    },
+    {
+      "state": "09-branch",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-09-branch.png",
+      "sha256": "a0b767a26704091b78e4a497b2478f5cb0f4edea46cb09f197b0c0634f4aadf4",
+      "beforeActual": ""
+    },
+    {
+      "state": "09-branch",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-09-branch.png",
+      "sha256": "2235e683193fccb16867437af56e9caa217d49b17b4abac45785405d988e94c6",
+      "beforeActual": ""
+    },
+    {
+      "state": "10-zoom",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-10-zoom.png",
+      "sha256": "eaa86e9ac48c668a3620caa7384a07560b128e248f58a0e6ba519f4f8be0e30e",
+      "beforeActual": ""
+    },
+    {
+      "state": "10-zoom",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-10-zoom.png",
+      "sha256": "e77bead0e76376b06ca92ee0b54fc04cc5facd095f83c129eac674132d61fe81",
+      "beforeActual": ""
+    },
+    {
+      "state": "11-nblack",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-11-nblack.png",
+      "sha256": "08351200761b408c7531297de9987241515eed741adc6cdcb692fbba46f56d9e",
+      "beforeActual": ""
+    },
+    {
+      "state": "11-nblack",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-11-nblack.png",
+      "sha256": "3fa6d5bf973119981b0339f7dfe008348cc53622ca6ec1f9500433abfb00f1ad",
+      "beforeActual": ""
+    },
+    {
+      "state": "12-back",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-12-back.png",
+      "sha256": "072a1b8a051d7c88e5d8d0e4058c07d6dd3aa34ed1682e7e402010f899aaa9b2",
+      "beforeActual": ""
+    },
+    {
+      "state": "12-back",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-12-back.png",
+      "sha256": "9da5db13094c2455acafbffe46a0b75957e4c6051a4b31c89a56a8fa481f71ee",
+      "beforeActual": "實際點燈後仍只有房間預覽。"
+    },
+    {
+      "state": "12-back-1-room",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-12-back-1-room.png",
+      "sha256": "750585eb07a2c44d9a9ecdd2be6c322efeec64d7552ec25ca271c21b7442d2d9",
+      "beforeActual": ""
+    },
+    {
+      "state": "12-back-1-room",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-12-back-1-room.png",
+      "sha256": "2b0cab6dc1499faaea9c7aead659ebe947c0cd71e36bd189cba41fb89238894d",
+      "beforeActual": "舊版真正執行瀏覽器返回 1 次。離開原始 App 網址"
+    },
+    {
+      "state": "12-back-2-home",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-12-back-2-home.png",
+      "sha256": "518df9fbfc42c7178482a02bbbb24bb3dfe95776d4cb951a386532976b37ec43",
+      "beforeActual": ""
+    },
+    {
+      "state": "12-back-3-shell",
+      "kind": "目標與成品",
+      "device": "desktop",
+      "png": "目標與成品/desktop-12-back-3-shell.png",
+      "sha256": "ae2d2c819f2f7c3b655327c354ecfed3c3422714cef27e7da7bfad0e0da301d3",
+      "beforeActual": ""
+    },
+    {
+      "state": "entry-layout",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-entry-layout.png",
+      "sha256": "d5d6401365b0c3dfc1c93bc78d516c12bc8cc8610d6797f430f5e249b8efe2f2",
+      "beforeActual": "四頁入口"
+    },
+    {
+      "state": "entry-panel",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-entry-panel.png",
+      "sha256": "4acb38aaf1736b8f2abebbb6b7248904f23bfd5cdb1982abb37e3db3c30ef8d1",
+      "beforeActual": "四頁入口"
+    },
+    {
+      "state": "entry-simulator",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-entry-simulator.png",
+      "sha256": "c75f47f9d889d73c6e54e5d918cfd437b941c3fc034d72904ab320081c7695e3",
+      "beforeActual": "四頁入口"
+    },
+    {
+      "state": "entry-space",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-entry-space.png",
+      "sha256": "06807fee7d21873dac1c4343e6c3f9f5753cb3e04bbe8a536e27b6b9ff676d89",
+      "beforeActual": "四頁入口"
+    },
+    {
+      "state": "extra-black-table",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-extra-black-table.png",
+      "sha256": "73b104d9a409ad5d75113b3d64c97f1312198b6086e2fdb6e80171989839c9a9",
+      "beforeActual": ""
+    },
+    {
+      "state": "extra-retained-plan",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-extra-retained-plan.png",
+      "sha256": "76624314c0e40a9f0b961fa2e494d602154c2df95d213efbea0687ea0b7f85b5",
+      "beforeActual": ""
+    },
+    {
+      "state": "extra-retained-table",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-extra-retained-table.png",
+      "sha256": "a03fc5af000c9310564b716d242dc9c601359bc976164550373581e36f1daec6",
+      "beforeActual": ""
+    },
+    {
+      "state": "extra-reversed-plan",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-extra-reversed-plan.png",
+      "sha256": "9a60c45372f6a4a2b3fa9bca150d5bdec81777b3c2d7363038e18ee8c3f5fe65",
+      "beforeActual": ""
+    },
+    {
+      "state": "extra-reversed-table",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-extra-reversed-table.png",
+      "sha256": "f3462250647b265384dc5433caef70c9139a08cbd45ff8400e7aa8705e789e43",
+      "beforeActual": ""
+    },
+    {
+      "state": "home",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-home.png",
+      "sha256": "954b044d82f2f9968c38f0679aa4ee59608a0d88931ecf07c7e910c71e3a21e7",
+      "beforeActual": "入口直接打開房間預覽，沒有可選兩房／兩分路的首頁。"
+    },
+    {
+      "state": "menu-layout",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-menu-layout.png",
+      "sha256": "ba6250eb7e9d00dfb2d2bf2efc18695415211122edea657f2f2c23a29d9cad1f",
+      "beforeActual": "檔案選單"
+    },
+    {
+      "state": "menu-panel",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-menu-panel.png",
+      "sha256": "f6a2d5731bdd0a974d13fa13f1767c1d4737be565864f70075b9f099a0eff6bc",
+      "beforeActual": "檔案選單"
+    },
+    {
+      "state": "menu-simulator",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-menu-simulator.png",
+      "sha256": "de9f307a4df32ea2b0538f6d020513c136b2c61049b22c2917dcb138cc9e8570",
+      "beforeActual": "檔案選單"
+    },
+    {
+      "state": "menu-space",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-menu-space.png",
+      "sha256": "fc625c4d408323f6db80758ca85cab6ca5acddb611d2fadf40491909b3cf8fa3",
+      "beforeActual": "檔案選單"
+    },
+    {
+      "state": "opened-layout",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-opened-layout.png",
+      "sha256": "bf0eff50fc077d83bfca6ce849bb24da7648ab1cde5479a6da9aa50ac487b341",
+      "beforeActual": "從layout開啟施工圖"
+    },
+    {
+      "state": "opened-panel",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-opened-panel.png",
+      "sha256": "afc6a93a025c17326be5771d001e752a0178e6b9de02febc8fecbcd759fca8a8",
+      "beforeActual": "從panel開啟施工圖"
+    },
+    {
+      "state": "opened-simulator",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-opened-simulator.png",
+      "sha256": "94e273a44b372db8a8df644f3a2565ab8f174e0cc2237943a043b09cacdbf8cb",
+      "beforeActual": "從simulator開啟施工圖"
+    },
+    {
+      "state": "opened-space",
+      "kind": "修前與修後",
+      "device": "desktop",
+      "png": "修前與修後/desktop-opened-space.png",
+      "sha256": "e39c99be28ec798db9f2a5d8b9e2bfb535da44182e41b572098c6ac74007dc7e",
+      "beforeActual": "從space開啟施工圖"
+    },
+    {
+      "state": "01-shell",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-01-shell.png",
+      "sha256": "8cbc81df0865d1ac0eebdd4666962da6ee340a4dfece5563f87ba755adb0a105",
+      "beforeActual": ""
+    },
+    {
+      "state": "01-shell",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-01-shell.png",
+      "sha256": "757e4063008e8bc6662c90ff3e8e7bf6724f5a0eb777e2abb3f4bbeca69ab314",
+      "beforeActual": "從接線圖工作台進入"
+    },
+    {
+      "state": "02-menu",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-02-menu.png",
+      "sha256": "d388eac24b3044f9f8f62a1461099dac1afca0c4444b280b1395336f9670738a",
+      "beforeActual": ""
+    },
+    {
+      "state": "02-menu",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-02-menu.png",
+      "sha256": "f7e6e03097fa15f452d378a269e70d1e172e699151e37ab8c7e876f7314d4d3f",
+      "beforeActual": "四頁共用選單。"
+    },
+    {
+      "state": "03-handoff",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-03-handoff.png",
+      "sha256": "023dc44a67119269397cef7ac998a5190c8fecc25f309f329c5ef099e67564e7",
+      "beforeActual": ""
+    },
+    {
+      "state": "03-handoff",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-03-handoff.png",
+      "sha256": "aeff02c23883bb4061b0992584190a465dfdd7933d5d2892e4a9d4aac874df22",
+      "beforeActual": "舊檔案選單沒有下載給師傅的施工圖檔。"
+    },
+    {
+      "state": "04-room",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-04-room.png",
+      "sha256": "080f9abfec657bca9dbd91b1b85e79bd85a5a11a55bbddc330534a87a034db39",
+      "beforeActual": ""
+    },
+    {
+      "state": "04-room",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-04-room.png",
+      "sha256": "d9b5052e2d85524ae24eb9e7dc0ebe5726c999bcbbf333cbb1dce1cf632dc4af",
+      "beforeActual": ""
+    },
+    {
+      "state": "05-lamp",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-05-lamp.png",
+      "sha256": "be53c5ddaca5f8fc954a2af8f7a39ba72a0be8625348722266735fe1a445d5c5",
+      "beforeActual": ""
+    },
+    {
+      "state": "05-lamp",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-05-lamp.png",
+      "sha256": "fe7a1b39d1b4a7001a659510db52e5b98cd684ec0f3b1445e3fb6b5cc9041dd3",
+      "beforeActual": "實際點第二盞，舊平面圖未顯示燈卡。"
+    },
+    {
+      "state": "06-table",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-06-table.png",
+      "sha256": "3b1c04bf18ef60f1875ef572ca8811346f0b98f85a723143f0f20aefd5f63710",
+      "beforeActual": ""
+    },
+    {
+      "state": "06-table",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-06-table.png",
+      "sha256": "ed31077d5e784d47adacd5bcc81652dc0db3108f87ce5b9332b48d3e3c84d355",
+      "beforeActual": ""
+    },
+    {
+      "state": "07-lamps",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-07-lamps.png",
+      "sha256": "659c2d531f3c5891953d1da950de3847f80201b24bcc1f7baa0d0bf32958f3c9",
+      "beforeActual": ""
+    },
+    {
+      "state": "07-lamps",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-07-lamps.png",
+      "sha256": "4724f38c90679d39b014d30ad27e7546efacc85013ace3ed5330f7c9e8f2764f",
+      "beforeActual": ""
+    },
+    {
+      "state": "08-bedroom",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-08-bedroom.png",
+      "sha256": "ac2e7df56bcfe46f758d217601184ffa299414559fa4ba80439589546a35c8ae",
+      "beforeActual": ""
+    },
+    {
+      "state": "08-bedroom",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-08-bedroom.png",
+      "sha256": "1aec7b9c334a1cc9af655c72e610f9ad62d3aa894ac8ba5f86b82b356627399c",
+      "beforeActual": ""
+    },
+    {
+      "state": "09-branch",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-09-branch.png",
+      "sha256": "9aea816ddd3adb6d48b22550ff5fd09f47e02639832b989d9d10a07e1e152f8a",
+      "beforeActual": ""
+    },
+    {
+      "state": "09-branch",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-09-branch.png",
+      "sha256": "8e9e1fcc2ead57600c4bfed4bf90a846a5a4f40d8f60fb5eabe1275ae2af18dd",
+      "beforeActual": ""
+    },
+    {
+      "state": "10-zoom",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-10-zoom.png",
+      "sha256": "9942fd7f18cffea1da5cfe9aba066d45026b2aa15d8aa5a75f3fe5dbf2682658",
+      "beforeActual": ""
+    },
+    {
+      "state": "10-zoom",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-10-zoom.png",
+      "sha256": "0ff4680e27c2e4670ecf108bc70d020b85bdb507b326ad686944e4d31c3d37f5",
+      "beforeActual": ""
+    },
+    {
+      "state": "11-nblack",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-11-nblack.png",
+      "sha256": "4b6fb83f6cb13d6418e8e0889243da541bb7de44376af4ae9b28cd9b0f8c3ab9",
+      "beforeActual": ""
+    },
+    {
+      "state": "11-nblack",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-11-nblack.png",
+      "sha256": "58a62d8df7f2368e3f0d61db04e795fccf3f4f53bdb024d208ea6af0ed94f58b",
+      "beforeActual": ""
+    },
+    {
+      "state": "12-back",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-12-back.png",
+      "sha256": "bbedf53720a67f4e3f8690324e2ac1ab1c9d3f0bbda79fe32cb52db69d6fb43c",
+      "beforeActual": ""
+    },
+    {
+      "state": "12-back",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-12-back.png",
+      "sha256": "ecb0cafb1a98f1d433d9a7283b2ccec7f3a732bacd66913d7f5b8e80e417d3de",
+      "beforeActual": "實際點燈後仍只有房間預覽。"
+    },
+    {
+      "state": "12-back-1-room",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-12-back-1-room.png",
+      "sha256": "bf4b3fce52eb273f7aef003c428e8b94571ce0b62217e21870b4cf77c6a65da4",
+      "beforeActual": ""
+    },
+    {
+      "state": "12-back-1-room",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-12-back-1-room.png",
+      "sha256": "587d275d9916957089ebb941b026639664c13ee20f6f2c7d14eebed90daf6845",
+      "beforeActual": "舊版真正執行瀏覽器返回 1 次。離開原始 App 網址"
+    },
+    {
+      "state": "12-back-2-home",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-12-back-2-home.png",
+      "sha256": "6552532cece46e881055a07d119c9d512740b85acdebbd3db28c81585f927947",
+      "beforeActual": ""
+    },
+    {
+      "state": "12-back-3-shell",
+      "kind": "目標與成品",
+      "device": "mobile",
+      "png": "目標與成品/mobile-12-back-3-shell.png",
+      "sha256": "aad014d8f812862af784a3237ed277b6f9fddbdcf2d5259e7b7d34e83ff9d18e",
+      "beforeActual": ""
+    },
+    {
+      "state": "entry-layout",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-entry-layout.png",
+      "sha256": "e093710c3b26ccdb4ea1d195d83a7c3798eecd4fd32ea9570f18c53e2d0b74f8",
+      "beforeActual": "四頁入口"
+    },
+    {
+      "state": "entry-panel",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-entry-panel.png",
+      "sha256": "e59d972485da84e71e769c3f146c41cff4abbaca56789b72925420a4294ba7e4",
+      "beforeActual": "四頁入口"
+    },
+    {
+      "state": "entry-simulator",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-entry-simulator.png",
+      "sha256": "1291cbb7dadf24492e1ed9e3bd4a09800d0f9e1bc62b806e05187686eed638ef",
+      "beforeActual": "四頁入口"
+    },
+    {
+      "state": "entry-space",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-entry-space.png",
+      "sha256": "b14791f3f5066fcff78d71967bafebcb4fec97de3b0ca0dcdad729b762f41f5f",
+      "beforeActual": "四頁入口"
+    },
+    {
+      "state": "extra-black-table",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-extra-black-table.png",
+      "sha256": "61c3a5b324c0579f8df0260c4f8b9994e522ff651b8d53b09403da5f9f26066a",
+      "beforeActual": ""
+    },
+    {
+      "state": "extra-retained-plan",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-extra-retained-plan.png",
+      "sha256": "a97cd046abfc48ed23a74dd48a3c0390380366377a49011bc61a6d82d1692758",
+      "beforeActual": ""
+    },
+    {
+      "state": "extra-retained-table",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-extra-retained-table.png",
+      "sha256": "cb6275cf4fc64949a08f5472ee40b64c46510e9ea8e132eac45fda73273918d5",
+      "beforeActual": ""
+    },
+    {
+      "state": "extra-reversed-plan",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-extra-reversed-plan.png",
+      "sha256": "a859470522c10d5adb67b89b78120bfa6ed32bf976774aef68d75b91a4d825cc",
+      "beforeActual": ""
+    },
+    {
+      "state": "extra-reversed-table",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-extra-reversed-table.png",
+      "sha256": "9627b009878292683c8eb4e35531b33b8e16cb65396d2914ac8ca8fc7c52bb05",
+      "beforeActual": ""
+    },
+    {
+      "state": "home",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-home.png",
+      "sha256": "bb37acc414e65b71ad154cc5776542924bad093e0af89d874a998641b7fa8887",
+      "beforeActual": "入口直接打開房間預覽，沒有可選兩房／兩分路的首頁。"
+    },
+    {
+      "state": "menu-layout",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-menu-layout.png",
+      "sha256": "30114dee8528e6e3a089dcf25566a2619d9f2c217305908f1fa6f3eb0f86fa93",
+      "beforeActual": "檔案選單"
+    },
+    {
+      "state": "menu-panel",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-menu-panel.png",
+      "sha256": "4a7b255d1f07252c44be7568ee989285f428fd002a541a8e0abcbfdef17d3a42",
+      "beforeActual": "檔案選單"
+    },
+    {
+      "state": "menu-simulator",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-menu-simulator.png",
+      "sha256": "8d8ec63ee6ef6884d27470862ddb146a57e8cb6bfc89fcd7c13b566d5fb12771",
+      "beforeActual": "檔案選單"
+    },
+    {
+      "state": "menu-space",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-menu-space.png",
+      "sha256": "55e5849883a60b135c79ed6c2e2230b965acaabb46dcae529ef0455afaeb8480",
+      "beforeActual": "檔案選單"
+    },
+    {
+      "state": "opened-layout",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-opened-layout.png",
+      "sha256": "2c33572245db3819e9068d85fa6b2e623d599a98da64f74fa1b6b8d764d95df4",
+      "beforeActual": "從layout開啟施工圖"
+    },
+    {
+      "state": "opened-panel",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-opened-panel.png",
+      "sha256": "02dbef721d23445fb1199f7482063503b81f5b61dfbe9e3a08c265d5317b954f",
+      "beforeActual": "從panel開啟施工圖"
+    },
+    {
+      "state": "opened-simulator",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-opened-simulator.png",
+      "sha256": "ac55a75f12a9e14af3286a63acf91f44b9f8e2f2ad94bdce946330d0c36e1f96",
+      "beforeActual": "從simulator開啟施工圖"
+    },
+    {
+      "state": "opened-space",
+      "kind": "修前與修後",
+      "device": "mobile",
+      "png": "修前與修後/mobile-opened-space.png",
+      "sha256": "2c1e2476bb873d01055392869616d6ea61802db30103fab9684ca76c0a1ff78a",
+      "beforeActual": "從space開啟施工圖"
+    }
+  ]
+}

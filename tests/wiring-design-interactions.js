@@ -46,6 +46,36 @@ async function visibleInViewport(locator) {
   });
 }
 
+function sixLampDrawerVisible({drawer}) {
+  const svg = document.getElementById('board'), side = document.querySelector(drawer).getBoundingClientRect();
+  const bounds = svg.getBoundingClientRect();
+  let left = Math.max(0, bounds.left), right = Math.min(innerWidth, bounds.right);
+  let top = Math.max(0, bounds.top), bottom = Math.min(innerHeight, bounds.bottom);
+  for (let parent = svg.parentElement; parent; parent = parent.parentElement) {
+    const r = parent.getBoundingClientRect(), style = getComputedStyle(parent);
+    if (style.overflowX !== 'visible') { left = Math.max(left,r.left); right = Math.min(right,r.right); }
+    if (style.overflowY !== 'visible') { top = Math.max(top,r.top); bottom = Math.min(bottom,r.bottom); }
+  }
+  if (right > side.left + 1) return false;
+  const fits = (r, stroke = 0) => r.left-stroke >= left-1 && r.right+stroke <= right+1 &&
+    r.top-stroke >= top-1 && r.bottom+stroke <= bottom+1;
+  const lamps = [...svg.querySelectorAll('[data-edit-lamp]')];
+  if (lamps.length !== 6 || !lamps.every(lamp => {
+    const card = lamp.querySelector('.lamp-card').getBoundingClientRect();
+    return card.width > 0 && card.height > 0 && fits(lamp.getBoundingClientRect()) &&
+      lamp.contains(document.elementFromPoint(card.left+card.width/2,card.top+card.height/2));
+  })) return false;
+  const neutral = [...svg.querySelectorAll('[data-neutral-wire] [data-neutral-outline]')];
+  const firstRow = Math.min(...lamps.map(lamp => lamp.getBoundingClientRect().top));
+  const lastRow = Math.max(...lamps.map(lamp => lamp.getBoundingClientRect().bottom));
+  return neutral.some(path => {
+    const r = path.getBoundingClientRect();
+    return r.top < firstRow && r.bottom > lastRow;
+  }) && neutral.every(path => path.getTotalLength() > 0 &&
+    path.checkVisibility({opacityProperty:true,visibilityProperty:true}) &&
+    fits(path.getBoundingClientRect(),parseFloat(getComputedStyle(path).strokeWidth)*svg.getScreenCTM().a/2));
+}
+
 async function wireOpacity(frame, net) {
   const values = await frame.locator('#board [data-net="' + net + '"] .wire-core').evaluateAll(paths => paths.map(path => {
     let opacity = Number(getComputedStyle(path).strokeOpacity);
@@ -71,7 +101,7 @@ async function tabTo(page, frame, locator) {
   assert.fail('Tab 未到達 ' + await locator.evaluate(e => e.getAttribute('aria-label') || e.id));
 }
 
-module.exports = async function interactions({ openWiring, check }) {
+module.exports = async function interactions({ openWiring, check, reviewRedesign }) {
   // 單一斷線支線和同色正常支線並存，能抓到依整個藍線網路誤畫電流的情形。
   async function scenario(pairs, run) {
     const { page, frame, context } = await openWiring();
@@ -118,7 +148,24 @@ module.exports = async function interactions({ openWiring, check }) {
       assert.equal(await card.locator('text:visible').filter({ hasText: warning }).count(), 1);
       assert.equal(await board.locator('text:visible').filter({ hasText: warning }).count(), 1);
       assert.ok(await card.locator('rect').evaluateAll(nodes => nodes.some(n => getComputedStyle(n).stroke === 'rgb(239, 68, 68)')), '問題燈缺紅色外框');
-      assert.ok(await board.getByText(/待補接\s*N/).first().isVisible());
+      if (reviewRedesign) {
+        const lamp=board.locator('[data-lamp="g4"]'), terminal=lamp.locator('[data-terminal="b"]');
+        assert.equal((await terminal.locator('.pin-name').textContent()).trim(),'B 空');
+        const pending=lamp.locator('[data-pending-neutral="g4"]');
+        assert.equal(await board.locator('[data-pending-neutral]').count(),1,'只有這盞缺 B 端');
+        const stub=await pending.evaluate(path=>{
+          const r=path.closest('[data-lamp]').querySelector('.lamp-card').getBoundingClientRect();
+          const line=path.getBoundingClientRect(), style=getComputedStyle(path);
+          return {length:path.getTotalLength(),gap:line.left-r.right,flat:line.height===0,
+            ink:style.stroke,weight:parseFloat(style.strokeWidth),dash:style.strokeDasharray.match(/[\d.]+/g)?.map(Number)};
+        });
+        assert.ok(stub.flat && stub.gap>=0 && stub.gap<=8.5 && stub.length>=11 && stub.length<=16.5,
+          '缺 B 應在卡右側留下短尾 '+JSON.stringify(stub));
+        assert.equal(stub.ink,'rgb(239, 68, 68)');assert.equal(stub.weight,2);
+        assert.deepEqual(stub.dash,[4,3]);
+      } else {
+        assert.ok(await board.getByText(/待補接\s*N/).first().isVisible());
+      }
     }));
 
   await check('D5b', '問題數正確，定位到燈具 4，補好單盞 B 端後問題按鈕消失', () =>
@@ -143,14 +190,27 @@ module.exports = async function interactions({ openWiring, check }) {
       await lamp.click();
       await panel.waitFor({ state: 'visible' });
       const contents = await panel.innerText();
-      for (const pattern of [/燈具\s*4/, /缺\s*B\s*端/, /白/, /藍/, /黃/, /兩端接到哪裡/, /三段亮滅/, /燈具設定/]) assert.match(contents, pattern);
-      await frame.waitForFunction(({ drawer, lamp4 }) => {
-        const box = document.querySelector('#board-shell').getBoundingClientRect();
-        const side = document.querySelector(drawer).getBoundingClientRect();
-        const r = document.querySelector(lamp4).getBoundingClientRect();
-        return r.width > 0 && r.left >= Math.max(0, box.left) - 1 && r.right <= Math.min(box.right, side.left, innerWidth) + 1 &&
-          r.top >= Math.max(0, box.top) - 1 && r.bottom <= Math.min(box.bottom, innerHeight) + 1 && box.right <= side.left + 1;
-      }, { drawer, lamp4 }, { timeout: 2000 });
+      for (const pattern of [/燈具\s*4/, /缺\s*B\s*端/, /接法（只看/, /A 端/, /B 端/, /三段亮滅/, /燈具設定/]) assert.match(contents, pattern);
+      const colors = panel.locator('[data-inline-output]:visible');
+      assert.equal(await colors.count(), 0, '查看接法時不應出現改線選項');
+      await panel.locator('#lamp-start-rewire').click();
+      assert.equal(await colors.count(), 3);
+      for (const [output, label] of [['white','白'], ['blue','藍'], ['yellow','黃']]) {
+        assert.ok((await panel.locator('[data-inline-output="' + output + '"]:visible').innerText()).includes(label));
+      }
+      await panel.locator('#lamp-cancel-rewire').click();
+      assert.equal(await colors.count(), 0);
+      if (reviewRedesign) {
+        await frame.waitForFunction(sixLampDrawerVisible, {drawer}, {timeout:2000});
+      } else {
+        await frame.waitForFunction(({ drawer, lamp4 }) => {
+          const box = document.querySelector('#board-shell').getBoundingClientRect();
+          const side = document.querySelector(drawer).getBoundingClientRect();
+          const r = document.querySelector(lamp4).getBoundingClientRect();
+          return r.width > 0 && r.left >= Math.max(0, box.left) - 1 && r.right <= Math.min(box.right, side.left, innerWidth) + 1 &&
+            r.top >= Math.max(0, box.top) - 1 && r.bottom <= Math.min(box.bottom, innerHeight) + 1 && box.right <= side.left + 1;
+        }, { drawer, lamp4 }, { timeout: 2000 });
+      }
       await lamp.click();
       assert.equal(await visibleInViewport(panel), false, '再點同一盞燈未關閉抽屜');
     }));

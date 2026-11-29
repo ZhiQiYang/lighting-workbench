@@ -1,0 +1,1666 @@
+{
+  "baselineSHA256": "dab0c8d4943ccc9238a4fed6e5db6ad3a7056dca19225d158a87825e3e1ec493",
+  "currentSHA256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "fixtureSHA256": "0ea0557c8c82b2ea9bfb1a020b0c71d99884b499aa84342940edf9233c2f9004",
+  "topology": {
+    "profile": "ws5003-c",
+    "lamps": [
+      [
+        "g1",
+        "燈具 1",
+        1
+      ],
+      [
+        "g2",
+        "燈具 2",
+        1
+      ],
+      [
+        "g3",
+        "燈具 3",
+        1
+      ],
+      [
+        "g4",
+        "燈具 4",
+        1
+      ],
+      [
+        "g5",
+        "燈具 5",
+        1
+      ],
+      [
+        "g6",
+        "燈具 6",
+        1
+      ]
+    ],
+    "wires": [
+      [
+        "w1",
+        "box:control",
+        "ic:red",
+        []
+      ],
+      [
+        "w2",
+        "box:neutral",
+        "ic:neutral",
+        []
+      ],
+      [
+        "w3",
+        "box:neutral",
+        "ic:common",
+        []
+      ],
+      [
+        "w4",
+        "ic:yellow",
+        "lamp:g1:a",
+        []
+      ],
+      [
+        "w5",
+        "box:neutral",
+        "lamp:g1:b",
+        []
+      ],
+      [
+        "w6",
+        "ic:blue",
+        "lamp:g2:a",
+        []
+      ],
+      [
+        "w7",
+        "box:neutral",
+        "lamp:g2:b",
+        []
+      ],
+      [
+        "w8",
+        "lamp:g1:a",
+        "lamp:g3:a",
+        []
+      ],
+      [
+        "w9",
+        "box:neutral",
+        "lamp:g3:b",
+        []
+      ],
+      [
+        "w10",
+        "ic:white",
+        "lamp:g4:a",
+        []
+      ],
+      [
+        "w11",
+        "box:neutral",
+        "lamp:g4:b",
+        []
+      ],
+      [
+        "w12",
+        "ic:blue",
+        "lamp:g5:a",
+        []
+      ],
+      [
+        "w13",
+        "box:neutral",
+        "lamp:g5:b",
+        []
+      ],
+      [
+        "w14",
+        "ic:yellow",
+        "lamp:g6:a",
+        []
+      ],
+      [
+        "w15",
+        "box:neutral",
+        "lamp:g6:b",
+        []
+      ]
+    ]
+  },
+  "reference": {
+    "mobile-organized": "手機08 審查C系列接法",
+    "desktop-normal": "桌面08 審查C系列接法",
+    "desktop-organized": "桌面01 整線（同審查C資料）"
+  },
+  "baseline": {
+    "mobile-organized": {
+      "ui": {
+        "colors": [
+          "0f1d2e",
+          "2a4365",
+          "f8fafc",
+          "182b42",
+          "a8c0d8",
+          "38bdf8",
+          "0e314b",
+          "07111e"
+        ],
+        "standardColors": [
+          "0f1d2e",
+          "2a4365",
+          "f8fafc",
+          "182b42",
+          "a8c0d8",
+          "38bdf8",
+          "0e314b",
+          "07111e"
+        ],
+        "sizes": [
+          "16px",
+          "12px",
+          "14px"
+        ],
+        "labels": [
+          "天花布局工作台",
+          "接線圖",
+          "手機使用整線檢視，可上下捲動查看所有燈具。",
+          "5／6 組亮"
+        ]
+      },
+      "image": {
+        "organized": true,
+        "cards": [
+          {
+            "id": "g1",
+            "name": "燈具 1",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 259
+          },
+          {
+            "id": "g2",
+            "name": "燈具 2",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 259
+          },
+          {
+            "id": "g3",
+            "name": "燈具 3",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 259
+          },
+          {
+            "id": "g4",
+            "name": "燈具 4",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 259
+          },
+          {
+            "id": "g5",
+            "name": "燈具 5",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 259
+          },
+          {
+            "id": "g6",
+            "name": "燈具 6",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 259
+          }
+        ],
+        "labels": [
+          "L 火線",
+          "牆壁開關",
+          "紅線 L′ 接點",
+          "WS-5003",
+          "控制 IC",
+          "第 1 段 · 藍＋黃啟用",
+          "C 型 · 三段",
+          "W 白",
+          "B 藍",
+          "Y 黃",
+          "中性線 N",
+          "黑色共用端",
+          "COM",
+          "W",
+          "B",
+          "Y",
+          "L",
+          "N",
+          "燈具 1",
+          "燈具 2",
+          "燈具 3",
+          "燈具 4",
+          "燈具 5",
+          "燈具 6"
+        ],
+        "firstScreenLabels": [
+          "L 火線",
+          "牆壁開關",
+          "紅線 L′ 接點",
+          "WS-5003",
+          "控制 IC",
+          "第 1 段 · 藍＋黃啟用",
+          "C 型 · 三段",
+          "W 白",
+          "B 藍",
+          "Y 黃",
+          "中性線 N",
+          "黑色共用端",
+          "COM",
+          "燈具 2",
+          "燈具 4"
+        ],
+        "groups": [],
+        "arcs": [],
+        "horizontal": [
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 123
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 123
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 123
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 91
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 91
+          },
+          {
+            "net": "white",
+            "direct": null,
+            "length": 59
+          }
+        ],
+        "columnPitch": null,
+        "longFeeds": [],
+        "fullFeeds": [],
+        "maxFeed": 123,
+        "directWires": [],
+        "strokes": [
+          "rgb(244, 63, 94)",
+          "rgb(248, 250, 252)",
+          "rgb(250, 204, 21)",
+          "rgb(52, 211, 153)",
+          "rgb(59, 130, 246)"
+        ],
+        "direct": [],
+        "jumperNotes": [],
+        "boardWidth": 390,
+        "scale": 1,
+        "neutral": 0,
+        "minPinFont": null
+      },
+      "lastLamp": "g6",
+      "scrollTop": 466
+    },
+    "desktop-normal": {
+      "ui": {
+        "colors": [
+          "0f1d2e",
+          "2a4365",
+          "f8fafc",
+          "182b42",
+          "07111e",
+          "a8c0d8",
+          "38bdf8",
+          "0e314b"
+        ],
+        "standardColors": [
+          "0f1d2e",
+          "2a4365",
+          "f8fafc",
+          "182b42",
+          "07111e",
+          "a8c0d8",
+          "38bdf8",
+          "0e314b"
+        ],
+        "sizes": [
+          "18px",
+          "12px",
+          "14px"
+        ],
+        "labels": [
+          "天花布局工作台",
+          "接線圖",
+          "100%",
+          "5／6 組亮",
+          "關掉後 3 秒內再開，換下一段。"
+        ]
+      },
+      "image": {
+        "organized": false,
+        "cards": [
+          {
+            "id": "g1",
+            "name": "燈具 1",
+            "labels": {
+              "a": "A Y",
+              "b": "B N"
+            },
+            "cx": 547
+          },
+          {
+            "id": "g2",
+            "name": "燈具 2",
+            "labels": {
+              "a": "A B",
+              "b": "B N"
+            },
+            "cx": 923
+          },
+          {
+            "id": "g3",
+            "name": "燈具 3",
+            "labels": {
+              "a": "A 跳",
+              "b": "B N"
+            },
+            "cx": 1299
+          },
+          {
+            "id": "g4",
+            "name": "燈具 4",
+            "labels": {
+              "a": "A W",
+              "b": "B N"
+            },
+            "cx": 547
+          },
+          {
+            "id": "g5",
+            "name": "燈具 5",
+            "labels": {
+              "a": "A B",
+              "b": "B N"
+            },
+            "cx": 923
+          },
+          {
+            "id": "g6",
+            "name": "燈具 6",
+            "labels": {
+              "a": "A Y",
+              "b": "B N"
+            },
+            "cx": 1299
+          }
+        ],
+        "labels": [
+          "L 火線",
+          "牆壁開關",
+          "紅線 L′ 接點",
+          "WS-5003",
+          "控制 IC",
+          "第 1 段 · 藍＋黃啟用",
+          "C 型 · 三段",
+          "W 白",
+          "B 藍",
+          "Y 黃",
+          "中性線 N",
+          "黑色共用端",
+          "COM",
+          "W",
+          "B",
+          "Y",
+          "L",
+          "N",
+          "燈具 1",
+          "A Y",
+          "B N",
+          "燈具 2",
+          "A B",
+          "B N",
+          "燈具 3",
+          "A 跳",
+          "B N",
+          "燈具 4",
+          "A W",
+          "B N",
+          "燈具 5",
+          "A B",
+          "B N",
+          "燈具 6",
+          "A Y",
+          "B N"
+        ],
+        "firstScreenLabels": [
+          "L 火線",
+          "牆壁開關",
+          "紅線 L′ 接點",
+          "WS-5003",
+          "控制 IC",
+          "第 1 段 · 藍＋黃啟用",
+          "C 型 · 三段",
+          "W 白",
+          "B 藍",
+          "Y 黃",
+          "中性線 N",
+          "黑色共用端",
+          "COM",
+          "W",
+          "B",
+          "Y",
+          "L",
+          "N",
+          "燈具 1",
+          "A Y",
+          "B N",
+          "燈具 2",
+          "A B",
+          "B N",
+          "燈具 3",
+          "A 跳",
+          "B N",
+          "燈具 4",
+          "A W",
+          "B N",
+          "燈具 5",
+          "A B",
+          "B N",
+          "燈具 6",
+          "A Y",
+          "B N"
+        ],
+        "groups": [],
+        "arcs": [
+          {
+            "net": "white",
+            "r": 6,
+            "end": [
+              186,
+              588
+            ]
+          },
+          {
+            "net": "white",
+            "r": 6,
+            "end": [
+              232,
+              588
+            ]
+          },
+          {
+            "net": "blue",
+            "r": 6,
+            "end": [
+              232,
+              268
+            ]
+          },
+          {
+            "net": "blue",
+            "r": 6,
+            "end": [
+              232,
+              502
+            ]
+          },
+          {
+            "net": "yellow",
+            "r": 6,
+            "end": [
+              345,
+              354
+            ]
+          },
+          {
+            "net": "neutral",
+            "r": 6,
+            "end": [
+              714,
+              276
+            ]
+          },
+          {
+            "net": "neutral",
+            "r": 6,
+            "end": [
+              1090,
+              510
+            ]
+          },
+          {
+            "net": "neutral",
+            "r": 6,
+            "end": [
+              714,
+              510
+            ]
+          },
+          {
+            "net": "neutral",
+            "r": 6,
+            "end": [
+              1090,
+              494
+            ]
+          },
+          {
+            "net": "direct:w8",
+            "r": 6,
+            "end": [
+              550,
+              304
+            ]
+          },
+          {
+            "net": "direct:w8",
+            "r": 6,
+            "end": [
+              726,
+              304
+            ]
+          },
+          {
+            "net": "direct:w8",
+            "r": 6,
+            "end": [
+              926,
+              304
+            ]
+          }
+        ],
+        "horizontal": [
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 870
+          },
+          {
+            "net": "direct:w8",
+            "direct": "w8",
+            "length": 752
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 540
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 540
+          },
+          {
+            "net": "white",
+            "direct": null,
+            "length": 246
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 154
+          },
+          {
+            "net": "direct:w8",
+            "direct": "w8",
+            "length": 41
+          },
+          {
+            "net": "direct:w8",
+            "direct": "w8",
+            "length": 41
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 36
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 36
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 36
+          }
+        ],
+        "columnPitch": 376,
+        "longFeeds": [
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 870
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 540
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 540
+          }
+        ],
+        "fullFeeds": [
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 870
+          }
+        ],
+        "maxFeed": 870,
+        "directWires": [
+          {
+            "id": "w8",
+            "stroke": "rgb(250, 204, 21)",
+            "title": "燈具 1 A 端 ↔ 燈具 3 A 端 的接線；帶電 · 110 V~"
+          }
+        ],
+        "strokes": [
+          "rgb(244, 63, 94)",
+          "rgb(248, 250, 252)",
+          "rgb(250, 204, 21)",
+          "rgb(52, 211, 153)",
+          "rgb(59, 130, 246)"
+        ],
+        "direct": [
+          "w8"
+        ],
+        "jumperNotes": [],
+        "boardWidth": 1552.0958251953125,
+        "scale": 0.9277777535495069,
+        "neutral": 0,
+        "minPinFont": 11.133333042594082
+      }
+    },
+    "desktop-organized": {
+      "ui": {
+        "colors": [
+          "0f1d2e",
+          "2a4365",
+          "f8fafc",
+          "182b42",
+          "07111e",
+          "a8c0d8",
+          "38bdf8",
+          "0e314b"
+        ],
+        "standardColors": [
+          "0f1d2e",
+          "2a4365",
+          "f8fafc",
+          "182b42",
+          "07111e",
+          "a8c0d8",
+          "38bdf8",
+          "0e314b"
+        ],
+        "sizes": [
+          "18px",
+          "12px",
+          "14px"
+        ],
+        "labels": [
+          "天花布局工作台",
+          "接線圖",
+          "100%",
+          "5／6 組亮",
+          "關掉後 3 秒內再開，換下一段。"
+        ]
+      },
+      "image": {
+        "organized": true,
+        "cards": [
+          {
+            "id": "g1",
+            "name": "燈具 1",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 1100
+          },
+          {
+            "id": "g2",
+            "name": "燈具 2",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 1100
+          },
+          {
+            "id": "g3",
+            "name": "燈具 3",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 1100
+          },
+          {
+            "id": "g4",
+            "name": "燈具 4",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 1100
+          },
+          {
+            "id": "g5",
+            "name": "燈具 5",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 1100
+          },
+          {
+            "id": "g6",
+            "name": "燈具 6",
+            "labels": {
+              "a": "",
+              "b": ""
+            },
+            "cx": 1100
+          }
+        ],
+        "labels": [
+          "L 火線",
+          "牆壁開關",
+          "紅線 L′ 接點",
+          "WS-5003",
+          "控制 IC",
+          "第 1 段 · 藍＋黃啟用",
+          "C 型 · 三段",
+          "W 白",
+          "B 藍",
+          "Y 黃",
+          "中性線 N",
+          "黑色共用端",
+          "COM",
+          "W",
+          "B",
+          "Y",
+          "L",
+          "N",
+          "燈具 1",
+          "燈具 2",
+          "燈具 3",
+          "燈具 4",
+          "燈具 5",
+          "燈具 6"
+        ],
+        "firstScreenLabels": [
+          "L 火線",
+          "牆壁開關",
+          "紅線 L′ 接點",
+          "WS-5003",
+          "控制 IC",
+          "第 1 段 · 藍＋黃啟用",
+          "C 型 · 三段",
+          "W 白",
+          "B 藍",
+          "Y 黃",
+          "中性線 N",
+          "黑色共用端",
+          "COM",
+          "W",
+          "B",
+          "Y",
+          "L",
+          "N",
+          "燈具 1",
+          "燈具 2",
+          "燈具 3",
+          "燈具 4",
+          "燈具 5",
+          "燈具 6"
+        ],
+        "groups": [],
+        "arcs": [],
+        "horizontal": [
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 616
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 616
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 616
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 570
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 570
+          },
+          {
+            "net": "white",
+            "direct": null,
+            "length": 524
+          }
+        ],
+        "columnPitch": null,
+        "longFeeds": [],
+        "fullFeeds": [],
+        "maxFeed": 616,
+        "directWires": [],
+        "strokes": [
+          "rgb(244, 63, 94)",
+          "rgb(248, 250, 252)",
+          "rgb(250, 204, 21)",
+          "rgb(52, 211, 153)",
+          "rgb(59, 130, 246)"
+        ],
+        "direct": [],
+        "jumperNotes": [],
+        "boardWidth": 2000,
+        "scale": 0.72,
+        "neutral": 0,
+        "minPinFont": null
+      }
+    }
+  },
+  "current": {
+    "mobile-organized": {
+      "ui": {
+        "colors": [
+          "0f1d2e",
+          "2a4365",
+          "182b42",
+          "a8c0d8",
+          "f8fafc",
+          "38bdf8",
+          "0e314b",
+          "041e2e",
+          "07111e",
+          "3b82f6",
+          "facc15"
+        ],
+        "standardColors": [
+          "0f1d2e",
+          "2a4365",
+          "182b42",
+          "a8c0d8",
+          "f8fafc",
+          "38bdf8",
+          "0e314b",
+          "041e2e",
+          "07111e",
+          "3b82f6",
+          "facc15"
+        ],
+        "sizes": [
+          "12px",
+          "16px",
+          "14px"
+        ],
+        "labels": [
+          "接線圖",
+          "往下捲動，還有 3 盞",
+          "5／6 組亮"
+        ]
+      },
+      "image": {
+        "organized": true,
+        "cards": [
+          {
+            "id": "g1",
+            "name": "燈具 1",
+            "labels": {
+              "a": "A 黃",
+              "b": "B N"
+            },
+            "cx": 264
+          },
+          {
+            "id": "g2",
+            "name": "燈具 2",
+            "labels": {
+              "a": "A 藍",
+              "b": "B N"
+            },
+            "cx": 264
+          },
+          {
+            "id": "g3",
+            "name": "燈具 3",
+            "labels": {
+              "a": "A 黃",
+              "b": "B N"
+            },
+            "cx": 264
+          },
+          {
+            "id": "g4",
+            "name": "燈具 4",
+            "labels": {
+              "a": "A 白",
+              "b": "B N"
+            },
+            "cx": 264
+          },
+          {
+            "id": "g5",
+            "name": "燈具 5",
+            "labels": {
+              "a": "A 藍",
+              "b": "B N"
+            },
+            "cx": 264
+          },
+          {
+            "id": "g6",
+            "name": "燈具 6",
+            "labels": {
+              "a": "A 黃",
+              "b": "B N"
+            },
+            "cx": 264
+          }
+        ],
+        "labels": [
+          "N",
+          "N",
+          "L 火線",
+          "L′",
+          "WS-5003",
+          "C 型 · 三段",
+          "第 1 段啟用",
+          "白",
+          "藍",
+          "黃",
+          "黑入",
+          "COM",
+          "N",
+          "中性線 N",
+          "現場白線",
+          "白線組・1 盞",
+          "藍線組・2 盞",
+          "黃線組・3 盞",
+          "燈具 1",
+          "A 黃",
+          "B N",
+          "燈具 2",
+          "A 藍",
+          "B N",
+          "燈具 3",
+          "A 黃",
+          "B N",
+          "A 經燈具 1 跳接",
+          "燈具 4",
+          "A 白",
+          "B N",
+          "燈具 5",
+          "A 藍",
+          "B N",
+          "燈具 6",
+          "A 黃",
+          "B N"
+        ],
+        "firstScreenLabels": [
+          "N",
+          "L 火線",
+          "L′",
+          "WS-5003",
+          "C 型 · 三段",
+          "第 1 段啟用",
+          "白",
+          "藍",
+          "黃",
+          "黑入",
+          "COM",
+          "N",
+          "中性線 N",
+          "現場白線",
+          "白線組・1 盞",
+          "藍線組・2 盞",
+          "燈具 2",
+          "A 藍",
+          "B N",
+          "燈具 4",
+          "A 白",
+          "B N",
+          "燈具 5",
+          "A 藍",
+          "B N"
+        ],
+        "groups": [
+          "白線組・1 盞",
+          "藍線組・2 盞",
+          "黃線組・3 盞"
+        ],
+        "arcs": [],
+        "horizontal": [
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 132
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 132
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 132
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 88
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 88
+          },
+          {
+            "net": "white",
+            "direct": null,
+            "length": 44
+          }
+        ],
+        "columnPitch": null,
+        "longFeeds": [],
+        "fullFeeds": [],
+        "maxFeed": 132,
+        "directWires": [],
+        "strokes": [
+          "rgb(248, 250, 252)",
+          "rgb(250, 204, 21)",
+          "rgb(59, 130, 246)"
+        ],
+        "direct": [],
+        "jumperNotes": [
+          "A 經燈具 1 跳接"
+        ],
+        "boardWidth": 374,
+        "scale": 1,
+        "neutral": 4,
+        "minPinFont": 12
+      },
+      "lastLamp": "g6",
+      "scrollTop": 283
+    },
+    "desktop-normal": {
+      "ui": {
+        "colors": [
+          "0f1d2e",
+          "2a4365",
+          "f8fafc",
+          "182b42",
+          "a8c0d8",
+          "07111e",
+          "041e2e",
+          "38bdf8",
+          "3b82f6",
+          "facc15"
+        ],
+        "standardColors": [
+          "0f1d2e",
+          "2a4365",
+          "f8fafc",
+          "182b42",
+          "a8c0d8",
+          "07111e",
+          "041e2e",
+          "38bdf8",
+          "3b82f6",
+          "facc15"
+        ],
+        "sizes": [
+          "18px",
+          "12px",
+          "14px"
+        ],
+        "labels": [
+          "天花布局工作台",
+          "接線圖",
+          "組",
+          "100%",
+          "5／6 組亮",
+          "關掉後 3 秒內再開，換下一段。"
+        ]
+      },
+      "image": {
+        "organized": false,
+        "cards": [
+          {
+            "id": "g1",
+            "name": "燈具 1",
+            "labels": {
+              "a": "A 黃",
+              "b": "B N"
+            },
+            "cx": 626
+          },
+          {
+            "id": "g2",
+            "name": "燈具 2",
+            "labels": {
+              "a": "A 藍",
+              "b": "B N"
+            },
+            "cx": 856
+          },
+          {
+            "id": "g3",
+            "name": "燈具 3",
+            "labels": {
+              "a": "A 跳",
+              "b": "B N"
+            },
+            "cx": 1086
+          },
+          {
+            "id": "g4",
+            "name": "燈具 4",
+            "labels": {
+              "a": "A 白",
+              "b": "B N"
+            },
+            "cx": 626
+          },
+          {
+            "id": "g5",
+            "name": "燈具 5",
+            "labels": {
+              "a": "A 藍",
+              "b": "B N"
+            },
+            "cx": 856
+          },
+          {
+            "id": "g6",
+            "name": "燈具 6",
+            "labels": {
+              "a": "A 黃",
+              "b": "B N"
+            },
+            "cx": 1086
+          }
+        ],
+        "labels": [
+          "N",
+          "N",
+          "N",
+          "L 火線・帶電",
+          "牆壁開關（開）",
+          "紅線 L′",
+          "WS-5003",
+          "C 型 · 三段控制",
+          "第 1 段啟用",
+          "黑入",
+          "COM",
+          "IC 黑線（黑入、COM）在這裡接 N",
+          "中性線 N",
+          "現場白線",
+          "白",
+          "藍",
+          "黃",
+          "燈具 1",
+          "A 黃",
+          "B N",
+          "燈具 2",
+          "A 藍",
+          "B N",
+          "燈具 3",
+          "A 跳",
+          "B N",
+          "燈具 4",
+          "A 白",
+          "B N",
+          "燈具 5",
+          "A 藍",
+          "B N",
+          "燈具 6",
+          "A 黃",
+          "B N"
+        ],
+        "firstScreenLabels": [
+          "N",
+          "N",
+          "N",
+          "L 火線・帶電",
+          "牆壁開關（開）",
+          "紅線 L′",
+          "WS-5003",
+          "C 型 · 三段控制",
+          "第 1 段啟用",
+          "黑入",
+          "COM",
+          "IC 黑線（黑入、COM）在這裡接 N",
+          "中性線 N",
+          "現場白線",
+          "白",
+          "藍",
+          "黃",
+          "燈具 1",
+          "A 黃",
+          "B N",
+          "燈具 2",
+          "A 藍",
+          "B N",
+          "燈具 3",
+          "A 跳",
+          "B N",
+          "燈具 4",
+          "A 白",
+          "B N",
+          "燈具 5",
+          "A 藍",
+          "B N",
+          "燈具 6",
+          "A 黃",
+          "B N"
+        ],
+        "groups": [],
+        "arcs": [
+          {
+            "net": "direct:w8",
+            "r": 6,
+            "end": [
+              728,
+              296
+            ]
+          },
+          {
+            "net": "blue",
+            "r": 6,
+            "end": [
+              450,
+              412
+            ]
+          }
+        ],
+        "horizontal": [
+          {
+            "net": "direct:w8",
+            "direct": "w8",
+            "length": 460
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 382
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 225
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 68
+          },
+          {
+            "net": "white",
+            "direct": null,
+            "length": 34
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 34
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 34
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 34
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 24
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 23
+          },
+          {
+            "net": "white",
+            "direct": null,
+            "length": 22
+          },
+          {
+            "net": "direct:w8",
+            "direct": "w8",
+            "length": 10
+          },
+          {
+            "net": "direct:w8",
+            "direct": "w8",
+            "length": 10
+          }
+        ],
+        "columnPitch": 230,
+        "longFeeds": [
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 382
+          }
+        ],
+        "fullFeeds": [],
+        "maxFeed": 382,
+        "directWires": [
+          {
+            "id": "w8",
+            "stroke": "rgb(250, 204, 21)",
+            "title": "燈具 1 A 端 ↔ 燈具 3 A 端 的接線；帶電 · 110 V~"
+          }
+        ],
+        "strokes": [
+          "rgb(248, 250, 252)",
+          "rgb(250, 204, 21)",
+          "rgb(59, 130, 246)"
+        ],
+        "direct": [
+          "w8"
+        ],
+        "jumperNotes": [],
+        "boardWidth": 980,
+        "scale": 1,
+        "neutral": 3,
+        "minPinFont": 12
+      }
+    },
+    "desktop-organized": {
+      "ui": {
+        "colors": [
+          "0f1d2e",
+          "2a4365",
+          "f8fafc",
+          "182b42",
+          "a8c0d8",
+          "07111e",
+          "041e2e",
+          "38bdf8",
+          "3b82f6",
+          "facc15"
+        ],
+        "standardColors": [
+          "0f1d2e",
+          "2a4365",
+          "f8fafc",
+          "182b42",
+          "a8c0d8",
+          "07111e",
+          "041e2e",
+          "38bdf8",
+          "3b82f6",
+          "facc15"
+        ],
+        "sizes": [
+          "18px",
+          "12px",
+          "14px"
+        ],
+        "labels": [
+          "天花布局工作台",
+          "接線圖",
+          "組",
+          "100%",
+          "5／6 組亮",
+          "關掉後 3 秒內再開，換下一段。"
+        ]
+      },
+      "image": {
+        "organized": true,
+        "cards": [
+          {
+            "id": "g1",
+            "name": "燈具 1",
+            "labels": {
+              "a": "A 黃",
+              "b": "B N"
+            },
+            "cx": 881
+          },
+          {
+            "id": "g2",
+            "name": "燈具 2",
+            "labels": {
+              "a": "A 藍",
+              "b": "B N"
+            },
+            "cx": 881
+          },
+          {
+            "id": "g3",
+            "name": "燈具 3",
+            "labels": {
+              "a": "A 黃",
+              "b": "B N"
+            },
+            "cx": 881
+          },
+          {
+            "id": "g4",
+            "name": "燈具 4",
+            "labels": {
+              "a": "A 白",
+              "b": "B N"
+            },
+            "cx": 881
+          },
+          {
+            "id": "g5",
+            "name": "燈具 5",
+            "labels": {
+              "a": "A 藍",
+              "b": "B N"
+            },
+            "cx": 881
+          },
+          {
+            "id": "g6",
+            "name": "燈具 6",
+            "labels": {
+              "a": "A 黃",
+              "b": "B N"
+            },
+            "cx": 881
+          }
+        ],
+        "labels": [
+          "N",
+          "L 火線・帶電",
+          "牆壁開關（開）",
+          "紅線 L′",
+          "WS-5003",
+          "C 型 · 三段控制",
+          "第 1 段啟用",
+          "黑入",
+          "COM",
+          "IC 黑線（黑入、COM）在這裡接 N",
+          "中性線 N",
+          "現場白線",
+          "白",
+          "藍",
+          "黃",
+          "白線組・1 盞",
+          "藍線組・2 盞",
+          "黃線組・3 盞",
+          "燈具 1",
+          "亮",
+          "A 黃",
+          "B N",
+          "燈具 2",
+          "亮",
+          "A 藍",
+          "B N",
+          "燈具 3",
+          "亮",
+          "A 黃",
+          "B N",
+          "A 經燈具 1 跳接",
+          "燈具 4",
+          "滅",
+          "A 白",
+          "B N",
+          "燈具 5",
+          "亮",
+          "A 藍",
+          "B N",
+          "燈具 6",
+          "亮",
+          "A 黃",
+          "B N"
+        ],
+        "firstScreenLabels": [
+          "N",
+          "L 火線・帶電",
+          "牆壁開關（開）",
+          "紅線 L′",
+          "WS-5003",
+          "C 型 · 三段控制",
+          "第 1 段啟用",
+          "黑入",
+          "COM",
+          "IC 黑線（黑入、COM）在這裡接 N",
+          "中性線 N",
+          "現場白線",
+          "白",
+          "藍",
+          "黃",
+          "白線組・1 盞",
+          "藍線組・2 盞",
+          "黃線組・3 盞",
+          "燈具 1",
+          "亮",
+          "A 黃",
+          "B N",
+          "燈具 2",
+          "亮",
+          "A 藍",
+          "B N",
+          "燈具 3",
+          "亮",
+          "A 黃",
+          "B N",
+          "A 經燈具 1 跳接",
+          "燈具 4",
+          "滅",
+          "A 白",
+          "B N",
+          "燈具 5",
+          "亮",
+          "A 藍",
+          "B N",
+          "燈具 6",
+          "亮",
+          "A 黃",
+          "B N"
+        ],
+        "groups": [
+          "白線組・1 盞",
+          "藍線組・2 盞",
+          "黃線組・3 盞"
+        ],
+        "arcs": [],
+        "horizontal": [
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 300
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 300
+          },
+          {
+            "net": "yellow",
+            "direct": null,
+            "length": 300
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 250
+          },
+          {
+            "net": "blue",
+            "direct": null,
+            "length": 250
+          },
+          {
+            "net": "white",
+            "direct": null,
+            "length": 200
+          }
+        ],
+        "columnPitch": null,
+        "longFeeds": [],
+        "fullFeeds": [],
+        "maxFeed": 300,
+        "directWires": [],
+        "strokes": [
+          "rgb(244, 63, 94)",
+          "rgb(248, 250, 252)",
+          "rgb(250, 204, 21)",
+          "rgb(59, 130, 246)"
+        ],
+        "direct": [],
+        "jumperNotes": [
+          "A 經燈具 1 跳接"
+        ],
+        "boardWidth": 980,
+        "scale": 1,
+        "neutral": 3,
+        "minPinFont": 12
+      }
+    }
+  }
+}

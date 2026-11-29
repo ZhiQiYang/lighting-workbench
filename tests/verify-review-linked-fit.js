@@ -74,6 +74,25 @@ async function checkView(page, url, mobile, view, takePhoto) {
   const frame = await navigate(page,view,activate);
   await activate(frame.locator('[data-history-notice][data-linked-notice] [data-linked-locate]'));
   const expected = view==='panel' ? [oldBranch,newBranch].sort() : lamps;
+  if(view==='panel' && mobile){
+    const marked = frame.locator('[data-mobile-device][data-linked-located]');
+    await marked.first().waitFor();
+    const cards = await marked.evaluateAll(nodes => nodes.map(n => {
+      const rect=n.getBoundingClientRect(), ink=getComputedStyle(n), outer=getComputedStyle(n,'::after');
+      const hit=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+      return {id:n.dataset.mobileDevice,visible:rect.top>=0 && rect.bottom<=innerHeight && n.contains(hit),
+        ring:ink.outlineColor,outer:outer.borderTopColor, width:ink.outlineWidth};
+    }));
+    assert.deepEqual(cards.map(c=>c.id).sort(),expected);
+    for(const card of cards) {
+      assert.ok(card.visible,JSON.stringify(card));
+      assert.equal(card.ring,'rgb(56, 189, 248)');
+      assert.equal(card.outer,card.ring);
+      assert.equal(card.width,'3px');
+    }
+    assert.equal(await frame.locator('#panel-mobile-done').isVisible(),false);
+    await activate(frame.locator('#panel-mobile-zoom'));
+  }
   const canvas = frame.locator(board[view]);
   const geometry = await canvas.evaluate(measureDrawing,{view,expected});
   const details = JSON.stringify(geometry);

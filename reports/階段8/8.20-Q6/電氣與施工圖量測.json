@@ -1,0 +1,4648 @@
+[
+  {
+    "項目": "X1",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X1-branch-normal.json",
+    "原檔 SHA-256": "489b3690b2677d25d8dd7317c1c73cd5667c7f170d50f55fd6f02dba80aaa9f7",
+    "讀值": {
+      "dock": "分路已關閉。",
+      "visible": true,
+      "top": "",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X1-branch-normal.json",
+    "原檔 SHA-256": "489b3690b2677d25d8dd7317c1c73cd5667c7f170d50f55fd6f02dba80aaa9f7",
+    "讀值": {
+      "dock": "分路已關閉。",
+      "visible": true,
+      "top": "",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X1-branch-reversed.json",
+    "原檔 SHA-256": "8549d65bf38d9cacebe9fc12c7a09337f15fdc9863d855f722f30380090fc93b",
+    "讀值": {
+      "dock": "分路已關閉。進線 L/N 接反，燈具側 N 仍帶電（110 V）。",
+      "visible": true,
+      "top": "進線 L/N 接反，燈具側 N 仍帶電（110 V）。",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X1-branch-reversed.json",
+    "原檔 SHA-256": "c2c0386a077033d23039d8a834000460cb3e1287d9016e5c2b304fe75676fc6e",
+    "讀值": {
+      "dock": "上游已跳脫，分路 L 已斷電。",
+      "visible": true,
+      "top": "燈具側 N 仍帶電（110 V）。",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X1-main-normal.json",
+    "原檔 SHA-256": "11b78e86baaa5c6c688a6323cca35e277babddf01bb387027fa6b6f4019a3bb9",
+    "讀值": {
+      "dock": "總開關已關閉，分路未供電。",
+      "visible": true,
+      "top": "",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X1-main-normal.json",
+    "原檔 SHA-256": "8bf90f0569515355d885ecb64d3d42dafd923807b3843f2f60d6a0e7fcebee17",
+    "讀值": {
+      "dock": "配電盤分路未供電。",
+      "visible": true,
+      "top": "",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X1-main-reversed.json",
+    "原檔 SHA-256": "6041967e2648313f4ad2f61f9f5950565df73395f9117d45eb9634120f082f3b",
+    "讀值": {
+      "dock": "總開關已關閉。進線 L/N 接反，燈具側 N 仍帶電（110 V）。",
+      "visible": true,
+      "top": "進線 L/N 接反，燈具側 N 仍帶電（110 V）。",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X1-main-reversed.json",
+    "原檔 SHA-256": "c2c0386a077033d23039d8a834000460cb3e1287d9016e5c2b304fe75676fc6e",
+    "讀值": {
+      "dock": "上游已跳脫，分路 L 已斷電。",
+      "visible": true,
+      "top": "燈具側 N 仍帶電（110 V）。",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X1-rcd-trip.json",
+    "原檔 SHA-256": "52ac1684a4dcd7fbc151ec1bacc1aba7e912457fc5920b3dcb3f2fa7e71abaa9",
+    "讀值": {
+      "dock": "上游已跳脫，分路 L 已斷電。",
+      "top": "漏電斷路器 已跳脫。負載電流未經同一顆漏電斷路器的 N 極回流，L 與 N 電流不平衡。此分路 L 已斷電。"
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X1-rcd-trip.json",
+    "原檔 SHA-256": "52ac1684a4dcd7fbc151ec1bacc1aba7e912457fc5920b3dcb3f2fa7e71abaa9",
+    "讀值": {
+      "dock": "上游已跳脫，分路 L 已斷電。",
+      "top": "漏電斷路器 已跳脫。負載電流未經同一顆漏電斷路器的 N 極回流，L 與 N 電流不平衡。此分路 L 已斷電。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-box-control-banner.json",
+    "原檔 SHA-256": "366d2667a277b43bc9cc809b8b0bc70c3e239db1c8b8f6c27c07e5eb85b97559",
+    "讀值": {
+      "count": 12,
+      "covered": []
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-box-control-diagnosis.json",
+    "原檔 SHA-256": "2475c04bed28f39caa57b2870d1e7129a84bbec407913453b334df4fb561aa44",
+    "讀值": {
+      "diagnosis": "接線盒 · 控制線 L′\n\n接線盒 · 控制線 L′ 經這條線接到 N。火線與 N 短路接線仍在，目前未形成短路電流。 接線盒 · 控制線 L′ → 接線盒 · 中性線 N。\n\n移除短路導線（施工圖第 3 條）"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X3-box-control-diagnosis.json",
+    "原檔 SHA-256": "2475c04bed28f39caa57b2870d1e7129a84bbec407913453b334df4fb561aa44",
+    "讀值": {
+      "diagnosis": "接線盒 · 控制線 L′\n\n接線盒 · 控制線 L′ 經這條線接到 N。火線與 N 短路接線仍在，目前未形成短路電流。 接線盒 · 控制線 L′ → 接線盒 · 中性線 N。\n\n移除短路導線（施工圖第 3 條）"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-box-control-layout.json",
+    "原檔 SHA-256": "4fa55fc19b42e0f87575cf88a0ee79b3976fa8187ea7aba646605604be8fd45f",
+    "讀值": {
+      "text": "火線與 N 短路接線仍在，目前未形成短路電流。IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": true,
+      "banner": "火線與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X3-box-control-layout.json",
+    "原檔 SHA-256": "2d22ef53460f1033ed71650fa65a8ee7162e6fc44a7861bdb48afc268c00599b",
+    "讀值": {
+      "text": "IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": true,
+      "banner": ""
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-box-control-simulator.json",
+    "原檔 SHA-256": "4fa55fc19b42e0f87575cf88a0ee79b3976fa8187ea7aba646605604be8fd45f",
+    "讀值": {
+      "text": "火線與 N 短路接線仍在，目前未形成短路電流。IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": true,
+      "banner": "火線與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X3-box-control-simulator.json",
+    "原檔 SHA-256": "2d22ef53460f1033ed71650fa65a8ee7162e6fc44a7861bdb48afc268c00599b",
+    "讀值": {
+      "text": "IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": true,
+      "banner": ""
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-box-control-space.json",
+    "原檔 SHA-256": "4fa55fc19b42e0f87575cf88a0ee79b3976fa8187ea7aba646605604be8fd45f",
+    "讀值": {
+      "text": "火線與 N 短路接線仍在，目前未形成短路電流。IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": true,
+      "banner": "火線與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X3-box-control-space.json",
+    "原檔 SHA-256": "2d22ef53460f1033ed71650fa65a8ee7162e6fc44a7861bdb48afc268c00599b",
+    "讀值": {
+      "text": "IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": true,
+      "banner": ""
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-cold-panel.json",
+    "原檔 SHA-256": "e437c2cd80828e7eb98801ac597f8134c24f4ea5d58bc6120887d9873b384664",
+    "讀值": {
+      "actual": "ON · 已供電",
+      "id": "d2"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-ic-yellow-banner.json",
+    "原檔 SHA-256": "366d2667a277b43bc9cc809b8b0bc70c3e239db1c8b8f6c27c07e5eb85b97559",
+    "讀值": {
+      "count": 12,
+      "covered": []
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-ic-yellow-diagnosis.json",
+    "原檔 SHA-256": "98c8f68d5feaa6f2c363825556d7b3085a7ff6e85f69d8dc9caa7894b1d1e107",
+    "讀值": {
+      "diagnosis": "IC 黃線輸出\n\nIC 黃線輸出 經這條線接到 N。IC 輸出與 N 短路接線仍在，目前未形成短路電流。 IC 黃線輸出 → 接線盒 · 中性線 N。\n\n移除短路導線（施工圖第 3 條）"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X3-ic-yellow-diagnosis.json",
+    "原檔 SHA-256": "98c8f68d5feaa6f2c363825556d7b3085a7ff6e85f69d8dc9caa7894b1d1e107",
+    "讀值": {
+      "diagnosis": "IC 黃線輸出\n\nIC 黃線輸出 經這條線接到 N。IC 輸出與 N 短路接線仍在，目前未形成短路電流。 IC 黃線輸出 → 接線盒 · 中性線 N。\n\n移除短路導線（施工圖第 3 條）"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-ic-yellow-layout.json",
+    "原檔 SHA-256": "775e0482e16140090c6bf8cd82805cb1201ab230204dab1cb6bbebffd9354bc4",
+    "讀值": {
+      "text": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。關掉後 3 秒內再開，換下一段。",
+      "visible": true,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X3-ic-yellow-layout.json",
+    "原檔 SHA-256": "d7a427ce4fcbf8521a1b7f9d34d21abeef23cc505d8b6c0b86a1d52d8f82a92a",
+    "讀值": {
+      "text": "關掉後 3 秒內再開，換下一段。",
+      "visible": true,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-ic-yellow-simulator.json",
+    "原檔 SHA-256": "775e0482e16140090c6bf8cd82805cb1201ab230204dab1cb6bbebffd9354bc4",
+    "讀值": {
+      "text": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。關掉後 3 秒內再開，換下一段。",
+      "visible": true,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X3-ic-yellow-simulator.json",
+    "原檔 SHA-256": "d7a427ce4fcbf8521a1b7f9d34d21abeef23cc505d8b6c0b86a1d52d8f82a92a",
+    "讀值": {
+      "text": "關掉後 3 秒內再開，換下一段。",
+      "visible": true,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-ic-yellow-space.json",
+    "原檔 SHA-256": "775e0482e16140090c6bf8cd82805cb1201ab230204dab1cb6bbebffd9354bc4",
+    "讀值": {
+      "text": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。關掉後 3 秒內再開，換下一段。",
+      "visible": true,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X3-ic-yellow-space.json",
+    "原檔 SHA-256": "d7a427ce4fcbf8521a1b7f9d34d21abeef23cc505d8b6c0b86a1d52d8f82a92a",
+    "讀值": {
+      "text": "關掉後 3 秒內再開，換下一段。",
+      "visible": true,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X3-switched-on.json",
+    "原檔 SHA-256": "5faa550fc4411e2ceccf3433317baa4d6169a056b48156cc02e0aa9e42e12e62",
+    "讀值": {
+      "branch": "d2",
+      "reason": "line-neutral-short"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X3-switched-on.json",
+    "原檔 SHA-256": "5faa550fc4411e2ceccf3433317baa4d6169a056b48156cc02e0aa9e42e12e62",
+    "讀值": {
+      "branch": "d2",
+      "reason": "line-neutral-short"
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X4-box-control.json",
+    "原檔 SHA-256": "0d1b3fad9eb66fb838a6cf9cba75925f86d53a222c0c94de84d99369eb126b16",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段控制IC 未供電",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": false,
+      "graph": false,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X4-box-control.json",
+    "原檔 SHA-256": "582ff76bbd1fdcc1f3480b745d6a978b7b9b4736096fbc50086fb63d7f5b902a",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段控制IC 供電未判定",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": null,
+      "graph": null,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X4-box-live.json",
+    "原檔 SHA-256": "0d1b3fad9eb66fb838a6cf9cba75925f86d53a222c0c94de84d99369eb126b16",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段控制IC 未供電",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": false,
+      "graph": false,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X4-box-live.json",
+    "原檔 SHA-256": "582ff76bbd1fdcc1f3480b745d6a978b7b9b4736096fbc50086fb63d7f5b902a",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段控制IC 供電未判定",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": null,
+      "graph": null,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X4-ic-red.json",
+    "原檔 SHA-256": "0d1b3fad9eb66fb838a6cf9cba75925f86d53a222c0c94de84d99369eb126b16",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段控制IC 未供電",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": false,
+      "graph": false,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X4-ic-red.json",
+    "原檔 SHA-256": "582ff76bbd1fdcc1f3480b745d6a978b7b9b4736096fbc50086fb63d7f5b902a",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段控制IC 供電未判定",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": null,
+      "graph": null,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X4-lamp-g1-a.json",
+    "原檔 SHA-256": "0d1b3fad9eb66fb838a6cf9cba75925f86d53a222c0c94de84d99369eb126b16",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段控制IC 未供電",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": false,
+      "graph": false,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X4-lamp-g1-a.json",
+    "原檔 SHA-256": "582ff76bbd1fdcc1f3480b745d6a978b7b9b4736096fbc50086fb63d7f5b902a",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段控制IC 供電未判定",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": null,
+      "graph": null,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X4-tripped-panel.json",
+    "原檔 SHA-256": "9ed620a00d230f5996144fa36119bade6ad08056675081bac7af0bbbfa94391e",
+    "讀值": {
+      "layout": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "space": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "panel": "← 盤內總覽\n放大檢視\n20A\n客廳照明\n士林 BH 1P 20 A · 無熔絲開關\n已跳脫\n復歸至 OFF\n\n復歸後手柄保持在 OFF。\n\n火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。\n\n這條分路接的 IC（全部房間，共 1 顆、6 盞）\n房間 1\nWS-5003\n燈具 1\n燈具 2\n燈具 3\n燈具 4\n燈具 5\n燈具 6\n6 盞\n定位\n調整指派（全部 2 顆 IC）\n更多：名稱、端子、位置、移除\n分路負載試算\n更名\n端子\n位置\n移除元件\n定位單盞燈\n到房間看燈光 ↗"
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X1-branch-normal.json",
+    "原檔 SHA-256": "889037d669cad8232d606ca836d5d3b061e970eb10938d2da1bc03a0adfe292d",
+    "讀值": {
+      "dock": "分路已關閉。",
+      "visible": false,
+      "top": "",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X1-branch-normal.json",
+    "原檔 SHA-256": "889037d669cad8232d606ca836d5d3b061e970eb10938d2da1bc03a0adfe292d",
+    "讀值": {
+      "dock": "分路已關閉。",
+      "visible": false,
+      "top": "",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X1-branch-reversed.json",
+    "原檔 SHA-256": "c7138675377acc4efda5b2c6387f7e6a7a066da1eab38f9b4f77a8263afcb475",
+    "讀值": {
+      "dock": "分路已關閉。進線 L/N 接反，燈具側 N 仍帶電（110 V）。",
+      "visible": false,
+      "top": "進線 L/N 接反，燈具側 N 仍帶電（110 V）。",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X1-branch-reversed.json",
+    "原檔 SHA-256": "6bc699eefbd2d8ec501881a38a36140b1cfba05980cc2cde04a46ea9ef4a03b6",
+    "讀值": {
+      "dock": "上游已跳脫，分路 L 已斷電。",
+      "visible": false,
+      "top": "燈具側 N 仍帶電（110 V）。",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X1-main-normal.json",
+    "原檔 SHA-256": "39f28407d77764d77fe67ab571428b2ca007a95da3c54fbaaeaef06659b09910",
+    "讀值": {
+      "dock": "總開關已關閉，分路未供電。",
+      "visible": false,
+      "top": "",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X1-main-normal.json",
+    "原檔 SHA-256": "dc8f6d70aad76f297827635519422a3d903cc1e5ad701518fbac5b9e70d54bac",
+    "讀值": {
+      "dock": "配電盤分路未供電。",
+      "visible": false,
+      "top": "",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X1-main-reversed.json",
+    "原檔 SHA-256": "6545125b9cec669f38541c18f68a8dea2c06c12853554ce92bad9c50190d924f",
+    "讀值": {
+      "dock": "總開關已關閉。進線 L/N 接反，燈具側 N 仍帶電（110 V）。",
+      "visible": false,
+      "top": "進線 L/N 接反，燈具側 N 仍帶電（110 V）。",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X1-main-reversed.json",
+    "原檔 SHA-256": "6bc699eefbd2d8ec501881a38a36140b1cfba05980cc2cde04a46ea9ef4a03b6",
+    "讀值": {
+      "dock": "上游已跳脫，分路 L 已斷電。",
+      "visible": false,
+      "top": "燈具側 N 仍帶電（110 V）。",
+      "trips": []
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X1-rcd-trip.json",
+    "原檔 SHA-256": "52ac1684a4dcd7fbc151ec1bacc1aba7e912457fc5920b3dcb3f2fa7e71abaa9",
+    "讀值": {
+      "dock": "上游已跳脫，分路 L 已斷電。",
+      "top": "漏電斷路器 已跳脫。負載電流未經同一顆漏電斷路器的 N 極回流，L 與 N 電流不平衡。此分路 L 已斷電。"
+    }
+  },
+  {
+    "項目": "X1",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X1-rcd-trip.json",
+    "原檔 SHA-256": "52ac1684a4dcd7fbc151ec1bacc1aba7e912457fc5920b3dcb3f2fa7e71abaa9",
+    "讀值": {
+      "dock": "上游已跳脫，分路 L 已斷電。",
+      "top": "漏電斷路器 已跳脫。負載電流未經同一顆漏電斷路器的 N 極回流，L 與 N 電流不平衡。此分路 L 已斷電。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-box-control-banner.json",
+    "原檔 SHA-256": "366d2667a277b43bc9cc809b8b0bc70c3e239db1c8b8f6c27c07e5eb85b97559",
+    "讀值": {
+      "count": 12,
+      "covered": []
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-box-control-diagnosis.json",
+    "原檔 SHA-256": "2475c04bed28f39caa57b2870d1e7129a84bbec407913453b334df4fb561aa44",
+    "讀值": {
+      "diagnosis": "接線盒 · 控制線 L′\n\n接線盒 · 控制線 L′ 經這條線接到 N。火線與 N 短路接線仍在，目前未形成短路電流。 接線盒 · 控制線 L′ → 接線盒 · 中性線 N。\n\n移除短路導線（施工圖第 3 條）"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X3-box-control-diagnosis.json",
+    "原檔 SHA-256": "2475c04bed28f39caa57b2870d1e7129a84bbec407913453b334df4fb561aa44",
+    "讀值": {
+      "diagnosis": "接線盒 · 控制線 L′\n\n接線盒 · 控制線 L′ 經這條線接到 N。火線與 N 短路接線仍在，目前未形成短路電流。 接線盒 · 控制線 L′ → 接線盒 · 中性線 N。\n\n移除短路導線（施工圖第 3 條）"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-box-control-layout.json",
+    "原檔 SHA-256": "4fa55fc19b42e0f87575cf88a0ee79b3976fa8187ea7aba646605604be8fd45f",
+    "讀值": {
+      "text": "火線與 N 短路接線仍在，目前未形成短路電流。IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": true,
+      "banner": "火線與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X3-box-control-layout.json",
+    "原檔 SHA-256": "2d22ef53460f1033ed71650fa65a8ee7162e6fc44a7861bdb48afc268c00599b",
+    "讀值": {
+      "text": "IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": true,
+      "banner": ""
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-box-control-simulator.json",
+    "原檔 SHA-256": "5a507589e744180560093aa5530f473d4784fbc9251aae3f2b7fe44feb6dc2aa",
+    "讀值": {
+      "text": "火線與 N 短路接線仍在，目前未形成短路電流。IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": false,
+      "banner": "火線與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X3-box-control-simulator.json",
+    "原檔 SHA-256": "5674b9704b2915f805daaa909b3471a63c703467a22551a3a8c3d48edaa07e35",
+    "讀值": {
+      "text": "IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": false,
+      "banner": ""
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-box-control-space.json",
+    "原檔 SHA-256": "4fa55fc19b42e0f87575cf88a0ee79b3976fa8187ea7aba646605604be8fd45f",
+    "讀值": {
+      "text": "火線與 N 短路接線仍在，目前未形成短路電流。IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": true,
+      "banner": "火線與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X3-box-control-space.json",
+    "原檔 SHA-256": "2d22ef53460f1033ed71650fa65a8ee7162e6fc44a7861bdb48afc268c00599b",
+    "讀值": {
+      "text": "IC 紅線與 IC 黑線（COM）接到同一節點，兩端電壓差為 0 V，IC 未供電。",
+      "visible": true,
+      "banner": ""
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-cold-panel.json",
+    "原檔 SHA-256": "e437c2cd80828e7eb98801ac597f8134c24f4ea5d58bc6120887d9873b384664",
+    "讀值": {
+      "actual": "ON · 已供電",
+      "id": "d2"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-ic-yellow-banner.json",
+    "原檔 SHA-256": "366d2667a277b43bc9cc809b8b0bc70c3e239db1c8b8f6c27c07e5eb85b97559",
+    "讀值": {
+      "count": 12,
+      "covered": []
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-ic-yellow-diagnosis.json",
+    "原檔 SHA-256": "98c8f68d5feaa6f2c363825556d7b3085a7ff6e85f69d8dc9caa7894b1d1e107",
+    "讀值": {
+      "diagnosis": "IC 黃線輸出\n\nIC 黃線輸出 經這條線接到 N。IC 輸出與 N 短路接線仍在，目前未形成短路電流。 IC 黃線輸出 → 接線盒 · 中性線 N。\n\n移除短路導線（施工圖第 3 條）"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X3-ic-yellow-diagnosis.json",
+    "原檔 SHA-256": "98c8f68d5feaa6f2c363825556d7b3085a7ff6e85f69d8dc9caa7894b1d1e107",
+    "讀值": {
+      "diagnosis": "IC 黃線輸出\n\nIC 黃線輸出 經這條線接到 N。IC 輸出與 N 短路接線仍在，目前未形成短路電流。 IC 黃線輸出 → 接線盒 · 中性線 N。\n\n移除短路導線（施工圖第 3 條）"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-ic-yellow-layout.json",
+    "原檔 SHA-256": "775e0482e16140090c6bf8cd82805cb1201ab230204dab1cb6bbebffd9354bc4",
+    "讀值": {
+      "text": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。關掉後 3 秒內再開，換下一段。",
+      "visible": true,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X3-ic-yellow-layout.json",
+    "原檔 SHA-256": "d7a427ce4fcbf8521a1b7f9d34d21abeef23cc505d8b6c0b86a1d52d8f82a92a",
+    "讀值": {
+      "text": "關掉後 3 秒內再開，換下一段。",
+      "visible": true,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-ic-yellow-simulator.json",
+    "原檔 SHA-256": "25316407acae4d386e34851fcb1699d0154c5a97c2e0a804179f192404fda86b",
+    "讀值": {
+      "text": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。關掉後 3 秒內再開，換下一段。",
+      "visible": false,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X3-ic-yellow-simulator.json",
+    "原檔 SHA-256": "d926229e88d8a431cfb067f34d25ad5428fb16ef6f6fa8711c271cbd6bd88dcf",
+    "讀值": {
+      "text": "關掉後 3 秒內再開，換下一段。",
+      "visible": false,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-ic-yellow-space.json",
+    "原檔 SHA-256": "775e0482e16140090c6bf8cd82805cb1201ab230204dab1cb6bbebffd9354bc4",
+    "讀值": {
+      "text": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。關掉後 3 秒內再開，換下一段。",
+      "visible": true,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X3-ic-yellow-space.json",
+    "原檔 SHA-256": "d7a427ce4fcbf8521a1b7f9d34d21abeef23cc505d8b6c0b86a1d52d8f82a92a",
+    "讀值": {
+      "text": "關掉後 3 秒內再開，換下一段。",
+      "visible": true,
+      "banner": "IC 輸出與 N 短路接線仍在，目前未形成短路電流。"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X3-switched-on.json",
+    "原檔 SHA-256": "5faa550fc4411e2ceccf3433317baa4d6169a056b48156cc02e0aa9e42e12e62",
+    "讀值": {
+      "branch": "d2",
+      "reason": "line-neutral-short"
+    }
+  },
+  {
+    "項目": "X3",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X3-switched-on.json",
+    "原檔 SHA-256": "5faa550fc4411e2ceccf3433317baa4d6169a056b48156cc02e0aa9e42e12e62",
+    "讀值": {
+      "branch": "d2",
+      "reason": "line-neutral-short"
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X4-box-control.json",
+    "原檔 SHA-256": "8cff7580219c287b309d92f73bfca3d5afe7e9d2aba52a3824c496f3584fe7b9",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段IC 未供電輸入見布局 ›",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": false,
+      "graph": false,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X4-box-control.json",
+    "原檔 SHA-256": "00d4cadc1070173636e065d1e343057bd86cde913b8a61c066061d2107a198f4",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段IC 供電未判定輸入見布局 ›",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": null,
+      "graph": null,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X4-box-live.json",
+    "原檔 SHA-256": "8cff7580219c287b309d92f73bfca3d5afe7e9d2aba52a3824c496f3584fe7b9",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段IC 未供電輸入見布局 ›",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": false,
+      "graph": false,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X4-box-live.json",
+    "原檔 SHA-256": "00d4cadc1070173636e065d1e343057bd86cde913b8a61c066061d2107a198f4",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段IC 供電未判定輸入見布局 ›",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": null,
+      "graph": null,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X4-ic-red.json",
+    "原檔 SHA-256": "8cff7580219c287b309d92f73bfca3d5afe7e9d2aba52a3824c496f3584fe7b9",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段IC 未供電輸入見布局 ›",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": false,
+      "graph": false,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X4-ic-red.json",
+    "原檔 SHA-256": "00d4cadc1070173636e065d1e343057bd86cde913b8a61c066061d2107a198f4",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段IC 供電未判定輸入見布局 ›",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": null,
+      "graph": null,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X4-lamp-g1-a.json",
+    "原檔 SHA-256": "8cff7580219c287b309d92f73bfca3d5afe7e9d2aba52a3824c496f3584fe7b9",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段IC 未供電輸入見布局 ›",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": false,
+      "graph": false,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X4-lamp-g1-a.json",
+    "原檔 SHA-256": "00d4cadc1070173636e065d1e343057bd86cde913b8a61c066061d2107a198f4",
+    "讀值": {
+      "chip": "WS-5003C 型 · 三段IC 供電未判定輸入見布局 ›",
+      "top": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "dock": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "branch": "d2",
+      "tripped": true,
+      "physical": null,
+      "graph": null,
+      "lit": 0
+    }
+  },
+  {
+    "項目": "X4",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X4-tripped-panel.json",
+    "原檔 SHA-256": "1a0a8035e78b726328260db3427d436c0656c6bd76e098feb35762a75809aad5",
+    "讀值": {
+      "layout": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "space": "火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。",
+      "panel": "已跳脫\n復歸至 OFF\n\n復歸後手柄保持在 OFF。\n\n火線與 N 短路，分路斷路器已跳脫，下游不供電。請檢查接線後手動復歸。\n\n這條分路接的 IC（全部房間，共 1 顆、6 盞）\n房間 1\nWS-5003\n燈具 1\n燈具 2\n燈具 3\n燈具 4\n燈具 5\n燈具 6\n6 盞\n定位\n調整指派（全部 2 顆 IC）\n更多：名稱、端子、位置、移除"
+    }
+  },
+  {
+    "項目": "X10",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X10.json",
+    "原檔 SHA-256": "207d00479a40985d38c0e8f7af7558ee75ecbc501abd9472e755d49eee36766a",
+    "讀值": {
+      "home": "房\n房間 1\n6 m × 4 m · 6 盞燈 · 客廳照明\n⚠ 1 條短路接線\n›",
+      "other": "房\n臥室\n4 m × 3.5 m · 4 盞燈 · 房間照明\n›",
+      "wire": {
+        "text": "短路接線\n第 3 條 · 圖上看 ›\n從\n接線盒 · 控制線 L′\n到\n接線盒 · N\n火線與 N 短路，分路已跳脫。",
+        "color": "rgb(252, 165, 165)",
+        "size": 14,
+        "weight": 700
+      }
+    }
+  },
+  {
+    "項目": "X10",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X10.json",
+    "原檔 SHA-256": "5f772f36abb4cb4d6179c42a107a96089442bb6b875570d150d40cb8537ebd82",
+    "讀值": {
+      "home": "房\n房間 1\n6 m × 4 m · 6 盞燈 · 客廳照明\n›",
+      "other": "房\n臥室\n4 m × 3.5 m · 4 盞燈 · 房間照明\n›",
+      "wire": {
+        "text": "線色待查\n第 3 條 · 圖上看 ›\n從\n接線盒 · 控制線 L′\n到\n接線盒 · N\n火線與 N 短路，分路已跳脫。",
+        "color": "rgb(168, 192, 216)",
+        "size": 12,
+        "weight": 400
+      }
+    }
+  },
+  {
+    "項目": "X5",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X5.json",
+    "原檔 SHA-256": "2827b33fd12e42079b62e25443292bb9a6b239eabfa364ced261f58d4bb28d33",
+    "讀值": {
+      "plan": {
+        "equipment": [
+          {
+            "id": "接線盒",
+            "bounds": {
+              "left": 449.65625,
+              "right": 526.7762451171875,
+              "top": 195.20108032226562,
+              "bottom": 228.2010955810547
+            }
+          },
+          {
+            "id": "box:control",
+            "bounds": {
+              "left": 539.12744140625,
+              "right": 554.8589477539062,
+              "top": 188.10382080078125,
+              "bottom": 203.8353271484375
+            }
+          },
+          {
+            "id": "box:neutral",
+            "bounds": {
+              "left": 536.177734375,
+              "right": 557.80859375,
+              "top": 216.6171875,
+              "bottom": 238.24801635742188
+            }
+          },
+          {
+            "id": "控制器 IC",
+            "bounds": {
+              "left": 635.7332763671875,
+              "right": 743.7800903320312,
+              "top": 324.57379150390625,
+              "bottom": 357.57379150390625
+            }
+          },
+          {
+            "id": "ic:red",
+            "bounds": {
+              "left": 603.2333984375,
+              "right": 618.96484375,
+              "top": 317.4765319824219,
+              "bottom": 333.2080383300781
+            }
+          },
+          {
+            "id": "ic:neutral",
+            "bounds": {
+              "left": 603.2333984375,
+              "right": 618.96484375,
+              "top": 348.9395751953125,
+              "bottom": 364.67108154296875
+            }
+          },
+          {
+            "id": "ic:white",
+            "bounds": {
+              "left": 725.152587890625,
+              "right": 740.8840942382812,
+              "top": 358.7717590332031,
+              "bottom": 374.5032653808594
+            }
+          },
+          {
+            "id": "ic:blue",
+            "bounds": {
+              "left": 638.6292724609375,
+              "right": 654.3607788085938,
+              "top": 358.7717590332031,
+              "bottom": 374.5032653808594
+            }
+          },
+          {
+            "id": "ic:yellow",
+            "bounds": {
+              "left": 681.8909301757812,
+              "right": 697.6224365234375,
+              "top": 358.7717590332031,
+              "bottom": 374.5032653808594
+            }
+          }
+        ],
+        "numbers": [
+          {
+            "id": "g1",
+            "number": "1",
+            "badge": {
+              "left": 244.16152954101562,
+              "right": 283.49029541015625,
+              "top": 248.08021545410156,
+              "bottom": 287.40899658203125
+            },
+            "text": {
+              "left": 256.208740234375,
+              "right": 271.443115234375,
+              "top": 251.24461364746094,
+              "bottom": 284.24462890625
+            },
+            "mountError": 0,
+            "distance": 1.2033661948675842e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g2",
+            "number": "2",
+            "badge": {
+              "left": 454.684326171875,
+              "right": 494.0130920410156,
+              "top": 276.42742919921875,
+              "bottom": 315.7562255859375
+            },
+            "text": {
+              "left": 466.73150634765625,
+              "right": 481.96588134765625,
+              "top": 279.591796875,
+              "bottom": 312.591796875
+            },
+            "mountError": 0,
+            "distance": 31.46303505354179,
+            "leader": {
+              "from": 9.885975998713548e-06,
+              "to": 1.52587890625e-05
+            },
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g3",
+            "number": "3",
+            "badge": {
+              "left": 692.5097045898438,
+              "right": 731.8384399414062,
+              "top": 248.08021545410156,
+              "bottom": 287.40899658203125
+            },
+            "text": {
+              "left": 704.556884765625,
+              "right": 719.791259765625,
+              "top": 251.24461364746094,
+              "bottom": 284.24462890625
+            },
+            "mountError": 0,
+            "distance": 4.112922639950727e-06,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g4",
+            "number": "4",
+            "badge": {
+              "left": 244.16152954101562,
+              "right": 283.49029541015625,
+              "top": 472.2543029785156,
+              "bottom": 511.58306884765625
+            },
+            "text": {
+              "left": 256.208740234375,
+              "right": 272.208740234375,
+              "top": 475.4186706542969,
+              "bottom": 508.4186706542969
+            },
+            "mountError": 0,
+            "distance": 1.1977396996742794e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g5",
+            "number": "5",
+            "badge": {
+              "left": 468.3356018066406,
+              "right": 507.6643981933594,
+              "top": 472.2543029785156,
+              "bottom": 511.58306884765625
+            },
+            "text": {
+              "left": 480.3828125,
+              "right": 495.6171875,
+              "top": 475.4186706542969,
+              "bottom": 508.4186706542969
+            },
+            "mountError": 0,
+            "distance": 1.93421271887928e-06,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g7",
+            "number": "7",
+            "badge": {
+              "left": 367.457275390625,
+              "right": 406.7860412597656,
+              "top": 337.7498474121094,
+              "bottom": 377.0786437988281
+            },
+            "text": {
+              "left": 379.50445556640625,
+              "right": 394.7388610839844,
+              "top": 340.91424560546875,
+              "bottom": 373.91424560546875
+            },
+            "mountError": 1.3418859395963155e-05,
+            "distance": 1.0371616818991121e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g8",
+            "number": "8",
+            "badge": {
+              "left": 555.5626220703125,
+              "right": 594.8914794921875,
+              "top": 366.0970764160156,
+              "bottom": 405.42584228515625
+            },
+            "text": {
+              "left": 567.60986328125,
+              "right": 582.84423828125,
+              "top": 369.261474609375,
+              "bottom": 402.2614440917969
+            },
+            "mountError": 1.3418859395963155e-05,
+            "distance": 31.463033262909388,
+            "leader": {
+              "from": 2.3928557456841574e-05,
+              "to": 1.52587890625e-05
+            },
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g9",
+            "number": "9",
+            "badge": {
+              "left": 367.457275390625,
+              "right": 406.7860412597656,
+              "top": 203.24539184570312,
+              "bottom": 242.5741729736328
+            },
+            "text": {
+              "left": 379.50445556640625,
+              "right": 394.7388610839844,
+              "top": 206.4097900390625,
+              "bottom": 239.4097900390625
+            },
+            "mountError": 8.486831870617277e-06,
+            "distance": 1.3148660012808848e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g10",
+            "number": "10",
+            "badge": {
+              "left": 568.0340576171875,
+              "right": 609.7225952148438,
+              "top": 203.24539184570312,
+              "bottom": 242.5741729736328
+            },
+            "text": {
+              "left": 573.6517333984375,
+              "right": 604.1048583984375,
+              "top": 206.4097900390625,
+              "bottom": 239.4097900390625
+            },
+            "mountError": 8.486831870617277e-06,
+            "distance": 1.317357661816975e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g11",
+            "number": "11",
+            "badge": {
+              "left": 366.27740478515625,
+              "right": 407.9659118652344,
+              "top": 517.089111328125,
+              "bottom": 556.4179077148438
+            },
+            "text": {
+              "left": 371.89508056640625,
+              "right": 402.3482360839844,
+              "top": 520.2535400390625,
+              "bottom": 553.2535400390625
+            },
+            "mountError": 8.486831890714461e-06,
+            "distance": 1.2887083839891124e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g12",
+            "number": "12",
+            "badge": {
+              "left": 231.77296447753906,
+              "right": 273.46148681640625,
+              "top": 337.7498474121094,
+              "bottom": 377.0786437988281
+            },
+            "text": {
+              "left": 237.39065551757812,
+              "right": 267.8437805175781,
+              "top": 340.91424560546875,
+              "bottom": 373.91424560546875
+            },
+            "mountError": 1.2095596392020884e-05,
+            "distance": 8.721980482535331e-06,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g13",
+            "number": "13",
+            "badge": {
+              "left": 716.6668701171875,
+              "right": 758.3553466796875,
+              "top": 382.780029296875,
+              "bottom": 422.1087951660156
+            },
+            "text": {
+              "left": 722.2845458984375,
+              "right": 752.7376708984375,
+              "top": 385.9444274902344,
+              "bottom": 418.9444274902344
+            },
+            "mountError": 2.6837718868189758e-05,
+            "distance": 47.194557090529294,
+            "leader": {
+              "from": 3.3754815007092646e-05,
+              "to": 1.52587890625e-05
+            },
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g14",
+            "number": "14",
+            "badge": {
+              "left": 366.27740478515625,
+              "right": 407.9659118652344,
+              "top": 427.4194641113281,
+              "bottom": 466.7482604980469
+            },
+            "text": {
+              "left": 371.89508056640625,
+              "right": 403.12127685546875,
+              "top": 430.5838623046875,
+              "bottom": 463.5838623046875
+            },
+            "mountError": 8.486831890714461e-06,
+            "distance": 1.0028196898465087e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g15",
+            "number": "15",
+            "badge": {
+              "left": 500.7818603515625,
+              "right": 542.4703369140625,
+              "top": 382.58465576171875,
+              "bottom": 421.9134216308594
+            },
+            "text": {
+              "left": 506.3995666503906,
+              "right": 536.8526611328125,
+              "top": 385.7490539550781,
+              "bottom": 418.7490539550781
+            },
+            "mountError": 1.6973663781428923e-05,
+            "distance": 1.9669697564794746e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g16",
+            "number": "16",
+            "badge": {
+              "left": 299.02520751953125,
+              "right": 340.71368408203125,
+              "top": 382.58465576171875,
+              "bottom": 421.9134216308594
+            },
+            "text": {
+              "left": 304.64288330078125,
+              "right": 335.09600830078125,
+              "top": 385.7490539550781,
+              "bottom": 418.7490539550781
+            },
+            "mountError": 1.2002192761428887e-05,
+            "distance": 1.5220966029700357e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g17",
+            "number": "17",
+            "badge": {
+              "left": 299.02520751953125,
+              "right": 340.71368408203125,
+              "top": 292.9150390625,
+              "bottom": 332.24383544921875
+            },
+            "text": {
+              "left": 304.64288330078125,
+              "right": 335.09600830078125,
+              "top": 296.0794372558594,
+              "bottom": 329.07940673828125
+            },
+            "mountError": 6.0010963807144435e-06,
+            "distance": 1.4078591093423651e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g18",
+            "number": "18",
+            "badge": {
+              "left": 635.2862548828125,
+              "right": 676.9747924804688,
+              "top": 261.4520263671875,
+              "bottom": 300.7807922363281
+            },
+            "text": {
+              "left": 640.9039916992188,
+              "right": 671.3571166992188,
+              "top": 264.61639404296875,
+              "bottom": 297.61639404296875
+            },
+            "mountError": 6.0010963807144435e-06,
+            "distance": 31.463014113752543,
+            "leader": {
+              "from": 1.4078591083010938e-05,
+              "to": 3.411968959808029e-05
+            },
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g19",
+            "number": "19",
+            "badge": {
+              "left": 299.02520751953125,
+              "right": 340.71368408203125,
+              "top": 203.24539184570312,
+              "bottom": 242.5741729736328
+            },
+            "text": {
+              "left": 304.64288330078125,
+              "right": 335.09600830078125,
+              "top": 206.4097900390625,
+              "bottom": 239.4097900390625
+            },
+            "mountError": 6.001096352292734e-06,
+            "distance": 1.1029870907972237e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g20",
+            "number": "20",
+            "badge": {
+              "left": 635.2862548828125,
+              "right": 676.9747924804688,
+              "top": 203.24539184570312,
+              "bottom": 242.5741729736328
+            },
+            "text": {
+              "left": 640.9039916992188,
+              "right": 671.3571166992188,
+              "top": 206.4097900390625,
+              "bottom": 239.4097900390625
+            },
+            "mountError": 6.001096352292734e-06,
+            "distance": 3.479062022968644e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g21",
+            "number": "21",
+            "badge": {
+              "left": 433.5296325683594,
+              "right": 475.2181396484375,
+              "top": 337.7498474121094,
+              "bottom": 377.0786437988281
+            },
+            "text": {
+              "left": 439.1473083496094,
+              "right": 469.6004333496094,
+              "top": 340.91424560546875,
+              "bottom": 373.91424560546875
+            },
+            "mountError": 1.6973663741234553e-05,
+            "distance": 7.4914201150558e-06,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g22",
+            "number": "22",
+            "badge": {
+              "left": 299.02520751953125,
+              "right": 340.71368408203125,
+              "top": 517.089111328125,
+              "bottom": 556.4179077148438
+            },
+            "text": {
+              "left": 304.64288330078125,
+              "right": 335.09600830078125,
+              "top": 520.2535400390625,
+              "bottom": 553.2535400390625
+            },
+            "mountError": 6.0010963807144435e-06,
+            "distance": 1.0716702944958253e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g23",
+            "number": "23",
+            "badge": {
+              "left": 410.00677490234375,
+              "right": 451.6953125,
+              "top": 261.6094665527344,
+              "bottom": 300.938232421875
+            },
+            "text": {
+              "left": 415.6244812011719,
+              "right": 446.0776062011719,
+              "top": 264.77386474609375,
+              "bottom": 297.77386474609375
+            },
+            "mountError": 1.3418859434094879e-05,
+            "distance": 62.926046342165066,
+            "leader": {
+              "from": 1.8061859997450317e-05,
+              "to": 1.52587890625e-05
+            },
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g24",
+            "number": "24",
+            "badge": {
+              "left": 545.457763671875,
+              "right": 587.146240234375,
+              "top": 258.159423828125,
+              "bottom": 297.4881896972656
+            },
+            "text": {
+              "left": 551.075439453125,
+              "right": 582.3015747070312,
+              "top": 261.32379150390625,
+              "bottom": 294.32379150390625
+            },
+            "mountError": 1.3418859434094879e-05,
+            "distance": 70.79183634793776,
+            "leader": {
+              "from": 1.3093799960539073e-05,
+              "to": 1.52587890625e-05
+            },
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g25",
+            "number": "25",
+            "badge": {
+              "left": 500.7818603515625,
+              "right": 542.4703369140625,
+              "top": 292.9150390625,
+              "bottom": 332.24383544921875
+            },
+            "text": {
+              "left": 506.3995666503906,
+              "right": 536.8526611328125,
+              "top": 296.0794372558594,
+              "bottom": 329.07940673828125
+            },
+            "mountError": 1.3418859446805454e-05,
+            "distance": 1.8799625597043892e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          }
+        ],
+        "collisions": []
+      }
+    }
+  },
+  {
+    "項目": "X5",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X5.json",
+    "原檔 SHA-256": "8996cb218593ccf7dd509ace8669452451caaffb36e7068624a083b1fe96bd31",
+    "讀值": {
+      "plan": {
+        "equipment": [
+          {
+            "id": "接線盒",
+            "bounds": {
+              "left": 449.65625,
+              "right": 526.7762451171875,
+              "top": 195.20108032226562,
+              "bottom": 228.2010955810547
+            }
+          },
+          {
+            "id": "box:control",
+            "bounds": {
+              "left": 539.12744140625,
+              "right": 554.8589477539062,
+              "top": 188.10382080078125,
+              "bottom": 203.8353271484375
+            }
+          },
+          {
+            "id": "box:neutral",
+            "bounds": {
+              "left": 536.177734375,
+              "right": 557.80859375,
+              "top": 216.6171875,
+              "bottom": 238.24801635742188
+            }
+          },
+          {
+            "id": "控制器 IC",
+            "bounds": {
+              "left": 635.7332763671875,
+              "right": 743.7800903320312,
+              "top": 324.57379150390625,
+              "bottom": 357.57379150390625
+            }
+          },
+          {
+            "id": "ic:red",
+            "bounds": {
+              "left": 603.2333984375,
+              "right": 618.96484375,
+              "top": 317.4765319824219,
+              "bottom": 333.2080383300781
+            }
+          },
+          {
+            "id": "ic:neutral",
+            "bounds": {
+              "left": 603.2333984375,
+              "right": 618.96484375,
+              "top": 348.9395751953125,
+              "bottom": 364.67108154296875
+            }
+          },
+          {
+            "id": "ic:white",
+            "bounds": {
+              "left": 725.152587890625,
+              "right": 740.8840942382812,
+              "top": 358.7717590332031,
+              "bottom": 374.5032653808594
+            }
+          },
+          {
+            "id": "ic:blue",
+            "bounds": {
+              "left": 638.6292724609375,
+              "right": 654.3607788085938,
+              "top": 358.7717590332031,
+              "bottom": 374.5032653808594
+            }
+          },
+          {
+            "id": "ic:yellow",
+            "bounds": {
+              "left": 681.8909301757812,
+              "right": 697.6224365234375,
+              "top": 358.7717590332031,
+              "bottom": 374.5032653808594
+            }
+          }
+        ],
+        "numbers": [
+          {
+            "id": "g1",
+            "number": "1",
+            "badge": {
+              "left": 244.16152954101562,
+              "right": 283.49029541015625,
+              "top": 248.08021545410156,
+              "bottom": 287.40899658203125
+            },
+            "text": {
+              "left": 256.208740234375,
+              "right": 271.443115234375,
+              "top": 251.24461364746094,
+              "bottom": 284.24462890625
+            },
+            "mountError": 0,
+            "distance": 1.2033661948675842e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g2",
+            "number": "2",
+            "badge": {
+              "left": 468.3356018066406,
+              "right": 507.6643981933594,
+              "top": 248.08021545410156,
+              "bottom": 287.40899658203125
+            },
+            "text": {
+              "left": 480.3828125,
+              "right": 495.6171875,
+              "top": 251.24461364746094,
+              "bottom": 284.24462890625
+            },
+            "mountError": 0,
+            "distance": 2.2565814674635476e-06,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g3",
+            "number": "3",
+            "badge": {
+              "left": 692.5097045898438,
+              "right": 731.8384399414062,
+              "top": 248.08021545410156,
+              "bottom": 287.40899658203125
+            },
+            "text": {
+              "left": 704.556884765625,
+              "right": 719.791259765625,
+              "top": 251.24461364746094,
+              "bottom": 284.24462890625
+            },
+            "mountError": 0,
+            "distance": 4.112922639950727e-06,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g4",
+            "number": "4",
+            "badge": {
+              "left": 244.16152954101562,
+              "right": 283.49029541015625,
+              "top": 472.2543029785156,
+              "bottom": 511.58306884765625
+            },
+            "text": {
+              "left": 256.208740234375,
+              "right": 272.208740234375,
+              "top": 475.4186706542969,
+              "bottom": 508.4186706542969
+            },
+            "mountError": 0,
+            "distance": 1.1977396996742794e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g5",
+            "number": "5",
+            "badge": {
+              "left": 468.3356018066406,
+              "right": 507.6643981933594,
+              "top": 472.2543029785156,
+              "bottom": 511.58306884765625
+            },
+            "text": {
+              "left": 480.3828125,
+              "right": 495.6171875,
+              "top": 475.4186706542969,
+              "bottom": 508.4186706542969
+            },
+            "mountError": 0,
+            "distance": 1.93421271887928e-06,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g7",
+            "number": "7",
+            "badge": {
+              "left": 367.457275390625,
+              "right": 406.7860412597656,
+              "top": 337.7498474121094,
+              "bottom": 377.0786437988281
+            },
+            "text": {
+              "left": 379.50445556640625,
+              "right": 394.7388610839844,
+              "top": 340.91424560546875,
+              "bottom": 373.91424560546875
+            },
+            "mountError": 1.3418859395963155e-05,
+            "distance": 1.0371616818991121e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g8",
+            "number": "8",
+            "badge": {
+              "left": 569.2139892578125,
+              "right": 608.542724609375,
+              "top": 337.7498474121094,
+              "bottom": 377.0786437988281
+            },
+            "text": {
+              "left": 581.2611083984375,
+              "right": 596.4954833984375,
+              "top": 340.91424560546875,
+              "bottom": 373.91424560546875
+            },
+            "mountError": 1.3418859395963155e-05,
+            "distance": 2.3928557456841574e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g9",
+            "number": "9",
+            "badge": {
+              "left": 367.457275390625,
+              "right": 406.7860412597656,
+              "top": 203.24539184570312,
+              "bottom": 242.5741729736328
+            },
+            "text": {
+              "left": 379.50445556640625,
+              "right": 394.7388610839844,
+              "top": 206.4097900390625,
+              "bottom": 239.4097900390625
+            },
+            "mountError": 8.486831870617277e-06,
+            "distance": 1.3148660012808848e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g10",
+            "number": "10",
+            "badge": {
+              "left": 568.0340576171875,
+              "right": 609.7225952148438,
+              "top": 203.24539184570312,
+              "bottom": 242.5741729736328
+            },
+            "text": {
+              "left": 573.6517333984375,
+              "right": 604.1048583984375,
+              "top": 206.4097900390625,
+              "bottom": 239.4097900390625
+            },
+            "mountError": 8.486831870617277e-06,
+            "distance": 1.317357661816975e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g11",
+            "number": "11",
+            "badge": {
+              "left": 366.27740478515625,
+              "right": 407.9659118652344,
+              "top": 517.089111328125,
+              "bottom": 556.4179077148438
+            },
+            "text": {
+              "left": 371.89508056640625,
+              "right": 402.3482360839844,
+              "top": 520.2535400390625,
+              "bottom": 553.2535400390625
+            },
+            "mountError": 8.486831890714461e-06,
+            "distance": 1.2887083839891124e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g12",
+            "number": "12",
+            "badge": {
+              "left": 231.77296447753906,
+              "right": 273.46148681640625,
+              "top": 337.7498474121094,
+              "bottom": 377.0786437988281
+            },
+            "text": {
+              "left": 237.39065551757812,
+              "right": 267.8437805175781,
+              "top": 340.91424560546875,
+              "bottom": 373.91424560546875
+            },
+            "mountError": 1.2095596392020884e-05,
+            "distance": 8.721980482535331e-06,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g13",
+            "number": "13",
+            "badge": {
+              "left": 702.53857421875,
+              "right": 744.22705078125,
+              "top": 337.7498474121094,
+              "bottom": 377.0786437988281
+            },
+            "text": {
+              "left": 708.15625,
+              "right": 738.609375,
+              "top": 340.91424560546875,
+              "bottom": 373.91424560546875
+            },
+            "mountError": 2.6837718868189758e-05,
+            "distance": 3.3754815007092646e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g14",
+            "number": "14",
+            "badge": {
+              "left": 366.27740478515625,
+              "right": 407.9659118652344,
+              "top": 427.4194641113281,
+              "bottom": 466.7482604980469
+            },
+            "text": {
+              "left": 371.89508056640625,
+              "right": 403.12127685546875,
+              "top": 430.5838623046875,
+              "bottom": 463.5838623046875
+            },
+            "mountError": 8.486831890714461e-06,
+            "distance": 1.0028196898465087e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g15",
+            "number": "15",
+            "badge": {
+              "left": 500.7818603515625,
+              "right": 542.4703369140625,
+              "top": 382.58465576171875,
+              "bottom": 421.9134216308594
+            },
+            "text": {
+              "left": 506.3995666503906,
+              "right": 536.8526611328125,
+              "top": 385.7490539550781,
+              "bottom": 418.7490539550781
+            },
+            "mountError": 1.6973663781428923e-05,
+            "distance": 1.9669697564794746e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g16",
+            "number": "16",
+            "badge": {
+              "left": 299.02520751953125,
+              "right": 340.71368408203125,
+              "top": 382.58465576171875,
+              "bottom": 421.9134216308594
+            },
+            "text": {
+              "left": 304.64288330078125,
+              "right": 335.09600830078125,
+              "top": 385.7490539550781,
+              "bottom": 418.7490539550781
+            },
+            "mountError": 1.2002192761428887e-05,
+            "distance": 1.5220966029700357e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g17",
+            "number": "17",
+            "badge": {
+              "left": 299.02520751953125,
+              "right": 340.71368408203125,
+              "top": 292.9150390625,
+              "bottom": 332.24383544921875
+            },
+            "text": {
+              "left": 304.64288330078125,
+              "right": 335.09600830078125,
+              "top": 296.0794372558594,
+              "bottom": 329.07940673828125
+            },
+            "mountError": 6.0010963807144435e-06,
+            "distance": 1.4078591093423651e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g18",
+            "number": "18",
+            "badge": {
+              "left": 635.2862548828125,
+              "right": 676.9747924804688,
+              "top": 292.9150390625,
+              "bottom": 332.24383544921875
+            },
+            "text": {
+              "left": 640.9039916992188,
+              "right": 671.3571166992188,
+              "top": 296.0794372558594,
+              "bottom": 329.07940673828125
+            },
+            "mountError": 6.0010963807144435e-06,
+            "distance": 3.587388926357948e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g19",
+            "number": "19",
+            "badge": {
+              "left": 299.02520751953125,
+              "right": 340.71368408203125,
+              "top": 203.24539184570312,
+              "bottom": 242.5741729736328
+            },
+            "text": {
+              "left": 304.64288330078125,
+              "right": 335.09600830078125,
+              "top": 206.4097900390625,
+              "bottom": 239.4097900390625
+            },
+            "mountError": 6.001096352292734e-06,
+            "distance": 1.1029870907972237e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g20",
+            "number": "20",
+            "badge": {
+              "left": 635.2862548828125,
+              "right": 676.9747924804688,
+              "top": 203.24539184570312,
+              "bottom": 242.5741729736328
+            },
+            "text": {
+              "left": 640.9039916992188,
+              "right": 671.3571166992188,
+              "top": 206.4097900390625,
+              "bottom": 239.4097900390625
+            },
+            "mountError": 6.001096352292734e-06,
+            "distance": 3.479062022968644e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g21",
+            "number": "21",
+            "badge": {
+              "left": 433.5296325683594,
+              "right": 475.2181396484375,
+              "top": 337.7498474121094,
+              "bottom": 377.0786437988281
+            },
+            "text": {
+              "left": 439.1473083496094,
+              "right": 469.6004333496094,
+              "top": 340.91424560546875,
+              "bottom": 373.91424560546875
+            },
+            "mountError": 1.6973663741234553e-05,
+            "distance": 7.4914201150558e-06,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g22",
+            "number": "22",
+            "badge": {
+              "left": 299.02520751953125,
+              "right": 340.71368408203125,
+              "top": 517.089111328125,
+              "bottom": 556.4179077148438
+            },
+            "text": {
+              "left": 304.64288330078125,
+              "right": 335.09600830078125,
+              "top": 520.2535400390625,
+              "bottom": 553.2535400390625
+            },
+            "mountError": 6.0010963807144435e-06,
+            "distance": 1.0716702944958253e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g23",
+            "number": "23",
+            "badge": {
+              "left": 433.5296325683594,
+              "right": 475.2181396484375,
+              "top": 203.24539184570312,
+              "bottom": 242.5741729736328
+            },
+            "text": {
+              "left": 439.1473083496094,
+              "right": 469.6004333496094,
+              "top": 206.4097900390625,
+              "bottom": 239.4097900390625
+            },
+            "mountError": 1.3418859434094879e-05,
+            "distance": 1.101990018252078e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g24",
+            "number": "24",
+            "badge": {
+              "left": 500.7818603515625,
+              "right": 542.4703369140625,
+              "top": 203.24539184570312,
+              "bottom": 242.5741729736328
+            },
+            "text": {
+              "left": 506.3995666503906,
+              "right": 537.625732421875,
+              "top": 206.4097900390625,
+              "bottom": 239.4097900390625
+            },
+            "mountError": 1.3418859434094879e-05,
+            "distance": 1.6639628831789863e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          },
+          {
+            "id": "g25",
+            "number": "25",
+            "badge": {
+              "left": 500.7818603515625,
+              "right": 542.4703369140625,
+              "top": 292.9150390625,
+              "bottom": 332.24383544921875
+            },
+            "text": {
+              "left": 506.3995666503906,
+              "right": 536.8526611328125,
+              "top": 296.0794372558594,
+              "bottom": 329.07940673828125
+            },
+            "mountError": 1.3418859446805454e-05,
+            "distance": 1.8799625597043892e-05,
+            "leader": null,
+            "size": 25.563710387323944
+          }
+        ],
+        "collisions": [
+          [
+            "g8",
+            "ic:neutral"
+          ],
+          [
+            "g13",
+            "控制器 IC"
+          ],
+          [
+            "g13",
+            "ic:white"
+          ],
+          [
+            "g18",
+            "控制器 IC"
+          ],
+          [
+            "g23",
+            "接線盒"
+          ],
+          [
+            "g24",
+            "接線盒"
+          ],
+          [
+            "g24",
+            "box:control"
+          ],
+          [
+            "g24",
+            "box:neutral"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "項目": "X9",
+    "狀態": "成品",
+    "紀錄檔": "desktop-X9.json",
+    "原檔 SHA-256": "88a6ae2fb5364b67237d1598261557009c0d9e609f92211b8c0b5163d56334ac",
+    "讀值": {
+      "targets": [
+        {
+          "id": "g1",
+          "x": 147,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g2",
+          "x": 199.921875,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g3",
+          "x": 252.84375,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g4",
+          "x": 305.765625,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g5",
+          "x": 358.6875,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g6",
+          "x": 411.609375,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g7",
+          "x": 464.53125,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g8",
+          "x": 517.453125,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g9",
+          "x": 570.375,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g10",
+          "x": 623.296875,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g11",
+          "x": 676.21875,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g12",
+          "x": 729.140625,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g13",
+          "x": 782.0625,
+          "y": 636.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g14",
+          "x": 147,
+          "y": 686.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g15",
+          "x": 199.921875,
+          "y": 686.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g16",
+          "x": 252.84375,
+          "y": 686.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g17",
+          "x": 305.765625,
+          "y": 686.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g18",
+          "x": 358.6875,
+          "y": 686.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g19",
+          "x": 411.609375,
+          "y": 686.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g20",
+          "x": 464.53125,
+          "y": 686.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g21",
+          "x": 517.453125,
+          "y": 686.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g22",
+          "x": 570.375,
+          "y": 686.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g23",
+          "x": 623.296875,
+          "y": 686.5625,
+          "w": 46.921875,
+          "h": 44
+        },
+        {
+          "id": "g24",
+          "x": 676.21875,
+          "y": 686.5625,
+          "w": 46.921875,
+          "h": 44
+        }
+      ],
+      "fullMap": [
+        {
+          "id": "g1",
+          "x": 216.24267578125,
+          "y": 314.69378662109375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g2",
+          "x": 261.65313720703125,
+          "y": 314.69378662109375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g3",
+          "x": 307.0635070800781,
+          "y": 314.69378662109375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g4",
+          "x": 352.4739990234375,
+          "y": 314.69378662109375,
+          "w": 43.999969482421875,
+          "h": 44
+        },
+        {
+          "id": "g5",
+          "x": 397.8843688964844,
+          "y": 314.69378662109375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g6",
+          "x": 443.2948303222656,
+          "y": 314.69378662109375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g7",
+          "x": 488.7051696777344,
+          "y": 314.69378662109375,
+          "w": 44.000030517578125,
+          "h": 44
+        },
+        {
+          "id": "g8",
+          "x": 534.1156005859375,
+          "y": 314.69378662109375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g9",
+          "x": 579.5260009765625,
+          "y": 314.69378662109375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g10",
+          "x": 624.9365234375,
+          "y": 314.69378662109375,
+          "w": 43.99993896484375,
+          "h": 44
+        },
+        {
+          "id": "g11",
+          "x": 670.3468627929688,
+          "y": 314.69378662109375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g12",
+          "x": 715.75732421875,
+          "y": 314.69378662109375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g13",
+          "x": 216.24267578125,
+          "y": 448.5031433105469,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g14",
+          "x": 261.65313720703125,
+          "y": 448.5031433105469,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g15",
+          "x": 307.0635070800781,
+          "y": 448.5031433105469,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g16",
+          "x": 352.4739990234375,
+          "y": 448.5031433105469,
+          "w": 43.999969482421875,
+          "h": 44
+        },
+        {
+          "id": "g17",
+          "x": 397.8843688964844,
+          "y": 448.5031433105469,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g18",
+          "x": 443.2948303222656,
+          "y": 448.5031433105469,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g19",
+          "x": 488.7051696777344,
+          "y": 448.5031433105469,
+          "w": 44.000030517578125,
+          "h": 44
+        },
+        {
+          "id": "g20",
+          "x": 534.1156005859375,
+          "y": 448.5031433105469,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g21",
+          "x": 579.5260009765625,
+          "y": 448.5031433105469,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g22",
+          "x": 624.9365234375,
+          "y": 448.5031433105469,
+          "w": 43.99993896484375,
+          "h": 44
+        },
+        {
+          "id": "g23",
+          "x": 670.3468627929688,
+          "y": 448.5031433105469,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g24",
+          "x": 715.75732421875,
+          "y": 448.5031433105469,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "zoomMap": [
+        {
+          "id": "g1",
+          "x": 318.47760009765625,
+          "y": 574.3956298828125,
+          "w": 44,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g2",
+          "x": 409.2999572753906,
+          "y": 574.3956298828125,
+          "w": 44,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g3",
+          "x": 500.1221008300781,
+          "y": 574.3956298828125,
+          "w": 43.999969482421875,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g4",
+          "x": 590.9444580078125,
+          "y": 574.3956298828125,
+          "w": 44,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g5",
+          "x": 681.7666015625,
+          "y": 574.3956298828125,
+          "w": 44,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g6",
+          "x": 772.5889282226562,
+          "y": 574.3956298828125,
+          "w": 44,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g7",
+          "x": 863.4110717773438,
+          "y": 574.3956298828125,
+          "w": 44,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g8",
+          "x": 954.2333984375,
+          "y": 574.3956298828125,
+          "w": 44,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g9",
+          "x": 1045.0556640625,
+          "y": 574.3956298828125,
+          "w": 44,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g10",
+          "x": 1135.8779296875,
+          "y": 574.3956298828125,
+          "w": 44,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g11",
+          "x": 1226.7000732421875,
+          "y": 574.3956298828125,
+          "w": 44,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g12",
+          "x": 1317.5224609375,
+          "y": 574.3956298828125,
+          "w": 44,
+          "h": 43.99993896484375
+        },
+        {
+          "id": "g13",
+          "x": 318.47760009765625,
+          "y": 842.0184326171875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g14",
+          "x": 409.2999572753906,
+          "y": 842.0184326171875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g15",
+          "x": 500.1221008300781,
+          "y": 842.0184326171875,
+          "w": 43.999969482421875,
+          "h": 44
+        },
+        {
+          "id": "g16",
+          "x": 590.9444580078125,
+          "y": 842.0184326171875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g17",
+          "x": 681.7666015625,
+          "y": 842.0184326171875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g18",
+          "x": 772.5889282226562,
+          "y": 842.0184326171875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g19",
+          "x": 863.4110717773438,
+          "y": 842.0184326171875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g20",
+          "x": 954.2333984375,
+          "y": 842.0184326171875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g21",
+          "x": 1045.0556640625,
+          "y": 842.0184326171875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g22",
+          "x": 1135.8779296875,
+          "y": 842.0184326171875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g23",
+          "x": 1226.7000732421875,
+          "y": 842.0184326171875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g24",
+          "x": 1317.5224609375,
+          "y": 842.0184326171875,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "zoomOpened": 1
+    }
+  },
+  {
+    "項目": "X9",
+    "狀態": "修正前",
+    "紀錄檔": "desktop-X9.json",
+    "原檔 SHA-256": "2476f2d75e39110f76494cd6a9b1d3c151b6d3923908d5635e0680c3b9c7852d",
+    "讀值": {
+      "targets": [
+        {
+          "id": "g1",
+          "x": 215.53744506835938,
+          "y": 293.43212890625,
+          "w": 45.41046142578125,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g2",
+          "x": 260.9479675292969,
+          "y": 293.43212890625,
+          "w": 45.410369873046875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g3",
+          "x": 306.35833740234375,
+          "y": 293.43212890625,
+          "w": 45.41033935546875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g4",
+          "x": 351.768798828125,
+          "y": 293.43212890625,
+          "w": 45.410369873046875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g5",
+          "x": 397.1791687011719,
+          "y": 293.43212890625,
+          "w": 45.410369873046875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g6",
+          "x": 442.5896301269531,
+          "y": 293.43212890625,
+          "w": 45.410369873046875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g7",
+          "x": 488,
+          "y": 293.43212890625,
+          "w": 45.410400390625,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g8",
+          "x": 533.4104614257812,
+          "y": 293.43212890625,
+          "w": 45.41033935546875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g9",
+          "x": 578.8208618164062,
+          "y": 293.43212890625,
+          "w": 45.41033935546875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g10",
+          "x": 624.2313232421875,
+          "y": 293.43212890625,
+          "w": 45.41033935546875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g11",
+          "x": 669.6416625976562,
+          "y": 293.43212890625,
+          "w": 45.410400390625,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g12",
+          "x": 715.0521240234375,
+          "y": 293.43212890625,
+          "w": 45.41046142578125,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g13",
+          "x": 215.53744506835938,
+          "y": 427.241455078125,
+          "w": 45.41046142578125,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g14",
+          "x": 260.9479675292969,
+          "y": 427.241455078125,
+          "w": 45.410369873046875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g15",
+          "x": 306.35833740234375,
+          "y": 427.241455078125,
+          "w": 45.41033935546875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g16",
+          "x": 351.768798828125,
+          "y": 427.241455078125,
+          "w": 45.410369873046875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g17",
+          "x": 397.1791687011719,
+          "y": 427.241455078125,
+          "w": 45.410369873046875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g18",
+          "x": 442.5896301269531,
+          "y": 427.241455078125,
+          "w": 45.410369873046875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g19",
+          "x": 488,
+          "y": 427.241455078125,
+          "w": 45.410400390625,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g20",
+          "x": 533.4104614257812,
+          "y": 427.241455078125,
+          "w": 45.41033935546875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g21",
+          "x": 578.8208618164062,
+          "y": 427.241455078125,
+          "w": 45.41033935546875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g22",
+          "x": 624.2313232421875,
+          "y": 427.241455078125,
+          "w": 45.41033935546875,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g23",
+          "x": 669.6416625976562,
+          "y": 427.241455078125,
+          "w": 45.410400390625,
+          "h": 86.5233154296875
+        },
+        {
+          "id": "g24",
+          "x": 715.0521240234375,
+          "y": 427.241455078125,
+          "w": 45.41046142578125,
+          "h": 86.5233154296875
+        }
+      ]
+    }
+  },
+  {
+    "項目": "X10",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X10.json",
+    "原檔 SHA-256": "207d00479a40985d38c0e8f7af7558ee75ecbc501abd9472e755d49eee36766a",
+    "讀值": {
+      "home": "房\n房間 1\n6 m × 4 m · 6 盞燈 · 客廳照明\n⚠ 1 條短路接線\n›",
+      "other": "房\n臥室\n4 m × 3.5 m · 4 盞燈 · 房間照明\n›",
+      "wire": {
+        "text": "短路接線\n第 3 條 · 圖上看 ›\n從\n接線盒 · 控制線 L′\n到\n接線盒 · N\n火線與 N 短路，分路已跳脫。",
+        "color": "rgb(252, 165, 165)",
+        "size": 14,
+        "weight": 700
+      }
+    }
+  },
+  {
+    "項目": "X10",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X10.json",
+    "原檔 SHA-256": "5f772f36abb4cb4d6179c42a107a96089442bb6b875570d150d40cb8537ebd82",
+    "讀值": {
+      "home": "房\n房間 1\n6 m × 4 m · 6 盞燈 · 客廳照明\n›",
+      "other": "房\n臥室\n4 m × 3.5 m · 4 盞燈 · 房間照明\n›",
+      "wire": {
+        "text": "線色待查\n第 3 條 · 圖上看 ›\n從\n接線盒 · 控制線 L′\n到\n接線盒 · N\n火線與 N 短路，分路已跳脫。",
+        "color": "rgb(168, 192, 216)",
+        "size": 12,
+        "weight": 400
+      }
+    }
+  },
+  {
+    "項目": "X5",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X5.json",
+    "原檔 SHA-256": "3720a8b9cf1cc9aefa2bbcacc3a662993fb1e969bf22f44c59662ed22241891f",
+    "讀值": {
+      "plan": {
+        "equipment": [
+          {
+            "id": "接線盒",
+            "bounds": {
+              "left": 175.5,
+              "right": 214.5,
+              "top": 203.5,
+              "bottom": 219.5
+            }
+          },
+          {
+            "id": "box:control",
+            "bounds": {
+              "left": 221,
+              "right": 229,
+              "top": 199.5,
+              "bottom": 207.5
+            }
+          },
+          {
+            "id": "box:neutral",
+            "bounds": {
+              "left": 219.5,
+              "right": 230.5,
+              "top": 214,
+              "bottom": 225
+            }
+          },
+          {
+            "id": "控制器 IC",
+            "bounds": {
+              "left": 270.1234436035156,
+              "right": 325.3597717285156,
+              "top": 269.29034423828125,
+              "bottom": 285.29034423828125
+            }
+          },
+          {
+            "id": "ic:red",
+            "bounds": {
+              "left": 253.60000610351562,
+              "right": 261.6000061035156,
+              "top": 265.29034423828125,
+              "bottom": 273.29034423828125
+            }
+          },
+          {
+            "id": "ic:neutral",
+            "bounds": {
+              "left": 253.60000610351562,
+              "right": 261.6000061035156,
+              "top": 281.29034423828125,
+              "bottom": 289.29034423828125
+            }
+          },
+          {
+            "id": "ic:white",
+            "bounds": {
+              "left": 315.6000061035156,
+              "right": 323.6000061035156,
+              "top": 286.29034423828125,
+              "bottom": 294.29034423828125
+            }
+          },
+          {
+            "id": "ic:blue",
+            "bounds": {
+              "left": 271.6000061035156,
+              "right": 279.6000061035156,
+              "top": 286.29034423828125,
+              "bottom": 294.29034423828125
+            }
+          },
+          {
+            "id": "ic:yellow",
+            "bounds": {
+              "left": 293.6000061035156,
+              "right": 301.6000061035156,
+              "top": 286.29034423828125,
+              "bottom": 294.29034423828125
+            }
+          }
+        ],
+        "numbers": [
+          {
+            "id": "g1",
+            "number": "1",
+            "badge": {
+              "left": 71,
+              "right": 91,
+              "top": 230,
+              "bottom": 250
+            },
+            "text": {
+              "left": 77.125,
+              "right": 84.875,
+              "top": 232,
+              "bottom": 248
+            },
+            "mountError": 0,
+            "distance": 0,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g2",
+            "number": "2",
+            "badge": {
+              "left": 178.057861328125,
+              "right": 198.057861328125,
+              "top": 244.41549682617188,
+              "bottom": 264.4154968261719
+            },
+            "text": {
+              "left": 184.182861328125,
+              "right": 192.182861328125,
+              "top": 246.41549682617188,
+              "bottom": 262.4154968261719
+            },
+            "mountError": 0,
+            "distance": 15.999994940152757,
+            "leader": {
+              "from": 0,
+              "to": 0
+            },
+            "size": 13
+          },
+          {
+            "id": "g3",
+            "number": "3",
+            "badge": {
+              "left": 299,
+              "right": 319,
+              "top": 230,
+              "bottom": 250
+            },
+            "text": {
+              "left": 305.125,
+              "right": 313.125,
+              "top": 232,
+              "bottom": 248
+            },
+            "mountError": 0,
+            "distance": 0,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g4",
+            "number": "4",
+            "badge": {
+              "left": 71,
+              "right": 91,
+              "top": 344,
+              "bottom": 364
+            },
+            "text": {
+              "left": 77.125,
+              "right": 85.125,
+              "top": 346,
+              "bottom": 362
+            },
+            "mountError": 0,
+            "distance": 0,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g5",
+            "number": "5",
+            "badge": {
+              "left": 185,
+              "right": 205,
+              "top": 344,
+              "bottom": 364
+            },
+            "text": {
+              "left": 191.125,
+              "right": 199.125,
+              "top": 346,
+              "bottom": 362
+            },
+            "mountError": 0,
+            "distance": 0,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g7",
+            "number": "7",
+            "badge": {
+              "left": 133.6999969482422,
+              "right": 153.6999969482422,
+              "top": 275.6000061035156,
+              "bottom": 295.6000061035156
+            },
+            "text": {
+              "left": 139.8249969482422,
+              "right": 147.8249969482422,
+              "top": 277.6000061035156,
+              "bottom": 293.6000061035156
+            },
+            "mountError": 6.823937894194908e-06,
+            "distance": 6.823937894194908e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g8",
+            "number": "8",
+            "badge": {
+              "left": 229.3578643798828,
+              "right": 249.3578643798828,
+              "top": 290.0155029296875,
+              "bottom": 310.0155029296875
+            },
+            "text": {
+              "left": 235.4828643798828,
+              "right": 243.4828643798828,
+              "top": 292.0155029296875,
+              "bottom": 308.0155029296875
+            },
+            "mountError": 6.823937906905483e-06,
+            "distance": 15.999999115122721,
+            "leader": {
+              "from": 6.823937906905483e-06,
+              "to": 0
+            },
+            "size": 13
+          },
+          {
+            "id": "g9",
+            "number": "9",
+            "badge": {
+              "left": 133.6999969482422,
+              "right": 153.6999969482422,
+              "top": 207.1999969482422,
+              "bottom": 227.1999969482422
+            },
+            "text": {
+              "left": 139.8249969482422,
+              "right": 147.8249969482422,
+              "top": 209.1999969482422,
+              "bottom": 225.1999969482422
+            },
+            "mountError": 4.315837271437802e-06,
+            "distance": 4.315837271437802e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g10",
+            "number": "10",
+            "badge": {
+              "left": 235.6999969482422,
+              "right": 256.9000244140625,
+              "top": 207.1999969482422,
+              "bottom": 227.1999969482422
+            },
+            "text": {
+              "left": 238.5500030517578,
+              "right": 254.2941436767578,
+              "top": 209.1999969482422,
+              "bottom": 225.1999969482422
+            },
+            "mountError": 4.315837291534985e-06,
+            "distance": 1.110856612850884e-05,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g11",
+            "number": "11",
+            "badge": {
+              "left": 133.10000610351562,
+              "right": 154.3000030517578,
+              "top": 366.79998779296875,
+              "bottom": 386.79998779296875
+            },
+            "text": {
+              "left": 135.9499969482422,
+              "right": 151.4499969482422,
+              "top": 368.79998779296875,
+              "bottom": 384.79998779296875
+            },
+            "mountError": 4.315837311632169e-06,
+            "distance": 1.3037115051313509e-05,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g12",
+            "number": "12",
+            "badge": {
+              "left": 64.69999694824219,
+              "right": 85.9000015258789,
+              "top": 275.6000061035156,
+              "bottom": 295.6000061035156
+            },
+            "text": {
+              "left": 67.55000305175781,
+              "right": 83.29414367675781,
+              "top": 277.6000061035156,
+              "bottom": 293.6000061035156
+            },
+            "mountError": 6.151014496288014e-06,
+            "distance": 6.151014496288014e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g13",
+            "number": "13",
+            "badge": {
+              "left": 311.28472900390625,
+              "right": 332.4847412109375,
+              "top": 298.49932861328125,
+              "bottom": 318.49932861328125
+            },
+            "text": {
+              "left": 314.1347351074219,
+              "right": 329.8788757324219,
+              "top": 300.49932861328125,
+              "bottom": 316.49932861328125
+            },
+            "mountError": 1.3647875839232114e-05,
+            "distance": 23.99999311464195,
+            "leader": {
+              "from": 1.3647875839232114e-05,
+              "to": 0
+            },
+            "size": 13
+          },
+          {
+            "id": "g14",
+            "number": "14",
+            "badge": {
+              "left": 133.10000610351562,
+              "right": 154.3000030517578,
+              "top": 321.20001220703125,
+              "bottom": 341.20001220703125
+            },
+            "text": {
+              "left": 135.9499969482422,
+              "right": 151.6941375732422,
+              "top": 323.20001220703125,
+              "bottom": 339.20001220703125
+            },
+            "mountError": 4.315837311632169e-06,
+            "distance": 1.3037115051313509e-05,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g15",
+            "number": "15",
+            "badge": {
+              "left": 201.5,
+              "right": 222.70001220703125,
+              "top": 298.3999938964844,
+              "bottom": 318.3999938964844
+            },
+            "text": {
+              "left": 204.35000610351562,
+              "right": 220.09414672851562,
+              "top": 300.3999938964844,
+              "bottom": 316.3999938964844
+            },
+            "mountError": 8.631674562972787e-06,
+            "distance": 8.631674562972787e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g16",
+            "number": "16",
+            "badge": {
+              "left": 98.9000015258789,
+              "right": 120.0999984741211,
+              "top": 298.3999938964844,
+              "bottom": 318.3999938964844
+            },
+            "text": {
+              "left": 101.75,
+              "right": 117.494140625,
+              "top": 300.3999938964844,
+              "bottom": 316.3999938964844
+            },
+            "mountError": 6.1035156022626325e-06,
+            "distance": 6.1035156022626325e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g17",
+            "number": "17",
+            "badge": {
+              "left": 98.9000015258789,
+              "right": 120.0999984741211,
+              "top": 252.8000030517578,
+              "bottom": 272.79998779296875
+            },
+            "text": {
+              "left": 101.75,
+              "right": 117.494140625,
+              "top": 254.8000030517578,
+              "bottom": 270.79998779296875
+            },
+            "mountError": 3.0517578011313162e-06,
+            "distance": 4.577636730118684e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g18",
+            "number": "18",
+            "badge": {
+              "left": 269.8999938964844,
+              "right": 291.1000061035156,
+              "top": 236.8000030517578,
+              "bottom": 256.79998779296875
+            },
+            "text": {
+              "left": 272.75,
+              "right": 288.494140625,
+              "top": 238.8000030517578,
+              "bottom": 254.8000030517578
+            },
+            "mountError": 3.0517578011313162e-06,
+            "distance": 16.00000457763673,
+            "leader": {
+              "from": 1.2207031261368684e-05,
+              "to": 7.62939453125e-06
+            },
+            "size": 13
+          },
+          {
+            "id": "g19",
+            "number": "19",
+            "badge": {
+              "left": 98.9000015258789,
+              "right": 120.0999984741211,
+              "top": 207.1999969482422,
+              "bottom": 227.1999969482422
+            },
+            "text": {
+              "left": 101.75,
+              "right": 117.494140625,
+              "top": 209.1999969482422,
+              "bottom": 225.1999969482422
+            },
+            "mountError": 3.0517578011313162e-06,
+            "distance": 3.0517578011313162e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g20",
+            "number": "20",
+            "badge": {
+              "left": 269.8999938964844,
+              "right": 291.1000061035156,
+              "top": 207.1999969482422,
+              "bottom": 227.1999969482422
+            },
+            "text": {
+              "left": 272.75,
+              "right": 288.494140625,
+              "top": 209.1999969482422,
+              "bottom": 225.1999969482422
+            },
+            "mountError": 3.0517578011313162e-06,
+            "distance": 3.0517578011313162e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g21",
+            "number": "21",
+            "badge": {
+              "left": 167.29998779296875,
+              "right": 188.5,
+              "top": 275.6000061035156,
+              "bottom": 295.6000061035156
+            },
+            "text": {
+              "left": 170.14999389648438,
+              "right": 185.64999389648438,
+              "top": 277.6000061035156,
+              "bottom": 293.6000061035156
+            },
+            "mountError": 8.631674562972787e-06,
+            "distance": 8.631674562972787e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g22",
+            "number": "22",
+            "badge": {
+              "left": 98.9000015258789,
+              "right": 120.0999984741211,
+              "top": 366.79998779296875,
+              "bottom": 386.79998779296875
+            },
+            "text": {
+              "left": 101.75,
+              "right": 117.494140625,
+              "top": 368.79998779296875,
+              "bottom": 384.79998779296875
+            },
+            "mountError": 3.051757857974735e-06,
+            "distance": 1.2207031204525265e-05,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g23",
+            "number": "23",
+            "badge": {
+              "left": 155.3378448486328,
+              "right": 176.537841796875,
+              "top": 236.88006591796875,
+              "bottom": 256.88006591796875
+            },
+            "text": {
+              "left": 158.18785095214844,
+              "right": 173.93199157714844,
+              "top": 238.88006591796875,
+              "bottom": 254.88006591796875
+            },
+            "mountError": 6.823937919616057e-06,
+            "distance": 31.999992269779607,
+            "leader": {
+              "from": 6.823937919616057e-06,
+              "to": 7.62939453125e-06
+            },
+            "size": 13
+          },
+          {
+            "id": "g24",
+            "number": "24",
+            "badge": {
+              "left": 224.21917724609375,
+              "right": 245.41917419433594,
+              "top": 235.1256103515625,
+              "bottom": 255.1256103515625
+            },
+            "text": {
+              "left": 227.0691680908203,
+              "right": 242.8133087158203,
+              "top": 237.1256103515625,
+              "bottom": 253.1256103515625
+            },
+            "mountError": 6.823937919616057e-06,
+            "distance": 36.000009151572385,
+            "leader": {
+              "from": 6.823937919616057e-06,
+              "to": 7.62939453125e-06
+            },
+            "size": 13
+          },
+          {
+            "id": "g25",
+            "number": "25",
+            "badge": {
+              "left": 201.5,
+              "right": 222.70001220703125,
+              "top": 252.8000030517578,
+              "bottom": 272.79998779296875
+            },
+            "text": {
+              "left": 204.35000610351562,
+              "right": 220.09414672851562,
+              "top": 254.8000030517578,
+              "bottom": 270.79998779296875
+            },
+            "mountError": 6.823937919616057e-06,
+            "distance": 7.629394542618683e-06,
+            "leader": null,
+            "size": 13
+          }
+        ],
+        "collisions": []
+      }
+    }
+  },
+  {
+    "項目": "X5",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X5.json",
+    "原檔 SHA-256": "7a8d99fd5df85578988e755fdab0300174d1b7fafeed80c6ac8b0f63d87942d8",
+    "讀值": {
+      "plan": {
+        "equipment": [
+          {
+            "id": "接線盒",
+            "bounds": {
+              "left": 175.5,
+              "right": 214.5,
+              "top": 203.5,
+              "bottom": 219.5
+            }
+          },
+          {
+            "id": "box:control",
+            "bounds": {
+              "left": 221,
+              "right": 229,
+              "top": 199.5,
+              "bottom": 207.5
+            }
+          },
+          {
+            "id": "box:neutral",
+            "bounds": {
+              "left": 219.5,
+              "right": 230.5,
+              "top": 214,
+              "bottom": 225
+            }
+          },
+          {
+            "id": "控制器 IC",
+            "bounds": {
+              "left": 270.1234436035156,
+              "right": 325.3597717285156,
+              "top": 269.29034423828125,
+              "bottom": 285.29034423828125
+            }
+          },
+          {
+            "id": "ic:red",
+            "bounds": {
+              "left": 253.60000610351562,
+              "right": 261.6000061035156,
+              "top": 265.29034423828125,
+              "bottom": 273.29034423828125
+            }
+          },
+          {
+            "id": "ic:neutral",
+            "bounds": {
+              "left": 253.60000610351562,
+              "right": 261.6000061035156,
+              "top": 281.29034423828125,
+              "bottom": 289.29034423828125
+            }
+          },
+          {
+            "id": "ic:white",
+            "bounds": {
+              "left": 315.6000061035156,
+              "right": 323.6000061035156,
+              "top": 286.29034423828125,
+              "bottom": 294.29034423828125
+            }
+          },
+          {
+            "id": "ic:blue",
+            "bounds": {
+              "left": 271.6000061035156,
+              "right": 279.6000061035156,
+              "top": 286.29034423828125,
+              "bottom": 294.29034423828125
+            }
+          },
+          {
+            "id": "ic:yellow",
+            "bounds": {
+              "left": 293.6000061035156,
+              "right": 301.6000061035156,
+              "top": 286.29034423828125,
+              "bottom": 294.29034423828125
+            }
+          }
+        ],
+        "numbers": [
+          {
+            "id": "g1",
+            "number": "1",
+            "badge": {
+              "left": 71,
+              "right": 91,
+              "top": 230,
+              "bottom": 250
+            },
+            "text": {
+              "left": 77.125,
+              "right": 84.875,
+              "top": 232,
+              "bottom": 248
+            },
+            "mountError": 0,
+            "distance": 0,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g2",
+            "number": "2",
+            "badge": {
+              "left": 185,
+              "right": 205,
+              "top": 230,
+              "bottom": 250
+            },
+            "text": {
+              "left": 191.125,
+              "right": 199.125,
+              "top": 232,
+              "bottom": 248
+            },
+            "mountError": 0,
+            "distance": 0,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g3",
+            "number": "3",
+            "badge": {
+              "left": 299,
+              "right": 319,
+              "top": 230,
+              "bottom": 250
+            },
+            "text": {
+              "left": 305.125,
+              "right": 313.125,
+              "top": 232,
+              "bottom": 248
+            },
+            "mountError": 0,
+            "distance": 0,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g4",
+            "number": "4",
+            "badge": {
+              "left": 71,
+              "right": 91,
+              "top": 344,
+              "bottom": 364
+            },
+            "text": {
+              "left": 77.125,
+              "right": 85.125,
+              "top": 346,
+              "bottom": 362
+            },
+            "mountError": 0,
+            "distance": 0,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g5",
+            "number": "5",
+            "badge": {
+              "left": 185,
+              "right": 205,
+              "top": 344,
+              "bottom": 364
+            },
+            "text": {
+              "left": 191.125,
+              "right": 199.125,
+              "top": 346,
+              "bottom": 362
+            },
+            "mountError": 0,
+            "distance": 0,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g7",
+            "number": "7",
+            "badge": {
+              "left": 133.6999969482422,
+              "right": 153.6999969482422,
+              "top": 275.6000061035156,
+              "bottom": 295.6000061035156
+            },
+            "text": {
+              "left": 139.8249969482422,
+              "right": 147.8249969482422,
+              "top": 277.6000061035156,
+              "bottom": 293.6000061035156
+            },
+            "mountError": 6.823937894194908e-06,
+            "distance": 6.823937894194908e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g8",
+            "number": "8",
+            "badge": {
+              "left": 236.3000030517578,
+              "right": 256.29998779296875,
+              "top": 275.6000061035156,
+              "bottom": 295.6000061035156
+            },
+            "text": {
+              "left": 242.4250030517578,
+              "right": 250.4250030517578,
+              "top": 277.6000061035156,
+              "bottom": 293.6000061035156
+            },
+            "mountError": 6.823937906905483e-06,
+            "distance": 7.6293945028282906e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g9",
+            "number": "9",
+            "badge": {
+              "left": 133.6999969482422,
+              "right": 153.6999969482422,
+              "top": 207.1999969482422,
+              "bottom": 227.1999969482422
+            },
+            "text": {
+              "left": 139.8249969482422,
+              "right": 147.8249969482422,
+              "top": 209.1999969482422,
+              "bottom": 225.1999969482422
+            },
+            "mountError": 4.315837271437802e-06,
+            "distance": 4.315837271437802e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g10",
+            "number": "10",
+            "badge": {
+              "left": 235.6999969482422,
+              "right": 256.9000244140625,
+              "top": 207.1999969482422,
+              "bottom": 227.1999969482422
+            },
+            "text": {
+              "left": 238.5500030517578,
+              "right": 254.2941436767578,
+              "top": 209.1999969482422,
+              "bottom": 225.1999969482422
+            },
+            "mountError": 4.315837291534985e-06,
+            "distance": 1.110856612850884e-05,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g11",
+            "number": "11",
+            "badge": {
+              "left": 133.10000610351562,
+              "right": 154.3000030517578,
+              "top": 366.79998779296875,
+              "bottom": 386.79998779296875
+            },
+            "text": {
+              "left": 135.9499969482422,
+              "right": 151.4499969482422,
+              "top": 368.79998779296875,
+              "bottom": 384.79998779296875
+            },
+            "mountError": 4.315837311632169e-06,
+            "distance": 1.3037115051313509e-05,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g12",
+            "number": "12",
+            "badge": {
+              "left": 64.69999694824219,
+              "right": 85.9000015258789,
+              "top": 275.6000061035156,
+              "bottom": 295.6000061035156
+            },
+            "text": {
+              "left": 67.55000305175781,
+              "right": 83.29414367675781,
+              "top": 277.6000061035156,
+              "bottom": 293.6000061035156
+            },
+            "mountError": 6.151014496288014e-06,
+            "distance": 6.151014496288014e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g13",
+            "number": "13",
+            "badge": {
+              "left": 304.1000061035156,
+              "right": 325.3000183105469,
+              "top": 275.6000061035156,
+              "bottom": 295.6000061035156
+            },
+            "text": {
+              "left": 306.95001220703125,
+              "right": 322.69415283203125,
+              "top": 277.6000061035156,
+              "bottom": 293.6000061035156
+            },
+            "mountError": 1.3647875839232114e-05,
+            "distance": 1.3647875839232114e-05,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g14",
+            "number": "14",
+            "badge": {
+              "left": 133.10000610351562,
+              "right": 154.3000030517578,
+              "top": 321.20001220703125,
+              "bottom": 341.20001220703125
+            },
+            "text": {
+              "left": 135.9499969482422,
+              "right": 151.6941375732422,
+              "top": 323.20001220703125,
+              "bottom": 339.20001220703125
+            },
+            "mountError": 4.315837311632169e-06,
+            "distance": 1.3037115051313509e-05,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g15",
+            "number": "15",
+            "badge": {
+              "left": 201.5,
+              "right": 222.70001220703125,
+              "top": 298.3999938964844,
+              "bottom": 318.3999938964844
+            },
+            "text": {
+              "left": 204.35000610351562,
+              "right": 220.09414672851562,
+              "top": 300.3999938964844,
+              "bottom": 316.3999938964844
+            },
+            "mountError": 8.631674562972787e-06,
+            "distance": 8.631674562972787e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g16",
+            "number": "16",
+            "badge": {
+              "left": 98.9000015258789,
+              "right": 120.0999984741211,
+              "top": 298.3999938964844,
+              "bottom": 318.3999938964844
+            },
+            "text": {
+              "left": 101.75,
+              "right": 117.494140625,
+              "top": 300.3999938964844,
+              "bottom": 316.3999938964844
+            },
+            "mountError": 6.1035156022626325e-06,
+            "distance": 6.1035156022626325e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g17",
+            "number": "17",
+            "badge": {
+              "left": 98.9000015258789,
+              "right": 120.0999984741211,
+              "top": 252.8000030517578,
+              "bottom": 272.79998779296875
+            },
+            "text": {
+              "left": 101.75,
+              "right": 117.494140625,
+              "top": 254.8000030517578,
+              "bottom": 270.79998779296875
+            },
+            "mountError": 3.0517578011313162e-06,
+            "distance": 4.577636730118684e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g18",
+            "number": "18",
+            "badge": {
+              "left": 269.8999938964844,
+              "right": 291.1000061035156,
+              "top": 252.8000030517578,
+              "bottom": 272.79998779296875
+            },
+            "text": {
+              "left": 272.75,
+              "right": 288.494140625,
+              "top": 254.8000030517578,
+              "bottom": 270.79998779296875
+            },
+            "mountError": 3.0517578011313162e-06,
+            "distance": 4.577636730118684e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g19",
+            "number": "19",
+            "badge": {
+              "left": 98.9000015258789,
+              "right": 120.0999984741211,
+              "top": 207.1999969482422,
+              "bottom": 227.1999969482422
+            },
+            "text": {
+              "left": 101.75,
+              "right": 117.494140625,
+              "top": 209.1999969482422,
+              "bottom": 225.1999969482422
+            },
+            "mountError": 3.0517578011313162e-06,
+            "distance": 3.0517578011313162e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g20",
+            "number": "20",
+            "badge": {
+              "left": 269.8999938964844,
+              "right": 291.1000061035156,
+              "top": 207.1999969482422,
+              "bottom": 227.1999969482422
+            },
+            "text": {
+              "left": 272.75,
+              "right": 288.494140625,
+              "top": 209.1999969482422,
+              "bottom": 225.1999969482422
+            },
+            "mountError": 3.0517578011313162e-06,
+            "distance": 3.0517578011313162e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g21",
+            "number": "21",
+            "badge": {
+              "left": 167.29998779296875,
+              "right": 188.5,
+              "top": 275.6000061035156,
+              "bottom": 295.6000061035156
+            },
+            "text": {
+              "left": 170.14999389648438,
+              "right": 185.64999389648438,
+              "top": 277.6000061035156,
+              "bottom": 293.6000061035156
+            },
+            "mountError": 8.631674562972787e-06,
+            "distance": 8.631674562972787e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g22",
+            "number": "22",
+            "badge": {
+              "left": 98.9000015258789,
+              "right": 120.0999984741211,
+              "top": 366.79998779296875,
+              "bottom": 386.79998779296875
+            },
+            "text": {
+              "left": 101.75,
+              "right": 117.494140625,
+              "top": 368.79998779296875,
+              "bottom": 384.79998779296875
+            },
+            "mountError": 3.051757857974735e-06,
+            "distance": 1.2207031204525265e-05,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g23",
+            "number": "23",
+            "badge": {
+              "left": 167.29998779296875,
+              "right": 188.5,
+              "top": 207.1999969482422,
+              "bottom": 227.1999969482422
+            },
+            "text": {
+              "left": 170.14999389648438,
+              "right": 185.89413452148438,
+              "top": 209.1999969482422,
+              "bottom": 225.1999969482422
+            },
+            "mountError": 6.823937919616057e-06,
+            "distance": 6.823937919616057e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g24",
+            "number": "24",
+            "badge": {
+              "left": 201.5,
+              "right": 222.70001220703125,
+              "top": 207.1999969482422,
+              "bottom": 227.1999969482422
+            },
+            "text": {
+              "left": 204.35000610351562,
+              "right": 220.09414672851562,
+              "top": 209.1999969482422,
+              "bottom": 225.1999969482422
+            },
+            "mountError": 6.823937919616057e-06,
+            "distance": 6.823937919616057e-06,
+            "leader": null,
+            "size": 13
+          },
+          {
+            "id": "g25",
+            "number": "25",
+            "badge": {
+              "left": 201.5,
+              "right": 222.70001220703125,
+              "top": 252.8000030517578,
+              "bottom": 272.79998779296875
+            },
+            "text": {
+              "left": 204.35000610351562,
+              "right": 220.09414672851562,
+              "top": 254.8000030517578,
+              "bottom": 270.79998779296875
+            },
+            "mountError": 6.823937919616057e-06,
+            "distance": 7.629394542618683e-06,
+            "leader": null,
+            "size": 13
+          }
+        ],
+        "collisions": [
+          [
+            "g8",
+            "ic:neutral"
+          ],
+          [
+            "g13",
+            "控制器 IC"
+          ],
+          [
+            "g13",
+            "ic:white"
+          ],
+          [
+            "g18",
+            "控制器 IC"
+          ],
+          [
+            "g23",
+            "接線盒"
+          ],
+          [
+            "g24",
+            "接線盒"
+          ],
+          [
+            "g24",
+            "box:control"
+          ],
+          [
+            "g24",
+            "box:neutral"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "項目": "X9",
+    "狀態": "成品",
+    "紀錄檔": "mobile-X9.json",
+    "原檔 SHA-256": "593b25032cc9b6ec670a9bbd98df78bde23bdeb6131931f526f4659e1dbaae75",
+    "讀值": {
+      "smallNumber": {
+        "id": "g2",
+        "trusted": true,
+        "openCard": false
+      },
+      "targets": [
+        {
+          "id": "g1",
+          "x": 27,
+          "y": 454.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g2",
+          "x": 84,
+          "y": 454.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g3",
+          "x": 141,
+          "y": 454.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g4",
+          "x": 198,
+          "y": 454.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g5",
+          "x": 255,
+          "y": 454.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g6",
+          "x": 312,
+          "y": 454.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g7",
+          "x": 27,
+          "y": 504.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g8",
+          "x": 84,
+          "y": 504.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g9",
+          "x": 141,
+          "y": 504.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g10",
+          "x": 198,
+          "y": 504.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g11",
+          "x": 255,
+          "y": 504.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g12",
+          "x": 312,
+          "y": 504.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g13",
+          "x": 27,
+          "y": 554.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g14",
+          "x": 84,
+          "y": 554.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g15",
+          "x": 141,
+          "y": 554.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g16",
+          "x": 198,
+          "y": 554.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g17",
+          "x": 255,
+          "y": 554.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g18",
+          "x": 312,
+          "y": 554.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g19",
+          "x": 27,
+          "y": 604.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g20",
+          "x": 84,
+          "y": 604.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g21",
+          "x": 141,
+          "y": 604.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g22",
+          "x": 198,
+          "y": 604.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g23",
+          "x": 255,
+          "y": 604.1875,
+          "w": 51,
+          "h": 44
+        },
+        {
+          "id": "g24",
+          "x": 312,
+          "y": 604.1875,
+          "w": 51,
+          "h": 44
+        }
+      ],
+      "fullMap": [],
+      "zoomMap": [
+        {
+          "id": "g1",
+          "x": 97.98017883300781,
+          "y": 385.1258544921875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g2",
+          "x": 144.1656494140625,
+          "y": 385.1258544921875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g3",
+          "x": 190.35101318359375,
+          "y": 385.1258544921875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g4",
+          "x": 236.53648376464844,
+          "y": 385.1258544921875,
+          "w": 44.00001525878906,
+          "h": 44
+        },
+        {
+          "id": "g5",
+          "x": 282.72186279296875,
+          "y": 385.1258544921875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g6",
+          "x": 328.9073181152344,
+          "y": 385.1258544921875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g7",
+          "x": 375.0926818847656,
+          "y": 385.1258544921875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g8",
+          "x": 421.27813720703125,
+          "y": 385.1258544921875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g9",
+          "x": 467.4635314941406,
+          "y": 385.1258544921875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g10",
+          "x": 513.6489868164062,
+          "y": 385.1258544921875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g11",
+          "x": 559.8343505859375,
+          "y": 385.1258544921875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g12",
+          "x": 606.0198364257812,
+          "y": 385.1258544921875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g13",
+          "x": 97.98017883300781,
+          "y": 521.2188720703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g14",
+          "x": 144.1656494140625,
+          "y": 521.2188720703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g15",
+          "x": 190.35101318359375,
+          "y": 521.2188720703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g16",
+          "x": 236.53648376464844,
+          "y": 521.2188720703125,
+          "w": 44.00001525878906,
+          "h": 44
+        },
+        {
+          "id": "g17",
+          "x": 282.72186279296875,
+          "y": 521.2188720703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g18",
+          "x": 328.9073181152344,
+          "y": 521.2188720703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g19",
+          "x": 375.0926818847656,
+          "y": 521.2188720703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g20",
+          "x": 421.27813720703125,
+          "y": 521.2188720703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g21",
+          "x": 467.4635314941406,
+          "y": 521.2188720703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g22",
+          "x": 513.6489868164062,
+          "y": 521.2188720703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g23",
+          "x": 559.8343505859375,
+          "y": 521.2188720703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "g24",
+          "x": 606.0198364257812,
+          "y": 521.2188720703125,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "zoomOpened": 1
+    }
+  },
+  {
+    "項目": "X9",
+    "狀態": "修正前",
+    "紀錄檔": "mobile-X9.json",
+    "原檔 SHA-256": "50d2d57d30ea28a83112a3fdcaf6bb9542b1a0e094e0bf267661a26faef9f724",
+    "讀值": {
+      "targets": [
+        {
+          "id": "g1",
+          "x": 56.443721771240234,
+          "y": 253.06292724609375,
+          "w": 23.092731475830078,
+          "h": 44
+        },
+        {
+          "id": "g2",
+          "x": 79.53648376464844,
+          "y": 253.06292724609375,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g3",
+          "x": 102.62916564941406,
+          "y": 253.06292724609375,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g4",
+          "x": 125.7219009399414,
+          "y": 253.06292724609375,
+          "w": 23.092689514160156,
+          "h": 44
+        },
+        {
+          "id": "g5",
+          "x": 148.81459045410156,
+          "y": 253.06292724609375,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g6",
+          "x": 171.90731811523438,
+          "y": 253.06292724609375,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g7",
+          "x": 195,
+          "y": 253.06292724609375,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g8",
+          "x": 218.0927276611328,
+          "y": 253.06292724609375,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g9",
+          "x": 241.1854248046875,
+          "y": 253.06292724609375,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g10",
+          "x": 264.27813720703125,
+          "y": 253.06292724609375,
+          "w": 23.09271240234375,
+          "h": 44
+        },
+        {
+          "id": "g11",
+          "x": 287.3708190917969,
+          "y": 253.06292724609375,
+          "w": 23.09271240234375,
+          "h": 44
+        },
+        {
+          "id": "g12",
+          "x": 310.46356201171875,
+          "y": 253.06292724609375,
+          "w": 23.09271240234375,
+          "h": 44
+        },
+        {
+          "id": "g13",
+          "x": 56.443721771240234,
+          "y": 321.10943603515625,
+          "w": 23.092731475830078,
+          "h": 44
+        },
+        {
+          "id": "g14",
+          "x": 79.53648376464844,
+          "y": 321.10943603515625,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g15",
+          "x": 102.62916564941406,
+          "y": 321.10943603515625,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g16",
+          "x": 125.7219009399414,
+          "y": 321.10943603515625,
+          "w": 23.092689514160156,
+          "h": 44
+        },
+        {
+          "id": "g17",
+          "x": 148.81459045410156,
+          "y": 321.10943603515625,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g18",
+          "x": 171.90731811523438,
+          "y": 321.10943603515625,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g19",
+          "x": 195,
+          "y": 321.10943603515625,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g20",
+          "x": 218.0927276611328,
+          "y": 321.10943603515625,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g21",
+          "x": 241.1854248046875,
+          "y": 321.10943603515625,
+          "w": 23.092681884765625,
+          "h": 44
+        },
+        {
+          "id": "g22",
+          "x": 264.27813720703125,
+          "y": 321.10943603515625,
+          "w": 23.09271240234375,
+          "h": 44
+        },
+        {
+          "id": "g23",
+          "x": 287.3708190917969,
+          "y": 321.10943603515625,
+          "w": 23.09271240234375,
+          "h": 44
+        },
+        {
+          "id": "g24",
+          "x": 310.46356201171875,
+          "y": 321.10943603515625,
+          "w": 23.09271240234375,
+          "h": 44
+        }
+      ]
+    }
+  }
+]

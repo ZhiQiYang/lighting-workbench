@@ -1,0 +1,12 @@
+[瀏覽器執行檔] D:\lighting-workbench\.browsers\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe
+PASS 7.1-A mobile 布局的控制器外殼保留六個圖面端點與型號
+PASS 7.1-B mobile 離線顯示銅芯、環端子和三桿快接頭
+PASS 7.1-C mobile 接線圖的翹板可操作，兩種外觀保持同一位置
+PASS 7.1-D mobile 盤面各器材的辨識部位與模型端子座標
+PASS 7.1-E mobile 漏電斷路器使用同一組四端、T 鍵外觀與操作手柄
+PASS 7.1-A desktop 布局的控制器外殼保留六個圖面端點與型號
+PASS 7.1-B desktop 離線顯示銅芯、環端子和三桿快接頭
+PASS 7.1-C desktop 接線圖的翹板可操作，兩種外觀保持同一位置
+PASS 7.1-D desktop 盤面各器材的辨識部位與模型端子座標
+PASS 7.1-E desktop 漏電斷路器使用同一組四端、T 鍵外觀與操作手柄
+10 項通過，0 項未通過

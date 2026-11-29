@@ -1,0 +1,525 @@
+{
+  "targetSha256": "a6f6b7804cd792cc1848daa2e3adc041029c66b1424173780b3150c8df751cd3",
+  "beforeAppSha256": "1d2e55b1a623f43df2a1431184c347185f388ef73cf7cdbdcf877c8a30bae1a7",
+  "appSha256": "cea0ca84ac62d65b35ca42846a3c40d66f0e708958d0f99616ff6702d3003066",
+  "state": "04 狀態 10。示範房間縮至 5×4 m 並自動全圖。",
+  "method": "螢幕字級＝CSS 宣告字級乘 SVG screen CTM 的縱向縮放量。screenRectHeight 為實際螢幕字框，以 CSS px 記錄。完整旅程另核對六盞燈、IC 各端及真實字元中心點。",
+  "screens": {
+    "mobile": {
+      "lampName": {
+        "目標稿": {
+          "text": "燈具 3",
+          "declaredFontPx": 26,
+          "screenScale": 0.5844,
+          "fontScreenPx": 15.19,
+          "screenRectHeight": 22,
+          "inkEstimatePx": 14.61,
+          "x": 261.26,
+          "y": 447.41
+        },
+        "修前": {
+          "text": "燈具 3",
+          "declaredFontPx": 15.29,
+          "screenScale": 0.4822,
+          "fontScreenPx": 7.37,
+          "screenRectHeight": 9,
+          "inkEstimatePx": 6.27,
+          "x": 275.48,
+          "y": 420.76
+        },
+        "成品": {
+          "text": "燈具 3",
+          "declaredFontPx": 32.82,
+          "screenScale": 0.4822,
+          "fontScreenPx": 15.83,
+          "screenRectHeight": 23,
+          "inkEstimatePx": 14.95,
+          "x": 263.68,
+          "y": 433.41
+        }
+      },
+      "assignment": {
+        "目標稿": {
+          "text": "A黃・BN",
+          "declaredFontPx": 22,
+          "screenScale": 0.5844,
+          "fontScreenPx": 12.86,
+          "screenRectHeight": 19,
+          "inkEstimatePx": 12.27,
+          "x": 255.5,
+          "y": 468.52
+        },
+        "修前": {
+          "text": "A白 · B N　滅",
+          "declaredFontPx": 15.29,
+          "screenScale": 0.4822,
+          "fontScreenPx": 7.37,
+          "screenRectHeight": 9,
+          "inkEstimatePx": 6.27,
+          "x": 262.15,
+          "y": 429.36
+        },
+        "成品": {
+          "text": "A白 · B N",
+          "declaredFontPx": 27.35,
+          "screenScale": 0.4822,
+          "fontScreenPx": 13.19,
+          "screenRectHeight": 19,
+          "inkEstimatePx": 13.02,
+          "x": 253.62,
+          "y": 454.87
+        }
+      },
+      "icTitle": {
+        "目標稿": {
+          "text": "IC",
+          "declaredFontPx": 24,
+          "screenScale": 0.5844,
+          "fontScreenPx": 14.02,
+          "screenRectHeight": 20,
+          "inkEstimatePx": 11.1,
+          "x": 266.98,
+          "y": 366.42
+        },
+        "修前": {
+          "text": "IC",
+          "declaredFontPx": 17.64,
+          "screenScale": 0.4822,
+          "fontScreenPx": 8.51,
+          "screenRectHeight": 11,
+          "inkEstimatePx": 7.23,
+          "x": 308.98,
+          "y": 393.12
+        },
+        "成品": {
+          "text": "IC",
+          "declaredFontPx": 30.09,
+          "screenScale": 0.4822,
+          "fontScreenPx": 14.51,
+          "screenRectHeight": 21,
+          "inkEstimatePx": 11.57,
+          "x": 284.06,
+          "y": 364.91
+        }
+      },
+      "red": {
+        "目標稿": {
+          "text": "紅",
+          "declaredFontPx": 20,
+          "screenScale": 0.5844,
+          "fontScreenPx": 11.69,
+          "screenRectHeight": 17,
+          "inkEstimatePx": 11.1,
+          "x": 228.31,
+          "y": 360.24
+        },
+        "修前": {
+          "text": "紅",
+          "declaredFontPx": 15.29,
+          "screenScale": 0.4822,
+          "fontScreenPx": 7.37,
+          "screenRectHeight": 9,
+          "inkEstimatePx": 6.27,
+          "x": 298.49,
+          "y": 386.61
+        },
+        "成品": {
+          "text": "紅",
+          "declaredFontPx": 25.16,
+          "screenScale": 0.4822,
+          "fontScreenPx": 12.14,
+          "screenRectHeight": 17,
+          "inkEstimatePx": 11.57,
+          "x": 262.58,
+          "y": 365.58
+        }
+      },
+      "common": {
+        "目標稿": {
+          "text": "COM",
+          "declaredFontPx": 18,
+          "screenScale": 0.5844,
+          "fontScreenPx": 10.52,
+          "screenRectHeight": 15,
+          "inkEstimatePx": 8.77,
+          "x": 228.31,
+          "y": 386.79
+        },
+        "修前": {
+          "text": "COM",
+          "declaredFontPx": 14.01,
+          "screenScale": 0.4822,
+          "fontScreenPx": 6.76,
+          "screenRectHeight": 9,
+          "inkEstimatePx": 5.3,
+          "x": 315.13,
+          "y": 407.88
+        },
+        "成品": {
+          "text": "COM",
+          "declaredFontPx": 23.07,
+          "screenScale": 0.4822,
+          "fontScreenPx": 11.12,
+          "screenRectHeight": 16,
+          "inkEstimatePx": 9.16,
+          "x": 257.55,
+          "y": 379.74
+        }
+      },
+      "white": {
+        "目標稿": {
+          "text": "白",
+          "declaredFontPx": 20,
+          "screenScale": 0.5844,
+          "fontScreenPx": 11.69,
+          "screenRectHeight": 17,
+          "inkEstimatePx": 11.1,
+          "x": 262.2,
+          "y": 384.79
+        },
+        "修前": {
+          "text": "白",
+          "declaredFontPx": 15.29,
+          "screenScale": 0.4822,
+          "fontScreenPx": 7.37,
+          "screenRectHeight": 9,
+          "inkEstimatePx": 6.27,
+          "x": 324.19,
+          "y": 382.36
+        },
+        "成品": {
+          "text": "白",
+          "declaredFontPx": 25.16,
+          "screenScale": 0.4822,
+          "fontScreenPx": 12.14,
+          "screenRectHeight": 17,
+          "inkEstimatePx": 11.57,
+          "x": 283.6,
+          "y": 378.74
+        }
+      },
+      "blue": {
+        "目標稿": {
+          "text": "藍",
+          "declaredFontPx": 20,
+          "screenScale": 0.5844,
+          "fontScreenPx": 11.69,
+          "screenRectHeight": 17,
+          "inkEstimatePx": 11.1,
+          "x": 279.73,
+          "y": 384.79
+        },
+        "修前": {
+          "text": "藍",
+          "declaredFontPx": 15.29,
+          "screenScale": 0.4822,
+          "fontScreenPx": 7.37,
+          "screenRectHeight": 9,
+          "inkEstimatePx": 6.27,
+          "x": 324.19,
+          "y": 390.86
+        },
+        "成品": {
+          "text": "藍",
+          "declaredFontPx": 25.16,
+          "screenScale": 0.4822,
+          "fontScreenPx": 12.14,
+          "screenRectHeight": 17,
+          "inkEstimatePx": 11.57,
+          "x": 299.85,
+          "y": 378.74
+        }
+      },
+      "yellow": {
+        "目標稿": {
+          "text": "黃",
+          "declaredFontPx": 20,
+          "screenScale": 0.5844,
+          "fontScreenPx": 11.69,
+          "screenRectHeight": 17,
+          "inkEstimatePx": 11.1,
+          "x": 296.1,
+          "y": 384.79
+        },
+        "修前": {
+          "text": "黃",
+          "declaredFontPx": 15.29,
+          "screenScale": 0.4822,
+          "fontScreenPx": 7.37,
+          "screenRectHeight": 9,
+          "inkEstimatePx": 6.75,
+          "x": 324.19,
+          "y": 399.37
+        },
+        "成品": {
+          "text": "黃",
+          "declaredFontPx": 25.16,
+          "screenScale": 0.4822,
+          "fontScreenPx": 12.14,
+          "screenRectHeight": 17,
+          "inkEstimatePx": 11.57,
+          "x": 316.87,
+          "y": 378.74
+        }
+      }
+    },
+    "desktop": {
+      "lampName": {
+        "目標稿": {
+          "text": "燈具 3",
+          "declaredFontPx": 26,
+          "screenScale": 1.1556,
+          "fontScreenPx": 30.04,
+          "screenRectHeight": 44,
+          "inkEstimatePx": 28.89,
+          "x": 889.02,
+          "y": 413
+        },
+        "修前": {
+          "text": "燈具 3",
+          "declaredFontPx": 15.3,
+          "screenScale": 0.7845,
+          "fontScreenPx": 12,
+          "screenRectHeight": 15,
+          "inkEstimatePx": 10.2,
+          "x": 913.29,
+          "y": 352.3
+        },
+        "成品": {
+          "text": "燈具 3",
+          "declaredFontPx": 37.77,
+          "screenScale": 0.7845,
+          "fontScreenPx": 29.63,
+          "screenRectHeight": 43,
+          "inkEstimatePx": 28.24,
+          "x": 888.62,
+          "y": 377.84
+        }
+      },
+      "assignment": {
+        "目標稿": {
+          "text": "A黃・BN",
+          "declaredFontPx": 22,
+          "screenScale": 1.1556,
+          "fontScreenPx": 25.42,
+          "screenRectHeight": 36,
+          "inkEstimatePx": 24.27,
+          "x": 878.58,
+          "y": 454.82
+        },
+        "修前": {
+          "text": "A白 · B N　滅",
+          "declaredFontPx": 15.3,
+          "screenScale": 0.7845,
+          "fontScreenPx": 12,
+          "screenRectHeight": 15,
+          "inkEstimatePx": 10.2,
+          "x": 892.22,
+          "y": 366.3
+        },
+        "成品": {
+          "text": "A白 · B N",
+          "declaredFontPx": 31.47,
+          "screenScale": 0.7845,
+          "fontScreenPx": 24.69,
+          "screenRectHeight": 36,
+          "inkEstimatePx": 23.54,
+          "x": 870.68,
+          "y": 417.41
+        }
+      },
+      "icTitle": {
+        "目標稿": {
+          "text": "IC",
+          "declaredFontPx": 24,
+          "screenScale": 1.1556,
+          "fontScreenPx": 27.73,
+          "screenRectHeight": 40,
+          "inkEstimatePx": 21.96,
+          "x": 900.33,
+          "y": 251.91
+        },
+        "修前": {
+          "text": "IC",
+          "declaredFontPx": 21.24,
+          "screenScale": 0.7845,
+          "fontScreenPx": 16.66,
+          "screenRectHeight": 21,
+          "inkEstimatePx": 14.12,
+          "x": 973.12,
+          "y": 300.02
+        },
+        "成品": {
+          "text": "IC",
+          "declaredFontPx": 34.62,
+          "screenScale": 0.7845,
+          "fontScreenPx": 27.16,
+          "screenRectHeight": 39,
+          "inkEstimatePx": 21.97,
+          "x": 929.22,
+          "y": 250.98
+        }
+      },
+      "red": {
+        "目標稿": {
+          "text": "紅",
+          "declaredFontPx": 20,
+          "screenScale": 1.1556,
+          "fontScreenPx": 23.11,
+          "screenRectHeight": 34,
+          "inkEstimatePx": 21.96,
+          "x": 823.87,
+          "y": 240.73
+        },
+        "修前": {
+          "text": "紅",
+          "declaredFontPx": 15.3,
+          "screenScale": 0.7845,
+          "fontScreenPx": 12,
+          "screenRectHeight": 15,
+          "inkEstimatePx": 10.2,
+          "x": 952.57,
+          "y": 288.36
+        },
+        "成品": {
+          "text": "紅",
+          "declaredFontPx": 28.95,
+          "screenScale": 0.7845,
+          "fontScreenPx": 22.72,
+          "screenRectHeight": 33,
+          "inkEstimatePx": 21.18,
+          "x": 889.02,
+          "y": 251.64
+        }
+      },
+      "common": {
+        "目標稿": {
+          "text": "COM",
+          "declaredFontPx": 18,
+          "screenScale": 1.1556,
+          "fontScreenPx": 20.8,
+          "screenRectHeight": 30,
+          "inkEstimatePx": 17.33,
+          "x": 823.87,
+          "y": 292.27
+        },
+        "修前": {
+          "text": "COM",
+          "declaredFontPx": 14.02,
+          "screenScale": 0.7845,
+          "fontScreenPx": 11,
+          "screenRectHeight": 14,
+          "inkEstimatePx": 8.63,
+          "x": 990.6,
+          "y": 331.02
+        },
+        "成品": {
+          "text": "COM",
+          "declaredFontPx": 26.54,
+          "screenScale": 0.7845,
+          "fontScreenPx": 20.82,
+          "screenRectHeight": 30,
+          "inkEstimatePx": 16.47,
+          "x": 879.59,
+          "y": 278.26
+        }
+      },
+      "white": {
+        "目標稿": {
+          "text": "白",
+          "declaredFontPx": 20,
+          "screenScale": 1.1556,
+          "fontScreenPx": 23.11,
+          "screenRectHeight": 34,
+          "inkEstimatePx": 21.96,
+          "x": 890.88,
+          "y": 289.27
+        },
+        "修前": {
+          "text": "白",
+          "declaredFontPx": 15.3,
+          "screenScale": 0.7845,
+          "fontScreenPx": 12,
+          "screenRectHeight": 15,
+          "inkEstimatePx": 10.2,
+          "x": 1005.37,
+          "y": 280.03
+        },
+        "成品": {
+          "text": "白",
+          "declaredFontPx": 28.95,
+          "screenScale": 0.7845,
+          "fontScreenPx": 22.72,
+          "screenRectHeight": 33,
+          "inkEstimatePx": 21.97,
+          "x": 928.36,
+          "y": 276.26
+        }
+      },
+      "blue": {
+        "目標稿": {
+          "text": "藍",
+          "declaredFontPx": 20,
+          "screenScale": 1.1556,
+          "fontScreenPx": 23.11,
+          "screenRectHeight": 34,
+          "inkEstimatePx": 21.96,
+          "x": 925.55,
+          "y": 289.27
+        },
+        "修前": {
+          "text": "藍",
+          "declaredFontPx": 15.3,
+          "screenScale": 0.7845,
+          "fontScreenPx": 12,
+          "screenRectHeight": 15,
+          "inkEstimatePx": 10.2,
+          "x": 1005.37,
+          "y": 296.69
+        },
+        "成品": {
+          "text": "藍",
+          "declaredFontPx": 28.95,
+          "screenScale": 0.7845,
+          "fontScreenPx": 22.72,
+          "screenRectHeight": 33,
+          "inkEstimatePx": 21.18,
+          "x": 958.78,
+          "y": 276.26
+        }
+      },
+      "yellow": {
+        "目標稿": {
+          "text": "黃",
+          "declaredFontPx": 20,
+          "screenScale": 1.1556,
+          "fontScreenPx": 23.11,
+          "screenRectHeight": 34,
+          "inkEstimatePx": 21.96,
+          "x": 957.9,
+          "y": 289.27
+        },
+        "修前": {
+          "text": "黃",
+          "declaredFontPx": 15.3,
+          "screenScale": 0.7845,
+          "fontScreenPx": 12,
+          "screenRectHeight": 15,
+          "inkEstimatePx": 10.98,
+          "x": 1005.37,
+          "y": 313.35
+        },
+        "成品": {
+          "text": "黃",
+          "declaredFontPx": 28.95,
+          "screenScale": 0.7845,
+          "fontScreenPx": 22.72,
+          "screenRectHeight": 33,
+          "inkEstimatePx": 21.97,
+          "x": 990.64,
+          "y": 276.26
+        }
+      }
+    }
+  }
+}

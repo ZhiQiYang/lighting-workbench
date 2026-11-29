@@ -1,0 +1,173 @@
+{
+  "sha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "states": [
+    {
+      "device": "mobile",
+      "name": "首次歡迎",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "開新專案一間空白的「房間 1」（6 × 4 m），還沒有燈、沒有接線。自己畫房間、排燈。開新專案 →",
+          "disabled": false,
+          "focused": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "看示範專案已排好燈、接好線，可以直接按段位看燈怎麼亮。每間房只用一個分路：房間 1：6 盞燈 → 客廳照明臥室：4 盞燈 → 房間照明開啟示範 →",
+          "disabled": false,
+          "focused": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "匯入專案資料（JSON）",
+          "disabled": false,
+          "focused": false
+        }
+      ],
+      "image": "mobile-welcome.png",
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "name": "舊案分路",
+      "controls": [
+        {
+          "tag": "SELECT",
+          "name": "請選擇分路客廳照明房間照明未指派・不亮",
+          "disabled": false,
+          "focused": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "確認分路",
+          "disabled": false,
+          "focused": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "請選擇分路客廳照明房間照明未指派・不亮",
+          "disabled": false,
+          "focused": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "確認分路",
+          "disabled": false,
+          "focused": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "稍後處理",
+          "disabled": false,
+          "focused": false
+        }
+      ],
+      "image": "mobile-migration.png",
+      "passed": true
+    },
+    {
+      "device": "mobile",
+      "name": "存檔衝突",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "新版存檔存檔格式 v7更新於 2026/11/25 09:10:00開啟房間：客廳・新版配置共 1 間房 · 6 盞燈繼續使用新版 →",
+          "disabled": false,
+          "focused": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "舊版存檔存檔格式 v6更新於 2026/11/25 10:35:00開啟房間：客廳・舊版修改共 1 間房 · 6 盞燈載入舊版修改 →",
+          "disabled": false,
+          "focused": true
+        }
+      ],
+      "image": "mobile-save-conflict.png",
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "name": "首次歡迎",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "開新專案一間空白的「房間 1」（6 × 4 m），還沒有燈、沒有接線。自己畫房間、排燈。開新專案 →",
+          "disabled": false,
+          "focused": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "看示範專案已排好燈、接好線，可以直接按段位看燈怎麼亮。每間房只用一個分路：房間 1：6 盞燈 → 客廳照明臥室：4 盞燈 → 房間照明開啟示範 →",
+          "disabled": false,
+          "focused": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "匯入專案資料（JSON）",
+          "disabled": false,
+          "focused": false
+        }
+      ],
+      "image": "desktop-welcome.png",
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "name": "舊案分路",
+      "controls": [
+        {
+          "tag": "SELECT",
+          "name": "請選擇分路客廳照明房間照明未指派・不亮",
+          "disabled": false,
+          "focused": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "確認分路",
+          "disabled": false,
+          "focused": false
+        },
+        {
+          "tag": "SELECT",
+          "name": "請選擇分路客廳照明房間照明未指派・不亮",
+          "disabled": false,
+          "focused": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "確認分路",
+          "disabled": false,
+          "focused": true
+        },
+        {
+          "tag": "BUTTON",
+          "name": "稍後處理",
+          "disabled": false,
+          "focused": false
+        }
+      ],
+      "image": "desktop-migration.png",
+      "passed": true
+    },
+    {
+      "device": "desktop",
+      "name": "存檔衝突",
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "新版存檔存檔格式 v7更新於 2026/11/25 09:10:00開啟房間：客廳・新版配置共 1 間房 · 6 盞燈繼續使用新版 →",
+          "disabled": false,
+          "focused": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "舊版存檔存檔格式 v6更新於 2026/11/25 10:35:00開啟房間：客廳・舊版修改共 1 間房 · 6 盞燈載入舊版修改 →",
+          "disabled": false,
+          "focused": true
+        }
+      ],
+      "image": "desktop-save-conflict.png",
+      "passed": true
+    }
+  ]
+}

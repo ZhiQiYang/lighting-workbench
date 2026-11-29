@@ -1,0 +1,104 @@
+[
+  {
+    "t": 43,
+    "type": "committed",
+    "url": "http://127.0.0.1:56547/new.html"
+  },
+  {
+    "t": 244,
+    "type": "navigation",
+    "at": 221,
+    "path": "/new.html",
+    "layers": [],
+    "kind": "replace",
+    "to": "http://127.0.0.1:56547/new.html",
+    "same": true
+  },
+  {
+    "t": 256,
+    "type": "committed",
+    "url": "http://127.0.0.1:56547/new.html"
+  },
+  {
+    "t": 1064,
+    "type": "navigation",
+    "at": 1041.3999999761581,
+    "path": "/new.html",
+    "layers": [],
+    "kind": "push",
+    "to": "http://127.0.0.1:56547/new.html",
+    "same": true
+  },
+  {
+    "t": 1066,
+    "type": "committed",
+    "url": "http://127.0.0.1:56547/new.html"
+  },
+  {
+    "t": 1302,
+    "type": "close-click",
+    "at": 1280,
+    "path": "/new.html",
+    "layers": [
+      "rooms"
+    ]
+  },
+  {
+    "t": 1302,
+    "type": "goto-begin"
+  },
+  {
+    "t": 1312,
+    "type": "room-dialog-closed",
+    "at": 1284.1000000238419,
+    "path": "/new.html",
+    "layers": [
+      "rooms"
+    ]
+  },
+  {
+    "t": 1324,
+    "type": "navigation",
+    "at": 1298.1000000238419,
+    "path": "/new.html",
+    "layers": [
+      "rooms"
+    ],
+    "kind": "traverse",
+    "to": "http://127.0.0.1:56547/new.html",
+    "same": true
+  },
+  {
+    "t": 1326,
+    "type": "committed",
+    "url": "http://127.0.0.1:56547/new.html"
+  },
+  {
+    "t": 1327,
+    "type": "popstate",
+    "at": 1299.1000000238419,
+    "path": "/new.html",
+    "layers": []
+  },
+  {
+    "t": 1328,
+    "type": "navigation",
+    "at": 1300.5,
+    "path": "/new.html",
+    "layers": [],
+    "kind": "replace",
+    "to": "http://127.0.0.1:56547/new.html",
+    "same": true
+  },
+  {
+    "t": 1330,
+    "type": "committed",
+    "url": "http://127.0.0.1:56547/new.html"
+  },
+  {
+    "t": 1332,
+    "type": "goto-result",
+    "outcome": "page.goto: net::ERR_ABORTED at http://127.0.0.1:56547/old.html",
+    "actual": "http://127.0.0.1:56547/new.html"
+  }
+]

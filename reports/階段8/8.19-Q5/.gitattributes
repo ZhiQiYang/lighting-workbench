@@ -1,0 +1,4 @@
+# Preserve the raw measurements and logs named by SHA-256 in 來源.json.
+*.txt -text whitespace=cr-at-eol
+*.json -text whitespace=cr-at-eol
+*.csv -text whitespace=cr-at-eol

@@ -1,0 +1,317 @@
+{
+  "app": "D:\\lighting-workbench\\work\\stage8\\8.16\\integrated-c.html",
+  "sha256": "64525EC8E2411355FA79315C862532496265067A19F6449786E0DE5AC318F29F",
+  "records": [
+    {
+      "device": "mobile",
+      "id": "01-tidy",
+      "name": "mobile-01-tidy.png",
+      "fixture": "D:\\lighting-workbench\\work\\stage8\\8.13\\qa\\project-fixtures\\home.json",
+      "fixtureSha256": "224553578B5C66B9FEA089B5FFAE2CEBF11E0832C5FECF4EEFEEF69907C23863",
+      "imageSha256": "38637929EE29CA5F5E5EC28E4670E4D1A97A556333443064E1BA90F68C6CD05D",
+      "touch": 1,
+      "clipped": false,
+      "state": {
+        "room": "r1",
+        "rooms": [
+          {
+            "id": "r1",
+            "name": "房間 1",
+            "branch": "d2"
+          },
+          {
+            "id": "pmwwpkccex4t7pi4j",
+            "name": "房間 2",
+            "branch": null
+          }
+        ],
+        "wires": 15
+      }
+    },
+    {
+      "device": "mobile",
+      "id": "02-branch",
+      "name": "mobile-02-branch.png",
+      "fixture": "D:\\lighting-workbench\\work\\stage8\\8.14\\qa\\two-rooms.json",
+      "fixtureSha256": "3F32338849D9DBCC6A9C976636DFCE6C1F484210DE21EA54D5338D542B31136A",
+      "imageSha256": "4E466C508380B60B6C908D1A59665183F48D520CB30C8F923B922BD64744BD8D",
+      "touch": 1,
+      "clipped": false,
+      "state": {
+        "room": "r1",
+        "rooms": [
+          {
+            "id": "r1",
+            "name": "房間 1",
+            "branch": "d3"
+          },
+          {
+            "id": "pmwx1nf7dpm4znf4h",
+            "name": "臥室",
+            "branch": null
+          }
+        ],
+        "wires": 15
+      },
+      "panel": "ON · 已供電\n撥到 OFF\n\n撥到 OFF 後，房間 1 的 IC（WS-5003）6 盞失去分路供電，無法點亮。\n\n這條分路接的 IC（全部房間，共 1 顆、6 盞）\n房間 1\nWS-5003\n燈具 1\n燈具 2\n燈具 3\n燈具 4\n燈具 5\n燈具 6\n6 盞\n定位\n調整指派（全部 2 顆 IC）\n更多：名稱、端子、位置、移除"
+    },
+    {
+      "device": "mobile",
+      "id": "04-rooms",
+      "name": "mobile-04-rooms.png",
+      "fixture": "D:\\lighting-workbench\\work\\stage8\\8.15\\qa\\two-20a-reference.json",
+      "fixtureSha256": "B2CF71AE37A268CA725C12F680263E4A7E8B8CC2586014415AE49A176F044250",
+      "imageSha256": "1D7874C40C31D27616231B005A933C40F6172EE0A2DC805C036E69853F8A501A",
+      "touch": 1,
+      "clipped": false,
+      "state": {
+        "room": "r1",
+        "rooms": [
+          {
+            "id": "r1",
+            "name": "房間 1",
+            "branch": "d2"
+          },
+          {
+            "id": "r2",
+            "name": "臥室",
+            "branch": "d3"
+          }
+        ],
+        "wires": 15
+      }
+    },
+    {
+      "device": "mobile",
+      "id": "03-lamp",
+      "name": "mobile-03-lamp.png",
+      "fixture": "D:\\lighting-workbench\\work\\stage8\\8.15\\qa\\two-20a-reference.json",
+      "fixtureSha256": "B2CF71AE37A268CA725C12F680263E4A7E8B8CC2586014415AE49A176F044250",
+      "imageSha256": "338A0FBAD7D3092E4A6321520C41F036E8A21BC14F85D9740F00847E31D4F0BD",
+      "touch": 1,
+      "clipped": false,
+      "state": {
+        "room": "r1",
+        "rooms": [
+          {
+            "id": "r1",
+            "name": "房間 1",
+            "branch": "d2"
+          },
+          {
+            "id": "r2",
+            "name": "臥室",
+            "branch": "d3"
+          }
+        ],
+        "wires": 15
+      },
+      "card": "2\n燈具 2 · 房間 1\n×\nA 端\n黃線\n控制器 IC · 黃線輸出\n5燈具 5 · A 端\nB 端\nN\nN 線（白）\n接線盒 · N\n5燈具 5 · B 端\n\n分路：客廳照明 · 驗收：開關切到第 1、2 段時這盞會亮。\n\n接線表只看這盞\n關閉"
+    },
+    {
+      "device": "mobile",
+      "id": "COM-route",
+      "name": "mobile-COM-route.png",
+      "fixture": "D:\\lighting-workbench\\work\\stage8\\8.16\\com-fixture.json",
+      "fixtureSha256": "83DAB840D4B1ECC61573F264B7E5E03E86C414044BCC0749B79AD64C714113CB",
+      "imageSha256": "240ED498BBA72B16063C394E78EB0BE67D90B2DA38F7C20C537D2A714128DBB0",
+      "touch": 1,
+      "clipped": false,
+      "state": {
+        "room": "r1",
+        "rooms": [
+          {
+            "id": "r1",
+            "name": "房間 1",
+            "branch": "d2"
+          }
+        ],
+        "wires": 5
+      },
+      "wire": "IC 黑線 COM\n第 1 條 · 圖上看 ›\n從\n控制器 IC · COM\n到\n1梳妝燈 · B 端\nIC 出廠黑線接到1 號 梳妝燈 · B 端，再經其他接線連回 N。",
+      "connected": [
+        [
+          "w1",
+          "ic:common",
+          "lamp:g1:b"
+        ],
+        [
+          "w2",
+          "lamp:g1:b",
+          "box:neutral"
+        ],
+        [
+          "w3",
+          "ic:neutral",
+          "box:neutral"
+        ],
+        [
+          "w4",
+          "ic:red",
+          "box:control"
+        ],
+        [
+          "w5",
+          "ic:white",
+          "lamp:g1:a"
+        ]
+      ]
+    },
+    {
+      "device": "desktop",
+      "id": "01-tidy",
+      "name": "desktop-01-tidy.png",
+      "fixture": "D:\\lighting-workbench\\work\\stage8\\8.13\\qa\\project-fixtures\\home.json",
+      "fixtureSha256": "224553578B5C66B9FEA089B5FFAE2CEBF11E0832C5FECF4EEFEEF69907C23863",
+      "imageSha256": "092FB7E771A02BC7F361271CB1385F96AF62593CE697BE943506809D0CBBB6FB",
+      "touch": 0,
+      "clipped": false,
+      "state": {
+        "room": "r1",
+        "rooms": [
+          {
+            "id": "r1",
+            "name": "房間 1",
+            "branch": "d2"
+          },
+          {
+            "id": "pmwwpkccex4t7pi4j",
+            "name": "房間 2",
+            "branch": null
+          }
+        ],
+        "wires": 15
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "02-branch",
+      "name": "desktop-02-branch.png",
+      "fixture": "D:\\lighting-workbench\\work\\stage8\\8.14\\qa\\two-rooms.json",
+      "fixtureSha256": "3F32338849D9DBCC6A9C976636DFCE6C1F484210DE21EA54D5338D542B31136A",
+      "imageSha256": "CC299665E65F592E7947EE7FFCF20C9F04E7D3E3D481FA402B3AFA984C721215",
+      "touch": 0,
+      "clipped": false,
+      "state": {
+        "room": "r1",
+        "rooms": [
+          {
+            "id": "r1",
+            "name": "房間 1",
+            "branch": "d3"
+          },
+          {
+            "id": "pmwx1nf7dpm4znf4h",
+            "name": "臥室",
+            "branch": null
+          }
+        ],
+        "wires": 15
+      },
+      "panel": "← 盤內總覽\n放大檢視\nBRANCH\nON\nIN\nOUT\n房間照明\n分路斷路器 · 照明分路\nON · 已供電\n撥到 OFF\n\n撥到 OFF 後，房間 1 的 IC（WS-5003）6 盞失去分路供電，無法點亮。\n\n這條分路接的 IC（全部房間，共 1 顆、6 盞）\n房間 1\nWS-5003\n燈具 1\n燈具 2\n燈具 3\n燈具 4\n燈具 5\n燈具 6\n6 盞\n定位\n調整指派（全部 2 顆 IC）\n更多：名稱、端子、位置、移除\n換成士林 BH 20 A\n更名\n端子\n位置\n移除元件\n定位單盞燈\n到房間看燈光 ↗"
+    },
+    {
+      "device": "desktop",
+      "id": "04-rooms",
+      "name": "desktop-04-rooms.png",
+      "fixture": "D:\\lighting-workbench\\work\\stage8\\8.15\\qa\\two-20a-reference.json",
+      "fixtureSha256": "B2CF71AE37A268CA725C12F680263E4A7E8B8CC2586014415AE49A176F044250",
+      "imageSha256": "E0E83798B6E4760650273112BA37D2F488AC722C64BC6D43380CBDB32B06A919",
+      "touch": 0,
+      "clipped": false,
+      "state": {
+        "room": "r1",
+        "rooms": [
+          {
+            "id": "r1",
+            "name": "房間 1",
+            "branch": "d2"
+          },
+          {
+            "id": "r2",
+            "name": "臥室",
+            "branch": "d3"
+          }
+        ],
+        "wires": 15
+      }
+    },
+    {
+      "device": "desktop",
+      "id": "03-lamp",
+      "name": "desktop-03-lamp.png",
+      "fixture": "D:\\lighting-workbench\\work\\stage8\\8.15\\qa\\two-20a-reference.json",
+      "fixtureSha256": "B2CF71AE37A268CA725C12F680263E4A7E8B8CC2586014415AE49A176F044250",
+      "imageSha256": "809C7652F3954E30249A3F6F06053C923B635E80E4F9201DE39CF455CC34BB89",
+      "touch": 0,
+      "clipped": false,
+      "state": {
+        "room": "r1",
+        "rooms": [
+          {
+            "id": "r1",
+            "name": "房間 1",
+            "branch": "d2"
+          },
+          {
+            "id": "r2",
+            "name": "臥室",
+            "branch": "d3"
+          }
+        ],
+        "wires": 15
+      },
+      "card": "2\n燈具 2 · 房間 1\n×\nA 端\n黃線\n控制器 IC · 黃線輸出\n5燈具 5 · A 端\nB 端\nN\nN 線（白）\n接線盒 · N\n5燈具 5 · B 端\n\n分路：客廳照明 · 驗收：開關切到第 1、2 段時這盞會亮。\n\n接線表只看這盞\n關閉"
+    },
+    {
+      "device": "desktop",
+      "id": "COM-route",
+      "name": "desktop-COM-route.png",
+      "fixture": "D:\\lighting-workbench\\work\\stage8\\8.16\\com-fixture.json",
+      "fixtureSha256": "83DAB840D4B1ECC61573F264B7E5E03E86C414044BCC0749B79AD64C714113CB",
+      "imageSha256": "E0F2D54BB32906B77D82073E0D7935FA572C136C1446793DD93BF0DE21B47587",
+      "touch": 0,
+      "clipped": false,
+      "state": {
+        "room": "r1",
+        "rooms": [
+          {
+            "id": "r1",
+            "name": "房間 1",
+            "branch": "d2"
+          }
+        ],
+        "wires": 5
+      },
+      "wire": "IC 黑線 COM\n第 1 條 · 圖上看 ›\n從\n控制器 IC · COM\n到\n1梳妝燈 · B 端\nIC 出廠黑線接到1 號 梳妝燈 · B 端，再經其他接線連回 N。",
+      "connected": [
+        [
+          "w1",
+          "ic:common",
+          "lamp:g1:b"
+        ],
+        [
+          "w2",
+          "lamp:g1:b",
+          "box:neutral"
+        ],
+        [
+          "w3",
+          "ic:neutral",
+          "box:neutral"
+        ],
+        [
+          "w4",
+          "ic:red",
+          "box:control"
+        ],
+        [
+          "w5",
+          "ic:white",
+          "lamp:g1:a"
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

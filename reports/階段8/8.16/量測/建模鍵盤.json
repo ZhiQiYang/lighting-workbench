@@ -1,0 +1,87 @@
+{
+  "sha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "states": [
+    {
+      "key": "mobile-space",
+      "name": "刪除門窗",
+      "buttons": [
+        "button #space-delete-cancel 取消",
+        "button #space-delete-confirm 確認刪除"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "space-delete-opening"
+      }
+    },
+    {
+      "key": "mobile-space",
+      "name": "還有未套用的變更",
+      "buttons": [
+        "button #space-dirty-stay 繼續編輯",
+        "button #space-dirty-discard 放棄這次變更",
+        "button #space-dirty-save 套用後繼續"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "space-room-tab"
+      }
+    },
+    {
+      "key": "mobile-space",
+      "name": "IC 與關開換段",
+      "buttons": [
+        "button #space-switch-close 取消",
+        "button #space-switch-apply 套用設定",
+        "summary 產品資料與模擬範圍",
+        "a Panasonic 商品仕樣圖",
+        "a 星光定位光說明",
+        "a #space-switch-source WS-5003 原廠段序；額定依你提供的 C 型標籤"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "space-switch-settings"
+      }
+    },
+    {
+      "key": "desktop-space",
+      "name": "刪除門窗",
+      "buttons": [
+        "button #space-delete-cancel 取消",
+        "button #space-delete-confirm 確認刪除"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "space-delete-opening"
+      }
+    },
+    {
+      "key": "desktop-space",
+      "name": "還有未套用的變更",
+      "buttons": [
+        "button #space-dirty-stay 繼續編輯",
+        "button #space-dirty-discard 放棄這次變更",
+        "button #space-dirty-save 套用後繼續"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "space-room-tab"
+      }
+    },
+    {
+      "key": "desktop-space",
+      "name": "IC 與關開換段",
+      "buttons": [
+        "button #space-switch-close 取消",
+        "button #space-switch-apply 套用設定",
+        "summary 產品資料與模擬範圍",
+        "a Panasonic 商品仕樣圖",
+        "a 星光定位光說明",
+        "a #space-switch-source WS-5003 原廠段序；額定依你提供的 C 型標籤"
+      ],
+      "afterEscape": {
+        "restored": true,
+        "actual": "space-switch-settings"
+      }
+    }
+  ]
+}

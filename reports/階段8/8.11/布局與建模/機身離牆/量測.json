@@ -1,0 +1,168 @@
+{
+  "beforeAppSha256": "a7da41612ff34a611f4dea22fec4ab0b22a5bd515a90474c4f0d78e1352e4186",
+  "afterAppSha256": "cea0ca84ac62d65b35ca42846a3c40d66f0e708958d0f99616ff6702d3003066",
+  "measurements": [
+    {
+      "device": "mobile",
+      "before": {
+        "room": {
+          "left": 42.18,
+          "right": 335.33,
+          "top": 355.74,
+          "bottom": 590.26
+        },
+        "controller": {
+          "left": 303.05,
+          "right": 344.17,
+          "top": 387.11,
+          "bottom": 418.18
+        },
+        "junctionBox": {
+          "left": 202.08,
+          "right": 234.06,
+          "top": 375.46,
+          "bottom": 394.65
+        },
+        "rightWallClearancePx": -8.84,
+        "rightWallClearanceMeters": -0.1508
+      },
+      "after": {
+        "room": {
+          "left": 43.39,
+          "right": 346.61,
+          "top": 359.98,
+          "bottom": 602.57
+        },
+        "controller": {
+          "left": 254.85,
+          "right": 333.78,
+          "top": 366.43,
+          "bottom": 405.12
+        },
+        "junctionBox": {
+          "left": 192.94,
+          "right": 247.11,
+          "top": 371.85,
+          "bottom": 399.7
+        },
+        "rightWallClearancePx": 12.83,
+        "rightWallClearanceMeters": 0.2116
+      },
+      "installation": {
+        "before": {
+          "room": {
+            "width": 6,
+            "depth": 4
+          },
+          "ic": {
+            "x": 4.8,
+            "y": 0.8
+          },
+          "box": {
+            "x": 3,
+            "y": 0.5
+          }
+        },
+        "after": {
+          "room": {
+            "width": 5,
+            "depth": 4
+          },
+          "ic": {
+            "x": 4.8,
+            "y": 0.8
+          },
+          "box": {
+            "x": 3,
+            "y": 0.5
+          }
+        }
+      },
+      "beforeSha256": "4db7dd906ee48e62a7d3ef10a8ec41a837f22a1a54616344deba46d32ba49d54",
+      "afterSha256": "f729a1d8c279fd97d18665f8bc5e414e7a25e607d5d3fd1c506ba623b973e93e",
+      "comparison": "mobile-修前修後.png",
+      "comparisonSha256": "e337b1613e5256d4575cb892d456d7fd94fa6127f8c72fac854e559d99735a58"
+    },
+    {
+      "device": "desktop",
+      "before": {
+        "room": {
+          "left": 452.51,
+          "right": 1033.67,
+          "top": 220.33,
+          "bottom": 685.26
+        },
+        "controller": {
+          "left": 968.77,
+          "right": 1052.08,
+          "top": 281.84,
+          "bottom": 344.79
+        },
+        "junctionBox": {
+          "left": 768.81,
+          "right": 833.61,
+          "top": 259.01,
+          "bottom": 297.89
+        },
+        "rightWallClearancePx": -18.41,
+        "rightWallClearanceMeters": -0.1584
+      },
+      "after": {
+        "room": {
+          "left": 465.42,
+          "right": 1046.58,
+          "top": 238,
+          "bottom": 702.93
+        },
+        "controller": {
+          "left": 874.53,
+          "right": 1022.28,
+          "top": 253.01,
+          "bottom": 325.44
+        },
+        "junctionBox": {
+          "left": 758.9,
+          "right": 860.29,
+          "top": 263.15,
+          "bottom": 315.3
+        },
+        "rightWallClearancePx": 24.3,
+        "rightWallClearanceMeters": 0.2091
+      },
+      "installation": {
+        "before": {
+          "room": {
+            "width": 6,
+            "depth": 4
+          },
+          "ic": {
+            "x": 4.8,
+            "y": 0.8
+          },
+          "box": {
+            "x": 3,
+            "y": 0.5
+          }
+        },
+        "after": {
+          "room": {
+            "width": 5,
+            "depth": 4
+          },
+          "ic": {
+            "x": 4.8,
+            "y": 0.8
+          },
+          "box": {
+            "x": 3,
+            "y": 0.5
+          }
+        }
+      },
+      "beforeSha256": "edbaab1f4345b7eefdddeadf2f694edf52846efd499ffeb526309edb4c291f1b",
+      "afterSha256": "3cd254f31b4608bedc59d726d56c6208ac2ecb6c8ec71da643c835b292688c99",
+      "comparison": "desktop-修前修後.png",
+      "comparisonSha256": "d27467931b677d25bd767ba6250c999ecd226f673e4737feb6399535d1af6e14"
+    }
+  ]
+}

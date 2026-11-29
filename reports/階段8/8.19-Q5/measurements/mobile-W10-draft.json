@@ -1,0 +1,29 @@
+{
+  "originalFeed": {
+    "id": "w5",
+    "from": "ic:yellow",
+    "to": "lamp:g2:a",
+    "bends": [],
+    "color": null,
+    "routeOrigin": "manual"
+  },
+  "before": {
+    "x": 195,
+    "y": 451.0890808105469,
+    "hit": "trim",
+    "lamp": "lamp:g5",
+    "overlaps": [],
+    "controls": [
+      {
+        "name": "linked-selection",
+        "top": 232,
+        "bottom": 282
+      },
+      {
+        "name": "layout-drawer",
+        "top": 508.71875,
+        "bottom": 721
+      }
+    ]
+  }
+}

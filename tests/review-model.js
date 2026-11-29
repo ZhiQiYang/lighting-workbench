@@ -19,4 +19,10 @@ function loadProjectModels(htmlPath) {
   return context;
 }
 
-module.exports = {loadProjectModels};
+function embeddedModule(html, name) {
+  const inline = [...html.matchAll(/<script\b[^>]*data-project-module="([^"]+)"[^>]*>([\s\S]*?)<\/script>/g)].find(m => m[1] === name);
+  if (inline) return inline[2];
+  return JSON.parse(html.match(/<script id="project-modules"[^>]*>([\s\S]*?)<\/script>/)[1])[name];
+}
+
+module.exports = {loadProjectModels,embeddedModule};

@@ -1,0 +1,42 @@
+{
+  "file": "D:\\lighting-workbench\\work\\stage8\\8.16\\baseline.html",
+  "sha256": "bdbd62e6fb455e9fdaa2db6cbca3321f3e31d685723d641de058d52938774256",
+  "records": [
+    {
+      "device": "mobile",
+      "id": "layout-menu-return",
+      "immediate": "BODY# ",
+      "afterClose": "BODY# ",
+      "afterPaint": "BODY# ",
+      "focus": "BODY# ",
+      "name": "mobile-layout-menu-return.png"
+    },
+    {
+      "device": "mobile",
+      "id": "space-lamp-return",
+      "immediate": "BODY# ",
+      "afterClose": "BODY# ",
+      "afterPaint": "BODY# ",
+      "focus": "BODY# ",
+      "name": "mobile-space-lamp-return.png"
+    },
+    {
+      "device": "desktop",
+      "id": "layout-menu-return",
+      "immediate": "BODY# ",
+      "afterClose": "BODY# ",
+      "afterPaint": "BODY# ",
+      "focus": "BODY# ",
+      "name": "desktop-layout-menu-return.png"
+    },
+    {
+      "device": "desktop",
+      "id": "space-lamp-return",
+      "immediate": "path# 燈具 1",
+      "afterClose": "path# 燈具 1",
+      "afterPaint": "path# 燈具 1",
+      "focus": "path# 燈具 1",
+      "name": "desktop-space-lamp-return.png"
+    }
+  ]
+}

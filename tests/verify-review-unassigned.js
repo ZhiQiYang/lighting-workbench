@@ -5,6 +5,7 @@ const {resolve} = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
 const {reportChecks} = require('./suite-result');
+const {activateVisible} = require('./visible-control-input');
 
 const selectors = {
   layout: '#plan [data-item="lamp:g1"]',
@@ -78,8 +79,8 @@ async function inspectLamp(frame,view) {
   },view);
 }
 
-async function overview(page,activate) {
-  const frame = await navigate(page,'panel',activate);
+async function overview(page,activate,tab=activate) {
+  const frame = await navigate(page,'panel',tab);
   const phoneList=frame.locator('#panel-mobile-list:visible');
   if (await phoneList.count()) return phoneList;
   const trigger = frame.locator('#panel-overview');
@@ -91,6 +92,7 @@ async function overview(page,activate) {
 
 async function exercise(page,mobile,check) {
   const activate = locator => mobile ? locator.tap() : locator.click();
+  const tab = link => activateVisible(link,mobile);
   await page.frameLocator('#layout-frame').locator(selectors.layout).waitFor();
   await page.evaluate(() => LightingProjectHost.replace(LightingProject.fromLayout(LayoutModel.defaultState())));
   const empty = await manager(page,activate);
@@ -106,14 +108,14 @@ async function exercise(page,mobile,check) {
       const label = (key === 'assigned' ? '已指派' : '未指派') + '／總開關' + (mainOn ? '開' : '關');
       await showRoom(page,roomId,mainOn);
       for (const view of ['layout','simulator','space']) {
-        const frame = await navigate(page,view,activate);
+        const frame = await navigate(page,view,tab);
         await check(label+'／'+names[view],async () => {
           const drawing = await inspectLamp(frame,view);
           assert.equal(drawing.lit,expectedLit,'燈具實際繪製狀態／'+drawing.description);
           if (key === 'unassigned') assert.match(drawing.description,/未指派/);
         });
       }
-      const drawer = await overview(page,activate);
+      const drawer = await overview(page,activate,tab);
       await check(label+'／配電盤',async () => {
         const card = drawer.locator('[data-unassigned-controllers]');
         assert.ok(await card.isVisible(),'未列出未指派的房間');
@@ -126,7 +128,7 @@ async function exercise(page,mobile,check) {
     }
   }
   await check('在配電盤將書房接到另一分路，保留客廳的原分路',async () => {
-    const drawer = await overview(page,activate);
+    const drawer = await overview(page,activate,tab);
     const row = drawer.locator('[data-unassigned-room="'+rooms.unassigned+'"]');
     assert.ok(await row.isVisible(),'找不到書房指派控制');
     await activate(row.locator('summary'));
@@ -139,7 +141,7 @@ async function exercise(page,mobile,check) {
     },rooms);
     assert.deepEqual(circuit,['d2','d3']);
     await showRoom(page,rooms.unassigned,true);
-    const frame = await navigate(page,'layout',activate);
+    const frame = await navigate(page,'layout',tab);
     assert.equal((await inspectLamp(frame,'layout')).lit,true,'新指派的分路實際送電');
   });
 }
@@ -154,7 +156,7 @@ async function run(file) {
         const page = await context.newPage();
         page.setDefaultTimeout(5000);
         await seedLegacyWorkbench(page);
-        await page.goto(pathToFileURL(resolve(file)).href);
+        await page.goto(pathToFileURL(resolve(file)).href,{waitUntil:'domcontentloaded'});
         await exercise(page,mobile, async (label,fn) => {
           try { await fn(); checks.push(true); console.log('PASS 8.2h',device,label); }
           catch(error) { checks.push(false); console.log('FAIL 8.2h',device,label,'→',error.message.split('\n').slice(0,3).join(' ')); }

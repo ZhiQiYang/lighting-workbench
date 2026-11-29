@@ -1,0 +1,155 @@
+{
+  "Q6 中間版 R15": {
+    "版本 SHA-256": "4d37e932ccd06c9b94db875f20b797fb74f38ce71e01e27a64f8a9af02c3f7b6",
+    "原始紀錄": "work/q6/geometry/touch-r15/mobile-X6-slow-tap.json",
+    "原始紀錄 SHA-256": "a07282f6bfe1bc3004a71d47689a323eac9a153991c2284b83d74edf44f3f2c5",
+    "放開到 click 的間隔，毫秒": 427.3,
+    "第一次點燈完成後仍選取": [],
+    "讀值欄位": "afterSlowClick",
+    "流程結束時選取": [],
+    "事件": [
+      {
+        "type": "pointerdown",
+        "time": 6423.5,
+        "trusted": true,
+        "detail": 0,
+        "lamp": "g7",
+        "room": false,
+        "selected": null
+      },
+      {
+        "type": "pointerup",
+        "time": 6631.899999976158,
+        "trusted": true,
+        "selected": "lamp:g7"
+      },
+      {
+        "type": "click",
+        "time": 7059.200000047684,
+        "trusted": true,
+        "detail": 1,
+        "room": true,
+        "selected": "lamp:g7"
+      }
+    ]
+  },
+  "Q6 成品": {
+    "版本 SHA-256": "311a74ff8241dbd6b9edc3d63aeff0243e4b812bc6fd2ccaa3c57816be571996",
+    "原始紀錄": "work/q6/release-3/capture/layout/mobile-X6-slow-tap.json",
+    "原始紀錄 SHA-256": "955504c4f394604ef05fbf9ea48ab72b520c194fa3f241cd28641b10359a1850",
+    "放開到 click 的間隔，毫秒": 427.4,
+    "第一次點燈完成後仍選取": [
+      "lamp:g7"
+    ],
+    "讀值欄位": "afterSlowClick",
+    "流程結束時選取": [],
+    "事件": [
+      {
+        "type": "pointerdown",
+        "time": 3692.5,
+        "trusted": true,
+        "detail": 0,
+        "lamp": "g7",
+        "room": false,
+        "selected": null
+      },
+      {
+        "type": "pointerup",
+        "time": 3895.0999999046326,
+        "trusted": true,
+        "selected": "lamp:g7"
+      },
+      {
+        "type": "click",
+        "time": 4322.5,
+        "trusted": true,
+        "detail": 1,
+        "room": true,
+        "selected": "lamp:g7"
+      },
+      {
+        "type": "pointerdown",
+        "time": 5195,
+        "trusted": true,
+        "detail": 0,
+        "handle": "lamp:g7",
+        "room": false,
+        "selected": "lamp:g7"
+      },
+      {
+        "type": "pointermove",
+        "time": 5213.599999904633,
+        "trusted": true,
+        "detail": 0,
+        "room": false,
+        "selected": "lamp:g7"
+      },
+      {
+        "type": "pointermove",
+        "time": 5399.099999904633,
+        "trusted": true,
+        "detail": 0,
+        "room": false,
+        "selected": "lamp:g7"
+      },
+      {
+        "type": "pointercancel",
+        "time": 5549.199999928474,
+        "trusted": true,
+        "detail": 0,
+        "room": false,
+        "selected": "lamp:g7"
+      },
+      {
+        "type": "pointerdown",
+        "time": 6269.299999952316,
+        "trusted": true,
+        "detail": 0,
+        "lamp": "g1",
+        "room": false,
+        "selected": "lamp:g7"
+      },
+      {
+        "type": "click",
+        "time": 6450.399999976158,
+        "trusted": true,
+        "detail": 1,
+        "lamp": "g1",
+        "room": false,
+        "selected": "lamp:g1"
+      },
+      {
+        "type": "keydown",
+        "time": 6728.599999904633,
+        "trusted": true,
+        "detail": 0,
+        "room": false,
+        "selected": "lamp:g1"
+      },
+      {
+        "type": "click",
+        "time": 7220.199999928474,
+        "trusted": false,
+        "detail": 0,
+        "room": false,
+        "selected": "lamp:g2"
+      },
+      {
+        "type": "pointerdown",
+        "time": 8055.599999904633,
+        "trusted": true,
+        "detail": 0,
+        "room": true,
+        "selected": "lamp:g3"
+      },
+      {
+        "type": "click",
+        "time": 8059.399999976158,
+        "trusted": true,
+        "detail": 1,
+        "room": true,
+        "selected": "lamp:g3"
+      }
+    ]
+  }
+}

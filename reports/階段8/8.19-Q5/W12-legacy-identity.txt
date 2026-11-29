@@ -1,0 +1,2 @@
+真正跳脫後修回原接線的舊檔，與原版誤跳檔的完整欄位及導線值相同
+canonical JSON SHA-256 4fafafd69826ad0ebd0931a1aad90a94c7e97ff4051495eb4e5819a0d036abf4

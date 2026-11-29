@@ -7,8 +7,8 @@ const {reportChecks} = require('./suite-result');
 async function run(file) {
   const models = loadProjectModels(file);
   const html = fs.readFileSync(file, 'utf8');
-  const modules = JSON.parse(html.match(/<script id="project-modules"[^>]*>([\s\S]*?)<\/script>/)[1]);
-  vm.runInContext(modules['shared/project-io.js'], models);
+  const embedded = require('./review-model').embeddedModule;
+  vm.runInContext(embedded(html,'shared/project-io.js'), models);
   const P = models.LightingProject;
   const saved = P.toStoredProject(P.fromLayout(models.LayoutModel.demoState()));
   saved.rooms[0].name = '保存選擇前的臥室';

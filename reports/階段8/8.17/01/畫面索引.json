@@ -1,0 +1,3635 @@
+{
+  "appSha256": "64525ec8e2411355fa79315c862532496265067a19f6449786e0de5ac318f29f",
+  "targetHtmlSha256": "c2dc6d2c22ec5b332a250d5288bdaeac675f373dbab72eef59834706a2b74978",
+  "counts": {
+    "target": {
+      "mobile": 28,
+      "desktop": 28
+    },
+    "product": {
+      "mobile": 57,
+      "desktop": 58
+    }
+  },
+  "projects": {
+    "385429db78dc034f743cddd4110b80124cbb87d8c8c953c11873e40089b0d075": {
+      "file": "專案/aN.json",
+      "title": "燈 3 A 接 N"
+    },
+    "0743a880df0cbce0482cd1b54151f25de0c0289c0e3d31af8911b8a5f47724be": {
+      "file": "專案/bBlue.json",
+      "title": "燈 1 B 接藍輸出"
+    },
+    "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91": {
+      "file": "專案/fault.json",
+      "title": "燈 5 B 接火線 L"
+    },
+    "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863": {
+      "file": "專案/home.json",
+      "title": "正常六盞、換段與抽屜"
+    },
+    "37d5749ab432d4e2da3a0a867ae0424d43a2a0f7d109dfe342b7e3e3ec6ac9d0": {
+      "file": "專案/jumperFault.json",
+      "title": "錯腳與燈間跳線"
+    },
+    "65c01da1258f154ef85f7bcad35cb279d404cc3ace80ca18b14434dc035239af": {
+      "file": "專案/junctions.json",
+      "title": "兩個共接點"
+    },
+    "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61": {
+      "file": "專案/menus.json",
+      "title": "正常六盞、線色及工具"
+    },
+    "771338549c31be3f2f987568af2cb7e5a77a9e92d79150e55af6f32de0660489": {
+      "file": "專案/missing.json",
+      "title": "缺 B 端"
+    },
+    "a7b62c9cef40a84186b607cc5080e3c41a9979076410cb92c441ce329ac16a94": {
+      "file": "專案/mode.json",
+      "title": "接線模式"
+    },
+    "3d1b2b214cef04abf5624c4f92ca25588736606fac11d738ff96390d70c55b4c": {
+      "file": "專案/reverse.json",
+      "title": "燈 5 A 接火線 L、B 接藍"
+    },
+    "c40a737e015c6c5abea564d400f7f9ac24721bf19b4aa011369ef2866f216c06": {
+      "file": "專案/reviewC.json",
+      "title": "審查 C 燈 1 到 3 跳線"
+    },
+    "94cbf5b5246cc619c54752243286d23c7561288ba2b725534dbbf5a184033113": {
+      "file": "專案/twelve.json",
+      "title": "12 盞"
+    },
+    "2979e8c8e6d5535b929ee564af5bf9f0f62d20cd877c8658d3dcc687569e99bb": {
+      "file": "專案/twentyfour.json",
+      "title": "24 盞"
+    }
+  },
+  "images": [
+    {
+      "device": "mobile",
+      "state": "01-整線檢視",
+      "title": "01-整線檢視",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "9bad30324830b43c29683ac037794c1e1a5f2046fab4933ed6d0690735a22202",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-01-整線檢視-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "dc0c322d646ccc32ee8bf10d8281b491f002aeb5dc3e864839fb4a5d8dc09f63",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/01-整線檢視.png",
+      "sha256": "d0021354533f3b4e6757cf9d1ea1492d3a5b3ab4da00c6dad68a4063892886b1"
+    },
+    {
+      "device": "mobile",
+      "state": "01b-第二段",
+      "title": "01b-第二段",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "2bb65c8a36d9bdc9e053ec7d49f70db133abffd4c914d060b897a6f22e72e70b",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "1",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-01b-第二段-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "7b0c827372c26725018e999aea6ccac20537cd63422ea0238257521a0427ceb6",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/01b-第二段.png",
+      "sha256": "f834be3ee44c58b60ca00bd5be22b669581912df81e7c45ef58d32a62f5f71e4"
+    },
+    {
+      "device": "mobile",
+      "state": "01c-第三段",
+      "title": "01c-第三段",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "bd1a50fe336f4e03e5fd9723fdeccfa6df9aa06142efe18fc6725ec1614b5886",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "2",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-01c-第三段-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "98ef15f8c35b88e91f37b8b01e1f389e989a8c7375dbdcea0073dde770270142",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/01c-第三段.png",
+      "sha256": "66cf05f6805de08a1eea333d8ffc9b2d167981a879b103204268ffb608b1b5ab"
+    },
+    {
+      "device": "mobile",
+      "state": "01d-開關關閉",
+      "title": "01d-開關關閉",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "526f09ad44c684f56476b269d6f2896620ebb8d0b9bc45cf6fd0140d0aff352a",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "2",
+        "nColor": "white",
+        "mainSwitch": "false",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "b9c6c09e289b16cbda34c267305ec8dbc9dc2ecf0adbd3bdb8dc2802a9bc6f68",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/01d-開關關閉.png",
+      "sha256": "a4feaac49bd1450206baf2e03d72ae936878ba8651c121c62fcc89708110f767"
+    },
+    {
+      "device": "mobile",
+      "state": "02-查看燈具4",
+      "title": "02-查看燈具4",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "1fc5f2940d04ffbd3e0b5de4696ac938f9a1d5690d4507418d7755e3a0281301",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g4"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-02-查看燈具4-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "8394aad791c4b47c97eb275e8ae166fbfc8d28c1deb8dc6d2851a30030d2e5be",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/02-查看燈具4.png",
+      "sha256": "f2198a99ae66e5faff3065572a54c6a00e028fd5f09c804fca53be15c5bf159e"
+    },
+    {
+      "device": "mobile",
+      "state": "02c-燈具設定",
+      "title": "02c-燈具設定",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "b90627292edbe9706dad338a71c8195433f713645fde84511d6baca4f4e1fae4",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g4"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-02c-燈具設定-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "6d1339bc4102f82548f9f3a86c5268819ee005cf8cffe9f421c8fcfa13fb47e7",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/02c-燈具設定.png",
+      "sha256": "a281e057d7514c89b85271d3108426572f60e2e0a7bdc5212f9b24d77e9bac71"
+    },
+    {
+      "device": "mobile",
+      "state": "03-改接線",
+      "title": "03-改接線",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "38ebc613599c54c9977b827fadc00e6e3e7a7ba3dbb6916626306cdca408abd2",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g4"
+        ],
+        "drawer": "edit",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-03-改接線-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "a695562ae1c8c36e1cdd4b14de1248267676299d2d5dd29e03cc374bf8c75503",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/03-改接線.png",
+      "sha256": "ca458947d05a9d1d54fee6cf9d10a42856591edc7752fc0edf950a3291ed80a3"
+    },
+    {
+      "device": "mobile",
+      "state": "03b-改接後",
+      "title": "03b-改接後",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "53c616e1eed3cafe06b762ae868dcb2cff039c3ef4e385b914b0504c3ed7dedd",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g4"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "d03d4824d36b2122210fd7aadac36a1a3ae7a137c40a68a74d78ee0c1827f28d",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/03b-改接後.png",
+      "sha256": "d283a2dce36444c833c666dbf95672eb46c70cb61825504454e0489d18378db4"
+    },
+    {
+      "device": "mobile",
+      "state": "04b-燈5錯接抽屜",
+      "title": "04b-燈5錯接抽屜",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "e48609de5e07214b1ae2c3bd19390b3d426889878920a334249734d062e0f294",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-04b-燈5錯接抽屜-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "8f592bf142c3cd6d6754a9f597d78526fb3b4381ae5f4683a1be2ee3a2e56537",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/04b-燈5錯接抽屜.png",
+      "sha256": "4ba1bca0dcc5771e4a5d9979303e4823631947e4a058f58b30a7c769a996f9a4"
+    },
+    {
+      "device": "mobile",
+      "state": "04a-錯接橫幅",
+      "title": "04a-錯接橫幅",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "176a700a2a0b49dd8d4fd37071f12e97f168653ba1f9b5fad59189efe3b25dcc",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "9c6f217ef68430e7572db5ba99e26b888a62349ab74d88c017f3877ac8c0b07c",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/04a-錯接橫幅.png",
+      "sha256": "3365a2e296d2b203444903813057ac448e0ba87a35b79834c3e8a7602f67bcdc"
+    },
+    {
+      "device": "mobile",
+      "state": "04c-一鍵修正可復原",
+      "title": "04c-一鍵修正可復原",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "f82b881a3e0e6262f5aec17051a5e5edfc100695e4390d35cfbd913ae82b8b18",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "39fa96d542207a0674f01a2e80c477783f252b601cc8e8042aa5814d5ca5c0df",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/04c-一鍵修正可復原.png",
+      "sha256": "9664e3d0b05c80a2bb9577b9299bd9192ebfe7983aff3390cece67bf65f71935"
+    },
+    {
+      "device": "mobile",
+      "state": "04f-已復原錯接",
+      "title": "04f-已復原錯接",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "5526fbd4a7b9333fd77bebd6441768664d5fddd88d0496045418b5c53406ae41",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "8f592bf142c3cd6d6754a9f597d78526fb3b4381ae5f4683a1be2ee3a2e56537",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/04f-已復原錯接.png",
+      "sha256": "c611b16b10ac752b22bfe60386904fcd7a600d58a189c3bf8958be3944abf22e"
+    },
+    {
+      "device": "mobile",
+      "state": "05-N線黑色",
+      "title": "05-N線黑色",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "830a98991fd10fa357f066f4e3f6d2325ea74c2ff211b5e6e83bd35662921815",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "black",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-05-N線黑色-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "bebc3a9a7625478b9037557fedd5a2da5db45f98e4081588cd549a70aa028d27",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05-N線黑色.png",
+      "sha256": "421a96730c7a27c7596406191c4b212997a13f999564eaeba58bafa16f2fafe1"
+    },
+    {
+      "device": "mobile",
+      "state": "05b-更多黑線",
+      "title": "05b-更多黑線",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "0138b080ed69f3d4819a7a8b1c18b2d6763d5b5173c3688919dfd7f4ebf02f84",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "black",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "0d0b51a7a74083cd072e6d74909a528ec137a87203d073da858c47d83916aa66",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05b-更多黑線.png",
+      "sha256": "896b440df69712727491f51327f0d98253a3118e52781481bf336bbf5c026d7e"
+    },
+    {
+      "device": "mobile",
+      "state": "05c-更多白線",
+      "title": "05c-更多白線",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "c3dfa86dc9d0a9647b3037054d5004a489e439b2142d5e0ca1391c88b8b20eb6",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-05c-更多白線-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "5c43bc488be91ae983b704b0c6f68852838d84bf06f5d36760e79be73a2e2521",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05c-更多白線.png",
+      "sha256": "02c22d98a08a2c8b5f2af400536c995d77321835c278c9cd9b00326e3285d3b7"
+    },
+    {
+      "device": "mobile",
+      "state": "05d-圖例",
+      "title": "05d-圖例",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "9c5b42a5134316b10118c9d36f03c308bf4807d0dca3c27afec1d38979a31397",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-05d-圖例-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "e885032a1fac072bdf9f895785faa431576d1a13069e3dda7d4bde0024c005a8",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05d-圖例.png",
+      "sha256": "e6604adfbce5431639e0ce7082fcee5386501cc6b8f98605560dc8e8cac79e04"
+    },
+    {
+      "device": "mobile",
+      "state": "05e-補N預覽",
+      "title": "05e-補N預覽",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "ebec6cd3a68c0a1434c145dfbfe65c75e7914dda1c7a1550b47000aef02df3dd",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-05e-補N預覽-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "c866c246c3d9e7f29f007c2bc4f50560c4b5bed9c62a10fb5c9e63c426776a5a",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05e-補N預覽.png",
+      "sha256": "b758711309341744e1dfd676324c4b8e3c6be469d937cb6af39a9053b9bbe2fb"
+    },
+    {
+      "device": "mobile",
+      "state": "05f-新增共接點",
+      "title": "05f-新增共接點",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "473152da811398f54bcd4bd2009ff5ecbc9a4ea0bf3f076f905a71cec854272f",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "點共接點後在專案中實際新增一個接點，目標稿此處顯示操作說明。",
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-05f-新增共接點-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "74d0ef90d75c281c661aa583eb3480ced6e69888d03911dc9e5d37a1c23e5c8e",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05f-新增共接點.png",
+      "sha256": "bef30ac33f0ce27cd3c6df30b35e0fcd88853d6fb2d07550d69b0ce8f7bda8c5"
+    },
+    {
+      "device": "mobile",
+      "state": "05g-接線表",
+      "title": "05g-接線表",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "a59f32f50ac7a37bca1cfea225305057853df529b38c81165c88a42f7902ec12",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-05g-接線表-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "35d417ec271a991d97357f7a2bbf9c35aed1c1a33a8f020a1a77ffa524514b24",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05g-接線表.png",
+      "sha256": "0ffec84a34fca0e5acb9476a844d0af395d90f9ce2271371a11265276b60b981"
+    },
+    {
+      "device": "mobile",
+      "state": "05h-三段結果",
+      "title": "05h-三段結果",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "77f96e58f9b942e14f09a58f3c571157d351f5d5587c245b59e9c1cfb2509549",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-05h-三段結果-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "b0e31301926c1c7a01f8bce7a48f9b3020ce2de71da447b53c109786ff982501",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/05h-三段結果.png",
+      "sha256": "a081ed1f11ae3fb718460da0c604d8d5abf1258eaef2d55953fbb614d2d72060"
+    },
+    {
+      "device": "mobile",
+      "state": "06-接線模式",
+      "title": "06-接線模式",
+      "fixtureSha256": "a7b62c9cef40a84186b607cc5080e3c41a9979076410cb92c441ce329ac16a94",
+      "productSha256": "be178a15d3f83deda6a5c2fd1e2e672f7fc19f75c095f14fe8592a9f22812210",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "reusedComparisonFrom": "reports/階段8/8.13/手機/mobile-06-接線模式-目標成品.png",
+      "group": "目標稿與成品",
+      "targetSha256": "e166b09fb67fe8f68697f838810b215b96e3536de2028bf10fe6b246957d37db",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/06-接線模式.png",
+      "sha256": "8101d38c2fe9ee21a25bcf1c91e3da8822f48774589750bfe5caff51fcad1589"
+    },
+    {
+      "device": "mobile",
+      "state": "06b-選定端子",
+      "title": "06b-選定端子",
+      "fixtureSha256": "a7b62c9cef40a84186b607cc5080e3c41a9979076410cb92c441ce329ac16a94",
+      "productSha256": "c6f8bef9a98fce2792264230f406ef8e44df9f6139f76fd0e5e9cc78cddd20a0",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "f867f58cb71f1029fc82260b0a69e0433d1e83b06883f8b7071e9fdd1572ddc0",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/06b-選定端子.png",
+      "sha256": "bd3850021c0646038e59d87c8ae29f56312ff6d64ff5fa3f47706399d2069b09"
+    },
+    {
+      "device": "mobile",
+      "state": "06c-選擇起點",
+      "title": "06c-選擇起點",
+      "fixtureSha256": "a7b62c9cef40a84186b607cc5080e3c41a9979076410cb92c441ce329ac16a94",
+      "productSha256": "6d2af6652deb711af53e46af4da498d14698f85180bad60eb9a7c13ba04ce6d3",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "1c48f4197b6e991b9a4ca50a1ff320b0525d33adbb96fbb3769e7e2d92470e76",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/06c-選擇起點.png",
+      "sha256": "1ab2adade28e779fa84cd7d39c60d886a7c8d5aeee058360f5cdf80c0364760a"
+    },
+    {
+      "device": "mobile",
+      "state": "07-瀏覽手指捲動",
+      "title": "07-瀏覽手指捲動",
+      "fixtureSha256": "a7b62c9cef40a84186b607cc5080e3c41a9979076410cb92c441ce329ac16a94",
+      "productSha256": "8188a44160e174d8175a03d9c19d17ccddb261dcc06529e1bc98341c3254cf4e",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "ab2bb5916a5fce84ff27e3c32b61819c5c565f537d9cc574517f7754c02768f3",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/07-瀏覽手指捲動.png",
+      "sha256": "ecf0a4b1da2a9b6a07e5ed3fcbbac09550e260fcce3a55dc43131aa55bcb7d6d"
+    },
+    {
+      "device": "mobile",
+      "state": "08-審查C系列接法",
+      "title": "08-審查C系列接法",
+      "fixtureSha256": "c40a737e015c6c5abea564d400f7f9ac24721bf19b4aa011369ef2866f216c06",
+      "productSha256": "3d4ecd9e70fd7486cd9670101f8febb5f7f1161ea7b6a967dd152c2692b531da",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "307203a26e8189c6b0651009ff92c1ac21c062f45eaaac5186354b2d26f65e66",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/08-審查C系列接法.png",
+      "sha256": "de71189c73bc014de05ee30a118f1b21cf1c366aa2f643ee0f3c37fbd6c3d0c6"
+    },
+    {
+      "device": "mobile",
+      "state": "09-缺B端抽屜",
+      "title": "09-缺B端抽屜",
+      "fixtureSha256": "771338549c31be3f2f987568af2cb7e5a77a9e92d79150e55af6f32de0660489",
+      "productSha256": "cf9260afac56b2bce28f308500642ada7874b2275a2a9028d7dce0f586e64bef",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g2"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g2"
+        ],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "b765eb6645439d7adaa7c4303e9fdd2921464f32e1e0ba7d5d7c15ec2023263f",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/09-缺B端抽屜.png",
+      "sha256": "65c11a6cdb797488359863a6b70aaad8f75614232b589cb295fc68676962efb0"
+    },
+    {
+      "device": "mobile",
+      "state": "09b-補接N有候選",
+      "title": "09b-補接N有候選",
+      "fixtureSha256": "771338549c31be3f2f987568af2cb7e5a77a9e92d79150e55af6f32de0660489",
+      "productSha256": "02be39ce3cba591a4da84e2b5a840ea43c9ce55e7d68fc3347911a87d4f9b289",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g2"
+        ],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "ba4a7728837e83c87b9325d6c46eeb2af001b4745cc46515d659592a2c60f366",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/09b-補接N有候選.png",
+      "sha256": "255de711f6debea2534b3d5d361187fa88f46f7af0e244cc1bfbc2b8b5eb0698"
+    },
+    {
+      "device": "mobile",
+      "state": "09c-補接N完成",
+      "title": "09c-補接N完成",
+      "fixtureSha256": "771338549c31be3f2f987568af2cb7e5a77a9e92d79150e55af6f32de0660489",
+      "productSha256": "044d94ff165565e74fe94187b419b9167ffd80429f6b91c8c521eb7dee7dacbb",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "7b9c7a6c38b45e8acd1e3c960efb39e81187dd57239ea7d2c40938e44d8b1a12",
+      "targetSize": [
+        390,
+        844
+      ],
+      "productLeft": 402,
+      "imageTop": 64,
+      "output": "手機/09c-補接N完成.png",
+      "sha256": "c8c6ef6cc08ffcbb2bcad7515b04f3839c05e326204de0abdc07b18cc5665616"
+    },
+    {
+      "device": "desktop",
+      "state": "01-整線檢視",
+      "title": "01-整線檢視",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "5e62a9b9f3e99edd5fb36cfd006b39f745e54a0378a310713e1a42a6da6f2558",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "5a717af2606b8d5e225da1f931faa873a4ad8290e7ecd8b241fb2296476ad307",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/01-整線檢視.png",
+      "sha256": "35966adfed832848620246d540551e80926c8a98dedb44a36f4824e7c788d868"
+    },
+    {
+      "device": "desktop",
+      "state": "01b-第二段",
+      "title": "01b-第二段",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "7e9eb1265466d484a3b68678260f46dd4c84bb54d7bec88f9b139ba41975683c",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "1",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "8b5b62dc4e08e0e008b3cdc7821ef3ef2d9ff8d139f71c8f067d3ea23963ee4f",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/01b-第二段.png",
+      "sha256": "de21ed21d01e6acf204342503cc092c188eca3b294a7c498724ce62b5a23de9f"
+    },
+    {
+      "device": "desktop",
+      "state": "01c-第三段",
+      "title": "01c-第三段",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "26e2feb780c84aac9f7f9586dc96b8feebf6fc450def364ee2238c3ce6605985",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "2",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "31071102059ec06791011340d05306938d34cf922a1de5efbc539573d3c35fd3",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/01c-第三段.png",
+      "sha256": "902c7b7d7c1bd241b123b184f5d9ff24eecbac6611619922481d59f873ddb353"
+    },
+    {
+      "device": "desktop",
+      "state": "01d-開關關閉",
+      "title": "01d-開關關閉",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "a354bee416851a81022ef3cb26f0ca3a171e97818476b860029e048846539504",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "2",
+        "nColor": "white",
+        "mainSwitch": "false",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "8db24a677e9eb7b8504610477bf2f91aa8efeec32845dd42fdd64e9616b6f066",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/01d-開關關閉.png",
+      "sha256": "53a1181b245a3dbafcb0aa1492d0071c8e66aa380a8e7cded014aac4a135a584"
+    },
+    {
+      "device": "desktop",
+      "state": "02b-一般未選",
+      "title": "02b-一般未選",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "7b0e0f3a883d5357b4cfd563ba60e610be0f91b93f7a87e24d67ae692db4dff7",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "2",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "6af073a2d96e77b10fa8b8f8ef8af82961021576650c5eac3b23d9842ac92503",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/02b-一般未選.png",
+      "sha256": "cbfb3aaeff1b0f68de399be4086b9fe6e02771e388e92767cb2fe8e4153a08c8"
+    },
+    {
+      "device": "desktop",
+      "state": "02-查看燈具4",
+      "title": "02-查看燈具4",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "abfe822534970d37b5a3ebebca4ad4e11d967a5ccfd31a00dfcf74ad76364d10",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g4"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "ed64825d16bbfa912604e001ad608555d1bc3b218ebc9c73b431b17a86ced4e3",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/02-查看燈具4.png",
+      "sha256": "c7a959244e5cb52672f449dcef38d969ff667e34ae9a898387d9b308e6d81dc4"
+    },
+    {
+      "device": "desktop",
+      "state": "02c-燈具設定",
+      "title": "02c-燈具設定",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "016ce22414d2f151b387a836a36f26b4ea67e32f99a555f809f7f31b091186e6",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g4"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "de2d02cad6ee02c761dd02ac8bd5d7ba41f2afdd9d7e4b3421f8e6de60fde503",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/02c-燈具設定.png",
+      "sha256": "f2f9cae9245738012e56bbcab645d1af2d2f44a9f928ce4d6ce1459c8ee80c05"
+    },
+    {
+      "device": "desktop",
+      "state": "03-改接線",
+      "title": "03-改接線",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "014601242cd2adfcdd58848b6f864788b2604c05c8f169a219046973c63339aa",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g4"
+        ],
+        "drawer": "edit",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "a87507b8a8336330ce6c84d08edf2ba0b5ff8c16b47c05bacb3e2e43694dd7ba",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/03-改接線.png",
+      "sha256": "f60cb138ecf906a60ff905a039732b9de267773191c0e8bb0da4faae6d472c25"
+    },
+    {
+      "device": "desktop",
+      "state": "03b-改接後",
+      "title": "03b-改接後",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "11920cdbaa4b7e455aeb7cdb6761706805cfcb34cc188d929d1095e5ad02b5f5",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g4"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "4f5e7cd192005a37ac3270f0d03fec0af302756b9a49995bc2f05009c15cbb5d",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/03b-改接後.png",
+      "sha256": "8f2b5eaafd0596fc5cc2e443b77cb60e9bc9a7358f2ff9c00fed0a0827e8a40a"
+    },
+    {
+      "device": "desktop",
+      "state": "04b-燈5錯接抽屜",
+      "title": "04b-燈5錯接抽屜",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "f6ac7afb0697455f9fd5a18b4edd9c979f912da7596fce7ea677a535f0243887",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "44d17e54d26eb237ffd8beef4351603fd25c00151871ae52e0ada6288f1ab84e",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/04b-燈5錯接抽屜.png",
+      "sha256": "900fbf8d2769cc11f8e0b8ce06e7bddff223fa2837fc435d5ffb70fc6a9b1abc"
+    },
+    {
+      "device": "desktop",
+      "state": "04a-錯接橫幅",
+      "title": "04a-錯接橫幅",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "0692b5c98a85446a3cd619a594dc1d242f239daab9c81aa0cea5ba4cc461c7f7",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "03faa3e297e094a9570bb04ca10a6ec4bc66b87a3784fd8f7501301c29e00610",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/04a-錯接橫幅.png",
+      "sha256": "486e51cf722db65ed1e50ec2a5ad09b99ad1369681203f67ae307f239598b29c"
+    },
+    {
+      "device": "desktop",
+      "state": "04d-錯接整線",
+      "title": "04d-錯接整線",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "2c33500a7e7220abefe798aff22452ba0319905a5d7002156a36ed71f7a772e0",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "5b0a55ff4e7892176f94eafcfb7f6c1a2d847775461eb178f7a5fcd896e195fd",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/04d-錯接整線.png",
+      "sha256": "fef430dcaf4b88bfe59e29e826a84b4fe5a2c5b866b7d675f5627f171b9644d6"
+    },
+    {
+      "device": "desktop",
+      "state": "04e-問題選單",
+      "title": "04e-問題選單",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "35e6e57d0bf8257a26c2e252a1418aa32cdbd8516fb27246b47e160cc0892265",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "1a428e6efb9d73f975bfc30a726c2cf8b93e24b050da8b5aeb0235f5bbd3b68f",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/04e-問題選單.png",
+      "sha256": "fd2fb8b70aa8b48b7b399dc7aea7efc598fafd2fb7e6ba08d14c28fb74d400b1"
+    },
+    {
+      "device": "desktop",
+      "state": "04c-一鍵修正可復原",
+      "title": "04c-一鍵修正可復原",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "adce3b19028bee2b90781d942285897a0ee1b82ee3334b34f080aba96529640a",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "f2df011f5148554810e4d1d00322519437d53153e4122aeb5a0f1b5997406b84",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/04c-一鍵修正可復原.png",
+      "sha256": "fd70929f6d5ddf5f1d5181abc05b2b4152fc7ee2a426bb6c5f7934c987222995"
+    },
+    {
+      "device": "desktop",
+      "state": "04f-已復原錯接",
+      "title": "04f-已復原錯接",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "7f87e2facc5f2373883b393f9e1a35a361e700188ac45cd7f61c91933e529e52",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "c44cf53b213e597844c8642072b2a44c918ceba668dfb14930cdf508fe76a17b",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/04f-已復原錯接.png",
+      "sha256": "7d5defe1fc14839ef476c320e7e3db9435a89ebd452dc3a8f76d306c1b28dbc8"
+    },
+    {
+      "device": "desktop",
+      "state": "05-N線黑色",
+      "title": "05-N線黑色",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "fa89ed7041f10d2d6583da600f07092e938cc6404074392fe90e462ba58df731",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "black",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "b784580bf96651ed778755078267d430b14cd416e8870579ab5aa2ee372fa231",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/05-N線黑色.png",
+      "sha256": "53a3a8fab990ca856c09c4e43f31011fabc2a79b3cccfffc4e1284b3f2b2431e"
+    },
+    {
+      "device": "desktop",
+      "state": "05b-更多黑線",
+      "title": "05b-更多黑線",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "e292c4422ec4c4a33f1c6fd9d0a7feff7bf16999a07ea31da403f1deffe07332",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "black",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "e87725b55c6630263bc59a12177470987a8f87b5debb0aca8d71a49385b2cd81",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/05b-更多黑線.png",
+      "sha256": "1a105571f4d4695aed918bf70d61b3864a2c653e7a2c16cc22e883921425e90d"
+    },
+    {
+      "device": "desktop",
+      "state": "05c-更多白線",
+      "title": "05c-更多白線",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "89cf2fc1fbd1188f29de899389891f0c6db61251e7c24b96351ea999205e7253",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "2cf1e55532d34318c348aef88ce0a14355ea4d83488369f91416020415c8eaa7",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/05c-更多白線.png",
+      "sha256": "f2cc6c95227f8a0d7d18fa7f15d6f0db04357795c656f21d7533fbf127d50b5e"
+    },
+    {
+      "device": "desktop",
+      "state": "05d-圖例",
+      "title": "05d-圖例",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "c41c54794e07a83d5261a1faa7ed9ede6c7e455a3e79236158d9fe316e075b81",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "b72500d971779839f81807c6609e1a1c34f76659434d85d6c36cb4a48ac8a6fd",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/05d-圖例.png",
+      "sha256": "35674dfd56d762ae5223b257ab238c52b6f274ce4756e85b371f580baa07beca"
+    },
+    {
+      "device": "desktop",
+      "state": "05e-補N預覽",
+      "title": "05e-補N預覽",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "cb165c59e30965dfe304ad51f78760b62437683cab5d995eca192131e3650a04",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "2f3c717eeda335b7015b3217dba4e3b36c85581074bf33be7f801f4b93ea9b71",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/05e-補N預覽.png",
+      "sha256": "967d840f336863da8e5deda97063afe8fc4f9ddc91e1859420a0780d0f7bc1e5"
+    },
+    {
+      "device": "desktop",
+      "state": "05f-新增共接點",
+      "title": "05f-新增共接點",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "d3757294354742c408cc24ca3e011420ba33a83080f26c88a458d439aa690f00",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "點共接點後在專案中實際新增一個接點，目標稿此處顯示操作說明。",
+      "group": "目標稿與成品",
+      "targetSha256": "49cc1b45bd030bc1f5e5045b968e7058d8a3b0bd4a04ec95ccb3f3a8b8fe52ed",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/05f-新增共接點.png",
+      "sha256": "c581841ed0b0758c08adcee6ab694ea677bae161532ba614c23551cd36b24e6d"
+    },
+    {
+      "device": "desktop",
+      "state": "05g-接線表",
+      "title": "05g-接線表",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "6b40dce364fccf8903e40b08593abb6dcd850b848f221fe21bbab797e89411c4",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "ce5e239a23bb578a03f25dca1aea22ac4dfce71f9d674b80792818b9dbcfb478",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/05g-接線表.png",
+      "sha256": "b6c2005ce898c6f8dfe5505bddab09988e494758bd4dd8a00f7c9fa3e4d250f4"
+    },
+    {
+      "device": "desktop",
+      "state": "05h-三段結果",
+      "title": "05h-三段結果",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "89d3f6b9f0de14296d74f5eaa59db879a4f789867945e848a311d5ea9672f9e6",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "1131dc689e2c302855cb08230b4550732b30da737229f88ed64f4539e03cb1d1",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/05h-三段結果.png",
+      "sha256": "d4b57a0ad86f27dfe1a70413573a45f7c18c7c492aeabc6a63739a27622ef254"
+    },
+    {
+      "device": "desktop",
+      "state": "06-接線模式",
+      "title": "06-接線模式",
+      "fixtureSha256": "a7b62c9cef40a84186b607cc5080e3c41a9979076410cb92c441ce329ac16a94",
+      "productSha256": "5e62a9b9f3e99edd5fb36cfd006b39f745e54a0378a310713e1a42a6da6f2558",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "桌面在整線檢視按住燈 4 的 A 端，以滑鼠直接拖接。",
+      "group": "目標稿與成品",
+      "targetSha256": "03e9cf9bff412547b79e3bcd15743075b567d3a9237b41e78c8cde41a36f4609",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/06-接線模式.png",
+      "sha256": "65efd4273dece39b49a18bbe857ef4befd6fd65c67c614681141aa7df9dc5ecf"
+    },
+    {
+      "device": "desktop",
+      "state": "08-審查C系列接法",
+      "title": "08-審查C系列接法",
+      "fixtureSha256": "c40a737e015c6c5abea564d400f7f9ac24721bf19b4aa011369ef2866f216c06",
+      "productSha256": "9289e5b38efa34bb9a18e23f3fb165ae88e42b47943ad1f83461088990dc9a83",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 2
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "3d0972952b1163b602ca3fd1aa5f149767645c194fe89eac1dd8d1df7568feaf",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/08-審查C系列接法.png",
+      "sha256": "6c9b4eba08f2170c60f53cbeb349f88ea8e33da6127dbb9c08a922d052525a00"
+    },
+    {
+      "device": "desktop",
+      "state": "09-缺B端抽屜",
+      "title": "09-缺B端抽屜",
+      "fixtureSha256": "771338549c31be3f2f987568af2cb7e5a77a9e92d79150e55af6f32de0660489",
+      "productSha256": "5d55fdfe2c9854db0739479b6ef8929968a24e52fb152d9e19871abc2e17f1a5",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g2"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g2"
+        ],
+        "bridgeTargets": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "1e277fd7560c7d2f562a4553a83b793c538717c03f933782c9d5f2f63e489273",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/09-缺B端抽屜.png",
+      "sha256": "302f449e48738f21a7c8171635675e458f97619c397c98f36af7b0b8b6ae3bf2"
+    },
+    {
+      "device": "desktop",
+      "state": "09b-補接N有候選",
+      "title": "09b-補接N有候選",
+      "fixtureSha256": "771338549c31be3f2f987568af2cb7e5a77a9e92d79150e55af6f32de0660489",
+      "productSha256": "35feb342163c6a7d90a9bd174bae943807dba49dc8df55c5b3d4208be315673c",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g2"
+        ],
+        "bridgeTargets": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "8ac86e706ac87f7a9be42d6bc62b69a1c143cc8367f8fcf5c1dee87bb737982d",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/09b-補接N有候選.png",
+      "sha256": "1efdf768fc3f93658183764a010abcc571f86413ba3138df86c0a927ed314c6c"
+    },
+    {
+      "device": "desktop",
+      "state": "09c-補接N完成",
+      "title": "09c-補接N完成",
+      "fixtureSha256": "771338549c31be3f2f987568af2cb7e5a77a9e92d79150e55af6f32de0660489",
+      "productSha256": "39388f7da33210a8af22f8479fa865b6b90123eb4560c7c7843fcabab2dae904",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 1
+      },
+      "group": "目標稿與成品",
+      "targetSha256": "e13f1f56db2ff995e5ced8c66e569b3cfca2f10120689b427433e8c535036799",
+      "targetSize": [
+        1440,
+        900
+      ],
+      "productLeft": 1452,
+      "imageTop": 64,
+      "output": "桌面/09c-補接N完成.png",
+      "sha256": "57800011b1900210b2bf90b7fc7d1f5e054ecdb5cd8534caceeb599564ae2532"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-更多與變更提示",
+      "title": "額外-更多與變更提示",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "86476a4d9288151f1484ce7fc92a4b4d2cda4bfd0cdf328e6b291486840357e1",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "black",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-更多與變更提示.png",
+      "sha256": "86476a4d9288151f1484ce7fc92a4b4d2cda4bfd0cdf328e6b291486840357e1"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-6盞捲到底",
+      "title": "額外-6盞捲到底",
+      "fixtureSha256": "a7b62c9cef40a84186b607cc5080e3c41a9979076410cb92c441ce329ac16a94",
+      "productSha256": "d6d1cafbd91f700d495a20b69243bbdd7108adb095928641d54316051d8a3f22",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-6盞捲到底.png",
+      "sha256": "d6d1cafbd91f700d495a20b69243bbdd7108adb095928641d54316051d8a3f22"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-接線模式待選",
+      "title": "額外-接線模式待選",
+      "fixtureSha256": "a7b62c9cef40a84186b607cc5080e3c41a9979076410cb92c441ce329ac16a94",
+      "productSha256": "37f8071ab1b3c85bba3a0f75c52ddb6af1615b71f50776013673e49ab88f4530",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-接線模式待選.png",
+      "sha256": "37f8071ab1b3c85bba3a0f75c52ddb6af1615b71f50776013673e49ab88f4530"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-手機錯接清單",
+      "title": "額外-手機錯接清單",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "187d2c0f53caba0656458d65773f28c8ca7b170a494729697598a354346304ca",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-手機錯接清單.png",
+      "sha256": "187d2c0f53caba0656458d65773f28c8ca7b170a494729697598a354346304ca"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-錯接時切接線模式",
+      "title": "額外-錯接時切接線模式",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "243a922fa4263d5c760e14e2887ddc81f5d32de6b7fecc5a1a83d47a8d13b212",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "note": "燈 5 的 B 端仍接 L。進入接線模式後可操作藍色說明條，離開模式後同一個問題橫幅再出現。",
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-錯接時切接線模式.png",
+      "sha256": "243a922fa4263d5c760e14e2887ddc81f5d32de6b7fecc5a1a83d47a8d13b212"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-同藍線正常燈2",
+      "title": "額外-同藍線正常燈2",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "cf9a4ec27f6805874b0a78e62193392c53cd9f9b4fe41bd2182f90911c90eb66",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g2"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "note": "燈 2 處於相同的藍線支路，A 接藍、B 接 N；真正接錯腳的是燈 5。",
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-同藍線正常燈2.png",
+      "sha256": "cf9a4ec27f6805874b0a78e62193392c53cd9f9b4fe41bd2182f90911c90eb66"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-跳線查看燈3",
+      "title": "額外-跳線查看燈3",
+      "fixtureSha256": "c40a737e015c6c5abea564d400f7f9ac24721bf19b4aa011369ef2866f216c06",
+      "productSha256": "ce6fe466e7f36866f42deec48155736addabc9e456966c96737dd366ca28746a",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g3"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "燈具 3 的 A 端實際由燈具 1 的 A 端跳接。",
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-跳線查看燈3.png",
+      "sha256": "ce6fe466e7f36866f42deec48155736addabc9e456966c96737dd366ca28746a"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-12盞匯入首屏",
+      "title": "額外-12盞匯入首屏",
+      "fixtureSha256": "94cbf5b5246cc619c54752243286d23c7561288ba2b725534dbbf5a184033113",
+      "productSha256": "008e5863dc790204e12ac2110d52d129de81cb06bfa65df85cb0db3e779b3575",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 12,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "完成新專案匯入後第一次進入接線頁。此時尚未在接線頁點選或捲動。",
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-12盞匯入首屏.png",
+      "sha256": "008e5863dc790204e12ac2110d52d129de81cb06bfa65df85cb0db3e779b3575"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-12盞",
+      "title": "額外-12盞",
+      "fixtureSha256": "94cbf5b5246cc619c54752243286d23c7561288ba2b725534dbbf5a184033113",
+      "productSha256": "008e5863dc790204e12ac2110d52d129de81cb06bfa65df85cb0db3e779b3575",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 12,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "imageReuse": "本次相同成品像素",
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-12盞匯入首屏.png",
+      "sha256": "008e5863dc790204e12ac2110d52d129de81cb06bfa65df85cb0db3e779b3575"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-12盞捲到底",
+      "title": "額外-12盞捲到底",
+      "fixtureSha256": "94cbf5b5246cc619c54752243286d23c7561288ba2b725534dbbf5a184033113",
+      "productSha256": "29e8d0c529c12184e460c1093e9366cba9d070ade67f2dab74a4e6c582b87411",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 12,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-12盞捲到底.png",
+      "sha256": "29e8d0c529c12184e460c1093e9366cba9d070ade67f2dab74a4e6c582b87411"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-12盞末燈",
+      "title": "額外-12盞末燈",
+      "fixtureSha256": "94cbf5b5246cc619c54752243286d23c7561288ba2b725534dbbf5a184033113",
+      "productSha256": "73a7f71ecef379e30492540b035b7f7a253f2cb57178dd0fc5d1df4710005233",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 12,
+        "selected": [
+          "g12"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-12盞末燈.png",
+      "sha256": "73a7f71ecef379e30492540b035b7f7a253f2cb57178dd0fc5d1df4710005233"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-24盞匯入首屏",
+      "title": "額外-24盞匯入首屏",
+      "fixtureSha256": "2979e8c8e6d5535b929ee564af5bf9f0f62d20cd877c8658d3dcc687569e99bb",
+      "productSha256": "8938ab1b8a0d0d8aad00dbe55a2fdb34cc235544cef61694a13de0afbfb5946c",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 24,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "完成新專案匯入後第一次進入接線頁。此時尚未在接線頁點選或捲動。",
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-24盞匯入首屏.png",
+      "sha256": "8938ab1b8a0d0d8aad00dbe55a2fdb34cc235544cef61694a13de0afbfb5946c"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-24盞",
+      "title": "額外-24盞",
+      "fixtureSha256": "2979e8c8e6d5535b929ee564af5bf9f0f62d20cd877c8658d3dcc687569e99bb",
+      "productSha256": "8938ab1b8a0d0d8aad00dbe55a2fdb34cc235544cef61694a13de0afbfb5946c",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 24,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "imageReuse": "本次相同成品像素",
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-24盞匯入首屏.png",
+      "sha256": "8938ab1b8a0d0d8aad00dbe55a2fdb34cc235544cef61694a13de0afbfb5946c"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-24盞捲到底",
+      "title": "額外-24盞捲到底",
+      "fixtureSha256": "2979e8c8e6d5535b929ee564af5bf9f0f62d20cd877c8658d3dcc687569e99bb",
+      "productSha256": "b699d35f04a6b88b735f216f0550ca6603f5daff2a83453073cb6aa8cb18865d",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 24,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-24盞捲到底.png",
+      "sha256": "b699d35f04a6b88b735f216f0550ca6603f5daff2a83453073cb6aa8cb18865d"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-24盞末燈",
+      "title": "額外-24盞末燈",
+      "fixtureSha256": "2979e8c8e6d5535b929ee564af5bf9f0f62d20cd877c8658d3dcc687569e99bb",
+      "productSha256": "e28e7d3fb8417f98f287b6e1ceadcb4fd5b01d5e2427ca458630fcad155ba919",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 24,
+        "selected": [
+          "g24"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-24盞末燈.png",
+      "sha256": "e28e7d3fb8417f98f287b6e1ceadcb4fd5b01d5e2427ca458630fcad155ba919"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-多共接點",
+      "title": "額外-多共接點",
+      "fixtureSha256": "65c01da1258f154ef85f7bcad35cb279d404cc3ace80ca18b14434dc035239af",
+      "productSha256": "b3c457782e3ab3e016ba349f164edab72072afb8503fe858ff8f67ae04d9494a",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-多共接點.png",
+      "sha256": "b3c457782e3ab3e016ba349f164edab72072afb8503fe858ff8f67ae04d9494a"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-共接點端子",
+      "title": "額外-共接點端子",
+      "fixtureSha256": "65c01da1258f154ef85f7bcad35cb279d404cc3ace80ca18b14434dc035239af",
+      "productSha256": "5258d5e9218d4850f26f5b951761544140a745ed251157b3b2517167e53d95ac",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "從圖面捲至兩個實體共接點的名稱與端子。兩個共接點共有四根實際接線。",
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-共接點端子.png",
+      "sha256": "5258d5e9218d4850f26f5b951761544140a745ed251157b3b2517167e53d95ac"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-反向錯接燈5橫幅",
+      "title": "額外-反向錯接燈5橫幅",
+      "fixtureSha256": "3d1b2b214cef04abf5624c4f92ca25588736606fac11d738ff96390d70c55b4c",
+      "productSha256": "9f3041b00e74299fdaf04aaf1c54674d435170eca63312faa779ea5cd549eb5b",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-反向錯接燈5橫幅.png",
+      "sha256": "9f3041b00e74299fdaf04aaf1c54674d435170eca63312faa779ea5cd549eb5b"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-反向錯接燈5查看",
+      "title": "額外-反向錯接燈5查看",
+      "fixtureSha256": "3d1b2b214cef04abf5624c4f92ca25588736606fac11d738ff96390d70c55b4c",
+      "productSha256": "b25d2f4b06c2cc8300dadf8122741b1ce0b684f5820907e6e629406e22d07719",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-反向錯接燈5查看.png",
+      "sha256": "b25d2f4b06c2cc8300dadf8122741b1ce0b684f5820907e6e629406e22d07719"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-反向錯接修正A",
+      "title": "額外-反向錯接修正A",
+      "fixtureSha256": "3d1b2b214cef04abf5624c4f92ca25588736606fac11d738ff96390d70c55b4c",
+      "productSha256": "550c84c4c90e7f126efa7ca83addd3a8960b51047bc7724178d03b8f744fcf04",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-反向錯接修正A.png",
+      "sha256": "550c84c4c90e7f126efa7ca83addd3a8960b51047bc7724178d03b8f744fcf04"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-反向燈5整線分組",
+      "title": "額外-反向燈5整線分組",
+      "fixtureSha256": "3d1b2b214cef04abf5624c4f92ca25588736606fac11d738ff96390d70c55b4c",
+      "productSha256": "441a1f6a4b2cfb3d62db44685d13443ee2d49e5daaa9544904b28b37818cfa19",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "燈 5 接回 N 的是 A 端，B 端仍接藍輸出。在整線圖核對兩個接腳與該燈上方的分組名。",
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-反向燈5整線分組.png",
+      "sha256": "441a1f6a4b2cfb3d62db44685d13443ee2d49e5daaa9544904b28b37818cfa19"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-反向錯接復原A",
+      "title": "額外-反向錯接復原A",
+      "fixtureSha256": "3d1b2b214cef04abf5624c4f92ca25588736606fac11d738ff96390d70c55b4c",
+      "productSha256": "0c228eeaf820115d4cf49cc4b532ced4e1dcf7a2de7084e05bc3ba63e332a855",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-反向錯接復原A.png",
+      "sha256": "0c228eeaf820115d4cf49cc4b532ced4e1dcf7a2de7084e05bc3ba63e332a855"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-燈3A接N清單入口",
+      "title": "額外-燈3A接N清單入口",
+      "fixtureSha256": "385429db78dc034f743cddd4110b80124cbb87d8c8c953c11873e40089b0d075",
+      "productSha256": "da6a4c9c55cd2be5350659dfd2eb95ed4ef8769d80375ea0c989ca4211b58a4c",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g3"
+        ],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-燈3A接N清單入口.png",
+      "sha256": "da6a4c9c55cd2be5350659dfd2eb95ed4ef8769d80375ea0c989ca4211b58a4c"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-燈3A接N查看",
+      "title": "額外-燈3A接N查看",
+      "fixtureSha256": "385429db78dc034f743cddd4110b80124cbb87d8c8c953c11873e40089b0d075",
+      "productSha256": "0097d3db9ec6cd7ebd4da99f2ee9b2baae4664532b343a3e877ed3b98fef8849",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g3"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g3"
+        ],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-燈3A接N查看.png",
+      "sha256": "0097d3db9ec6cd7ebd4da99f2ee9b2baae4664532b343a3e877ed3b98fef8849"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-燈1B接藍清單入口",
+      "title": "額外-燈1B接藍清單入口",
+      "fixtureSha256": "0743a880df0cbce0482cd1b54151f25de0c0289c0e3d31af8911b8a5f47724be",
+      "productSha256": "74e272b08d0c75c3156c8778258015b4999b6faafa46f6682de00efb3361ada6",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g1"
+        ],
+        "bridgeTargets": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-燈1B接藍清單入口.png",
+      "sha256": "74e272b08d0c75c3156c8778258015b4999b6faafa46f6682de00efb3361ada6"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-燈1B接藍查看",
+      "title": "額外-燈1B接藍查看",
+      "fixtureSha256": "0743a880df0cbce0482cd1b54151f25de0c0289c0e3d31af8911b8a5f47724be",
+      "productSha256": "62bfad399d6b009761e6e1b9dad0a8a2ca8b1c94d10a2ba61fb9fedffe7d0019",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g1"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g1"
+        ],
+        "bridgeTargets": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-燈1B接藍查看.png",
+      "sha256": "62bfad399d6b009761e6e1b9dad0a8a2ca8b1c94d10a2ba61fb9fedffe7d0019"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-燈1錯接且跳給燈3清單入口",
+      "title": "額外-燈1錯接且跳給燈3清單入口",
+      "fixtureSha256": "37d5749ab432d4e2da3a0a867ae0424d43a2a0f7d109dfe342b7e3e3ec6ac9d0",
+      "productSha256": "6d11f6d588563bff2babeeea65648ef8e9a9bf65698ef36fa1336d0412a6830d",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g1"
+        ],
+        "bridgeTargets": 3
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-燈1錯接且跳給燈3清單入口.png",
+      "sha256": "6d11f6d588563bff2babeeea65648ef8e9a9bf65698ef36fa1336d0412a6830d"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-燈1錯接且跳給燈3查看",
+      "title": "額外-燈1錯接且跳給燈3查看",
+      "fixtureSha256": "37d5749ab432d4e2da3a0a867ae0424d43a2a0f7d109dfe342b7e3e3ec6ac9d0",
+      "productSha256": "f60260ad3a1b54f27dcc7f07df394499ac867367bb4e180c6466b80c95de38b0",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g1"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g1"
+        ],
+        "bridgeTargets": 3
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-燈1錯接且跳給燈3查看.png",
+      "sha256": "f60260ad3a1b54f27dcc7f07df394499ac867367bb4e180c6466b80c95de38b0"
+    },
+    {
+      "device": "mobile",
+      "state": "額外-同支跳接燈3查看",
+      "title": "額外-同支跳接燈3查看",
+      "fixtureSha256": "37d5749ab432d4e2da3a0a867ae0424d43a2a0f7d109dfe342b7e3e3ec6ac9d0",
+      "productSha256": "6d2f1a32bf5a4b4234cd01341a42a010b36a9393b0ffdf4e0745dc11d3596126",
+      "productSize": [
+        390,
+        844
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g3"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g1"
+        ],
+        "bridgeTargets": 3
+      },
+      "group": "其他實作情境",
+      "output": "補充/手機/額外-同支跳接燈3查看.png",
+      "sha256": "6d2f1a32bf5a4b4234cd01341a42a010b36a9393b0ffdf4e0745dc11d3596126"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-一般未選原尺寸",
+      "title": "額外-一般未選原尺寸",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "9021c5a65f40ab5bf9e01d619c08fb66a28bd32e99eaad2fa0cc0265a98a5de8",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-一般未選原尺寸.png",
+      "sha256": "9021c5a65f40ab5bf9e01d619c08fb66a28bd32e99eaad2fa0cc0265a98a5de8"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-一般選燈原尺寸",
+      "title": "額外-一般選燈原尺寸",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "fb27c0a2e254a137b29b76a528d6d2b8bd6e72a8c10f10a2eefea130600723f8",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g4"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-一般選燈原尺寸.png",
+      "sha256": "fb27c0a2e254a137b29b76a528d6d2b8bd6e72a8c10f10a2eefea130600723f8"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-手動縮小",
+      "title": "額外-手動縮小",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "f27cb8e185c37161395fb2593cdf8aded53d6501b18faea40fef59bb5c3dbcbe",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 0.9,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-手動縮小.png",
+      "sha256": "f27cb8e185c37161395fb2593cdf8aded53d6501b18faea40fef59bb5c3dbcbe"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-還原實際大小",
+      "title": "額外-還原實際大小",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "34deb042258c8f04f80316b1c5a1e8265e5581020c7c99b0a9239e292039e701",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-還原實際大小.png",
+      "sha256": "34deb042258c8f04f80316b1c5a1e8265e5581020c7c99b0a9239e292039e701"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-手動放大",
+      "title": "額外-手動放大",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "99f957f17a6bdd4836683ce5b5850ba36907691d457c4a1f79636ac1c235ded8",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1.1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-手動放大.png",
+      "sha256": "99f957f17a6bdd4836683ce5b5850ba36907691d457c4a1f79636ac1c235ded8"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-手動放大後選燈",
+      "title": "額外-手動放大後選燈",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "c86cb74eb9536e57cbc6052ca06751e6bfcba4eda9606f00c03ec9067643d690",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g4"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1.1000000067680114,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-手動放大後選燈.png",
+      "sha256": "c86cb74eb9536e57cbc6052ca06751e6bfcba4eda9606f00c03ec9067643d690"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-更多與變更提示",
+      "title": "額外-更多與變更提示",
+      "fixtureSha256": "ef649afab389210178b59759809de8996389d89bd71919d570e50a29592eac61",
+      "productSha256": "d7adf9893dc5fe4f44b0c64f72e993cead83a37d10a7c040b607ed40bde82635",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "black",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-更多與變更提示.png",
+      "sha256": "d7adf9893dc5fe4f44b0c64f72e993cead83a37d10a7c040b607ed40bde82635"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-同藍線正常燈2",
+      "title": "額外-同藍線正常燈2",
+      "fixtureSha256": "9b2288845c4aa428d4a52386b769bd770bbf78f7520147e9e81a2d60fb606a91",
+      "productSha256": "f0169344e0af9be9e828ec69bfd57621b355eadf547502cd1e5fae097ef49de7",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g2"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 2
+      },
+      "note": "燈 2 處於相同的藍線支路，A 接藍、B 接 N；真正接錯腳的是燈 5。",
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-同藍線正常燈2.png",
+      "sha256": "f0169344e0af9be9e828ec69bfd57621b355eadf547502cd1e5fae097ef49de7"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-跳線查看燈3",
+      "title": "額外-跳線查看燈3",
+      "fixtureSha256": "c40a737e015c6c5abea564d400f7f9ac24721bf19b4aa011369ef2866f216c06",
+      "productSha256": "a0bc4ac1083257891b41a2c001e8e40542303ae004717e67471def663f8084d5",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g3"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 2
+      },
+      "note": "燈具 3 的 A 端實際由燈具 1 的 A 端跳接。",
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-跳線查看燈3.png",
+      "sha256": "a0bc4ac1083257891b41a2c001e8e40542303ae004717e67471def663f8084d5"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-12盞",
+      "title": "額外-12盞",
+      "fixtureSha256": "94cbf5b5246cc619c54752243286d23c7561288ba2b725534dbbf5a184033113",
+      "productSha256": "8b4a9cc0cd2c4610dc3f6f004f062878e727bf381ba6793e40473e8131d56fb0",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 12,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-12盞.png",
+      "sha256": "8b4a9cc0cd2c4610dc3f6f004f062878e727bf381ba6793e40473e8131d56fb0"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-12盞末燈",
+      "title": "額外-12盞末燈",
+      "fixtureSha256": "94cbf5b5246cc619c54752243286d23c7561288ba2b725534dbbf5a184033113",
+      "productSha256": "f0ef23b94b61007f35c4c840e6c62b9154a3a6ef68dfc55239d6087dc9ba306b",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 12,
+        "selected": [
+          "g12"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "從「更多」的進階診斷索引選擇第 12 盞，並關閉「更多」返回燈具抽屜。",
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-12盞末燈.png",
+      "sha256": "f0ef23b94b61007f35c4c840e6c62b9154a3a6ef68dfc55239d6087dc9ba306b"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-24盞",
+      "title": "額外-24盞",
+      "fixtureSha256": "2979e8c8e6d5535b929ee564af5bf9f0f62d20cd877c8658d3dcc687569e99bb",
+      "productSha256": "f4d2868e7ddc2bb016e5cfedeb611060123402695e2b46c185e2ea389a5e60c2",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 24,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-24盞.png",
+      "sha256": "f4d2868e7ddc2bb016e5cfedeb611060123402695e2b46c185e2ea389a5e60c2"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-24盞圖內捲動",
+      "title": "額外-24盞圖內捲動",
+      "fixtureSha256": "2979e8c8e6d5535b929ee564af5bf9f0f62d20cd877c8658d3dcc687569e99bb",
+      "productSha256": "394bb38d7ed4e048ce944269b273058039a11618f7fb44a885f35a2a60c4610d",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 24,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "在圖面中央滾動滑鼠滾輪後，可直接點選最後一列的燈 24。",
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-24盞圖內捲動.png",
+      "sha256": "394bb38d7ed4e048ce944269b273058039a11618f7fb44a885f35a2a60c4610d"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-捲到底直接查看燈24",
+      "title": "額外-捲到底直接查看燈24",
+      "fixtureSha256": "2979e8c8e6d5535b929ee564af5bf9f0f62d20cd877c8658d3dcc687569e99bb",
+      "productSha256": "b4d0f6a7ee96add4f9b8f5403868db6f76d4071fcafdfdd127a3cec763b5a1ef",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 24,
+        "selected": [
+          "g24"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-捲到底直接查看燈24.png",
+      "sha256": "b4d0f6a7ee96add4f9b8f5403868db6f76d4071fcafdfdd127a3cec763b5a1ef"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-24盞末燈",
+      "title": "額外-24盞末燈",
+      "fixtureSha256": "2979e8c8e6d5535b929ee564af5bf9f0f62d20cd877c8658d3dcc687569e99bb",
+      "productSha256": "b4d0f6a7ee96add4f9b8f5403868db6f76d4071fcafdfdd127a3cec763b5a1ef",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 24,
+        "selected": [
+          "g24"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "按「實際大小」，再從「更多 → 進階 → 診斷」選擇燈具 24，關閉「更多」後核對末燈抽屜。",
+      "imageReuse": "本次相同成品像素",
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-捲到底直接查看燈24.png",
+      "sha256": "b4d0f6a7ee96add4f9b8f5403868db6f76d4071fcafdfdd127a3cec763b5a1ef"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-多共接點",
+      "title": "額外-多共接點",
+      "fixtureSha256": "65c01da1258f154ef85f7bcad35cb279d404cc3ace80ca18b14434dc035239af",
+      "productSha256": "810fa3894406b30331c3abf3bfe048e2173309dc8ff7955a5bf29d59ce3add7a",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 8
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-多共接點.png",
+      "sha256": "810fa3894406b30331c3abf3bfe048e2173309dc8ff7955a5bf29d59ce3add7a"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-共接點端子",
+      "title": "額外-共接點端子",
+      "fixtureSha256": "65c01da1258f154ef85f7bcad35cb279d404cc3ace80ca18b14434dc035239af",
+      "productSha256": "b46f82ec23adb5ccd6ff58b2b5f719014ce82efc907a4823721d1af7cb1f5ef8",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 8
+      },
+      "note": "從圖面捲至兩個實體共接點的名稱與端子。兩個共接點共有四根實際接線。",
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-共接點端子.png",
+      "sha256": "b46f82ec23adb5ccd6ff58b2b5f719014ce82efc907a4823721d1af7cb1f5ef8"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-反向錯接燈5橫幅",
+      "title": "額外-反向錯接燈5橫幅",
+      "fixtureSha256": "3d1b2b214cef04abf5624c4f92ca25588736606fac11d738ff96390d70c55b4c",
+      "productSha256": "1b7a50264b2dd33a7bbab2ce6e092e84b0efd0d42e625364b9cc5a59f942b0a2",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-反向錯接燈5橫幅.png",
+      "sha256": "1b7a50264b2dd33a7bbab2ce6e092e84b0efd0d42e625364b9cc5a59f942b0a2"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-反向錯接燈5查看",
+      "title": "額外-反向錯接燈5查看",
+      "fixtureSha256": "3d1b2b214cef04abf5624c4f92ca25588736606fac11d738ff96390d70c55b4c",
+      "productSha256": "8d9de3e6067ce9506cb98205b021adca31c94a976e6d13333953c201262b5729",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-反向錯接燈5查看.png",
+      "sha256": "8d9de3e6067ce9506cb98205b021adca31c94a976e6d13333953c201262b5729"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-反向錯接修正A",
+      "title": "額外-反向錯接修正A",
+      "fixtureSha256": "3d1b2b214cef04abf5624c4f92ca25588736606fac11d738ff96390d70c55b4c",
+      "productSha256": "286aed4e523d97e542dfd2289fd98e3b3644cccea411a1e32ca767a4879a9356",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-反向錯接修正A.png",
+      "sha256": "286aed4e523d97e542dfd2289fd98e3b3644cccea411a1e32ca767a4879a9356"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-反向燈5整線分組",
+      "title": "額外-反向燈5整線分組",
+      "fixtureSha256": "3d1b2b214cef04abf5624c4f92ca25588736606fac11d738ff96390d70c55b4c",
+      "productSha256": "6796f31f326472501b53afc387e9f6c84dd2bc558ec0b53641ddde35afc6c315",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [],
+        "bridgeTargets": 0
+      },
+      "note": "燈 5 接回 N 的是 A 端，B 端仍接藍輸出。在整線圖核對兩個接腳與該燈上方的分組名。",
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-反向燈5整線分組.png",
+      "sha256": "6796f31f326472501b53afc387e9f6c84dd2bc558ec0b53641ddde35afc6c315"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-反向錯接復原A",
+      "title": "額外-反向錯接復原A",
+      "fixtureSha256": "3d1b2b214cef04abf5624c4f92ca25588736606fac11d738ff96390d70c55b4c",
+      "productSha256": "2cd2295d87f296344fbc241ba4db9a792973b7365e513893aa4c2ce640f9f77a",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g5"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g5"
+        ],
+        "bridgeTargets": 1
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-反向錯接復原A.png",
+      "sha256": "2cd2295d87f296344fbc241ba4db9a792973b7365e513893aa4c2ce640f9f77a"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-燈3A接N清單入口",
+      "title": "額外-燈3A接N清單入口",
+      "fixtureSha256": "385429db78dc034f743cddd4110b80124cbb87d8c8c953c11873e40089b0d075",
+      "productSha256": "857e7550854405bdbd3d2a2e7ae7e506697e5e46e651d23a048943705564044e",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g3"
+        ],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-燈3A接N清單入口.png",
+      "sha256": "857e7550854405bdbd3d2a2e7ae7e506697e5e46e651d23a048943705564044e"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-燈3A接N查看",
+      "title": "額外-燈3A接N查看",
+      "fixtureSha256": "385429db78dc034f743cddd4110b80124cbb87d8c8c953c11873e40089b0d075",
+      "productSha256": "74fb13cd8c1b00c24ed01473d2d3ceacd32d8d0ea3d18215b9eda2cf18d6067c",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g3"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g3"
+        ],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-燈3A接N查看.png",
+      "sha256": "74fb13cd8c1b00c24ed01473d2d3ceacd32d8d0ea3d18215b9eda2cf18d6067c"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-燈1B接藍清單入口",
+      "title": "額外-燈1B接藍清單入口",
+      "fixtureSha256": "0743a880df0cbce0482cd1b54151f25de0c0289c0e3d31af8911b8a5f47724be",
+      "productSha256": "edf82d8a38d47e691de88d6e7586121ea8abb21d42541d1d2968381717a13bf6",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g1"
+        ],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-燈1B接藍清單入口.png",
+      "sha256": "edf82d8a38d47e691de88d6e7586121ea8abb21d42541d1d2968381717a13bf6"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-燈1B接藍查看",
+      "title": "額外-燈1B接藍查看",
+      "fixtureSha256": "0743a880df0cbce0482cd1b54151f25de0c0289c0e3d31af8911b8a5f47724be",
+      "productSha256": "059179238e4dfe9966c73b9b98135f963be7fa1cf50e76a6a5ddf4fa2532dd3f",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g1"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g1"
+        ],
+        "bridgeTargets": 0
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-燈1B接藍查看.png",
+      "sha256": "059179238e4dfe9966c73b9b98135f963be7fa1cf50e76a6a5ddf4fa2532dd3f"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-燈1錯接且跳給燈3清單入口",
+      "title": "額外-燈1錯接且跳給燈3清單入口",
+      "fixtureSha256": "37d5749ab432d4e2da3a0a867ae0424d43a2a0f7d109dfe342b7e3e3ec6ac9d0",
+      "productSha256": "9128bc7699570066a2787549344f8682eddd3f5b61134544f36489f9454b18ee",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g1"
+        ],
+        "bridgeTargets": 6
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-燈1錯接且跳給燈3清單入口.png",
+      "sha256": "9128bc7699570066a2787549344f8682eddd3f5b61134544f36489f9454b18ee"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-燈1錯接且跳給燈3查看",
+      "title": "額外-燈1錯接且跳給燈3查看",
+      "fixtureSha256": "37d5749ab432d4e2da3a0a867ae0424d43a2a0f7d109dfe342b7e3e3ec6ac9d0",
+      "productSha256": "c21436f6fa6885b4dc2c869e89bebe76112c38785f3e4dd32fc9f192180cc1f3",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g1"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g1"
+        ],
+        "bridgeTargets": 6
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-燈1錯接且跳給燈3查看.png",
+      "sha256": "c21436f6fa6885b4dc2c869e89bebe76112c38785f3e4dd32fc9f192180cc1f3"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-同支跳接燈3查看",
+      "title": "額外-同支跳接燈3查看",
+      "fixtureSha256": "37d5749ab432d4e2da3a0a867ae0424d43a2a0f7d109dfe342b7e3e3ec6ac9d0",
+      "productSha256": "43c808881713ab6ce790c88d1cace80808ae1524d8acc31d879ff331a03d49a2",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "lamps": 6,
+        "selected": [
+          "g3"
+        ],
+        "drawer": "view",
+        "stage": "0",
+        "nColor": "white",
+        "mainSwitch": "true",
+        "horizontalOverflow": 0,
+        "scale": 1,
+        "issueIds": [
+          "g1"
+        ],
+        "bridgeTargets": 6
+      },
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-同支跳接燈3查看.png",
+      "sha256": "43c808881713ab6ce790c88d1cace80808ae1524d8acc31d879ff331a03d49a2"
+    },
+    {
+      "device": "desktop",
+      "state": "額外-手動縮到下限",
+      "title": "手動縮到 70%",
+      "fixtureSha256": "224553578b5c66b9fea089b5ffae2cebf11e0832c5fecf4eefeef69907c23863",
+      "productSha256": "ad7e49f814d37730fac728df23fc92868f3bc0536bd52106c800fcebedcce3a0",
+      "productSize": [
+        1440,
+        900
+      ],
+      "observed": {
+        "zoom": "70%",
+        "scale": 0.7,
+        "lamps": 6
+      },
+      "note": "依序按縮小直到 70%，再按實際大小可回到 100%。",
+      "group": "其他實作情境",
+      "output": "補充/桌面/額外-手動縮到下限.png",
+      "sha256": "ad7e49f814d37730fac728df23fc92868f3bc0536bd52106c800fcebedcce3a0"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ const {loadProjectModels}=require('./review-model');
 const {navigate,manager,overview}=require('./verify-review-unassigned');
 const {open}=require('./verify-review-number-ui');
 const {reportChecks}=require('./suite-result');
+const {activateVisible}=require('./visible-control-input');
 const views=['layout','simulator','space','panel'];
 const navNames=['燈具布局','接線圖','房間建模','配電盤'];
 const viewTitles={layout:'布局',simulator:'接線',space:'房間',panel:'配電盤'};
@@ -98,21 +99,21 @@ async function inspectFile(f,view,save){
   const frame=await navigate(f.page,view,f.act),menu=frame.locator(header+' [data-workbench-file]');
   assert.equal(await menu.count(),1,'缺少共用檔案選單');
   const toggle=menu.locator(':scope > summary');
-  await f.act(toggle);
+  await activateVisible(toggle,f.mobile);
   try{
     const names=(await menu.locator('button:visible,a:visible').allInnerTexts()).map(t=>t.trim());
     assert.ok(names.some(s=>/施工圖/.test(s))&&names.some(s=>/JSON/.test(s)));
     assert.equal(await menu.locator('[data-file-history]').isVisible(),f.mobile);
     if(view==='layout')await save('file');
     return names;
-  }finally{if(await menu.evaluate(n=>n.open))await f.act(toggle);}
+  }finally{if(await menu.evaluate(n=>n.open))await activateVisible(toggle,f.mobile);}
 }
 async function openSheet(f){
   const button=visible(f.page).locator(header+' [data-open-construction]');
   assert.ok(await button.count(),'施工圖沒有獨立入口');await f.act(button);
-  const shown=f.page.locator('iframe:visible').first().contentFrame().locator('#construction-sheet[open]');
+  const shown=f.page.locator('[data-construction-viewer][data-view=home]');
   await shown.waitFor();
-  assert.ok(await shown.locator('[data-sheet-room]').count()>0,'缺少真實專案施工內容');
+  assert.ok(await shown.locator('[data-c-room]').count()>0,'缺少真實專案施工內容');
   await f.page.keyboard.press('Escape');await shown.waitFor({state:'hidden'});
 }
 async function openHistory(f){
@@ -143,7 +144,10 @@ async function changeLayout(f){
   if(!await count.isVisible()) await f.act(frame.locator('#configuration > summary'));
   await count.fill('7');await count.press('Enter');
   await f.page.waitForFunction(()=>LightingProjectHost.get().layout.lamps.length===7);
-  if(await frame.locator('#configuration').evaluate(n=>n.open)) await f.act(frame.locator('#configuration > summary'));
+  if(await frame.locator('#configuration').evaluate(n=>n.open)){
+    await f.act(frame.locator(f.mobile?'[data-layout-more-close]':'#configuration > summary'));
+    await frame.locator('.configuration-popover').waitFor({state:'hidden'});
+  }
 }
 async function changePanel(f){
   const list=await overview(f.page,f.act),id='d2';
@@ -153,7 +157,7 @@ async function changePanel(f){
   await f.act(panel.locator('#panel-inspector #panel-toggle-selected'));
   await f.page.waitForFunction(()=>LightingProjectHost.get().panel.devices.find(d=>d.id==='d2')?.on===false);
 }
-async function toast(f,action){
+async function toast(f,action,view){
   const frame=visible(f.page),note=frame.locator('[data-history-notice]:visible');
   await note.waitFor();
   const text=await note.innerText();
@@ -162,7 +166,12 @@ async function toast(f,action){
   const button=note.locator('[data-history-action="'+action+'"]');assert.ok(await button.isVisible());
   const rect=await note.boundingBox(),tap=await button.boundingBox();
   assert.ok(rect.x>=0&&rect.x+rect.width<=(f.mobile?390:1440)+1);
-  if(f.mobile)assert.ok(Math.abs(rect.width-366)<=1&&Math.abs(rect.x-12)<=1,'手機提示應置中且兩側各 12px');
+  if(f.mobile){
+    const inset=view==='simulator'?8:12;
+    assert.ok(Math.abs(rect.width-(390-2*inset))<=1 && Math.abs(rect.x-inset)<=1 &&
+      Math.abs(390-rect.x-rect.width-inset)<=1,
+      viewTitles[view]+'頁手機提示應置中且兩側各 '+inset+'px');
+  }
   else assert.ok(rect.width<=560&&Math.abs(rect.x+rect.width/2-720)<=1,'桌面提示應置中');
   assert.ok(tap.height>=(f.mobile?44:40),'提示操作按鍵高度不符');
   const hits=await note.evaluate(async n=>{
@@ -222,8 +231,8 @@ async function workflow(f,check,save=async()=>{}){
     assert.ok(await undo.isEnabled());await save('switch-after');
     await f.act(undo);await awaitView(f,'simulator',ids[1]);
     assert.ok(await f.page.evaluate(()=>LightingProjectHost.get().layout.wires.some(w=>[w.from,w.to].includes('lamp:g1:a'))));
-    const {button}=await toast(f,'redo');await save('undo-toast');
-    await f.act(button);await toast(f,'undo');
+    const {button}=await toast(f,'redo','simulator');await save('undo-toast');
+    await f.act(button);await toast(f,'undo','simulator');
     assert.ok(await f.page.evaluate(()=>!LightingProjectHost.get().layout.wires.some(w=>[w.from,w.to].includes('lamp:g1:a'))));
   });
   await changePanel(f);await room(f,ids[0]);
@@ -243,7 +252,9 @@ async function workflow(f,check,save=async()=>{}){
     for(let i=0;i<display.length;i++){
       const e=display[i],text=await items.nth(i).innerText();
       assert.ok(text.includes(e.label)&&text.includes(e.roomName)&&text.includes(viewTitles[e.view]),'紀錄缺少真實來源、說明或房間：'+text);
-      assert.match(text,/\d{1,2}[:：]\d{2}/,'紀錄未顯示實際時間');
+      const time=items.nth(i).locator('time');
+      assert.equal(await time.getAttribute('datetime'),new Date(e.time).toISOString(),'紀錄時間應對應原始操作');
+      assert.match(await time.innerText(),/剛剛|分鐘前|小時前|\d{1,2}[:：]\d{2}/,'紀錄未顯示可讀的時間');
     }
     await save('history');
     await f.page.keyboard.press('Escape');await popup.waitFor({state:'hidden'});
@@ -252,9 +263,9 @@ async function workflow(f,check,save=async()=>{}){
       await f.act(undo);await awaitView(f,e.view,e.roomId);
     }
     const restored=await snapshot(f.page),expected=structuredClone(original);
-    // D28 keeps the issued seventh lamp's ID and number reserved after undo.
-    expected.layout.nextLampId++;expected.layout.nextLampNumber++;
-    assert.deepEqual(restored,expected,'復原三筆後，除已用過的燈號外，專案應完整還原');
+    // Undo releases the seventh lamp's display number. Its technical ID stays retired.
+    expected.layout.nextLampId++;
+    assert.deepEqual(restored,expected,'復原三筆後，顯示燈號回復初始值，專案只保留已用的內部識別碼');
     assert.equal((await history(f.page)).cursor,0);
     const bar=visible(f.page).locator(header);
     assert.ok(await bar.locator('[data-history-undo]').isDisabled());
@@ -296,7 +307,7 @@ async function workflow(f,check,save=async()=>{}){
     assert.ok(await undo.count()&&await undo.isEnabled(),'需要一筆可在頁首復原的編輯');
     await f.page.clock.install();
     await f.act(undo);
-    const {note,button}=await toast(f,'redo');
+    const {note,button}=await toast(f,'redo','layout');
     await button.focus();await f.page.clock.fastForward(8500);assert.ok(await note.isVisible());
     if(!f.mobile){
       await note.hover();
@@ -316,7 +327,7 @@ async function limit(f,check){
     for(let i=1;i<=55;i++){
       count=count===original?original+1:original;
       await input.fill(String(count));await input.press('Enter');
-      if(count===original)await f.act(layout.locator('#lamp-reduction-dialog[open] #lamp-reduction-apply'));
+      if(count===original)await activateVisible(layout.locator('#lamp-reduction-dialog[open] #lamp-reduction-apply'),f.mobile);
       await f.page.waitForFunction(n=>LightingProjectHost.get().layout.lamps.length===n,count)
         .catch(async e=>{throw Error('第 '+i+' 筆編輯預期 '+count+' 盞，實際 '+await f.page.evaluate(()=>LightingProjectHost.get().layout.lamps.length)+'：'+e.message);});
       if(i===1) assert.ok((await history(f.page))?.entries?.length,'真實修改未進入持久化紀錄');

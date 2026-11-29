@@ -23,6 +23,7 @@ async function exercise(page,file,mobile){
   const history=()=>page.evaluate(()=>LightingProjectHost.getHistory());
   const before=await history();
   const width=()=>page.evaluate(()=>LightingProjectHost.get().layout.room.width);
+  const originalRoom=await page.evaluate(()=>LightingProjectHost.get().layout.room);
   const original=await width();
   const openRoom=async()=>{
     await activate(layout.locator('#geometry-open'));
@@ -46,7 +47,9 @@ async function exercise(page,file,mobile){
   assert.match(step.entries[step.cursor-1].label,/房間|輪廓/);
   const layoutReceipt=layout.locator('[data-history-notice]');
   await layoutReceipt.locator('[data-history-action="undo"]').waitFor();
-  assert.match(await layoutReceipt.innerText(),/房間.*輪廓/s);
+  const receipt=await layoutReceipt.innerText();
+  assert.ok(receipt.includes('房間尺寸 '+original+' × '+originalRoom.depth+' → '+(original+2)+' × '+originalRoom.depth+' m'),receipt);
+  assert.deepEqual(await page.evaluate(()=>LightingProjectHost.get().layout.room),{...originalRoom,width:original+2});
   assert.equal(await layout.locator('#toast.visible').count(),0,'幾何套用只顯示一張操作提示');
 
   const space=await navigate(page,'space',activate);
