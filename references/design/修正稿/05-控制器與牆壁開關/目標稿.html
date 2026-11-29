@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>修正包 05：控制器與牆壁開關</title>
+<style>
+:root{
+  --bg-page:#030810;--bg-canvas:#07111E;--bg-surface:#0F1D2E;--bg-elevated:#182B42;
+  --border-subtle:#2A4365;--text-primary:#F1F5F9;--text-secondary:#A8B8CC;
+  --accent-ui:#38BDF8;--accent-ui-ink:#041E2E;--accent-ui-soft:#0E314B;
+  --w-red:#F43F5E;--w-blue:#3B82F6;--w-yellow:#FACC15;--w-white:#FFFFFF;--w-black:#64748B;
+  --danger:#F87171;--proto-h:48px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg-page);color:var(--text-primary);font-size:14px;line-height:1.45}
+button{font-family:inherit;color:inherit;font-size:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent-ui);outline-offset:2px}
+.proto{position:sticky;top:0;z-index:50;display:flex;gap:6px;align-items:center;min-height:var(--proto-h);padding:6px 12px;background:#000;border-bottom:1px solid var(--border-subtle);overflow-x:auto;white-space:nowrap}
+.proto b{font-size:12px;color:var(--accent-ui);margin-right:4px}
+.proto button{height:32px;padding:0 10px;border-radius:6px;background:var(--bg-elevated);border:1px solid var(--border-subtle);font-size:12px}
+.proto button.on{background:var(--accent-ui);color:var(--accent-ui-ink);border-color:var(--accent-ui);font-weight:700}
+body.bare .proto{display:none}
+.stage{position:relative;min-height:calc(100vh - var(--proto-h));background-color:var(--bg-canvas);background-image:linear-gradient(to right,rgba(42,67,101,.16) 1px,transparent 1px),linear-gradient(to bottom,rgba(42,67,101,.16) 1px,transparent 1px);background-size:28px 28px;padding:16px}
+body.bare .stage{min-height:100vh}
+.stage svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.cap{max-width:1160px;margin:0 auto 12px;color:var(--text-secondary);font-size:14px}
+.cap b{color:var(--text-primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:1160px;margin:0 auto}
+.card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:12px;padding:12px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:0 0 8px;color:var(--text-secondary);font-size:13px}
+.dock{display:flex;gap:8px;align-items:stretch;max-width:560px;margin:16px auto 0;padding:8px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:12px}
+.dock .sw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:72px;min-height:64px;padding:4px 8px;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--border-subtle);font-weight:700}
+.dock .seg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--border-subtle);min-height:64px;font-size:13px}
+.dock .seg.on{border:2px solid var(--accent-ui);background:var(--accent-ui-soft)}
+.dock .seg.dim{opacity:.45}
+@media (max-width:600px){.stage{padding:10px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="proto" id="proto"><b>設計稿狀態</b></div>
+<div class="stage" id="stage"></div>
+<script>
+/* ============ 共用繪圖：全 app 只能有這一份開關、這一份控制器 ============ */
+const C={red:'#F43F5E',blue:'#3B82F6',yellow:'#FACC15',white:'#FFFFFF',black:'#64748B'};
+const NAME={red:'紅',blue:'藍',yellow:'黃',white:'白',black:'黑'};
+let uid=0;
+
+/* 牆壁開關：直立 50:110，指示窗在左緣中段。on=true 開；false 關（指示窗亮）。w 是蓋板寬 */
+function wallSwitch(x,y,w,on,opt={}){
+  const h=w*2.2,id='sw'+(uid++),r=w*.09;
+  const px=w*.1,py=w*.1,hw=w-px*2,hh=h-py*2;           // 把手
+  const slotW=hw*.26,slotH=Math.max(2.5,w*.07),sx=x+px+hw*.06,sy=y+h/2-slotH/2;
+  return `<g class="wall-switch" data-on="${on}">
+  <defs>
+    <linearGradient id="${id}a" x1="0" x2="1" y1="0" y2="0">
+      ${on?'<stop offset="0" stop-color="#FFFFFF"/><stop offset=".72" stop-color="#F1F1EC"/><stop offset="1" stop-color="#C9CAC3"/>'
+          :'<stop offset="0" stop-color="#C9CAC3"/><stop offset=".28" stop-color="#F1F1EC"/><stop offset="1" stop-color="#FFFFFF"/>'}
+    </linearGradient>
+    <filter id="${id}g" x="-200%" y="-400%" width="500%" height="900%"><feGaussianBlur stdDeviation="${w*.09}"/></filter>
+  </defs>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#E4E5DF" stroke="#8F959B" stroke-width="1"/>
+  <rect x="${x+px}" y="${y+py}" width="${hw}" height="${hh}" rx="${r*.6}" fill="url(#${id}a)" stroke="#9A9F9A" stroke-width=".8"/>
+  <rect x="${on?x+px+hw-1.6:x+px}" y="${y+py}" width="1.6" height="${hh}" fill="#6B7075" opacity=".55"/>
+  ${on?'':`<rect x="${sx-1}" y="${sy-1}" width="${slotW+2}" height="${slotH+2}" rx="2" fill="#4ADE80" filter="url(#${id}g)"/>`}
+  <rect x="${sx}" y="${sy}" width="${slotW}" height="${slotH}" rx="${slotH/2}" fill="${on?'#3A4046':'#86EFAC'}" stroke="${on?'#2A2F34':'#16A34A'}" stroke-width=".6"/>
+  ${opt.hit?`<rect x="${x+w/2-24}" y="${y+h/2-Math.max(h,48)/2}" width="48" height="${Math.max(h,48)}" fill="none" stroke="#38BDF8" stroke-dasharray="3 3" stroke-width="1" opacity=".7"/>`:''}
+  </g>`;
+}
+
+/* 控制器狀態：seg 1|2|3 啟用中；off 未供電（牆壁開關關）；dead 已斷電（上游 OFF 或跳脫）；trip 短路跳脫 */
+const SEG={1:['blue','yellow'],2:['yellow'],3:['white']};
+function ctlState(s){
+  if(s==='off')return{text:'未供電',sub:'牆壁開關關閉',live:[],tone:'off'};
+  if(s==='dead')return{text:'已斷電',sub:'分路已關閉',live:[],tone:'dead'};
+  if(s==='trip')return{text:'已斷電',sub:'分路跳脫',live:[],tone:'trip'};
+  return{text:'第 '+s+' 段',sub:'啟用中',live:SEG[s],tone:'on'};
+}
+function stub(x1,y1,x2,y2,c,dim){ // 引出線（實物的短電線）＋端點
+  const col=C[c],o=dim?.45:1;
+  return `<g opacity="${o}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c==='black'?'#94A3B8':'#0B1220'}" stroke-width="${c==='black'?8:9}" stroke-linecap="round"/>
+  <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c==='black'?'#1E293B':col}" stroke-width="6" stroke-linecap="round"/>
+  ${c==='black'?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="1 0" opacity=".0"/>`:''}</g>
+  <circle cx="${x2}" cy="${y2}" r="6.5" fill="${c==='black'?'#1E293B':col}" stroke="${c==='black'?'#94A3B8':'#0B1220'}" stroke-width="2"/>`;
+}
+/* 橫式（和實物同方向）：紅、黑從左側出；藍、白、黃從右側出，由上到下 */
+function controllerH(x,y,w,state,opt={}){
+  const h=w*.58,st=ctlState(state),k=w/260,L=18*k;
+  const yR=y+h*.34,yK=y+h*.8,yB=y+h*.34,yW=y+h*.57,yY=y+h*.8;
+  const dimAll=st.tone!=='on';
+  const ink=dimAll?'#4B5563':'#111827',paper=dimAll?'#C9CED6':'#F7F7F2';
+  const f=n=>+(n*k).toFixed(1);
+  const lead=(c,yy)=>{const on=st.live.includes(c);return `
+    <line x1="${x+w*.69}" y1="${yy}" x2="${x+w*.8}" y2="${yy}" stroke="${ink}" stroke-width="${f(1.4)}"/>
+    <rect x="${x+w*.8}" y="${yy-f(11)}" width="${f(40)}" height="${f(22)}" rx="${f(4)}" fill="${on?C[c]:'none'}" stroke="${on?'#111827':ink}" stroke-width="${on?f(1.6):f(1)}"/>
+    <text x="${x+w*.8+20*k}" y="${yy+f(5)}" text-anchor="middle" font-size="${f(14)}" font-weight="700" fill="${on?'#111827':ink}">${NAME[c]}</text>`};
+  const tone={on:['#0E314B','#38BDF8','#F1F5F9'],off:['#1F2937','#64748B','#CBD5E1'],dead:['#1F2937','#64748B','#CBD5E1'],trip:['#450A0A','#F87171','#FECACA']}[st.tone];
+  return `<g class="controller" data-state="${state}">
+  ${stub(x+2,yR,x-L,yR,'red',st.tone==='dead'||st.tone==='trip')}
+  ${stub(x+2,yK,x-L,yK,'black',false)}
+  ${stub(x+w-2,yB,x+w+L,yB,'blue',!st.live.includes('blue'))}
+  ${stub(x+w-2,yW,x+w+L,yW,'white',!st.live.includes('white'))}
+  ${stub(x+w-2,yY,x+w+L,yY,'yellow',!st.live.includes('yellow'))}
+  <rect x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" rx="${f(7)}" fill="#14181D" stroke="#3B4350" stroke-width="1"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${f(4)}" fill="${paper}"/>
+  <text x="${x+f(12)}" y="${y+f(24)}" font-size="${f(19)}" font-weight="800" fill="${ink}" letter-spacing=".3">WS-5003</text>
+  <text x="${x+w-f(12)}" y="${y+f(23)}" text-anchor="end" font-size="${f(13)}" font-weight="700" fill="${ink}">${opt.type||'C 型'}・三段式</text>
+  <line x1="${x+f(10)}" y1="${y+f(32)}" x2="${x+w-f(10)}" y2="${y+f(32)}" stroke="${ink}" stroke-width="${f(1)}" opacity=".5"/>
+  <text x="${x+f(10)}" y="${yR-f(6)}" font-size="${f(12)}" font-weight="700" fill="${ink}">紅 L′</text>
+  <text x="${x+f(10)}" y="${yK-f(6)}" font-size="${f(12)}" font-weight="700" fill="${ink}">黑 COM</text>
+  <line x1="${x+f(4)}" y1="${yK}" x2="${x+w*.3}" y2="${yK}" stroke="${ink}" stroke-width="${f(1.4)}"/>
+  <line x1="${x+f(4)}" y1="${yR}" x2="${x+w*.3}" y2="${yR}" stroke="${ink}" stroke-width="${f(1.4)}"/>
+   <rect x="${x+w*.3}" y="${y+h*.27}" width="${w*.39}" height="${h*.62}" rx="${f(5)}" fill="${tone[0]}" stroke="${tone[1]}" stroke-width="${f(2)}"/>
+  <text x="${x+w*.495}" y="${y+h*.27+h*.62*.5}" text-anchor="middle" font-size="${f(17)}" font-weight="800" fill="${tone[2]}">${st.text}</text>
+  <text x="${x+w*.495}" y="${y+h*.27+h*.62*.8}" text-anchor="middle" font-size="${f(12)}" fill="${tone[2]}" opacity=".9">${st.sub}</text>
+  ${lead('blue',yB)}${lead('white',yW)}${lead('yellow',yY)}
+  </g>`;
+}
+/* 直式（手機接線圖專用）：紅、黑在上緣；藍、白、黃在下緣，由左到右 */
+function controllerV(x,y,w,state,opt={}){
+  const h=150,st=ctlState(state),L=16;
+  const xR=x+w*.16,xK=x+w*.84,xs={blue:x+w*.16,white:x+w*.5,yellow:x+w*.84};
+  const dimAll=st.tone!=='on',ink=dimAll?'#4B5563':'#111827',paper=dimAll?'#C9CED6':'#F7F7F2';
+  const tone={on:['#0E314B','#38BDF8','#F1F5F9'],off:['#1F2937','#64748B','#CBD5E1'],dead:['#1F2937','#64748B','#CBD5E1'],trip:['#450A0A','#F87171','#FECACA']}[st.tone];
+  const lead=c=>{const on=st.live.includes(c);return `
+    <rect x="${xs[c]-22}" y="${y+h-30}" width="44" height="22" rx="4" fill="${on?C[c]:'none'}" stroke="${on?'#111827':ink}" stroke-width="${on?1.6:1}"/>
+    <text x="${xs[c]}" y="${y+h-14}" text-anchor="middle" font-size="14" font-weight="700" fill="${on?'#111827':ink}">${NAME[c]}</text>`};
+  return `<g class="controller vertical" data-state="${state}">
+  ${stub(xR,y+2,xR,y-L,'red',st.tone==='dead'||st.tone==='trip')}
+  ${stub(xK,y+2,xK,y-L,'black',false)}
+  ${['blue','white','yellow'].map(c=>stub(xs[c],y+h-2,xs[c],y+h+L,c,!st.live.includes(c))).join('')}
+  <rect x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" rx="7" fill="#14181D" stroke="#3B4350" stroke-width="1"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${paper}"/>
+  <text x="${xR-22}" y="${y+20}" font-size="13" font-weight="700" fill="${ink}">紅 L′</text>
+  <text x="${xK+22}" y="${y+20}" text-anchor="end" font-size="13" font-weight="700" fill="${ink}">黑 COM</text>
+  <text x="${x+w/2}" y="${y+24}" text-anchor="middle" font-size="18" font-weight="800" fill="${ink}">WS-5003</text>
+  <text x="${x+w/2}" y="${y+42}" text-anchor="middle" font-size="12" font-weight="700" fill="${ink}">${opt.type||'C 型'}・三段式</text>
+  <rect x="${x+w*.2}" y="${y+52}" width="${w*.6}" height="56" rx="5" fill="${tone[0]}" stroke="${tone[1]}" stroke-width="2"/>
+  <text x="${x+w/2}" y="${y+77}" text-anchor="middle" font-size="18" font-weight="800" fill="${tone[2]}">${st.text}</text>
+  <text x="${x+w/2}" y="${y+97}" text-anchor="middle" font-size="12" fill="${tone[2]}" opacity=".9">${st.sub}</text>
+  ${lead('blue')}${lead('white')}${lead('yellow')}
+  </g>`;
+}
+/* 小符號（燈具布局、施工圖）：同一張白貼紙，只留型號與五個端點 */
+function controllerMini(x,y,w,opt={}){
+  const h=w*.5,t=(c,cx,cy,lab,anchor)=>`<circle cx="${cx}" cy="${cy}" r="${opt.r||7}" fill="${c==='black'?'#1E293B':C[c]}" stroke="${c==='black'?'#94A3B8':'#0B1220'}" stroke-width="2"/>
+    <text x="${cx+(anchor==='start'?1:-1)*((opt.r||7)+6)}" y="${cy+(opt.fs||13)*.36}" text-anchor="${anchor}" font-size="${opt.fs||13}" font-weight="700" fill="#111827">${lab}</text>`;
+  return `<g class="controller mini">
+  <rect x="${x-2}" y="${y-2}" width="${w+4}" height="${h+4}" rx="6" fill="#14181D" stroke="#3B4350"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#F7F7F2"/>
+  <text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="${opt.title||15}" font-weight="800" fill="#111827">${opt.label||'IC'}</text>
+  ${t('red',x,y+h*.28,'紅','start')}${t('black',x,y+h*.72,'COM','start')}
+  ${t('blue',x+w,y+h*.2,'藍','end')}${t('white',x+w,y+h*.5,'白','end')}${t('yellow',x+w,y+h*.8,'黃','end')}
+  </g>`;
+}
+
+/* ============ 場景用的小零件 ============ */
+function wire(pts,c,opt={}){
+  const d='M'+pts.map(p=>p.join(',')).join(' L'),col=C[c],o=opt.dim?.28:1;
+  if(c==='N')return `<path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" opacity="${o}"/><path d="${d}" fill="none" stroke="#07111E" stroke-width="3" stroke-linejoin="round"/>`;
+  return `<path d="${d}" fill="none" stroke="#07111E" stroke-width="${c==='black'?5:6}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${c==='black'?3:3.5}" stroke-linejoin="round" opacity="${o}"/>`;
+}
+function nBadge(x,y){return `<circle cx="${x}" cy="${y}" r="11" fill="#07111E" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">N</text>`}
+function lamp(x,y,n,c,on,w=130){
+  return `<rect x="${x}" y="${y}" width="${w}" height="64" rx="10" fill="#0F1D2E" stroke="#2A4365"/>
+  <rect x="${x-5}" y="${y+21}" width="10" height="22" rx="3" fill="#07111E" stroke="${C[c]}" stroke-width="2.5"/>
+  <rect x="${x+w-5}" y="${y+21}" width="10" height="22" rx="3" fill="#07111E" stroke="#fff" stroke-width="2.5"/>
+  <text x="${x+12}" y="${y+37}" font-size="13" fill="#A8B8CC">A ${NAME[c]}</text>
+  <text x="${x+w-12}" y="${y+37}" text-anchor="end" font-size="13" fill="#A8B8CC">B N</text>
+  <circle cx="${x+w/2}" cy="${y+26}" r="15" fill="${on?'#FDE047':'#0F1D2E'}" stroke="${on?'#FDE047':'#A8B8CC'}" stroke-width="2"/>
+  <text x="${x+w/2}" y="${y+58}" text-anchor="middle" font-size="13" font-weight="700" fill="#F1F5F9">燈具 ${n}</text>`;
+}
+
+/* ============ 場景 ============ */
+const mobile=()=>innerWidth<=600;
+function sceneWiring(sw,ctl){
+  const live=ctlState(ctl).live,up=ctl==='dead'||ctl==='trip';
+  if(mobile()){
+    const W=370;
+    return `<svg fill="#F1F5F9" viewBox="0 0 ${W} 650" width="${W}" role="img" aria-label="接線圖（手機）">
+    <text x="8" y="22" font-size="14" font-weight="700" fill="${up?'#A8B8CC':C.red}">L 火線${up?'・已斷電':'・帶電'}</text>
+    <circle cx="14" cy="76" r="6" fill="${C.red}" opacity="${up?.4:1}"/>
+    ${wire([[14,76],[44,76]],'red',{dim:up})}
+    ${wallSwitch(44,32,40,sw)}
+    <text x="64" y="138" text-anchor="middle" font-size="12" fill="#F1F5F9">牆壁開關（${sw?'開':'關'}）</text>
+    ${wire([[84,76],[111,76],[111,152]],'red',{dim:up||!sw})}
+    <text x="118" y="70" font-size="13" font-weight="700" fill="${C.red}">紅線 L′</text>
+    <text x="${W-8}" y="22" text-anchor="end" font-size="14" font-weight="700">中性線 N</text>
+    <text x="${W-8}" y="40" text-anchor="end" font-size="12" fill="#A8B8CC">現場白線</text>
+    ${wire([[350,52],[350,630]],'N')}
+    ${wire([[279,152],[279,120],[350,120]],'black')}
+    <text x="272" y="112" text-anchor="end" font-size="12" fill="#A8B8CC">IC 黑線（COM）接 N</text>
+    <circle cx="350" cy="120" r="5" fill="#07111E" stroke="#fff" stroke-width="2"/>
+    ${nBadge(350,300)}
+    ${controllerV(70,168,250,ctl)}
+    ${wire([[110,334],[110,346],[36,346],[36,608],[145,608]],'blue',{dim:!live.includes('blue')})}
+    ${wire([[195,334],[195,358],[72,358],[72,516],[145,516]],'white',{dim:!live.includes('white')})}
+    ${wire([[280,334],[280,370],[108,370],[108,424],[145,424]],'yellow',{dim:!live.includes('yellow')})}
+    <text x="160" y="384" font-size="13" font-weight="700">黃線組・2 盞</text>
+    ${lamp(150,392,2,'yellow',live.includes('yellow'),160)}${wire([[315,424],[350,424]],'N')}
+    <text x="160" y="476" font-size="13" font-weight="700">白線組・2 盞</text>
+    ${lamp(150,484,3,'white',live.includes('white'),160)}${wire([[315,516],[350,516]],'N')}
+    <text x="160" y="568" font-size="13" font-weight="700">藍線組・2 盞</text>
+    ${lamp(150,576,1,'blue',live.includes('blue'),160)}${wire([[315,608],[350,608]],'N')}
+    </svg>`;
+  }
+  const cols={yellow:570,white:750,blue:930},num={yellow:[2,5],white:[3,6],blue:[1,4]};
+  const outY={blue:151.3,white:186,yellow:220.6};
+  let s=`<svg fill="#F1F5F9" viewBox="0 0 1160 600" width="1160" role="img" aria-label="接線圖（桌面）">
+  <text x="30" y="92" font-size="14" font-weight="700" fill="${up?'#A8B8CC':C.red}">L 火線${up?'・已斷電':'・帶電'}</text>
+  <circle cx="40" cy="151.3" r="6" fill="${C.red}" opacity="${up?.4:1}"/>
+  ${wire([[40,151.3],[120,151.3]],'red',{dim:up})}
+  ${wallSwitch(120,107.3,40,sw)}
+  <text x="140" y="216" text-anchor="middle" font-size="13" fill="#F1F5F9">牆壁開關（${sw?'開':'關'}）</text>
+  ${wire([[160,151.3],[232,151.3]],'red',{dim:up||!sw})}
+  <text x="196" y="141" text-anchor="middle" font-size="13" font-weight="700" fill="${C.red}">紅線 L′</text>
+  <text x="1120" y="50" text-anchor="end" font-size="14" font-weight="700">中性線 N</text>
+  <text x="1120" y="68" text-anchor="end" font-size="12" fill="#A8B8CC">現場白線</text>
+  ${wire([[1120,80],[1120,560],[214,560]],'N')}
+  ${wire([[232,220.6],[214,220.6],[214,548]],'black')}
+  <circle cx="214" cy="560" r="5" fill="#07111E" stroke="#fff" stroke-width="2"/>
+  <text x="226" y="546" font-size="12" fill="#A8B8CC">IC 黑線（COM）在這裡接 N</text>
+  ${nBadge(1120,300)}${nBadge(480,560)}`;
+  for(const c of ['yellow','white','blue']){
+    const x=cols[c],tx=x-24,on=live.includes(c);
+    s+=wire([[528,outY[c]],[tx,outY[c]],[tx,482],[x,482]],c,{dim:!on})+wire([[tx,372],[x,372]],c,{dim:!on})
+      +`<circle cx="${tx}" cy="372" r="4.5" fill="${C[c]}" opacity="${on?1:.4}"/>`
+      +lamp(x,340,num[c][0],c,on)+lamp(x,450,num[c][1],c,on)
+      +wire([[x+135,372],[x+148,372],[x+148,560]],'N')+wire([[x+135,482],[x+148,482]],'N');
+  }
+  s+=controllerH(250,100,260,ctl)+'</svg>';
+  return s;
+}
+function dock(sw,ctl){
+  const seg=+ctl||0,dead=!seg;
+  const b=(n,t,dots)=>`<div class="seg ${seg===n?'on':''} ${dead?'dim':''}"><span>第 ${n} 段</span><b>${dots}</b></div>`;
+  return `<div class="dock" aria-label="底部開關列">
+  <button class="sw" aria-pressed="${sw}"><svg width="26" height="54" viewBox="0 0 26 54">${wallSwitch(1,.5,24,sw)}</svg><span>開關：${sw?'開':'關'}</span></button>
+  ${b(1,'','藍＋黃')}${b(2,'','黃')}${b(3,'','白')}</div>`;
+}
+function gallery(){
+  const sw=(on,t,p)=>`<div class="card"><h3>${t}</h3><p>${p}</p><svg fill="#F1F5F9" viewBox="0 0 300 200" width="300">${wallSwitch(110,12,80,on,{hit:false})}</svg></div>`;
+  const ct=(s,t,p)=>`<div class="card"><h3>${t}</h3><p>${p}</p><svg fill="#F1F5F9" viewBox="0 0 300 180" width="300">${controllerH(34,22,232,s)}</svg></div>`;
+  return `<p class="cap"><b>元件圖鑑</b>：每個狀態一張。全 app 的開關、控制器都用這一套畫法。</p><div class="grid">
+  ${sw(true,'牆壁開關・開','直立長條。指示窗在左緣中段，開啟時不亮；右緣有壓下的陰影。')}
+  ${sw(false,'牆壁開關・關','指示窗亮綠光（螢光開關關閉時發光）；陰影換到左緣。')}
+  ${ct(1,'控制器・第 1 段','白色貼紙。啟用的輸出（藍、黃）色塊亮起，沒啟用的只留外框。')}
+  ${ct(2,'控制器・第 2 段','只有黃亮。')}
+  ${ct(3,'控制器・第 3 段','只有白亮。')}
+  ${ct('off','控制器・未供電','牆壁開關關閉：整張貼紙變灰，中間寫「未供電」。紅線引出仍是原色（上游有電）。')}
+  ${ct('dead','控制器・已斷電','分路或總開關 OFF：貼紙變灰，紅線引出也變淡。')}
+  ${ct('trip','控制器・分路跳脫','中間框變紅底紅框，寫「已斷電／分路跳脫」。')}
+  </div>`;
+}
+function sceneLayout(){
+  return `<p class="cap"><b>燈具布局的 IC</b>：機身大小、端子大小與可點範圍<b>都不變</b>，只換白貼紙外觀；紅、COM 在左，藍、白、黃在右由上到下。</p>
+  <svg fill="#F1F5F9" viewBox="0 0 520 300" width="520" role="img" aria-label="燈具布局 IC">
+  <rect x="20" y="20" width="480" height="260" fill="#0B1420" stroke="#C7D2E0" stroke-width="3"/>
+  ${wire([[40,108],[150,108]],'red')}${wire([[40,152],[150,152]],'N')}${nBadge(80,152)}
+  ${wire([[350,100],[450,100],[450,260]],'blue')}${wire([[350,130],[420,130],[420,260]],'white')}${wire([[350,160],[390,160],[390,260]],'yellow')}
+  ${controllerMini(150,80,200,{label:'IC',title:26,r:13,fs:16})}
+  </svg>`;
+}
+function sceneSheet(){
+  const pill=(x,y,n,c)=>`<rect x="${x}" y="${y}" width="150" height="34" rx="17" fill="#F1F5F9"/><path d="M${x+17},${y}h36v34h-36a17,17 0 0 1 0,-34z" fill="${C[c]}"/>
+   <text x="${x+30}" y="${y+23}" text-anchor="middle" font-size="15" font-weight="800" fill="#111827">A${NAME[c]}</text>
+   <circle cx="${x+75}" cy="${y+17}" r="15" fill="#07111E" stroke="#fff" stroke-width="2"/><text x="${x+75}" y="${y+22.5}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${n}</text>
+   <text x="${x+118}" y="${y+23}" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">B N</text>`;
+  return `<p class="cap"><b>施工圖的控制器</b>：同一張白貼紙小符號。接線盒的 L′、COM 標籤排在控制器外側，不互相遮住。</p>
+  <svg fill="#F1F5F9" viewBox="0 0 560 330" width="560" role="img" aria-label="施工圖平面圖">
+  <rect x="10" y="10" width="540" height="310" fill="#0B1420" stroke="#C7D2E0" stroke-width="3"/>
+  <rect x="40" y="40" width="96" height="34" rx="6" fill="#0F1D2E" stroke="#C7D2E0" stroke-width="2"/><text x="88" y="63" text-anchor="middle" font-size="16" font-weight="700">接線盒</text>
+  ${wire([[136,50],[200,50],[200,64.8],[250,64.8]],'red')}${wire([[136,66],[180,66],[180,91.2],[250,91.2]],'black')}
+  <rect x="148" y="22" width="30" height="20" rx="10" fill="${C.red}"/><text x="163" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">L′</text>
+  <rect x="124" y="98" width="44" height="20" rx="10" fill="#1E293B" stroke="#94A3B8"/><text x="146" y="113" text-anchor="middle" font-size="12" font-weight="800" fill="#F1F5F9">COM</text>
+  ${wire([[370,96],[385,96],[385,180],[28,180],[28,247],[40,247]],'yellow')}
+  ${wire([[370,78],[400,78],[400,195],[193,195],[193,247],[205,247]],'white')}
+  ${wire([[370,60],[415,60],[415,210],[358,210],[358,247],[370,247]],'blue')}
+  ${controllerMini(250,48,120,{label:'控制器',title:14,r:6,fs:12})}
+  ${pill(40,230,2,'yellow')}${pill(205,230,3,'white')}${pill(370,230,1,'blue')}
+  </svg>`;
+}
+
+/* ============ 狀態切換 ============ */
+const STATES=[
+  ['seg1','接線圖・第 1 段',()=>sceneWiring(true,1)+dock(true,1)],
+  ['seg2','接線圖・第 2 段',()=>sceneWiring(true,2)+dock(true,2)],
+  ['seg3','接線圖・第 3 段',()=>sceneWiring(true,3)+dock(true,3)],
+  ['off','接線圖・開關關',()=>sceneWiring(false,'off')+dock(false,'off')],
+  ['dead','接線圖・分路 OFF',()=>sceneWiring(true,'dead')+dock(true,'dead')],
+  ['trip','接線圖・分路跳脫',()=>sceneWiring(true,'trip')+dock(true,'trip')],
+  ['gallery','元件圖鑑',gallery],
+  ['layout','燈具布局 IC',sceneLayout],
+  ['sheet','施工圖',sceneSheet],
+];
+const q=new URLSearchParams(location.search);
+if(q.get('bare'))document.body.classList.add('bare');
+let cur=q.get('s')||'seg1';
+const proto=document.getElementById('proto'),stage=document.getElementById('stage');
+function render(){
+  uid=0;
+  const st=STATES.find(s=>s[0]===cur)||STATES[0];
+  stage.innerHTML=st[2]();
+  proto.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===st[0]));
+}
+for(const [id,label] of STATES){const b=document.createElement('button');b.textContent=label;b.dataset.s=id;b.onclick=()=>{cur=id;render()};proto.appendChild(b)}
+addEventListener('resize',render);
+render();
+</script>
+</body>
+</html>
