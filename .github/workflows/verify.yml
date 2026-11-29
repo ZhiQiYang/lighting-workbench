@@ -1,0 +1,96 @@
+name: Verify workbench
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-integrity:
+    name: Release integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Check Python syntax
+        run: python -m py_compile tools/pack.py tools/release.py tools/refresh_source.py
+
+      - name: Verify reproducible release
+        run: npm run verify:release
+
+      - name: Verify build has no diff
+        run: python tools/release.py build --check
+
+      - name: Show four-page round-trip check
+        shell: bash
+        run: |
+          ARTIFACT="$(python -c "import json; print(json.load(open('src/release.json', encoding='utf-8'))['artifact'])")"
+          python tools/pack.py check "$ARTIFACT" | tee /tmp/pack-check.txt
+          if grep -q '往返有差異' /tmp/pack-check.txt; then
+            exit 1
+          fi
+
+  browser-acceptance:
+    name: Browser acceptance
+    needs: release-integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CI: "true"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run all acceptance tests
+        run: npm test
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: latest-shots-${{ github.run_id }}
+          path: reports/latest-shots/
+          if-no-files-found: ignore
+          retention-days: 7
